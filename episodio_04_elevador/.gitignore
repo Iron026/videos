@@ -1,0 +1,13 @@
+# EP04: saídas reconstruíveis ficam fora do git (receitas, hashes e relatórios ficam)
+voz/alinhamento/narracao_48k.wav
+poc/voz/*.wav
+poc/quadros/
+poc/saida/*.wav
+poc/saida/_tmp*
+poc/saida/_video_*.mp4
+*.tmp
+__pycache__/
+# kit sem licença: nunca versionar
+kit/*
+!kit/.gitkeep
+poc/saida/stem_musica.flac

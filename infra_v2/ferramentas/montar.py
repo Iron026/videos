@@ -105,8 +105,13 @@ def main():
     fala = np.zeros(n, bool)                                     # janelas de fala (palavras reais)
     for w in pal: fala[int((w['s'] + atraso) * SR):int((w['e'] + atraso) * SR)] = True
 
-    M = mix['musica']; mus = dec(os.path.join(proj, M['arquivo']), M['inicio_s'], DUR + 1, canais=2)[:n]
-    mus = np.pad(mus, ((0, n - len(mus)), (0, 0))) * 10 ** (M['db'] / 20)
+    M = mix.get('musica')
+    if not M or not M.get('arquivo'):            # sem música (ex.: PoC): stem de música vazio, registrado como tal
+        M = dict(M or {}, arquivo=None, db=None, abaixa_banda_voz_db=0.0, fade_in_ms=0, fade_out_ms=0)
+        mus = np.zeros((n, 2), np.float32)
+    else:
+        mus = dec(os.path.join(proj, M['arquivo']), M['inicio_s'], DUR + 1, canais=2)[:n]
+        mus = np.pad(mus, ((0, n - len(mus)), (0, 0))) * 10 ** (M['db'] / 20)
     # abaixamento só na banda da voz, com ataque 80 ms e retorno 0,5 s, guiado pelas janelas de fala (±0,15 s)
     sos = butter(4, [250, 4000], 'bandpass', fs=SR, output='sos')
     banda = sosfiltfilt(sos, mus, axis=0).astype(np.float32); resto = mus - banda
@@ -166,7 +171,7 @@ def main():
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
                         '-af', f'aresample=192000,alimiter=limit={10 ** (teto / 20):.5f}:attack=3:release=60:level=false:asc=true:latency=true,aresample={SR}',
                         '-c:a', 'pcm_f32le', tmp_wav], input=x.astype(np.float32).tobytes(), check=True)
-        master = os.path.join(saida, f'{sb["projeto"]}_{perfil}_master_sem_legendas.mp4')
+        master = os.path.join(saida, f'{sb["projeto"].replace("/", "_")}_{perfil}_master_sem_legendas.mp4')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video_mudo, '-i', tmp_wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR), '-t', f'{DUR:.6f}', '-movflags', '+faststart', master], check=True)
         I, TP, LRA = medir_mp4(master); hist.append(dict(passo=it, ganho_db=round(ganho, 2), teto_limitador_db=teto, aac_lufs=I, aac_dbtp=TP))
@@ -178,7 +183,7 @@ def main():
     px = int(76 * W / 1080)
     txt, reg_leg = ass(pal, atraso, W, H, sb['formato']['zona_legenda'], 'Montserrat Thin ExtraBold', px)
     fa = os.path.join(saida, f'legendas_{perfil}.ass'); open(fa, 'w', encoding='utf-8').write(txt)
-    final = os.path.join(saida, f'{sb["projeto"]}_{perfil}_com_legendas.mp4')
+    final = os.path.join(saida, f'{sb["projeto"].replace("/", "_")}_{perfil}_com_legendas.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master, '-vf', f"ass={fa}:fontsdir={os.path.join(INFRA, 'fontes')}",
                     '-c:v', 'libx264', '-preset', 'medium', '-crf', crf, '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', final], check=True)
     # SRT para as plataformas

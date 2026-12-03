@@ -220,11 +220,21 @@ window.exportarGeometria = (t) => {
   c.scene.traverse(o => {
     if (!o.isMesh || !o.visible || o.name === 'parede_sombra') return;
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
-    const pos = g.attributes.position, v = new THREE.Vector3(), arr = new Float32Array(pos.count * 12);
-    for (let k = 0; k < pos.count; k++) { v.fromBufferAttribute(pos, k).applyMatrix4(o.matrixWorld); arr.set([v.x, v.y, v.z], k * 12); }
-    const u8 = new Uint8Array(arr.buffer); let s = '';
-    for (let k = 0; k < u8.length; k += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(k, k + 0x8000));
-    out.push({ nome: o.name || o.uuid.slice(0, 8), plano: planos[i].id, b64: btoa(s) });
+    // InstancedMesh: cada instância sai como uma malha própria (nome#k), com a matriz da instância aplicada
+    const nInst = o.isInstancedMesh ? o.count : 1, mi = new THREE.Matrix4(), mw = new THREE.Matrix4();
+    for (let q = 0; q < nInst; q++) {
+      if (o.isInstancedMesh) { o.getMatrixAt(q, mi); mw.multiplyMatrices(o.matrixWorld, mi); } else mw.copy(o.matrixWorld);
+      const pos = g.attributes.position, nor = g.attributes.normal, v = new THREE.Vector3(), n = new THREE.Vector3(), arr = new Float32Array(pos.count * 12);
+      const nm = new THREE.Matrix3().getNormalMatrix(mw);
+      for (let k = 0; k < pos.count; k++) {
+        v.fromBufferAttribute(pos, k).applyMatrix4(mw); arr.set([v.x, v.y, v.z], k * 12);
+        if (nor) { n.fromBufferAttribute(nor, k).applyMatrix3(nm).normalize(); arr.set([n.x, n.y, n.z], k * 12 + 3); }   // normal em mundo (floats 3–5)
+      }
+      const u8 = new Uint8Array(arr.buffer); let s = '';
+      for (let k = 0; k < u8.length; k += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(k, k + 0x8000));
+      const nome = o.name || o.uuid.slice(0, 8);
+      out.push({ nome: o.isInstancedMesh ? `${nome}#${q}` : nome, plano: planos[i].id, b64: btoa(s) });
+    }
   });
   return out;
 };

@@ -51,7 +51,8 @@ def resolver(pasta):
     h = hashlib.sha256(open(os.path.join(pasta, 'storyboard.json'), 'rb').read()).hexdigest()[:16]
     out = dict(projeto=sb['projeto'], fps=fps, quadros=n_total, duracao_s=n_total / fps, hash_storyboard=h,
                arredondamento='floor(t*fps+0.5+1e-6)', planos=planos, avisos=avisos, erros=erros,
-               formato=sb['formato'], identidade=sb['identidade'], voz=sb['voz'], ciencia=sb['ciencia'])
+               formato=sb['formato'], identidade=sb['identidade'], voz=sb['voz'], ciencia=sb['ciencia'],
+               modulos=sb.get('modulos', []), validacao=sb.get('validacao', {}), revisao_usuario=sb.get('revisao_usuario'))
     p = os.path.join(pasta, 'storyboard_resolvido.json')
     json.dump(out, open(p + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(p + '.tmp', p)
     return out

@@ -1,0 +1,130 @@
+{
+ "projeto": "episodio_04_elevador/poc",
+ "perfil": "previa",
+ "quadros": 437,
+ "duracao_s": 14.566666666666666,
+ "quando": "2026-12-03T21:36:19",
+ "nulo_soma_stems_dbfs": -240.0,
+ "loudness": [
+  {
+   "passo": 0,
+   "ganho_db": 4.8,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.3,
+   "aac_dbtp": -2.1
+  },
+  {
+   "passo": 1,
+   "ganho_db": 5.1,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.0,
+   "aac_dbtp": -2.0
+  }
+ ],
+ "efeitos": [],
+ "legendas": [
+  {
+   "inicio": 0.25,
+   "fim": 0.615,
+   "texto": "Mas,"
+  },
+  {
+   "inicio": 0.615,
+   "fim": 1.535,
+   "texto": "na outra extremidade"
+  },
+  {
+   "inicio": 1.535,
+   "fim": 2.31,
+   "texto": "desses cabos,"
+  },
+  {
+   "inicio": 2.31,
+   "fim": 3.115,
+   "texto": "existe algo que"
+  },
+  {
+   "inicio": 3.115,
+   "fim": 4.655,
+   "texto": "você provavelmente nunca"
+  },
+  {
+   "inicio": 4.655,
+   "fim": 5.17,
+   "texto": "viu."
+  },
+  {
+   "inicio": 5.17,
+   "fim": 6.54,
+   "texto": "Um contrapeso."
+  },
+  {
+   "inicio": 6.54,
+   "fim": 7.145,
+   "texto": "Quando a cabine"
+  },
+  {
+   "inicio": 7.145,
+   "fim": 7.665,
+   "texto": "sobe,"
+  },
+  {
+   "inicio": 7.665,
+   "fim": 8.825,
+   "texto": "o contrapeso desce."
+  },
+  {
+   "inicio": 8.825,
+   "fim": 9.365,
+   "texto": "Quando a cabine"
+  },
+  {
+   "inicio": 9.365,
+   "fim": 9.925,
+   "texto": "desce,"
+  },
+  {
+   "inicio": 9.925,
+   "fim": 10.62,
+   "texto": "ele sobe."
+  },
+  {
+   "inicio": 10.62,
+   "fim": 11.5,
+   "texto": "E é justamente"
+  },
+  {
+   "inicio": 11.5,
+   "fim": 12.5,
+   "texto": "esse equilíbrio de"
+  },
+  {
+   "inicio": 12.5,
+   "fim": 13.34,
+   "texto": "forças que reduz"
+  },
+  {
+   "inicio": 13.34,
+   "fim": 14.72,
+   "texto": "o esforço necessário."
+  }
+ ],
+ "arquivos": {
+  "episodio_04_elevador_poc_previa_master_sem_legendas.mp4": "e047661e6da94d3012329331103a2244e98d6505e743319cb13ed2d392aef09b",
+  "episodio_04_elevador_poc_previa_com_legendas.mp4": "b051aa26be8224b7ee684d9a6073700f63980907861e7d5cd87be64de4ff0bb7",
+  "legendas_previa.ass": "21eab9c0886261fa2b86cc9ad0f3bf368010a155f8cece498e05d8c92d60e43f"
+ },
+ "mix": {
+  "_nota": "PoC do mecanismo: só a narração. Música e efeitos (motor, cabos, freio, portas) entram na fase de produção, com gravações reais e licenças registradas.",
+  "voz": {
+   "db": 0.0,
+   "funcao": "narração original (ElevenLabs, 1,15×), trecho 21,45–36,00 s, sem processamento"
+  },
+  "musica": {
+   "arquivo": null,
+   "funcao": "ausente na PoC"
+  },
+  "efeitos": [],
+  "fora_de_proposito": "sem whoosh, sem impacto, sem bipe; efeitos só diegéticos, na produção"
+ }
+}

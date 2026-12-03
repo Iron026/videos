@@ -1,0 +1,97 @@
+{
+ "_nota": "Fonte única das dimensões do elevador do EP04 (metros; y para cima, y = 0 no piso do térreo; x = largura do poço; z = profundidade, portas de pavimento em +z). Lida por ciencia/geometria.py (folgas, cabo, abraçamento, massa do contrapeso) e, já resolvida, pelo motor 3D via modelo.json → geometria. Valores ILUSTRATIVOS em faixas plausíveis para um elevador de passageiros de 800 kg com casa de máquinas; não é projeto executivo. Layout clássico: contrapeso ATRÁS da cabine; cabos num plano vertical x = 0; eixo das polias ao longo de x.",
+ "predio": {
+  "pavimentos": 10,
+  "altura_andar": 3.0,
+  "laje": 0.2,
+  "poco_fundo": 1.5,
+  "ultima_altura_livre": 4.0,
+  "casa_maquinas_laje": 0.25,
+  "casa_maquinas_pe_direito": 2.6
+ },
+ "poco": {
+  "x": [
+   -1.0,
+   1.0
+  ],
+  "z": [
+   -1.15,
+   0.99
+  ],
+  "parede": 0.2
+ },
+ "cabine": {
+  "centro_x": 0.0,
+  "centro_z": 0.15,
+  "interno": {
+   "largura": 1.1,
+   "profundidade": 1.4,
+   "altura": 2.3
+  },
+  "parede": 0.05,
+  "teto": 0.12,
+  "piso": 0.15,
+  "arcada_altura": 3.0,
+  "porta": {
+   "vao": 0.8,
+   "altura": 2.1,
+   "folhas": 2,
+   "espessura": 0.03
+  }
+ },
+ "guias": {
+  "cabine": {
+   "perfil": "T89/B",
+   "base": 0.089,
+   "alma": 0.062,
+   "espessura_alma": 0.0159,
+   "folga_lateral": 0.1
+  },
+  "contrapeso": {
+   "perfil": "T70/B",
+   "base": 0.07,
+   "alma": 0.065,
+   "espessura_alma": 0.009,
+   "folga_lateral": 0.03
+  }
+ },
+ "contrapeso": {
+  "centro_z": -0.92,
+  "largura_x": 0.8,
+  "espessura_z": 0.22,
+  "chapa": {
+   "x": 0.7,
+   "z": 0.16,
+   "espessura": 0.06,
+   "densidade": 7200.0
+  },
+  "massa_armacao_max": 200.0,
+  "massa_armacao_min": 100.0,
+  "altura_extra_armacao": 0.55
+ },
+ "cabos": {
+  "quantidade": 5,
+  "diametro": 0.01,
+  "passo_canal": 0.016,
+  "plano_x": 0.0
+ },
+ "polia_motriz": {
+  "raio": 0.25,
+  "largura": 0.12,
+  "altura_eixo_sobre_laje": 0.62
+ },
+ "polia_desvio": {
+  "raio": 0.2,
+  "largura": 0.11,
+  "y_eixo": 30.4
+ },
+ "folgas_minimas": {
+  "cabine_contrapeso": 0.1,
+  "contrapeso_parede": 0.05,
+  "contrapeso_polia_desvio": 0.3,
+  "arcada_laje_topo": 0.3,
+  "cabine_fundo_poco": 0.5,
+  "contrapeso_fundo_poco": 0.5,
+  "cabine_parede": 0.03
+ }
+}

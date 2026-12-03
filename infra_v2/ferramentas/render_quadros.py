@@ -79,7 +79,11 @@ def main():
 
     consulta = f"projeto=/{o['projeto'].strip('/')}/&perfil={o['perfil']}"
     MOT = hash_motor()
-    h_cenas = shaf(os.path.join(proj, 'cenas.js'))[:16]
+    # cenas.js + módulos que ela importa de fora do motor (storyboard → "modulos"): mudar um modelo invalida os quadros
+    hc = hashlib.sha256(open(os.path.join(proj, 'cenas.js'), 'rb').read())
+    for m in sb.get('modulos', []):
+        hc.update(m.encode()); hc.update(open(os.path.normpath(os.path.join(proj, m)), 'rb').read())
+    h_cenas = hc.hexdigest()[:16]
     h_fisica = shaf(os.path.join(proj, sb['ciencia']))[:16]
     planos = sb['planos']
     sel = set(o['planos'].split(',')) if o['planos'] else None

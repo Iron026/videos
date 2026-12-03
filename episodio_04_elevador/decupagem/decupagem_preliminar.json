@@ -1,0 +1,799 @@
+{
+ "versao": "preliminar-1",
+ "fonte": {
+  "palavras": "../voz/palavras.json",
+  "sha256_audio": "5b80df07735a5ca8684c7b0337c3741689cd0893d95d58945e515d4c31cc9ec6"
+ },
+ "duracao_s": 118.101,
+ "n_planos": 43,
+ "fora_da_janela": [],
+ "nota": "Instantes = início real da palavra-âncora. Critério: nenhum trecho > 4 s sem mudança visual (corte OU evento interno ancorado); planos < 1,5 s marcados para revisão de ritmo.",
+ "planos": [
+  {
+   "id": "S01",
+   "ato": 1,
+   "ancora": {
+    "frase": 0,
+    "palavra": "Imagine",
+    "ocorrencia": 1
+   },
+   "ini": 0.0,
+   "estado_vista": "hall/cabine",
+   "descricao": "Hall do térreo, plano médio: portas abertas; duas pessoas e um carrinho com caixas entram na cabine.",
+   "som_natural": "passos, rodízio do carrinho",
+   "frase_texto": "Imagine levantar quase duas toneladas até o último andar de um prédio.",
+   "fim": 2.42,
+   "dur": 2.42,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S02",
+   "ato": 1,
+   "ancora": {
+    "frase": 0,
+    "palavra": "até",
+    "ocorrencia": 1
+   },
+   "ini": 2.42,
+   "estado_vista": "cabine → poço (contra-plongée)",
+   "descricao": "Portas fecham; a câmera inclina pelo poço até o último andar: escala da altura.",
+   "som_natural": "porta deslizando",
+   "frase_texto": "Imagine levantar quase duas toneladas até o último andar de um prédio.",
+   "fim": 4.34,
+   "dur": 1.92,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S03",
+   "ato": 1,
+   "ancora": {
+    "frase": 1,
+    "palavra": "Agora",
+    "ocorrencia": 1
+   },
+   "ini": 4.34,
+   "estado_vista": "prédio em corte",
+   "descricao": "Prédio em corte, vista externa: viagens sucessivas em tempo acelerado, indicado discretamente (×20).",
+   "som_natural": "ambiente urbano baixo",
+   "frase_texto": "Agora imagine fazer isso dezenas de vezes por dia.",
+   "fim": 7.55,
+   "dur": 3.21,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S04",
+   "ato": 1,
+   "ancora": {
+    "frase": 2,
+    "palavra": "Parece",
+    "ocorrencia": 1
+   },
+   "ini": 7.55,
+   "estado_vista": "máquina (silhueta)",
+   "descricao": "Casa de máquinas no escuro: só o contorno do motor, luz rasante — a expectativa de algo enorme.",
+   "som_natural": "zumbido elétrico grave e natural",
+   "frase_texto": "Parece que seria necessário um motor extremamente potente, não é?",
+   "fim": 10.79,
+   "dur": 3.24,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S05",
+   "ato": 2,
+   "ancora": {
+    "frase": 3,
+    "palavra": "Mas",
+    "ocorrencia": 1
+   },
+   "ini": 10.79,
+   "estado_vista": "hall → corte",
+   "descricao": "Volta ao hall; a parede ao lado da porta se abre em corte e revela o poço.",
+   "som_natural": "—",
+   "frase_texto": "Mas os elevadores utilizam um segredo escondido atrás das paredes.",
+   "fim": 14.53,
+   "dur": 3.74,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S06",
+   "ato": 2,
+   "ancora": {
+    "frase": 4,
+    "palavra": "Quando",
+    "ocorrencia": 1
+   },
+   "ini": 14.53,
+   "estado_vista": "cabine em corte",
+   "descricao": "Cabine em corte lateral com os passageiros: \"elevador de tração\".",
+   "som_natural": "motor em regime",
+   "frase_texto": "Quando você entra em um elevador de tração, sua cabine está suspensa por cabos de aço que passam por uma polia movimentada por um motor elétrico.",
+   "fim": 17.205,
+   "dur": 2.675,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S07",
+   "ato": 2,
+   "ancora": {
+    "frase": 4,
+    "palavra": "suspensa",
+    "ocorrencia": 1
+   },
+   "ini": 17.205,
+   "estado_vista": "cabos (topo da cabine)",
+   "descricao": "Do teto da cabine, os terminais e molas; a câmera sobe pelos 5 cabos.",
+   "som_natural": "cabos sob tensão (rangido sutil)",
+   "frase_texto": "Quando você entra em um elevador de tração, sua cabine está suspensa por cabos de aço que passam por uma polia movimentada por um motor elétrico.",
+   "fim": 19.465,
+   "dur": 2.26,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S08",
+   "ato": 2,
+   "ancora": {
+    "frase": 4,
+    "palavra": "polia",
+    "ocorrencia": 1
+   },
+   "ini": 19.465,
+   "estado_vista": "polia e cabos → motor",
+   "descricao": "Os cabos abraçam a polia motriz; a câmera corre pelo eixo até o motor sem engrenagem (freio aberto).",
+   "som_natural": "rolamento + clique do freio",
+   "frase_texto": "Quando você entra em um elevador de tração, sua cabine está suspensa por cabos de aço que passam por uma polia movimentada por um motor elétrico.",
+   "fim": 21.7,
+   "dur": 2.235,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S09",
+   "ato": 2,
+   "ancora": {
+    "frase": 5,
+    "palavra": "Mas",
+    "ocorrencia": 1
+   },
+   "ini": 21.7,
+   "estado_vista": "máquina → cabos [PoC P1]",
+   "descricao": "PoC P1: o olhar segue os cabos para a outra extremidade.",
+   "som_natural": "motor",
+   "frase_texto": "Mas, na outra extremidade desses cabos, existe algo que você provavelmente nunca viu.",
+   "fim": 23.76,
+   "dur": 2.06,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S10",
+   "ato": 3,
+   "ancora": {
+    "frase": 5,
+    "palavra": "existe",
+    "ocorrencia": 1
+   },
+   "ini": 23.76,
+   "estado_vista": "contrapeso [PoC P2]",
+   "descricao": "PoC P2: descida junto aos cabos; revelação NA palavra \"contrapeso\" (26,62 s).",
+   "som_natural": "ambiente do poço",
+   "frase_texto": "Mas, na outra extremidade desses cabos, existe algo que você provavelmente nunca viu.",
+   "fim": 27.99,
+   "dur": 4.23,
+   "eventos_internos": [
+    {
+     "t": 27.13,
+     "ancora": "contrapeso",
+     "evento": "revelação: luz de destaque + rótulo \"contrapeso\""
+    }
+   ],
+   "janela_2_4s": "LONGO (com evento interno)"
+  },
+  {
+   "id": "S11",
+   "ato": 3,
+   "ancora": {
+    "frase": 7,
+    "palavra": "Quando",
+    "ocorrencia": 1
+   },
+   "ini": 27.99,
+   "estado_vista": "corte lateral [PoC P3]",
+   "descricao": "PoC P3: cabine sobe, contrapeso desce; cruzamento.",
+   "som_natural": "passagem do contrapeso (ar deslocado, natural)",
+   "frase_texto": "Quando a cabine sobe, o contrapeso desce. Quando a cabine desce, ele sobe.",
+   "fim": 30.275,
+   "dur": 2.285,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S12",
+   "ato": 3,
+   "ancora": {
+    "frase": 7,
+    "palavra": "Quando",
+    "ocorrencia": 2
+   },
+   "ini": 30.275,
+   "estado_vista": "3/4 [PoC P4]",
+   "descricao": "PoC P4: viagem de descida, o contrapeso sobe atrás da cabine.",
+   "som_natural": "idem",
+   "frase_texto": "Quando a cabine sobe, o contrapeso desce. Quando a cabine desce, ele sobe.",
+   "fim": 32.07,
+   "dur": 1.795,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S13",
+   "ato": 3,
+   "ancora": {
+    "frase": 8,
+    "palavra": "E",
+    "ocorrencia": 1
+   },
+   "ini": 32.07,
+   "estado_vista": "prédio inteiro [PoC P5]",
+   "descricao": "PoC P5: afastamento até o prédio inteiro em corte.",
+   "som_natural": "ambiente",
+   "frase_texto": "E é justamente esse equilíbrio de forças que reduz o esforço necessário.",
+   "fim": 36.05,
+   "dur": 3.98,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S14",
+   "ato": 4,
+   "ancora": {
+    "frase": 9,
+    "palavra": "Para",
+    "ocorrencia": 1
+   },
+   "ini": 36.05,
+   "estado_vista": "cabine isolada",
+   "descricao": "Cabine isolada sobre fundo da identidade, vazia: rótulo \"1 000 kg\".",
+   "som_natural": "—",
+   "frase_texto": "Para entender, imagine uma cabine que pesa mil quilos e consegue transportar mais oitocentos.",
+   "fim": 39.34,
+   "dur": 3.29,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S15",
+   "ato": 4,
+   "ancora": {
+    "frase": 9,
+    "palavra": "transportar",
+    "ocorrencia": 1
+   },
+   "ini": 39.34,
+   "estado_vista": "cabine isolada",
+   "descricao": "Carga entra (caixas em palete): \"+ 800 kg\".",
+   "som_natural": "caixas apoiadas no piso",
+   "frase_texto": "Para entender, imagine uma cabine que pesa mil quilos e consegue transportar mais oitocentos.",
+   "fim": 41.02,
+   "dur": 1.68,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S16",
+   "ato": 4,
+   "ancora": {
+    "frase": 10,
+    "palavra": "Com",
+    "ocorrencia": 1
+   },
+   "ini": 41.02,
+   "estado_vista": "forças",
+   "descricao": "Cabine cheia: um único vetor peso, \"1 800 kg\".",
+   "som_natural": "—",
+   "frase_texto": "Com a cabine completamente carregada, temos mil e oitocentos quilos.",
+   "fim": 44.83,
+   "dur": 3.81,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S17",
+   "ato": 4,
+   "ancora": {
+    "frase": 11,
+    "palavra": "Sem",
+    "ocorrencia": 1
+   },
+   "ini": 44.83,
+   "estado_vista": "experimento C1 (guincho/tambor)",
+   "descricao": "Experimento C1 SEM contrapeso: guincho de tambor (tração por atrito não funciona sem contrapeso). Força 17 658 N.",
+   "som_natural": "motor forçado",
+   "frase_texto": "Sem um contrapeso, o motor teria que vencer todo esse peso para levantá-la.",
+   "fim": 46.71,
+   "dur": 1.88,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S18",
+   "ato": 4,
+   "ancora": {
+    "frase": 11,
+    "palavra": "vencer",
+    "ocorrencia": 1
+   },
+   "ini": 46.71,
+   "estado_vista": "máquina (esforço)",
+   "descricao": "Close do motor/tambor: indicador de força alto; subida lenta.",
+   "som_natural": "motor forçado",
+   "frase_texto": "Sem um contrapeso, o motor teria que vencer todo esse peso para levantá-la.",
+   "fim": 48.91,
+   "dur": 2.2,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S19",
+   "ato": 4,
+   "ancora": {
+    "frase": 12,
+    "palavra": "Agora",
+    "ocorrencia": 1
+   },
+   "ini": 48.91,
+   "estado_vista": "contrapeso",
+   "descricao": "O contrapeso entra pelo outro lado da polia.",
+   "som_natural": "chapas metálicas (contato discreto)",
+   "frase_texto": "Agora, vamos colocar mil e quatrocentos quilos do outro lado.",
+   "fim": 50.58,
+   "dur": 1.67,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S20",
+   "ato": 4,
+   "ancora": {
+    "frase": 12,
+    "palavra": "quatrocentos",
+    "ocorrencia": 1
+   },
+   "ini": 50.58,
+   "estado_vista": "contrapeso",
+   "descricao": "Rótulo \"1 400 kg\" no contrapeso; os cabos ficam tensos dos dois lados.",
+   "som_natural": "tensão nos cabos",
+   "frase_texto": "Agora, vamos colocar mil e quatrocentos quilos do outro lado.",
+   "fim": 53.465,
+   "dur": 2.885,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S21",
+   "ato": 4,
+   "ancora": {
+    "frase": 13,
+    "palavra": "compensa",
+    "ocorrencia": 1
+   },
+   "ini": 53.465,
+   "estado_vista": "forças",
+   "descricao": "Dois vetores opostos: 1 800 kg × 1 400 kg.",
+   "som_natural": "—",
+   "frase_texto": "O peso do contrapeso compensa grande parte do peso da cabine carregada.",
+   "fim": 56.535,
+   "dur": 3.07,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S22",
+   "ato": 4,
+   "ancora": {
+    "frase": 14,
+    "palavra": "diferença",
+    "ocorrencia": 1
+   },
+   "ini": 56.535,
+   "estado_vista": "comparação",
+   "descricao": "Lado a lado: 1 800 kg sem contrapeso × 400 kg com contrapeso.",
+   "som_natural": "—",
+   "frase_texto": "A diferença, que antes correspondia a mil e oitocentos quilos, agora corresponde a apenas quatrocentos.",
+   "fim": 59.595,
+   "dur": 3.06,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S23",
+   "ato": 4,
+   "ancora": {
+    "frase": 14,
+    "palavra": "agora",
+    "ocorrencia": 1
+   },
+   "ini": 59.595,
+   "estado_vista": "comparação (força)",
+   "descricao": "17 658 N × 3 924 N (mesma escala).",
+   "som_natural": "—",
+   "frase_texto": "A diferença, que antes correspondia a mil e oitocentos quilos, agora corresponde a apenas quatrocentos.",
+   "fim": 61.78,
+   "dur": 2.185,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S24",
+   "ato": 5,
+   "ancora": {
+    "frase": 15,
+    "palavra": "Mas",
+    "ocorrencia": 1
+   },
+   "ini": 61.78,
+   "estado_vista": "cabine vazia",
+   "descricao": "Portas abrem: cabine vazia.",
+   "som_natural": "porta",
+   "frase_texto": "Mas existe um detalhe interessante.",
+   "fim": 65.21,
+   "dur": 3.43,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S25",
+   "ato": 5,
+   "ancora": {
+    "frase": 16,
+    "palavra": "contrapeso",
+    "ocorrencia": 1
+   },
+   "ini": 65.21,
+   "estado_vista": "forças (inversão)",
+   "descricao": "Vetores invertem: o contrapeso é o lado mais pesado (−3 924 N).",
+   "som_natural": "—",
+   "frase_texto": "Quando a cabine está vazia, o contrapeso fica mais pesado do que ela.",
+   "fim": 68.61,
+   "dur": 3.4,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S26",
+   "ato": 5,
+   "ancora": {
+    "frase": 17,
+    "palavra": "gravidade",
+    "ocorrencia": 1
+   },
+   "ini": 68.61,
+   "estado_vista": "corte lateral",
+   "descricao": "A cabine vazia tende a subir: o sistema \"quer\" andar sozinho.",
+   "som_natural": "tensão nos cabos",
+   "frase_texto": "Nesse caso, a própria gravidade ajuda a cabine a subir.",
+   "fim": 71.31,
+   "dur": 2.7,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S27",
+   "ato": 5,
+   "ancora": {
+    "frase": 18,
+    "palavra": "controlar",
+    "ocorrencia": 1
+   },
+   "ini": 71.31,
+   "estado_vista": "máquina/freio",
+   "descricao": "Motor segura (torque contrário) e o freio está pronto; velocidade limitada.",
+   "som_natural": "motor em frenagem",
+   "frase_texto": "E o motor precisa controlar esse movimento para que ela não acelere demais.",
+   "fim": 74.39,
+   "dur": 3.08,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S28",
+   "ato": 5,
+   "ancora": {
+    "frase": 19,
+    "palavra": "Quando",
+    "ocorrencia": 1
+   },
+   "ini": 74.39,
+   "estado_vista": "cabine isolada",
+   "descricao": "Entram 400 kg de carga.",
+   "som_natural": "caixas",
+   "frase_texto": "Quando a cabine transporta quatrocentos quilos, os dois lados ficam equilibrados.",
+   "fim": 76.82,
+   "dur": 2.43,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S29",
+   "ato": 5,
+   "ancora": {
+    "frase": 19,
+    "palavra": "dois",
+    "ocorrencia": 1
+   },
+   "ini": 76.82,
+   "estado_vista": "balança",
+   "descricao": "Os dois lados equilibrados (≈ 0 N de desbalanço).",
+   "som_natural": "—",
+   "frase_texto": "Quando a cabine transporta quatrocentos quilos, os dois lados ficam equilibrados.",
+   "fim": 78.45,
+   "dur": 1.63,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S30",
+   "ato": 5,
+   "ancora": {
+    "frase": 20,
+    "palavra": "O",
+    "ocorrencia": 1
+   },
+   "ini": 78.45,
+   "estado_vista": "sistema em movimento",
+   "descricao": "O sistema acelera: só inércia e perdas mecânicas (força pequena, não nula).",
+   "som_natural": "motor leve",
+   "frase_texto": "O motor ainda precisa acelerar o sistema e vencer as perdas mecânicas, mas praticamente não existe diferença de peso entre os lados.",
+   "fim": 82.065,
+   "dur": 3.615,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S31",
+   "ato": 5,
+   "ancora": {
+    "frase": 20,
+    "palavra": "mas",
+    "ocorrencia": 1
+   },
+   "ini": 82.065,
+   "estado_vista": "corte lateral",
+   "descricao": "Os dois lados lado a lado, equilibrados.",
+   "som_natural": "—",
+   "frase_texto": "O motor ainda precisa acelerar o sistema e vencer as perdas mecânicas, mas praticamente não existe diferença de peso entre os lados.",
+   "fim": 85.32,
+   "dur": 3.255,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S32",
+   "ato": 6,
+   "ancora": {
+    "frase": 21,
+    "palavra": "Alguns",
+    "ocorrencia": 1
+   },
+   "ini": 85.32,
+   "estado_vista": "casa de máquinas",
+   "descricao": "Quadro de comando com inversor regenerativo (porta aberta).",
+   "som_natural": "ventilação do quadro",
+   "frase_texto": "Alguns elevadores conseguem ir ainda mais longe.",
+   "fim": 88.19,
+   "dur": 2.87,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S33",
+   "ato": 6,
+   "ancora": {
+    "frase": 22,
+    "palavra": "Quando",
+    "ocorrencia": 1
+   },
+   "ini": 88.19,
+   "estado_vista": "corte lateral",
+   "descricao": "Cabine cheia descendo / vazia subindo: a gravidade favorece o movimento.",
+   "som_natural": "motor em frenagem",
+   "frase_texto": "Quando a gravidade favorece o movimento, o motor pode funcionar como um gerador, transformando parte dessa energia em eletricidade que retorna à instalação elétrica do prédio.",
+   "fim": 91.71,
+   "dur": 3.52,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S34",
+   "ato": 6,
+   "ancora": {
+    "frase": 22,
+    "palavra": "gerador",
+    "ocorrencia": 1
+   },
+   "ini": 91.71,
+   "estado_vista": "recuperação de energia",
+   "descricao": "O motor passa a gerador: fluxo de energia discreto do motor ao quadro.",
+   "som_natural": "zumbido do inversor",
+   "frase_texto": "Quando a gravidade favorece o movimento, o motor pode funcionar como um gerador, transformando parte dessa energia em eletricidade que retorna à instalação elétrica do prédio.",
+   "fim": 94.11,
+   "dur": 2.4,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S35",
+   "ato": 6,
+   "ancora": {
+    "frase": 22,
+    "palavra": "eletricidade",
+    "ocorrencia": 1
+   },
+   "ini": 94.11,
+   "estado_vista": "recuperação de energia",
+   "descricao": "A energia segue pela eletrocalha até a instalação do prédio (parte dela, não toda).",
+   "som_natural": "—",
+   "frase_texto": "Quando a gravidade favorece o movimento, o motor pode funcionar como um gerador, transformando parte dessa energia em eletricidade que retorna à instalação elétrica do prédio.",
+   "fim": 97.12,
+   "dur": 3.01,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S36",
+   "ato": 7,
+   "ancora": {
+    "frase": 23,
+    "palavra": "Tudo",
+    "ocorrencia": 1
+   },
+   "ini": 97.12,
+   "estado_vista": "hall",
+   "descricao": "Dedo aperta o botão da botoeira do pavimento.",
+   "som_natural": "clique do botão",
+   "frase_texto": "Tudo isso acontece enquanto você simplesmente aperta um botão e espera chegar ao seu andar.",
+   "fim": 100.45,
+   "dur": 3.33,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S37",
+   "ato": 7,
+   "ancora": {
+    "frase": 23,
+    "palavra": "espera",
+    "ocorrencia": 1
+   },
+   "ini": 100.45,
+   "estado_vista": "hall",
+   "descricao": "Pessoa espera; indicador de andar muda.",
+   "som_natural": "gongo de chegada (natural, de elevador)",
+   "frase_texto": "Tudo isso acontece enquanto você simplesmente aperta um botão e espera chegar ao seu andar.",
+   "fim": 101.955,
+   "dur": 1.505,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S38",
+   "ato": 7,
+   "ancora": {
+    "frase": 24,
+    "palavra": "segredo",
+    "ocorrencia": 1
+   },
+   "ini": 101.955,
+   "estado_vista": "prédio inteiro",
+   "descricao": "Prédio inteiro em corte, sistema completo funcionando.",
+   "som_natural": "ambiente",
+   "frase_texto": "O segredo para levantar toneladas não é vencer toda a força da gravidade.",
+   "fim": 103.695,
+   "dur": 1.74,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S39",
+   "ato": 7,
+   "ancora": {
+    "frase": 24,
+    "palavra": "não",
+    "ocorrencia": 1
+   },
+   "ini": 103.695,
+   "estado_vista": "polia e cabos",
+   "descricao": "A polia com os dois lados pendurados: gravidade dos dois lados, não vencida.",
+   "som_natural": "rolamento da polia",
+   "frase_texto": "O segredo para levantar toneladas não é vencer toda a força da gravidade.",
+   "fim": 106.145,
+   "dur": 2.45,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S40",
+   "ato": 7,
+   "ancora": {
+    "frase": 25,
+    "palavra": "utilizar",
+    "ocorrencia": 1
+   },
+   "ini": 106.145,
+   "estado_vista": "hall (enquadramento de abertura)",
+   "descricao": "Volta ao enquadramento da abertura.",
+   "som_natural": "—",
+   "frase_texto": "É utilizar a própria gravidade para ajudar a movimentar o elevador.",
+   "fim": 109.89,
+   "dur": 3.745,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S41",
+   "ato": 7,
+   "ancora": {
+    "frase": 26,
+    "palavra": "Gostou",
+    "ocorrencia": 1
+   },
+   "ini": 109.89,
+   "estado_vista": "hall",
+   "descricao": "Portas abrem: conclusão.",
+   "som_natural": "porta",
+   "frase_texto": "Gostou de descobrir como isso funciona?",
+   "fim": 111.93,
+   "dur": 2.04,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S42",
+   "ato": 8,
+   "ancora": {
+    "frase": 27,
+    "palavra": "Curta",
+    "ocorrencia": 1
+   },
+   "ini": 111.93,
+   "estado_vista": "hall + CTA",
+   "descricao": "CTA discreto: ícone em \"Curta\"; nome do canal em \"siga\" (evento interno).",
+   "som_natural": "—",
+   "frase_texto": "Curta o vídeo e siga o De Olho no Invisível para descobrir os segredos escondidos nas coisas que você usa todos os dias.",
+   "fim": 114.15,
+   "dur": 2.22,
+   "eventos_internos": [
+    {
+     "t": 112.77,
+     "ancora": "siga",
+     "evento": "nome do canal"
+    }
+   ],
+   "janela_2_4s": "ok"
+  },
+  {
+   "id": "S43",
+   "ato": 8,
+   "ancora": {
+    "frase": 27,
+    "palavra": "descobrir",
+    "ocorrencia": 1
+   },
+   "ini": 114.15,
+   "estado_vista": "hall (fechamento)",
+   "descricao": "Pessoas saem da cabine; o CTA permanece discreto; o vídeo termina com a fala, sem vinheta separada.",
+   "som_natural": "passos",
+   "frase_texto": "Curta o vídeo e siga o De Olho no Invisível para descobrir os segredos escondidos nas coisas que você usa todos os dias.",
+   "fim": 118.101,
+   "dur": 3.951,
+   "eventos_internos": [],
+   "janela_2_4s": "ok"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "_nota": "PoC do mecanismo: só a narração. Música e efeitos (motor, cabos, freio, portas) entram na fase de produção, com gravações reais e licenças registradas.",
+ "voz": {"db": 0.0, "funcao": "narração original (ElevenLabs, 1,15×), trecho 21,45–36,00 s, sem processamento"},
+ "musica": {"arquivo": null, "funcao": "ausente na PoC"},
+ "efeitos": [],
+ "fora_de_proposito": "sem whoosh, sem impacto, sem bipe; efeitos só diegéticos, na produção"
+}

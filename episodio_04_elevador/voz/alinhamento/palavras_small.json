@@ -1,0 +1,2138 @@
+[
+{
+"w": "Imagine",
+"s": 0.0,
+"e": 0.42,
+"ouvida": true
+},
+{
+"w": "levantar",
+"s": 0.42,
+"e": 0.94,
+"ouvida": true
+},
+{
+"w": "quase",
+"s": 0.94,
+"e": 1.16,
+"ouvida": true
+},
+{
+"w": "duas",
+"s": 1.16,
+"e": 1.64,
+"ouvida": true
+},
+{
+"w": "toneladas",
+"s": 1.64,
+"e": 2.28,
+"ouvida": true
+},
+{
+"w": "até",
+"s": 2.28,
+"e": 2.54,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 2.54,
+"e": 2.72,
+"ouvida": true
+},
+{
+"w": "último",
+"s": 2.72,
+"e": 3.02,
+"ouvida": true
+},
+{
+"w": "andar",
+"s": 3.02,
+"e": 3.32,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 3.32,
+"e": 3.46,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 3.46,
+"e": 3.54,
+"ouvida": true
+},
+{
+"w": "prédio.",
+"s": 3.54,
+"e": 3.88,
+"ouvida": true
+},
+{
+"w": "Agora",
+"s": 4.26,
+"e": 4.58,
+"ouvida": true
+},
+{
+"w": "imagine",
+"s": 4.58,
+"e": 5.0,
+"ouvida": true
+},
+{
+"w": "fazer",
+"s": 5.0,
+"e": 5.26,
+"ouvida": true
+},
+{
+"w": "isso",
+"s": 5.26,
+"e": 5.54,
+"ouvida": true
+},
+{
+"w": "dezenas",
+"s": 5.54,
+"e": 6.22,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 6.22,
+"e": 6.36,
+"ouvida": true
+},
+{
+"w": "vezes",
+"s": 6.36,
+"e": 6.6,
+"ouvida": true
+},
+{
+"w": "por",
+"s": 6.6,
+"e": 6.84,
+"ouvida": true
+},
+{
+"w": "dia.",
+"s": 6.84,
+"e": 7.06,
+"ouvida": true
+},
+{
+"w": "Parece",
+"s": 7.46,
+"e": 7.72,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 7.72,
+"e": 7.88,
+"ouvida": true
+},
+{
+"w": "seria",
+"s": 7.88,
+"e": 8.06,
+"ouvida": true
+},
+{
+"w": "necessário",
+"s": 8.06,
+"e": 8.58,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 8.58,
+"e": 8.7,
+"ouvida": true
+},
+{
+"w": "motor",
+"s": 8.7,
+"e": 8.92,
+"ouvida": true
+},
+{
+"w": "extremamente",
+"s": 8.92,
+"e": 9.72,
+"ouvida": true
+},
+{
+"w": "potente,",
+"s": 9.72,
+"e": 10.14,
+"ouvida": true
+},
+{
+"w": "não",
+"s": 10.24,
+"e": 10.32,
+"ouvida": true
+},
+{
+"w": "é?",
+"s": 10.32,
+"e": 10.46,
+"ouvida": true
+},
+{
+"w": "Mas",
+"s": 10.76,
+"e": 10.92,
+"ouvida": true
+},
+{
+"w": "os",
+"s": 10.92,
+"e": 11.04,
+"ouvida": true
+},
+{
+"w": "elevadores",
+"s": 11.04,
+"e": 11.5,
+"ouvida": true
+},
+{
+"w": "utilizam",
+"s": 11.5,
+"e": 12.0,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 12.0,
+"e": 12.1,
+"ouvida": true
+},
+{
+"w": "segredo",
+"s": 12.1,
+"e": 12.44,
+"ouvida": true
+},
+{
+"w": "escondido",
+"s": 12.44,
+"e": 13.1,
+"ouvida": true
+},
+{
+"w": "atrás",
+"s": 13.1,
+"e": 13.48,
+"ouvida": true
+},
+{
+"w": "das",
+"s": 13.48,
+"e": 13.68,
+"ouvida": true
+},
+{
+"w": "paredes.",
+"s": 13.68,
+"e": 14.16,
+"ouvida": true
+},
+{
+"w": "Quando",
+"s": 14.48,
+"e": 14.64,
+"ouvida": true
+},
+{
+"w": "você",
+"s": 14.64,
+"e": 14.94,
+"ouvida": true
+},
+{
+"w": "entra",
+"s": 14.94,
+"e": 15.16,
+"ouvida": true
+},
+{
+"w": "em",
+"s": 15.16,
+"e": 15.28,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 15.28,
+"e": 15.36,
+"ouvida": true
+},
+{
+"w": "elevador",
+"s": 15.36,
+"e": 15.72,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 15.72,
+"e": 15.84,
+"ouvida": true
+},
+{
+"w": "tração,",
+"s": 15.84,
+"e": 16.26,
+"ouvida": true
+},
+{
+"w": "sua",
+"s": 16.52,
+"e": 16.62,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 16.62,
+"e": 16.94,
+"ouvida": true
+},
+{
+"w": "está",
+"s": 16.94,
+"e": 17.12,
+"ouvida": true
+},
+{
+"w": "suspensa",
+"s": 17.12,
+"e": 17.58,
+"ouvida": true
+},
+{
+"w": "por",
+"s": 17.58,
+"e": 17.8,
+"ouvida": true
+},
+{
+"w": "cabos",
+"s": 17.8,
+"e": 18.16,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 18.16,
+"e": 18.3,
+"ouvida": true
+},
+{
+"w": "aço",
+"s": 18.3,
+"e": 18.58,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 18.58,
+"e": 18.74,
+"ouvida": true
+},
+{
+"w": "passam",
+"s": 18.74,
+"e": 19.08,
+"ouvida": true
+},
+{
+"w": "por",
+"s": 19.08,
+"e": 19.22,
+"ouvida": true
+},
+{
+"w": "uma",
+"s": 19.22,
+"e": 19.36,
+"ouvida": true
+},
+{
+"w": "polia",
+"s": 19.36,
+"e": 19.74,
+"ouvida": true
+},
+{
+"w": "movimentada",
+"s": 19.74,
+"e": 20.36,
+"ouvida": true
+},
+{
+"w": "por",
+"s": 20.36,
+"e": 20.56,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 20.56,
+"e": 20.66,
+"ouvida": true
+},
+{
+"w": "motor",
+"s": 20.66,
+"e": 20.92,
+"ouvida": true
+},
+{
+"w": "elétrico.",
+"s": 20.92,
+"e": 21.38,
+"ouvida": true
+},
+{
+"w": "Mas,",
+"s": 21.62,
+"e": 21.88,
+"ouvida": true
+},
+{
+"w": "na",
+"s": 21.88,
+"e": 22.04,
+"ouvida": true
+},
+{
+"w": "outra",
+"s": 22.04,
+"e": 22.36,
+"ouvida": true
+},
+{
+"w": "extremidade",
+"s": 22.36,
+"e": 22.9,
+"ouvida": true
+},
+{
+"w": "desses",
+"s": 22.9,
+"e": 23.12,
+"ouvida": true
+},
+{
+"w": "cabos,",
+"s": 23.12,
+"e": 23.58,
+"ouvida": true
+},
+{
+"w": "existe",
+"s": 23.7,
+"e": 24.02,
+"ouvida": true
+},
+{
+"w": "algo",
+"s": 24.02,
+"e": 24.32,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 24.32,
+"e": 24.48,
+"ouvida": true
+},
+{
+"w": "você",
+"s": 24.48,
+"e": 24.66,
+"ouvida": true
+},
+{
+"w": "provavelmente",
+"s": 24.66,
+"e": 25.52,
+"ouvida": true
+},
+{
+"w": "nunca",
+"s": 25.52,
+"e": 25.9,
+"ouvida": true
+},
+{
+"w": "viu.",
+"s": 25.9,
+"e": 26.26,
+"ouvida": true
+},
+{
+"w": "Um",
+"s": 26.62,
+"e": 26.74,
+"ouvida": true
+},
+{
+"w": "contrapeso.",
+"s": 26.74,
+"e": 27.6,
+"ouvida": true
+},
+{
+"w": "Quando",
+"s": 27.6,
+"e": 28.1,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 28.1,
+"e": 28.22,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 28.22,
+"e": 28.46,
+"ouvida": true
+},
+{
+"w": "sobe,",
+"s": 28.46,
+"e": 28.9,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 29.02,
+"e": 29.12,
+"ouvida": true
+},
+{
+"w": "contrapeso",
+"s": 29.12,
+"e": 29.6,
+"ouvida": true
+},
+{
+"w": "desce.",
+"s": 29.6,
+"e": 30.06,
+"ouvida": true
+},
+{
+"w": "Quando",
+"s": 30.22,
+"e": 30.36,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 30.36,
+"e": 30.46,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 30.46,
+"e": 30.7,
+"ouvida": true
+},
+{
+"w": "desce,",
+"s": 30.7,
+"e": 31.2,
+"ouvida": true
+},
+{
+"w": "ele",
+"s": 31.34,
+"e": 31.42,
+"ouvida": true
+},
+{
+"w": "sobe.",
+"s": 31.42,
+"e": 31.82,
+"ouvida": true
+},
+{
+"w": "E",
+"s": 32.06,
+"e": 32.16,
+"ouvida": true
+},
+{
+"w": "é",
+"s": 32.16,
+"e": 32.24,
+"ouvida": true
+},
+{
+"w": "justamente",
+"s": 32.24,
+"e": 32.76,
+"ouvida": true
+},
+{
+"w": "esse",
+"s": 32.76,
+"e": 33.08,
+"ouvida": true
+},
+{
+"w": "equilíbrio",
+"s": 33.08,
+"e": 33.6,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 33.6,
+"e": 33.76,
+"ouvida": true
+},
+{
+"w": "forças",
+"s": 33.76,
+"e": 34.14,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 34.14,
+"e": 34.32,
+"ouvida": true
+},
+{
+"w": "reduz",
+"s": 34.32,
+"e": 34.68,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 34.68,
+"e": 34.84,
+"ouvida": true
+},
+{
+"w": "esforço",
+"s": 34.84,
+"e": 35.2,
+"ouvida": true
+},
+{
+"w": "necessário.",
+"s": 35.2,
+"e": 35.78,
+"ouvida": true
+},
+{
+"w": "Para",
+"s": 36.08,
+"e": 36.14,
+"ouvida": true
+},
+{
+"w": "entender,",
+"s": 36.14,
+"e": 36.48,
+"ouvida": true
+},
+{
+"w": "imagine",
+"s": 36.8,
+"e": 37.06,
+"ouvida": true
+},
+{
+"w": "uma",
+"s": 37.06,
+"e": 37.26,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 37.26,
+"e": 37.6,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 37.6,
+"e": 37.74,
+"ouvida": true
+},
+{
+"w": "pesa",
+"s": 37.74,
+"e": 38.04,
+"ouvida": true
+},
+{
+"w": "mil",
+"s": 38.04,
+"e": 38.32,
+"ouvida": true
+},
+{
+"w": "quilos",
+"s": 38.32,
+"e": 38.74,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 38.74,
+"e": 38.94,
+"ouvida": true
+},
+{
+"w": "consegue",
+"s": 38.94,
+"e": 39.24,
+"ouvida": true
+},
+{
+"w": "transportar",
+"s": 39.24,
+"e": 39.78,
+"ouvida": true
+},
+{
+"w": "mais",
+"s": 39.78,
+"e": 39.94,
+"ouvida": true
+},
+{
+"w": "oitocentos.",
+"s": 39.94,
+"e": 40.32,
+"ouvida": false
+},
+{
+"w": "Com",
+"s": 40.94,
+"e": 41.1,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 41.1,
+"e": 41.18,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 41.18,
+"e": 41.48,
+"ouvida": true
+},
+{
+"w": "completamente",
+"s": 41.48,
+"e": 42.08,
+"ouvida": true
+},
+{
+"w": "carregada,",
+"s": 42.08,
+"e": 42.76,
+"ouvida": true
+},
+{
+"w": "temos",
+"s": 42.98,
+"e": 43.16,
+"ouvida": true
+},
+{
+"w": "mil",
+"s": 43.2,
+"e": 43.42,
+"ouvida": false
+},
+{
+"w": "e",
+"s": 43.42,
+"e": 43.64,
+"ouvida": false
+},
+{
+"w": "oitocentos",
+"s": 43.64,
+"e": 43.86,
+"ouvida": false
+},
+{
+"w": "quilos.",
+"s": 43.86,
+"e": 44.5,
+"ouvida": true
+},
+{
+"w": "Sem",
+"s": 44.82,
+"e": 45.08,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 45.08,
+"e": 45.2,
+"ouvida": true
+},
+{
+"w": "contrapeso,",
+"s": 45.2,
+"e": 45.76,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 45.94,
+"e": 46.04,
+"ouvida": true
+},
+{
+"w": "motor",
+"s": 46.04,
+"e": 46.24,
+"ouvida": true
+},
+{
+"w": "teria",
+"s": 46.24,
+"e": 46.46,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 46.46,
+"e": 46.6,
+"ouvida": true
+},
+{
+"w": "vencer",
+"s": 46.6,
+"e": 46.94,
+"ouvida": true
+},
+{
+"w": "todo",
+"s": 46.94,
+"e": 47.32,
+"ouvida": true
+},
+{
+"w": "esse",
+"s": 47.32,
+"e": 47.58,
+"ouvida": true
+},
+{
+"w": "peso",
+"s": 47.58,
+"e": 47.9,
+"ouvida": true
+},
+{
+"w": "para",
+"s": 47.9,
+"e": 48.06,
+"ouvida": true
+},
+{
+"w": "levantá-la.",
+"s": 48.33,
+"e": 48.76,
+"ouvida": false
+},
+{
+"w": "Agora,",
+"s": 48.76,
+"e": 49.22,
+"ouvida": true
+},
+{
+"w": "vamos",
+"s": 49.5,
+"e": 49.55,
+"ouvida": true
+},
+{
+"w": "colocar",
+"s": 49.52,
+"e": 49.795,
+"ouvida": true
+},
+{
+"w": "mil",
+"s": 49.795,
+"e": 50.07,
+"ouvida": false
+},
+{
+"w": "e",
+"s": 50.07,
+"e": 50.345,
+"ouvida": false
+},
+{
+"w": "quatrocentos",
+"s": 50.345,
+"e": 50.62,
+"ouvida": false
+},
+{
+"w": "quilos",
+"s": 50.62,
+"e": 51.26,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 51.26,
+"e": 51.42,
+"ouvida": true
+},
+{
+"w": "outro",
+"s": 51.42,
+"e": 51.68,
+"ouvida": true
+},
+{
+"w": "lado.",
+"s": 51.68,
+"e": 51.96,
+"ouvida": true
+},
+{
+"w": "O",
+"s": 52.28,
+"e": 52.42,
+"ouvida": true
+},
+{
+"w": "peso",
+"s": 52.42,
+"e": 52.68,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 52.68,
+"e": 52.82,
+"ouvida": true
+},
+{
+"w": "contrapeso",
+"s": 52.82,
+"e": 53.4,
+"ouvida": true
+},
+{
+"w": "compensa",
+"s": 53.4,
+"e": 53.9,
+"ouvida": true
+},
+{
+"w": "grande",
+"s": 53.9,
+"e": 54.28,
+"ouvida": true
+},
+{
+"w": "parte",
+"s": 54.28,
+"e": 54.62,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 54.62,
+"e": 54.86,
+"ouvida": true
+},
+{
+"w": "peso",
+"s": 54.86,
+"e": 55.08,
+"ouvida": true
+},
+{
+"w": "da",
+"s": 55.08,
+"e": 55.22,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 55.22,
+"e": 55.52,
+"ouvida": true
+},
+{
+"w": "carregada.",
+"s": 55.52,
+"e": 56.02,
+"ouvida": true
+},
+{
+"w": "A",
+"s": 56.22,
+"e": 56.36,
+"ouvida": true
+},
+{
+"w": "diferença,",
+"s": 56.36,
+"e": 56.72,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 57.02,
+"e": 57.14,
+"ouvida": true
+},
+{
+"w": "antes",
+"s": 57.14,
+"e": 57.32,
+"ouvida": true
+},
+{
+"w": "correspondia",
+"s": 57.32,
+"e": 57.98,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 57.98,
+"e": 58.12,
+"ouvida": true
+},
+{
+"w": "mil",
+"s": 58.13,
+"e": 58.28,
+"ouvida": false
+},
+{
+"w": "e",
+"s": 58.28,
+"e": 58.43,
+"ouvida": false
+},
+{
+"w": "oitocentos",
+"s": 58.43,
+"e": 58.58,
+"ouvida": false
+},
+{
+"w": "quilos,",
+"s": 58.58,
+"e": 59.14,
+"ouvida": true
+},
+{
+"w": "agora",
+"s": 59.4,
+"e": 59.58,
+"ouvida": true
+},
+{
+"w": "corresponde",
+"s": 59.58,
+"e": 60.24,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 60.24,
+"e": 60.29,
+"ouvida": true
+},
+{
+"w": "apenas",
+"s": 60.28,
+"e": 60.56,
+"ouvida": true
+},
+{
+"w": "quatrocentos.",
+"s": 60.56,
+"e": 61.02,
+"ouvida": false
+},
+{
+"w": "Mas",
+"s": 61.7,
+"e": 61.88,
+"ouvida": true
+},
+{
+"w": "existe",
+"s": 61.88,
+"e": 62.2,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 62.2,
+"e": 62.32,
+"ouvida": true
+},
+{
+"w": "detalhe",
+"s": 62.32,
+"e": 62.64,
+"ouvida": true
+},
+{
+"w": "interessante.",
+"s": 62.64,
+"e": 63.14,
+"ouvida": true
+},
+{
+"w": "Quando",
+"s": 63.6,
+"e": 63.74,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 63.74,
+"e": 63.86,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 63.86,
+"e": 64.1,
+"ouvida": true
+},
+{
+"w": "está",
+"s": 64.1,
+"e": 64.28,
+"ouvida": true
+},
+{
+"w": "vazia,",
+"s": 64.28,
+"e": 64.78,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 64.98,
+"e": 65.04,
+"ouvida": true
+},
+{
+"w": "contrapeso",
+"s": 65.04,
+"e": 65.52,
+"ouvida": true
+},
+{
+"w": "fica",
+"s": 65.52,
+"e": 65.74,
+"ouvida": true
+},
+{
+"w": "mais",
+"s": 65.74,
+"e": 66.16,
+"ouvida": true
+},
+{
+"w": "pesado",
+"s": 66.16,
+"e": 66.7,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 66.7,
+"e": 66.82,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 66.82,
+"e": 66.94,
+"ouvida": true
+},
+{
+"w": "ela.",
+"s": 66.94,
+"e": 67.16,
+"ouvida": true
+},
+{
+"w": "Nesse",
+"s": 67.42,
+"e": 67.66,
+"ouvida": true
+},
+{
+"w": "caso,",
+"s": 67.66,
+"e": 67.92,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 68.02,
+"e": 68.16,
+"ouvida": true
+},
+{
+"w": "própria",
+"s": 68.16,
+"e": 68.44,
+"ouvida": true
+},
+{
+"w": "gravidade",
+"s": 68.44,
+"e": 69.0,
+"ouvida": true
+},
+{
+"w": "ajuda",
+"s": 69.0,
+"e": 69.4,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 69.4,
+"e": 69.58,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 69.58,
+"e": 69.84,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 69.84,
+"e": 69.94,
+"ouvida": true
+},
+{
+"w": "subir.",
+"s": 69.94,
+"e": 70.08,
+"ouvida": true
+},
+{
+"w": "E",
+"s": 70.42,
+"e": 70.52,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 70.52,
+"e": 70.58,
+"ouvida": true
+},
+{
+"w": "motor",
+"s": 70.58,
+"e": 70.82,
+"ouvida": true
+},
+{
+"w": "precisa",
+"s": 70.82,
+"e": 71.14,
+"ouvida": true
+},
+{
+"w": "controlar",
+"s": 71.14,
+"e": 71.88,
+"ouvida": true
+},
+{
+"w": "esse",
+"s": 71.88,
+"e": 72.14,
+"ouvida": true
+},
+{
+"w": "movimento",
+"s": 72.14,
+"e": 72.4,
+"ouvida": true
+},
+{
+"w": "para",
+"s": 72.4,
+"e": 72.76,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 72.76,
+"e": 72.88,
+"ouvida": true
+},
+{
+"w": "ela",
+"s": 72.88,
+"e": 72.98,
+"ouvida": true
+},
+{
+"w": "não",
+"s": 72.98,
+"e": 73.26,
+"ouvida": true
+},
+{
+"w": "acelere",
+"s": 73.26,
+"e": 73.64,
+"ouvida": true
+},
+{
+"w": "demais.",
+"s": 73.64,
+"e": 73.94,
+"ouvida": true
+},
+{
+"w": "Quando",
+"s": 74.36,
+"e": 74.5,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 74.5,
+"e": 74.62,
+"ouvida": true
+},
+{
+"w": "cabine",
+"s": 74.62,
+"e": 74.86,
+"ouvida": true
+},
+{
+"w": "transporta",
+"s": 74.86,
+"e": 75.36,
+"ouvida": true
+},
+{
+"w": "quatrocentos",
+"s": 75.36,
+"e": 75.78,
+"ouvida": false
+},
+{
+"w": "quilos,",
+"s": 75.78,
+"e": 76.42,
+"ouvida": true
+},
+{
+"w": "os",
+"s": 76.56,
+"e": 76.68,
+"ouvida": true
+},
+{
+"w": "dois",
+"s": 76.68,
+"e": 76.9,
+"ouvida": true
+},
+{
+"w": "lados",
+"s": 76.9,
+"e": 77.22,
+"ouvida": true
+},
+{
+"w": "ficam",
+"s": 77.22,
+"e": 77.54,
+"ouvida": true
+},
+{
+"w": "equilibrados.",
+"s": 77.54,
+"e": 78.08,
+"ouvida": true
+},
+{
+"w": "O",
+"s": 78.42,
+"e": 78.52,
+"ouvida": true
+},
+{
+"w": "motor",
+"s": 78.52,
+"e": 78.78,
+"ouvida": true
+},
+{
+"w": "ainda",
+"s": 78.78,
+"e": 78.96,
+"ouvida": true
+},
+{
+"w": "precisa",
+"s": 78.96,
+"e": 79.32,
+"ouvida": true
+},
+{
+"w": "acelerar",
+"s": 79.32,
+"e": 79.86,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 79.86,
+"e": 79.96,
+"ouvida": true
+},
+{
+"w": "sistema",
+"s": 79.96,
+"e": 80.3,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 80.3,
+"e": 80.46,
+"ouvida": true
+},
+{
+"w": "vencer",
+"s": 80.46,
+"e": 80.82,
+"ouvida": true
+},
+{
+"w": "as",
+"s": 80.82,
+"e": 80.98,
+"ouvida": true
+},
+{
+"w": "perdas",
+"s": 80.98,
+"e": 81.24,
+"ouvida": true
+},
+{
+"w": "mecânicas,",
+"s": 81.24,
+"e": 81.76,
+"ouvida": true
+},
+{
+"w": "mas",
+"s": 81.96,
+"e": 82.16,
+"ouvida": true
+},
+{
+"w": "praticamente",
+"s": 82.16,
+"e": 82.64,
+"ouvida": true
+},
+{
+"w": "não",
+"s": 82.8,
+"e": 83.06,
+"ouvida": true
+},
+{
+"w": "existe",
+"s": 83.06,
+"e": 83.44,
+"ouvida": true
+},
+{
+"w": "diferença",
+"s": 83.44,
+"e": 83.86,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 83.86,
+"e": 84.1,
+"ouvida": true
+},
+{
+"w": "peso",
+"s": 84.1,
+"e": 84.34,
+"ouvida": true
+},
+{
+"w": "entre",
+"s": 84.34,
+"e": 84.48,
+"ouvida": true
+},
+{
+"w": "os",
+"s": 84.48,
+"e": 84.62,
+"ouvida": true
+},
+{
+"w": "lados.",
+"s": 84.62,
+"e": 84.84,
+"ouvida": true
+},
+{
+"w": "Alguns",
+"s": 85.14,
+"e": 85.66,
+"ouvida": true
+},
+{
+"w": "elevadores",
+"s": 85.66,
+"e": 86.12,
+"ouvida": true
+},
+{
+"w": "conseguem",
+"s": 86.12,
+"e": 86.6,
+"ouvida": true
+},
+{
+"w": "ir",
+"s": 86.6,
+"e": 86.8,
+"ouvida": true
+},
+{
+"w": "ainda",
+"s": 86.8,
+"e": 86.98,
+"ouvida": true
+},
+{
+"w": "mais",
+"s": 86.98,
+"e": 87.48,
+"ouvida": true
+},
+{
+"w": "longe.",
+"s": 87.48,
+"e": 87.82,
+"ouvida": true
+},
+{
+"w": "Quando",
+"s": 88.14,
+"e": 88.28,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 88.28,
+"e": 88.4,
+"ouvida": true
+},
+{
+"w": "gravidade",
+"s": 88.4,
+"e": 88.8,
+"ouvida": true
+},
+{
+"w": "favorece",
+"s": 88.8,
+"e": 89.46,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 89.46,
+"e": 89.56,
+"ouvida": true
+},
+{
+"w": "movimento,",
+"s": 89.56,
+"e": 89.74,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 90.2,
+"e": 90.3,
+"ouvida": true
+},
+{
+"w": "motor",
+"s": 90.3,
+"e": 90.5,
+"ouvida": true
+},
+{
+"w": "pode",
+"s": 90.5,
+"e": 90.68,
+"ouvida": true
+},
+{
+"w": "funcionar",
+"s": 90.68,
+"e": 91.22,
+"ouvida": true
+},
+{
+"w": "como",
+"s": 91.22,
+"e": 91.38,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 91.38,
+"e": 91.54,
+"ouvida": true
+},
+{
+"w": "gerador,",
+"s": 91.54,
+"e": 92.0,
+"ouvida": true
+},
+{
+"w": "transformando",
+"s": 92.22,
+"e": 92.76,
+"ouvida": true
+},
+{
+"w": "parte",
+"s": 92.76,
+"e": 93.16,
+"ouvida": true
+},
+{
+"w": "dessa",
+"s": 93.16,
+"e": 93.42,
+"ouvida": true
+},
+{
+"w": "energia",
+"s": 93.42,
+"e": 93.78,
+"ouvida": true
+},
+{
+"w": "em",
+"s": 93.78,
+"e": 93.98,
+"ouvida": true
+},
+{
+"w": "eletricidade",
+"s": 93.98,
+"e": 94.58,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 94.58,
+"e": 94.94,
+"ouvida": true
+},
+{
+"w": "retorna",
+"s": 94.94,
+"e": 95.48,
+"ouvida": true
+},
+{
+"w": "à",
+"s": 95.48,
+"e": 95.54,
+"ouvida": true
+},
+{
+"w": "instalação",
+"s": 95.54,
+"e": 96.0,
+"ouvida": true
+},
+{
+"w": "elétrica",
+"s": 96.0,
+"e": 96.36,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 96.36,
+"e": 96.5,
+"ouvida": true
+},
+{
+"w": "prédio.",
+"s": 96.5,
+"e": 96.84,
+"ouvida": true
+},
+{
+"w": "Tudo",
+"s": 97.08,
+"e": 97.26,
+"ouvida": true
+},
+{
+"w": "isso",
+"s": 97.26,
+"e": 97.52,
+"ouvida": true
+},
+{
+"w": "acontece",
+"s": 97.52,
+"e": 97.92,
+"ouvida": true
+},
+{
+"w": "enquanto",
+"s": 97.92,
+"e": 98.22,
+"ouvida": true
+},
+{
+"w": "você",
+"s": 98.22,
+"e": 98.52,
+"ouvida": true
+},
+{
+"w": "simplesmente",
+"s": 98.52,
+"e": 99.06,
+"ouvida": true
+},
+{
+"w": "aperta",
+"s": 99.06,
+"e": 99.7,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 99.7,
+"e": 99.78,
+"ouvida": true
+},
+{
+"w": "botão",
+"s": 99.78,
+"e": 100.14,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 100.14,
+"e": 100.3,
+"ouvida": true
+},
+{
+"w": "espera",
+"s": 100.3,
+"e": 100.62,
+"ouvida": true
+},
+{
+"w": "chegar",
+"s": 100.62,
+"e": 100.9,
+"ouvida": true
+},
+{
+"w": "ao",
+"s": 100.9,
+"e": 101.08,
+"ouvida": true
+},
+{
+"w": "seu",
+"s": 101.08,
+"e": 101.2,
+"ouvida": true
+},
+{
+"w": "andar.",
+"s": 101.2,
+"e": 101.42,
+"ouvida": true
+},
+{
+"w": "O",
+"s": 101.74,
+"e": 101.82,
+"ouvida": true
+},
+{
+"w": "segredo",
+"s": 101.82,
+"e": 102.34,
+"ouvida": true
+},
+{
+"w": "para",
+"s": 102.34,
+"e": 102.46,
+"ouvida": true
+},
+{
+"w": "levantar",
+"s": 102.46,
+"e": 102.88,
+"ouvida": true
+},
+{
+"w": "toneladas",
+"s": 102.88,
+"e": 103.6,
+"ouvida": true
+},
+{
+"w": "não",
+"s": 103.6,
+"e": 103.8,
+"ouvida": true
+},
+{
+"w": "é",
+"s": 103.8,
+"e": 103.94,
+"ouvida": true
+},
+{
+"w": "vencer",
+"s": 103.94,
+"e": 104.24,
+"ouvida": true
+},
+{
+"w": "toda",
+"s": 104.24,
+"e": 104.58,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 104.58,
+"e": 104.8,
+"ouvida": true
+},
+{
+"w": "força",
+"s": 104.8,
+"e": 105.0,
+"ouvida": true
+},
+{
+"w": "da",
+"s": 105.0,
+"e": 105.18,
+"ouvida": true
+},
+{
+"w": "gravidade.",
+"s": 105.18,
+"e": 105.66,
+"ouvida": true
+},
+{
+"w": "É",
+"s": 105.96,
+"e": 106.06,
+"ouvida": true
+},
+{
+"w": "utilizar",
+"s": 106.06,
+"e": 106.48,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 106.48,
+"e": 106.7,
+"ouvida": true
+},
+{
+"w": "própria",
+"s": 106.7,
+"e": 107.06,
+"ouvida": true
+},
+{
+"w": "gravidade",
+"s": 107.06,
+"e": 107.7,
+"ouvida": true
+},
+{
+"w": "para",
+"s": 107.7,
+"e": 107.94,
+"ouvida": true
+},
+{
+"w": "ajudar",
+"s": 107.94,
+"e": 108.28,
+"ouvida": true
+},
+{
+"w": "a",
+"s": 108.28,
+"e": 108.54,
+"ouvida": true
+},
+{
+"w": "movimentar",
+"s": 108.54,
+"e": 109.06,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 109.06,
+"e": 109.16,
+"ouvida": true
+},
+{
+"w": "elevador.",
+"s": 109.16,
+"e": 109.58,
+"ouvida": true
+},
+{
+"w": "Gostou",
+"s": 109.84,
+"e": 110.22,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 110.22,
+"e": 110.32,
+"ouvida": true
+},
+{
+"w": "descobrir",
+"s": 110.32,
+"e": 110.64,
+"ouvida": true
+},
+{
+"w": "como",
+"s": 110.64,
+"e": 110.96,
+"ouvida": true
+},
+{
+"w": "isso",
+"s": 110.96,
+"e": 111.16,
+"ouvida": true
+},
+{
+"w": "funciona?",
+"s": 111.16,
+"e": 111.58,
+"ouvida": true
+},
+{
+"w": "Curta",
+"s": 111.86,
+"e": 112.16,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 112.16,
+"e": 112.24,
+"ouvida": true
+},
+{
+"w": "vídeo",
+"s": 112.24,
+"e": 112.48,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 112.48,
+"e": 112.64,
+"ouvida": true
+},
+{
+"w": "siga",
+"s": 112.64,
+"e": 113.0,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 113.0,
+"e": 113.05,
+"ouvida": true
+},
+{
+"w": "De",
+"s": 113.02,
+"e": 113.14,
+"ouvida": true
+},
+{
+"w": "Olho",
+"s": 113.14,
+"e": 113.3,
+"ouvida": true
+},
+{
+"w": "no",
+"s": 113.3,
+"e": 113.42,
+"ouvida": true
+},
+{
+"w": "Invisível",
+"s": 113.42,
+"e": 113.88,
+"ouvida": true
+},
+{
+"w": "para",
+"s": 113.88,
+"e": 114.02,
+"ouvida": true
+},
+{
+"w": "descobrir",
+"s": 114.02,
+"e": 114.4,
+"ouvida": true
+},
+{
+"w": "os",
+"s": 114.4,
+"e": 114.56,
+"ouvida": true
+},
+{
+"w": "segredos",
+"s": 114.56,
+"e": 115.04,
+"ouvida": true
+},
+{
+"w": "escondidos",
+"s": 115.04,
+"e": 115.74,
+"ouvida": true
+},
+{
+"w": "nas",
+"s": 115.74,
+"e": 115.92,
+"ouvida": true
+},
+{
+"w": "coisas",
+"s": 115.92,
+"e": 116.2,
+"ouvida": true
+},
+{
+"w": "que",
+"s": 116.2,
+"e": 116.4,
+"ouvida": true
+},
+{
+"w": "você",
+"s": 116.4,
+"e": 116.62,
+"ouvida": true
+},
+{
+"w": "usa",
+"s": 116.62,
+"e": 116.88,
+"ouvida": true
+},
+{
+"w": "todos",
+"s": 116.88,
+"e": 117.26,
+"ouvida": true
+},
+{
+"w": "os",
+"s": 117.26,
+"e": 117.56,
+"ouvida": true
+},
+{
+"w": "dias.",
+"s": 117.56,
+"e": 117.74,
+"ouvida": true
+}
+]

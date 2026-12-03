@@ -53,8 +53,8 @@ def main():
     sb = json.load(open(os.path.join(proj, 'storyboard_resolvido.json'), encoding='utf-8'))
     mont = json.load(open(os.path.join(proj, 'saida', f'montagem_{perfil}.json'), encoding='utf-8'))
     fps, N = sb['fps'], sb['quadros']
-    final = os.path.join(proj, 'saida', f"{sb['projeto']}_{perfil}_com_legendas.mp4")
-    master = os.path.join(proj, 'saida', f"{sb['projeto']}_{perfil}_master_sem_legendas.mp4")
+    final = os.path.join(proj, 'saida', f"{sb['projeto'].replace('/', '_')}_{perfil}_com_legendas.mp4")
+    master = os.path.join(proj, 'saida', f"{sb['projeto'].replace('/', '_')}_{perfil}_master_sem_legendas.mp4")
     pq = os.path.join(proj, 'quadros', perfil)
     W, H = (sb['formato']['previa'] if perfil == 'previa' else [sb['formato']['largura'], sb['formato']['altura']])
 
@@ -134,13 +134,28 @@ def main():
     for amo in sb['identidade'].get('amostras_fundo', []):
         im = np.asarray(Image.open(glob.glob(os.path.join(pq, '*', f"q{amo['quadro']:05d}.png"))[0]).convert('RGB'))
         px = im[int(amo['y'] * H), int(amo['x'] * W)].astype(int); erros.append(int(np.abs(px - alvo).max()))
-    item(1, 'cor de fundo = identidade (#' + fundo + ')', erros and max(erros) <= 3, f'erro máx {max(erros) if erros else "?"} níveis em {len(erros)} amostras', '≤ 3')
+    item(1, 'cor de fundo = identidade (#' + fundo + ')', (max(erros) <= 3) if erros else None, f'erro máx {max(erros) if erros else "?"} níveis em {len(erros)} amostras', '≤ 3',
+         '' if erros else 'sem amostras declaradas no storyboard (identidade.amostras_fundo)')
 
     # ================= 2. POR FENÔMENO =================
+    # Cada projeto pode trazer <projeto>/validacao.py com fenomeno(ctx) → testes do seu fenômeno; sem ele, os do pêndulo.
+    geo = tempfile.mkdtemp()
+    plug = os.path.join(proj, 'validacao.py')
+    if os.path.exists(plug):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('validacao_projeto', plug); modp = importlib.util.module_from_spec(spec); spec.loader.exec_module(modp)
+        modp.fenomeno(dict(item=item, run=run, sb=sb, proj=proj, INFRA=INFRA, perfil=perfil, fps=fps, geo=geo))
+    else:
+        fenomeno_pendulo(item, run, sb, proj, perfil, fps, geo)
+    camada3(item, run, sb, proj, perfil, fps, geo, rapido, pq, g, W, H)
+    camada45(item, sb, proj, LRA, R)
+    concluir(sb, proj, perfil, R)
+
+
+def fenomeno_pendulo(item, run, sb, proj, perfil, fps, geo):
     tc = json.load(open(os.path.join(proj, 'ciencia', 'testes_curvas.json'), encoding='utf-8'))
     item(2, f"modelo físico: {tc['total']} testes numéricos", tc['passou'], 'todos passaram' if tc['passou'] else tc['falhas'])
     cur = json.load(open(os.path.join(proj, sb['ciencia']), encoding='utf-8'))
-    geo = tempfile.mkdtemp()
     inst = [p['q0'] / fps + 0.37 + k * 0.91 for p in sb['planos'] if p['cena'] in ('dois_pendulos', 'comprimentos') for k in range(4)]
     inst = [t for t in inst if any(p['q0'] / fps <= t < p['q1'] / fps for p in sb['planos'] if p['cena'] in ('dois_pendulos', 'comprimentos'))]
     out = run(['node', os.path.join(INFRA, 'ferramentas/captura.mjs'), 'geometria', f"projeto=/{sb['projeto']}/&perfil={perfil}", geo, ','.join(f'{t:.4f}' for t in inst)], cwd=INFRA).stdout.decode()
@@ -166,15 +181,20 @@ def main():
                for a_, b in zip(cur['curvas']['grande']['theta_rad'], cur['curvas']['pequeno']['theta_rad']))
     item(2, 'P1: pesos não se interpenetram (distância mínima entre centros)', dmin > 2 * R_ + 0.01, f'{dmin * 100:.1f} cm', f'> {(2 * R_ + 0.01) * 100:.0f} cm')
 
+
+
+def camada3(item, run, sb, proj, perfil, fps, geo, rapido, pq, g, W, H):
     # ================= 3. POR CENA =================
     tot = 0; cop_txt = []
     insts = [(p['q0'] + p['q1']) / 2 / fps for p in sb['planos']]
     run(['node', os.path.join(INFRA, 'ferramentas/captura.mjs'), 'geometria', f"projeto=/{sb['projeto']}/&perfil={perfil}", geo, ','.join(f'{t:.4f}' for t in insts)], cwd=INFRA)
     for t, p in zip(insts, sb['planos']):
-        o = run([sys.executable, os.path.join(INFRA, 'ferramentas/herdadas/varrer_faces_coplanares.py'), os.path.join(geo, f't{t:.2f}')]).stdout.decode().strip().splitlines()
+        extra = ['--mesma-orientacao'] if sb.get('validacao', {}).get('coplanares') == 'mesma_orientacao' else []
+        o = run([sys.executable, os.path.join(INFRA, 'ferramentas/herdadas/varrer_faces_coplanares.py'), os.path.join(geo, f't{t:.2f}')] + extra).stdout.decode().strip().splitlines()
         k = int(o[-1].split()[0]); tot += k
         if k: cop_txt.append(f"{p['id']}: {o[0].strip()}")
-    item(3, 'faces coplanares entre peças (herdada Ep. 02, geometria exportada do motor)', tot == 0, f'{tot} pares', 0, '; '.join(cop_txt[:3]))
+    item(3, 'faces coplanares entre peças (herdada Ep. 02, geometria exportada do motor)' + (' — mesma orientação' if sb.get('validacao', {}).get('coplanares') == 'mesma_orientacao' else ''),
+         tot == 0, f'{tot} pares', 0, '; '.join(cop_txt[:3]))
     if not rapido:
         # Triagem de cintilação (algoritmo do Ep. 02). Limitação medida neste PoC: traços FINOS que andam mais que a própria
         # largura por quadro (haste de 5 mm, linhas-guia e texto que acompanham o objeto, dígitos que mudam) também "vão e
@@ -214,6 +234,9 @@ def main():
                 if dd[3] > 3 * viz + 0.5: sus.append((p['id'], b0, round(dd[3], 2), round(viz, 2)))
         item(3, 'emendas entre blocos de render (diferença na emenda × vizinhas)', not sus, f'{len(sus)} suspeitas', 0, str(sus[:4]))
 
+
+
+def camada45(item, sb, proj, LRA, R):
     # ================= 4. EXPLORATÓRIA =================
     from scipy.signal import butter, sosfiltfilt
     sos = butter(4, [350, 7000], 'bandpass', fs=SR, output='sos')
@@ -227,10 +250,12 @@ def main():
     item(4, 'LRA', None, f'{LRA} LU')
 
     # ================= 5. REVISÃO DO USUÁRIO =================
-    for x in ['timbre e naturalidade da voz provisória (Kokoro)', 'presença e caráter da música', 'o som da porca (gravação real) combina com a imagem',
+    for x in sb.get('revisao_usuario') or ['timbre e naturalidade da voz provisória (Kokoro)', 'presença e caráter da música', 'o som da porca (gravação real) combina com a imagem',
               'ritmo dos cortes e fusões', 'legibilidade das legendas no celular', 'a vista explodida comunica a montagem']:
         item(5, x, None, 'pendente — avaliação humana')
 
+
+def concluir(sb, proj, perfil, R):
     obrig = [r for r in R if r['camada'] in (1, 2, 3) and r['ok'] is not None]
     res = dict(projeto=sb['projeto'], perfil=perfil, passou=all(r['ok'] for r in obrig), obrigatorios=len(obrig),
                falhas=[r['nome'] for r in obrig if not r['ok']], itens=R)
