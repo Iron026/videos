@@ -1,0 +1,11 @@
+# infra v2 — versões exatas testadas em 03/12/2026 (Python 3.13, CPU)
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+pillow==13.0.0
+kokoro-onnx==0.6.1
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+av==19.0.2
+onnxruntime==1.32.0
+espeakng-loader==0.2.4

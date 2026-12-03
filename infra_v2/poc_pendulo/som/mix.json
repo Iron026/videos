@@ -1,0 +1,39 @@
+{
+ "_nota": "Cada camada tem origem e função. Eu meço, não escuto: a aprovação auditiva é do usuário.",
+ "voz": {
+  "db": 0.0,
+  "funcao": "narração (voz provisória Kokoro pm_alex)"
+ },
+ "musica": {
+  "arquivo": "som/bib/mixkit/168.mp3",
+  "titulo": "Staring at the Night Sky",
+  "autor": "Mixkit (catálogo do Ep. 02)",
+  "licenca": "Mixkit Stock Music Free License (conferida em 03/12/2026: YouTube e redes, uso comercial; proibido TV/rádio, CD/DVD, jogos, Content ID)",
+  "escolha": "medidas do Ep. 02 (musica_medidas_candidatas.json): graves 0,01, percussivo 0,09, dinâmica 10,9 dB — sem grave sintético contínuo",
+  "inicio_s": 0.0,
+  "db": -22.0,
+  "abaixa_banda_voz_db": 8.0,
+  "fade_in_ms": 1200,
+  "fade_out_ms": 900,
+  "funcao": "presença musical discreta; extradiegética",
+  "url_arquivo": "https://assets.mixkit.co/music/168/168.mp3",
+  "sha256": "be546a0bd618715bc16e1f6fa7b30f5ff009e9f1ec055bc4b3f6feaf2cc64c3e"
+ },
+ "efeitos": [
+  {
+   "id": "porca",
+   "arquivo": "som/bib/freesound/843142.mp3",
+   "fonte": "Freesound 843142 'The metal nut is quickly screwed onto a long screw.' (CC0 1.0)",
+   "ini_s": 19.4,
+   "dur_s": 1.8,
+   "fade_ms": 30,
+   "instante_s": 18.683,
+   "distancia_m": 0.6,
+   "teto_abaixo_da_voz_lu": 9.0,
+   "tipo": "diegético",
+   "funcao": "a porca girando na rosca (P5), sincronizada ao giro de 0,25→2,0 s do plano",
+   "trecho": "19,4–21,2 s da gravação: cliques regulares a cada 0,2–0,25 s (medido), assinatura de rosca"
+  }
+ ],
+ "fora_de_proposito": "sem whoosh nos cortes, sem impacto, sem bipe de rótulo, sem ambiência contínua (regras do Ep. 02/03)"
+}

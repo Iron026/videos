@@ -1,0 +1,11 @@
+{
+  "name": "infra-v2-motor",
+  "private": true,
+  "type": "module",
+  "description": "Motor de render da infraestrutura v2 (three.js em Chromium headless). Versões fixas.",
+  "dependencies": {
+    "three": "0.170.0",
+    "@fontsource/montserrat": "5.1.0",
+    "playwright": "1.63.0"
+  }
+}

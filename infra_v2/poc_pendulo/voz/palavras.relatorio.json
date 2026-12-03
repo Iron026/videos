@@ -1,0 +1,13 @@
+{
+ "audio": "audio/vo_ptbr.wav",
+ "duracao_s": 23.458,
+ "palavras_roteiro": 68,
+ "ouvidas_exatas": 64,
+ "interpoladas_ou_grafia_diferente": [
+  "Este",
+  "pêndulo",
+  "um",
+  "vinte"
+ ],
+ "transcricao": "Estipêndulo balança largo, este quase nada. Mesmo assim, os dois vão e voltam juntos. O tempo de cada ida e volta quase não depende do tamanho do balanço. Depende do comprimento. Com o quarto do comprimento, o período cai pela metade. Por isso, o relógio tem uma porca embaixo do peso. Uma volta sobe o peso meio milímetro e o relógio adianta uns 20 segundos por dia."
+}

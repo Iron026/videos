@@ -1,0 +1,50 @@
+{
+ "projeto": "poc_pendulo",
+ "nota": "Prova de conceito da infraestrutura v2 (NÃO é o EP04). Storyboard estruturado: tempos ancorados em palavras da narração; a física vem de ciencia/curvas.json.",
+ "formato": {"fps": 30, "largura": 1080, "altura": 1920, "previa": [540, 960],
+             "zona_legenda": [0.70, 0.79], "area_segura": {"x": [0.06, 0.94], "y": [0.06, 0.86]}},
+ "roteiro": "roteiro.json",
+ "voz": {"arquivo": "voz/audio/vo_ptbr.wav", "palavras": "voz/palavras.json", "atraso_s": 0.40,
+         "licenca": "Kokoro-82M (Apache-2.0), voz pm_alex — VOZ PROVISÓRIA DE TESTE, não substitui a identidade vocal do canal"},
+ "ciencia": "ciencia/curvas.json",
+ "identidade": {"fundo": "#202B57", "papel": "#F6F4EC", "destaque": "#F3B544", "fonte": "Montserrat",
+                "amostras_fundo": [{"quadro": 120, "x": 0.5, "y": 0.30}, {"quadro": 400, "x": 0.85, "y": 0.5}, {"quadro": 600, "x": 0.08, "y": 0.5}],
+                "personagem": "ausente: nenhum plano exige ação de personagem (regra: personagem só com função narrativa)"},
+ "planos": [
+  {"id": "P1", "inicio": {"palavra": "Este", "ocorrencia": 1, "antes_s": 0.40}, "cena": "dois_pendulos",
+   "objetivo": "Mostrar duas amplitudes muito diferentes no mesmo pêndulo.",
+   "camera": {"tipo": "aproximacao", "de": [-0.05, 0.36, 4.45], "para": [-0.05, 0.36, 4.1], "alvo": [-0.05, 0.36, 0]},
+   "rotulos": [{"texto": "15°", "ancora": "grande.peso", "de_s": 0.6, "lado": -1}, {"texto": "4°", "ancora": "pequeno.peso", "de_s": 2.0, "lado": 1}],
+   "transicao_entrada": "abertura"},
+  {"id": "P2", "inicio": {"palavra": "O", "ocorrencia": 1, "antes_s": 0.10}, "cena": "grafico_isocronismo",
+   "objetivo": "O gráfico θ(t) dos MESMOS dois pêndulos, desenhado em tempo real a partir da simulação.",
+   "camera": {"tipo": "aproximacao", "de": [-0.05, -0.30, 6.2], "para": [-0.05, -0.27, 6.0], "alvo": [-0.05, -0.30, 0]},
+   "grafico": {"curvas": ["grande", "pequeno"], "janela_s": 8.0, "eixo_y": "ângulo", "eixo_x": "tempo (s)",
+               "marcar_periodo": true},
+   "transicao_entrada": "fusao_0.3"},
+  {"id": "P3", "inicio": {"palavra": "Depende", "ocorrencia": 2, "antes_s": 0.05}, "cena": "comprimentos",
+   "objetivo": "L e L/4 lado a lado: o curto faz duas idas e voltas a cada uma do longo.",
+   "camera": {"tipo": "lateral", "de": [-0.12, 0.36, 4.0], "para": [0.04, 0.36, 3.85], "alvo": [0, 0.36, 0]},
+   "rotulos": [{"texto": "L", "ancora": "longo.meio", "de_s": 0.3}, {"texto": "L/4", "ancora": "curto.meio", "de_s": 1.8},
+               {"texto": "2,0 s", "ancora": "longo.peso", "de_s": 3.2, "estilo": "valor"}, {"texto": "1,0 s", "ancora": "curto.peso", "de_s": 3.2, "estilo": "valor"}],
+   "transicao_entrada": "corte"},
+  {"id": "P4", "inicio": {"palavra": "Por", "ocorrencia": 1, "antes_s": 0.05}, "cena": "vista_explodida",
+   "objetivo": "Vista explodida do conjunto do peso: haste roscada, peso e porca de regulagem.",
+   "camera": {"tipo": "orbita", "alvo": [0, -0.06, 0], "raio": 0.80, "altura": 0.06, "graus": [-30, -10]},
+   "rotulos": [{"texto": "haste roscada", "ancora": "haste", "de_s": 0.9}, {"texto": "peso", "ancora": "peso", "de_s": 1.2},
+               {"texto": "porca", "ancora": "porca", "de_s": 1.5}],
+   "transicao_entrada": "fusao_0.3"},
+  {"id": "P5", "inicio": {"palavra": "Uma", "ocorrencia": 2, "antes_s": 0.05}, "cena": "regulagem",
+   "objetivo": "Uma volta da porca (360°) sobe o peso 0,5 mm (mostrado ampliado 20×); resultado do modelo: +21,7 s/dia.",
+   "camera": {"tipo": "fixa", "de": [0.39, 0.03, 0.79], "alvo": [0.04, -0.01, 0]},
+   "avisos": ["deslocamento ampliado 20×", "modelo: pêndulo simples"],
+   "transicao_entrada": "corte"}
+ ],
+ "fim": {"apos_ultima_palavra_s": 1.4},
+ "som": {
+  "musica": {"arquivo": null, "nota": "definida em som/escolhas.json"},
+  "efeitos": [
+   {"id": "porca", "evento": "P5 giro da porca", "tipo": "diegetico", "fonte": "gravação real (ver som/escolhas.json)"}
+  ]
+ }
+}

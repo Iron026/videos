@@ -1,0 +1,14 @@
+# infra v2: dependências e saídas reconstruíveis (receitas e hashes ficam no git)
+motor/node_modules/
+.venv/
+modelos/
+*/quadros/
+*/saida/*.wav
+*/saida/_tmp*
+*.lock
+__pycache__/
+*.tmp
+*/som/bib/
+*/saida/_video_*.mp4
+# música licenciada isolada não vai para o git (Manual A7/A8); recriar com montar.py
+*/saida/stem_musica.flac

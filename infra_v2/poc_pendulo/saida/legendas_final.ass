@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: L,Montserrat Thin ExtraBold,76,&H00ECF4F6,&H00ECF4F6,&H00301B10,&H64000000,0,0,0,0,100,100,0,0,1,5,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:01.56,L,,0,0,0,,{\pos(540,1430)}Este pêndulo balança
+Dialogue: 0,0:00:01.56,0:00:02.24,L,,0,0,0,,{\pos(540,1430)}largo.
+Dialogue: 0,0:00:02.24,0:00:02.50,L,,0,0,0,,{\pos(540,1430)}Este,
+Dialogue: 0,0:00:02.50,0:00:03.68,L,,0,0,0,,{\pos(540,1430)}quase nada.
+Dialogue: 0,0:00:03.68,0:00:04.44,L,,0,0,0,,{\pos(540,1430)}Mesmo assim,
+Dialogue: 0,0:00:04.44,0:00:05.02,L,,0,0,0,,{\pos(540,1430)}os dois vão
+Dialogue: 0,0:00:05.02,0:00:06.30,L,,0,0,0,,{\pos(540,1430)}e voltam juntos.
+Dialogue: 0,0:00:06.30,0:00:06.96,L,,0,0,0,,{\pos(540,1430)}O tempo de
+Dialogue: 0,0:00:06.96,0:00:07.68,L,,0,0,0,,{\pos(540,1430)}cada ida e
+Dialogue: 0,0:00:07.68,0:00:08.80,L,,0,0,0,,{\pos(540,1430)}volta quase não
+Dialogue: 0,0:00:08.80,0:00:09.74,L,,0,0,0,,{\pos(540,1430)}depende do tamanho
+Dialogue: 0,0:00:09.74,0:00:10.66,L,,0,0,0,,{\pos(540,1430)}do balanço.
+Dialogue: 0,0:00:10.66,0:00:12.32,L,,0,0,0,,{\pos(540,1430)}Depende do comprimento:
+Dialogue: 0,0:00:12.32,0:00:12.74,L,,0,0,0,,{\pos(540,1430)}com um quarto
+Dialogue: 0,0:00:12.74,0:00:13.76,L,,0,0,0,,{\pos(540,1430)}do comprimento,
+Dialogue: 0,0:00:13.76,0:00:14.42,L,,0,0,0,,{\pos(540,1430)}o período cai
+Dialogue: 0,0:00:14.42,0:00:15.52,L,,0,0,0,,{\pos(540,1430)}pela metade.
+Dialogue: 0,0:00:15.52,0:00:15.96,L,,0,0,0,,{\pos(540,1430)}Por isso o
+Dialogue: 0,0:00:15.96,0:00:16.88,L,,0,0,0,,{\pos(540,1430)}relógio tem uma
+Dialogue: 0,0:00:16.88,0:00:17.90,L,,0,0,0,,{\pos(540,1430)}porca embaixo do
+Dialogue: 0,0:00:17.90,0:00:18.48,L,,0,0,0,,{\pos(540,1430)}peso.
+Dialogue: 0,0:00:18.48,0:00:19.36,L,,0,0,0,,{\pos(540,1430)}Uma volta sobe
+Dialogue: 0,0:00:19.36,0:00:19.98,L,,0,0,0,,{\pos(540,1430)}o peso meio
+Dialogue: 0,0:00:19.98,0:00:20.62,L,,0,0,0,,{\pos(540,1430)}milímetro,
+Dialogue: 0,0:00:20.62,0:00:21.58,L,,0,0,0,,{\pos(540,1430)}e o relógio
+Dialogue: 0,0:00:21.58,0:00:22.52,L,,0,0,0,,{\pos(540,1430)}adianta uns vinte
+Dialogue: 0,0:00:22.52,0:00:23.94,L,,0,0,0,,{\pos(540,1430)}segundos por dia.

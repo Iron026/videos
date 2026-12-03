@@ -1,0 +1,215 @@
+{
+ "projeto": "poc_pendulo",
+ "perfil": "final",
+ "quadros": 748,
+ "duracao_s": 24.933333333333334,
+ "quando": "2026-12-03T18:43:00",
+ "nulo_soma_stems_dbfs": -240.0,
+ "loudness": [
+  {
+   "passo": 0,
+   "ganho_db": 5.6,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.4,
+   "aac_dbtp": -2.2
+  },
+  {
+   "passo": 1,
+   "ganho_db": 6.0,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.1,
+   "aac_dbtp": -2.1
+  }
+ ],
+ "efeitos": [
+  {
+   "id": "porca",
+   "instante_s": 18.683,
+   "fala_ativa_lufs": -19.1,
+   "efeito_lufs_final": -38.45,
+   "folga_min_mascaramento_antes_db": 1.7,
+   "corte_mascaramento_db": 10.3,
+   "alvo_regra_perspectiva": -25.06,
+   "teto": -28.1
+  }
+ ],
+ "legendas": [
+  {
+   "inicio": 0.4,
+   "fim": 1.56,
+   "texto": "Este pêndulo balança"
+  },
+  {
+   "inicio": 1.56,
+   "fim": 2.24,
+   "texto": "largo."
+  },
+  {
+   "inicio": 2.24,
+   "fim": 2.5,
+   "texto": "Este,"
+  },
+  {
+   "inicio": 2.5,
+   "fim": 3.68,
+   "texto": "quase nada."
+  },
+  {
+   "inicio": 3.68,
+   "fim": 4.44,
+   "texto": "Mesmo assim,"
+  },
+  {
+   "inicio": 4.44,
+   "fim": 5.02,
+   "texto": "os dois vão"
+  },
+  {
+   "inicio": 5.02,
+   "fim": 6.3,
+   "texto": "e voltam juntos."
+  },
+  {
+   "inicio": 6.3,
+   "fim": 6.96,
+   "texto": "O tempo de"
+  },
+  {
+   "inicio": 6.96,
+   "fim": 7.68,
+   "texto": "cada ida e"
+  },
+  {
+   "inicio": 7.68,
+   "fim": 8.8,
+   "texto": "volta quase não"
+  },
+  {
+   "inicio": 8.8,
+   "fim": 9.74,
+   "texto": "depende do tamanho"
+  },
+  {
+   "inicio": 9.74,
+   "fim": 10.66,
+   "texto": "do balanço."
+  },
+  {
+   "inicio": 10.66,
+   "fim": 12.32,
+   "texto": "Depende do comprimento:"
+  },
+  {
+   "inicio": 12.32,
+   "fim": 12.74,
+   "texto": "com um quarto"
+  },
+  {
+   "inicio": 12.74,
+   "fim": 13.76,
+   "texto": "do comprimento,"
+  },
+  {
+   "inicio": 13.76,
+   "fim": 14.42,
+   "texto": "o período cai"
+  },
+  {
+   "inicio": 14.42,
+   "fim": 15.52,
+   "texto": "pela metade."
+  },
+  {
+   "inicio": 15.52,
+   "fim": 15.96,
+   "texto": "Por isso o"
+  },
+  {
+   "inicio": 15.96,
+   "fim": 16.88,
+   "texto": "relógio tem uma"
+  },
+  {
+   "inicio": 16.88,
+   "fim": 17.9,
+   "texto": "porca embaixo do"
+  },
+  {
+   "inicio": 17.9,
+   "fim": 18.48,
+   "texto": "peso."
+  },
+  {
+   "inicio": 18.48,
+   "fim": 19.36,
+   "texto": "Uma volta sobe"
+  },
+  {
+   "inicio": 19.36,
+   "fim": 19.98,
+   "texto": "o peso meio"
+  },
+  {
+   "inicio": 19.98,
+   "fim": 20.62,
+   "texto": "milímetro,"
+  },
+  {
+   "inicio": 20.62,
+   "fim": 21.58,
+   "texto": "e o relógio"
+  },
+  {
+   "inicio": 21.58,
+   "fim": 22.52,
+   "texto": "adianta uns vinte"
+  },
+  {
+   "inicio": 22.52,
+   "fim": 23.94,
+   "texto": "segundos por dia."
+  }
+ ],
+ "arquivos": {
+  "poc_pendulo_final_master_sem_legendas.mp4": "e4bde6a56c81b8598ab614d98f83a656b529ab1d06b9b5a0ebb3048aea595c68",
+  "poc_pendulo_final_com_legendas.mp4": "d27ec74b620002f178a3d22a3d96e849e8e23d51c10c28b46b312272699f6860",
+  "legendas_final.ass": "596618908bdee5ced9c96a88c8397da31d32d4a5552d445660ece3de10fd8e18"
+ },
+ "mix": {
+  "_nota": "Cada camada tem origem e função. Eu meço, não escuto: a aprovação auditiva é do usuário.",
+  "voz": {
+   "db": 0.0,
+   "funcao": "narração (voz provisória Kokoro pm_alex)"
+  },
+  "musica": {
+   "arquivo": "som/bib/mixkit/168.mp3",
+   "titulo": "Staring at the Night Sky",
+   "autor": "Mixkit (catálogo do Ep. 02)",
+   "licenca": "Mixkit Stock Music Free License (conferida em 03/12/2026: YouTube e redes, uso comercial; proibido TV/rádio, CD/DVD, jogos, Content ID)",
+   "escolha": "medidas do Ep. 02 (musica_medidas_candidatas.json): graves 0,01, percussivo 0,09, dinâmica 10,9 dB — sem grave sintético contínuo",
+   "inicio_s": 0.0,
+   "db": -22.0,
+   "abaixa_banda_voz_db": 8.0,
+   "fade_in_ms": 1200,
+   "fade_out_ms": 900,
+   "funcao": "presença musical discreta; extradiegética"
+  },
+  "efeitos": [
+   {
+    "id": "porca",
+    "arquivo": "som/bib/freesound/843142.mp3",
+    "fonte": "Freesound 843142 'The metal nut is quickly screwed onto a long screw.' (CC0 1.0)",
+    "ini_s": 19.4,
+    "dur_s": 1.8,
+    "fade_ms": 30,
+    "instante_s": 18.683,
+    "distancia_m": 0.6,
+    "teto_abaixo_da_voz_lu": 9.0,
+    "tipo": "diegético",
+    "funcao": "a porca girando na rosca (P5), sincronizada ao giro de 0,25→2,0 s do plano",
+    "trecho": "19,4–21,2 s da gravação: cliques regulares a cada 0,2–0,25 s (medido), assinatura de rosca"
+   }
+  ],
+  "fora_de_proposito": "sem whoosh nos cortes, sem impacto, sem bipe de rótulo, sem ambiência contínua (regras do Ep. 02/03)"
+ }
+}

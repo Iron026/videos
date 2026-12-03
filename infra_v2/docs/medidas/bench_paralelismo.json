@@ -1,0 +1,33 @@
+{
+ "descricao": "N processos de captura simultâneos, cada um com os mesmos 20 quadros (P1 q60–69, P5 q650–659) em 1080, perfil final; parede inclui carga do motor (~1,3 s). Saída de todos os processos idêntica bit a bit ao render em série.",
+ "medidas": [
+  {
+   "processos": 1,
+   "parede_s": 8.09,
+   "quadros": 20,
+   "quadros_por_s": 2.47,
+   "vazao_relativa": 1.0
+  },
+  {
+   "processos": 2,
+   "parede_s": 8.38,
+   "quadros": 40,
+   "quadros_por_s": 4.78,
+   "vazao_relativa": 1.94
+  },
+  {
+   "processos": 3,
+   "parede_s": 9.18,
+   "quadros": 60,
+   "quadros_por_s": 6.54,
+   "vazao_relativa": 2.65
+  },
+  {
+   "processos": 4,
+   "parede_s": 9.97,
+   "quadros": 80,
+   "quadros_por_s": 8.03,
+   "vazao_relativa": 3.25
+  }
+ ]
+}

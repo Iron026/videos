@@ -1,0 +1,163 @@
+{
+ "fenomeno": "pêndulo simples — isocronismo e regulagem",
+ "passou": true,
+ "total": 23,
+ "falhas": [],
+ "itens": [
+  {
+   "nome": "grande: período numérico = exato",
+   "obtido": 2.0086407540792,
+   "esperado": 2.008640754086925,
+   "erro": 7.72493180534184e-12,
+   "limite": 2.0086407540869253e-05,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "grande: energia conservada (variação < 1e-9)",
+   "ok": true,
+   "nota": "3.67e-14"
+  },
+  {
+   "nome": "grande: amostras = quadros",
+   "ok": true,
+   "nota": "901"
+  },
+  {
+   "nome": "pequeno: período numérico = exato",
+   "obtido": 2.000648843202411,
+   "esperado": 2.0006488432099996,
+   "erro": 7.58859641791787e-12,
+   "limite": 2.0006488432099997e-05,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "pequeno: energia conservada (variação < 1e-9)",
+   "ok": true,
+   "nota": "9.51e-14"
+  },
+  {
+   "nome": "pequeno: amostras = quadros",
+   "ok": true,
+   "nota": "901"
+  },
+  {
+   "nome": "curto: período numérico = exato",
+   "obtido": 1.0003244216011056,
+   "esperado": 1.0003244216049998,
+   "erro": 3.894218281175199e-12,
+   "limite": 1.0003244216049998e-05,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "curto: energia conservada (variação < 1e-9)",
+   "ok": true,
+   "nota": "7.96e-14"
+  },
+  {
+   "nome": "curto: amostras = quadros",
+   "ok": true,
+   "nota": "901"
+  },
+  {
+   "nome": "longo10: período numérico = exato",
+   "obtido": 2.0038538776565784,
+   "esperado": 2.0038538776641515,
+   "erro": 7.573053295573118e-12,
+   "limite": 2.0038538776641516e-05,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "longo10: energia conservada (variação < 1e-9)",
+   "ok": true,
+   "nota": "2.91e-14"
+  },
+  {
+   "nome": "longo10: amostras = quadros",
+   "ok": true,
+   "nota": "901"
+  },
+  {
+   "nome": "curto10: período numérico = exato",
+   "obtido": 1.0019269388282839,
+   "esperado": 1.0019269388320757,
+   "erro": 3.79185571830476e-12,
+   "limite": 1.0019269388320758e-05,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "curto10: energia conservada (variação < 1e-9)",
+   "ok": true,
+   "nota": "5.46e-14"
+  },
+  {
+   "nome": "curto10: amostras = quadros",
+   "ok": true,
+   "nota": "901"
+  },
+  {
+   "nome": "isocronismo: T(15°)/T(4°) − 1 ≈ (θa² − θb²)/16",
+   "obtido": 0.00399465948462141,
+   "esperado": 0.00397906504596388,
+   "erro": 1.559443865753029e-05,
+   "limite": 7.95813009192776e-05,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "isocronismo: diferença < 0,5 %",
+   "ok": true,
+   "nota": "0.399 %"
+  },
+  {
+   "nome": "comprimento: T(L/4)/T(L) = 1/2 (mesma amplitude)",
+   "obtido": 0.5,
+   "esperado": 0.5,
+   "erro": 0.0,
+   "limite": 5e-10,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "comprimento a 10°: T(L/4)/T(L) = 1/2",
+   "obtido": 0.5,
+   "esperado": 0.5,
+   "erro": 0.0,
+   "limite": 5e-10,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "rótulos \"2,0 s\" e \"1,0 s\" corretos com 1 casa",
+   "ok": true,
+   "nota": "2.0039 / 1.0019"
+  },
+  {
+   "nome": "pêndulo de segundos: T(4°) ≈ 2,00 s",
+   "obtido": 2.0006488432099996,
+   "esperado": 2.0,
+   "erro": 0.0006488432099995833,
+   "limite": 0.004,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "1 volta da porca adianta ≈ 86400·ΔL/(2L) s/dia",
+   "obtido": 21.73858381362237,
+   "esperado": 21.730382293762577,
+   "erro": 0.008201519859792228,
+   "limite": 0.021730382293762576,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "narração \"uns vinte segundos por dia\" compatível (18–25 s)",
+   "ok": true,
+   "nota": "21.7 s/dia"
+  }
+ ]
+}

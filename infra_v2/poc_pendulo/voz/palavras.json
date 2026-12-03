@@ -1,0 +1,410 @@
+[
+{
+"w": "Este",
+"s": 0.0,
+"e": 0.35,
+"ouvida": false
+},
+{
+"w": "pêndulo",
+"s": 0.35,
+"e": 0.7,
+"ouvida": false
+},
+{
+"w": "balança",
+"s": 0.7,
+"e": 1.16,
+"ouvida": true
+},
+{
+"w": "largo.",
+"s": 1.16,
+"e": 1.6,
+"ouvida": true
+},
+{
+"w": "Este,",
+"s": 1.84,
+"e": 2.1,
+"ouvida": true
+},
+{
+"w": "quase",
+"s": 2.1,
+"e": 2.36,
+"ouvida": true
+},
+{
+"w": "nada.",
+"s": 2.36,
+"e": 2.76,
+"ouvida": true
+},
+{
+"w": "Mesmo",
+"s": 3.28,
+"e": 3.54,
+"ouvida": true
+},
+{
+"w": "assim,",
+"s": 3.54,
+"e": 3.8,
+"ouvida": true
+},
+{
+"w": "os",
+"s": 4.04,
+"e": 4.12,
+"ouvida": true
+},
+{
+"w": "dois",
+"s": 4.12,
+"e": 4.34,
+"ouvida": true
+},
+{
+"w": "vão",
+"s": 4.34,
+"e": 4.62,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 4.62,
+"e": 4.78,
+"ouvida": true
+},
+{
+"w": "voltam",
+"s": 4.78,
+"e": 5.1,
+"ouvida": true
+},
+{
+"w": "juntos.",
+"s": 5.1,
+"e": 5.38,
+"ouvida": true
+},
+{
+"w": "O",
+"s": 5.9,
+"e": 6.02,
+"ouvida": true
+},
+{
+"w": "tempo",
+"s": 6.02,
+"e": 6.32,
+"ouvida": true
+},
+{
+"w": "de",
+"s": 6.32,
+"e": 6.56,
+"ouvida": true
+},
+{
+"w": "cada",
+"s": 6.56,
+"e": 6.84,
+"ouvida": true
+},
+{
+"w": "ida",
+"s": 6.84,
+"e": 7.18,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 7.18,
+"e": 7.28,
+"ouvida": true
+},
+{
+"w": "volta",
+"s": 7.28,
+"e": 7.58,
+"ouvida": true
+},
+{
+"w": "quase",
+"s": 7.58,
+"e": 8.12,
+"ouvida": true
+},
+{
+"w": "não",
+"s": 8.12,
+"e": 8.4,
+"ouvida": true
+},
+{
+"w": "depende",
+"s": 8.4,
+"e": 8.74,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 8.74,
+"e": 9.06,
+"ouvida": true
+},
+{
+"w": "tamanho",
+"s": 9.06,
+"e": 9.34,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 9.34,
+"e": 9.58,
+"ouvida": true
+},
+{
+"w": "balanço.",
+"s": 9.58,
+"e": 10.12,
+"ouvida": true
+},
+{
+"w": "Depende",
+"s": 10.26,
+"e": 10.66,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 10.66,
+"e": 10.86,
+"ouvida": true
+},
+{
+"w": "comprimento:",
+"s": 10.86,
+"e": 11.58,
+"ouvida": true
+},
+{
+"w": "com",
+"s": 11.92,
+"e": 12.0,
+"ouvida": true
+},
+{
+"w": "um",
+"s": 12.0,
+"e": 12.1,
+"ouvida": false
+},
+{
+"w": "quarto",
+"s": 12.1,
+"e": 12.34,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 12.34,
+"e": 12.52,
+"ouvida": true
+},
+{
+"w": "comprimento,",
+"s": 12.52,
+"e": 13.2,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 13.36,
+"e": 13.41,
+"ouvida": true
+},
+{
+"w": "período",
+"s": 13.4,
+"e": 13.68,
+"ouvida": true
+},
+{
+"w": "cai",
+"s": 13.68,
+"e": 14.02,
+"ouvida": true
+},
+{
+"w": "pela",
+"s": 14.02,
+"e": 14.28,
+"ouvida": true
+},
+{
+"w": "metade.",
+"s": 14.28,
+"e": 14.84,
+"ouvida": true
+},
+{
+"w": "Por",
+"s": 15.12,
+"e": 15.24,
+"ouvida": true
+},
+{
+"w": "isso",
+"s": 15.24,
+"e": 15.44,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 15.5,
+"e": 15.56,
+"ouvida": true
+},
+{
+"w": "relógio",
+"s": 15.56,
+"e": 16.06,
+"ouvida": true
+},
+{
+"w": "tem",
+"s": 16.06,
+"e": 16.3,
+"ouvida": true
+},
+{
+"w": "uma",
+"s": 16.3,
+"e": 16.48,
+"ouvida": true
+},
+{
+"w": "porca",
+"s": 16.48,
+"e": 16.9,
+"ouvida": true
+},
+{
+"w": "embaixo",
+"s": 16.9,
+"e": 17.22,
+"ouvida": true
+},
+{
+"w": "do",
+"s": 17.22,
+"e": 17.5,
+"ouvida": true
+},
+{
+"w": "peso.",
+"s": 17.5,
+"e": 17.8,
+"ouvida": true
+},
+{
+"w": "Uma",
+"s": 18.08,
+"e": 18.24,
+"ouvida": true
+},
+{
+"w": "volta",
+"s": 18.24,
+"e": 18.54,
+"ouvida": true
+},
+{
+"w": "sobe",
+"s": 18.54,
+"e": 18.96,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 18.96,
+"e": 19.04,
+"ouvida": true
+},
+{
+"w": "peso",
+"s": 19.04,
+"e": 19.26,
+"ouvida": true
+},
+{
+"w": "meio",
+"s": 19.26,
+"e": 19.58,
+"ouvida": true
+},
+{
+"w": "milímetro,",
+"s": 19.58,
+"e": 20.22,
+"ouvida": true
+},
+{
+"w": "e",
+"s": 20.22,
+"e": 20.64,
+"ouvida": true
+},
+{
+"w": "o",
+"s": 20.64,
+"e": 20.72,
+"ouvida": true
+},
+{
+"w": "relógio",
+"s": 20.72,
+"e": 21.18,
+"ouvida": true
+},
+{
+"w": "adianta",
+"s": 21.18,
+"e": 21.7,
+"ouvida": true
+},
+{
+"w": "uns",
+"s": 21.7,
+"e": 21.82,
+"ouvida": true
+},
+{
+"w": "vinte",
+"s": 21.82,
+"e": 22.12,
+"ouvida": false
+},
+{
+"w": "segundos",
+"s": 22.12,
+"e": 22.5,
+"ouvida": true
+},
+{
+"w": "por",
+"s": 22.5,
+"e": 22.82,
+"ouvida": true
+},
+{
+"w": "dia.",
+"s": 22.82,
+"e": 23.14,
+"ouvida": true
+}
+]
