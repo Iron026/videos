@@ -258,10 +258,13 @@ plano('S39', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(16.
 # volta ao hall do térreo: a cabine chega (descida termina em ~109,65 s), portas abrem, CTA, as pessoas saem
 DESC_FIM = {'sentido': -1, 'tau_em_t0': -80.6}
 P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
-        'movs': [{'de_t': 114.75, 'ate_t': 118.3, 'recuo': 0.72, 'pontos': [[-0.2, -0.36], [-0.2, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
+        # saída em passo normal (pico ≈ 1,3 m/s; começava em 114,75 s e chegava a ~1,5 m/s com passada longa demais)
+        'movs': [{'de_t': 114.2, 'ate_t': 118.3, 'recuo': 0.72, 'pontos': [[-0.2, -0.36], [-0.2, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
-        # sai pela esquerda, à frente do homem e mais ao fundo do hall (antes saía pela direita rente à câmera: salto em S43)
-        'movs': [{'de_t': 114.3, 'ate_t': 117.9, 'pontos': [[0.27, 0.5], [0.27, 1.3], [-0.2, 1.95], [-1.3, 2.4], [-3.2, 2.45]]}]}
+        # sai pela esquerda, à frente do homem, na faixa junto à parede das portas (z ≈ 1,55; a câmera está em z ≈ 2,8).
+        # Antes: saía pela direita rente à câmera (salto em S43). Começa ainda no CTA (a cena segue rodando), em passo normal
+        # (pico ≈ 1,3 m/s; a 1,7 m/s numa curva fechada a passada ficava exagerada) e com a curva mais aberta.
+        'movs': [{'de_t': 112.9, 'ate_t': 117.6, 'pontos': [[0.27, 0.5], [0.25, 1.1], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),
