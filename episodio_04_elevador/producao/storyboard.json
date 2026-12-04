@@ -49,7 +49,12 @@
   "../modelos/v2/cargas.js",
   "cenas_extra.js",
   "bancada.js",
-  "../modelos/v2/entorno.js"
+  "../modelos/v2/entorno.js",
+  "../modelos/v2/estilo.js",
+  "../modelos/v2/texturas_estilo.js",
+  "../modelos/v2/coplanares.js",
+  "../modelos/v2/transito.js",
+  "../../infra_v2/motor/src/acionamento.js"
  ],
  "fim": {
   "apos_ultima_palavra_s": 0.25

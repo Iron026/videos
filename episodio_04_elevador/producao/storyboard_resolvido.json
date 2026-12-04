@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "8b1ee596d9ef9384",
+ "hash_storyboard": "d463b70ac3c11d5b",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -6099,7 +6099,12 @@
   "../modelos/v2/cargas.js",
   "cenas_extra.js",
   "bancada.js",
-  "../modelos/v2/entorno.js"
+  "../modelos/v2/entorno.js",
+  "../modelos/v2/estilo.js",
+  "../modelos/v2/texturas_estilo.js",
+  "../modelos/v2/coplanares.js",
+  "../modelos/v2/transito.js",
+  "../../infra_v2/motor/src/acionamento.js"
  ],
  "validacao": {
   "coplanares": "mesma_orientacao+triangulos",

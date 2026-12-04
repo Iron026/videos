@@ -4,6 +4,7 @@
 // duas bancadas empilhadas (comparação lado a lado no formato vertical).
 // Setas de força 3D numa ÚNICA escala: 2,0 m ↔ 17.658 N (ESCALA_N). Cor: cabine = papel, contrapeso = destaque,
 // força resultante = verde (não é o ciano da energia elétrica: força ≠ consumo).
+import { estilizar } from '/episodio_04_elevador/modelos/v2/estilo.js';
 import * as THREE from 'three';
 import { criarCabine, criarContrapeso, polia, materiais } from '/episodio_04_elevador/modelos/elevador_v2.js';
 import { caixa, cilindro } from '/episodio_04_elevador/modelos/v2/base.js';
@@ -16,7 +17,7 @@ export const COR_RESULTANTE = '#9be15d';
 const R = 0.8, YS = 5.2, XC = R, XK = -R;       // raio da polia, altura do eixo, x da cabine e do contrapeso
 const Y_CP0 = 2.9;                              // topo do contrapeso com a cabine no piso (y = 0)
 let MAT = null, MCG = null;
-const mats = () => (MAT = MAT || materiais(THREE));
+const mats = () => (MAT = MAT || estilizar(THREE, materiais(THREE)));   // v9: direção de arte da produção (modelos/v2/estilo.js)
 const matsCarga = () => (MCG = MCG || materiaisCarga(THREE, mats()));
 const V3 = a => new THREE.Vector3(...a);
 const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };

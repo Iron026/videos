@@ -1,6 +1,6 @@
 // Pessoas estilizadas e articuladas para o EP04 (sem recursos de terceiros: tudo gerado aqui).
-// Estilo: figura humana de visualização arquitetônica (proporções reais, roupas em cores lisas, rosto sem traços),
-// para que a atenção fique no elevador. Animação 100 % procedural e DETERMINÍSTICA: o motor renderiza quadros fora de
+// Estilo (v9): personagem de animação didática — proporções próximas das reais com cabeça levemente maior, rosto simples
+// e simpático, roupas em cores lisas e vivas; a atenção continua no elevador (nada de detalhe fino). Animação 100 % procedural e DETERMINÍSTICA: o motor renderiza quadros fora de
 // ordem e em processos separados, então nada aqui guarda estado entre quadros. A marcha é simulada UMA vez, na
 // construção (passos plantados no chão: o pé de apoio não escorrega), e depois só é consultada em função de t.
 //
@@ -8,6 +8,9 @@
 // Esqueleto por pontos: cada osso é uma cápsula de comprimento fixo entre duas juntas; pernas e braços por IK de 2 ossos.
 
 const ALT_REF = 1.72;
+// v9 (direção de arte): personagens simpáticos e legíveis no celular — cabeça um pouco maior (KH), rosto simples (olhos,
+// sobrancelhas, sorriso, bochechas), membros um pouco mais cheios (KM) e cores mais vivas. Proporção ~6,2 cabeças.
+const KH = 1.2, KM = 1.1;
 
 function cap(THREE, r, L, mat, seg = 10) {          // cápsula com eixo +y, centrada, comprimento total L (inclui as pontas)
   const g = new THREE.CapsuleGeometry(r, Math.max(0.001, L - 2 * r), 4, seg);
@@ -46,16 +49,18 @@ function entre(THREE, m, a, b, q = new THREE.Quaternion(), v = new THREE.Vector3
 // ---------- materiais e variantes ----------
 export const VARIANTES = {
   // cores longe do âmbar (papel do contrapeso) e do branco da cabine
-  homem_camisa: { altura: 1.78, pele: 0xb98262, camisa: 0x5b7e98, manga: 'longa', calca: 0x33363d, sapato: 0x3a2a20, cabelo: 0x2a1d16, penteado: 'curto', ombro: 1.0 },
-  mulher_terracota: { altura: 1.65, pele: 0xd9a988, camisa: 0xa9543e, manga: 'curta', calca: 0x2a3550, sapato: 0x1d1d22, cabelo: 0x3a2418, penteado: 'longo', ombro: 0.9 },
-  homem_verde: { altura: 1.74, pele: 0x7d5038, camisa: 0x4d7058, manga: 'longa', calca: 0xa89878, sapato: 0x4a3b2e, cabelo: 0x8b8b88, penteado: 'curto', ombro: 1.0 },
-  mulher_jaqueta: { altura: 1.69, pele: 0xc58f6d, camisa: 0x3f4f6b, manga: 'longa', calca: 0x6b6f76, sapato: 0x2b2421, cabelo: 0x17110d, penteado: 'coque', ombro: 0.92 },
+  homem_camisa: { altura: 1.78, pele: 0xc98d6a, camisa: 0x3d7fc1, manga: 'longa', calca: 0x2f3a52, sapato: 0x4a3326, cabelo: 0x2e1f17, penteado: 'curto', ombro: 1.0 },
+  mulher_terracota: { altura: 1.65, pele: 0xe2b394, camisa: 0xd0583e, manga: 'curta', calca: 0x2c3f6e, sapato: 0x2a2228, cabelo: 0x4a2a1a, penteado: 'longo', ombro: 0.9 },
+  homem_verde: { altura: 1.74, pele: 0x8a5a40, camisa: 0x3f9468, manga: 'longa', calca: 0xc2ad84, sapato: 0x5a4532, cabelo: 0xb9b6b0, penteado: 'curto', ombro: 1.0 },
+  mulher_jaqueta: { altura: 1.69, pele: 0xd39c78, camisa: 0x5a4f9a, manga: 'longa', calca: 0x5f6672, sapato: 0x2b2421, cabelo: 0x1d140f, penteado: 'coque', ombro: 0.92 },
 };
 
 export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
   const V = Object.assign({}, VARIANTES[variante] || variante, extra);
   const s = V.altura / ALT_REF, F = (c, r = 0.82) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
-  const Mt = { pele: F(V.pele, 0.6), camisa: F(V.camisa, 0.86), calca: F(V.calca, 0.84), sapato: F(V.sapato, 0.55), cabelo: F(V.cabelo, 0.7) };
+  const Mt = { pele: F(V.pele, 0.62), camisa: F(V.camisa, 0.8), calca: F(V.calca, 0.82), sapato: F(V.sapato, 0.5), cabelo: F(V.cabelo, 0.66),
+               olho: F(0x22252e, 0.3), brilho: new THREE.MeshBasicMaterial({ color: 0xffffff }), boca: F(0x4a1c18, 0.6),
+               bochecha: F(new THREE.Color(V.pele).lerp(new THREE.Color(0xe8837a), 0.45).getHex(), 0.7) };
   const D = {     // dimensões (m)
     quadril: 0.092 * s, coxa: 0.445 * s, canela: 0.425 * s, tornozelo: 0.075 * s,
     tronco: 0.47 * s, ombro: 0.168 * s * V.ombro, braco: 0.29 * s, antebraco: 0.255 * s, mao: 0.095 * s, pescoco: 0.085 * s,
@@ -70,23 +75,30 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
     pescoco: add(cap(THREE, 0.046 * s, 0.14 * s, Mt.pele, 10)),
     cabeca: add(new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), Mt.pele)),
     cabelo: add(new THREE.Mesh(new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), Mt.cabelo)),
-    nariz: add(cap(THREE, 0.014 * s, 0.05 * s, Mt.pele, 6)),
-    orelhas: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.022 * s, 8, 6), Mt.pele))),
-    ombros: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.047 * s, 14, 10), Mt.camisa))),
-    bracos: [0, 1].map(() => add(cap(THREE, 0.046 * s, D.braco + 0.06 * s, Mt.camisa))),
-    antebracos: [0, 1].map(() => add(cap(THREE, (V.manga === 'longa' ? 0.043 : 0.036) * s, D.antebraco + 0.05 * s, V.manga === 'longa' ? Mt.camisa : Mt.pele))),
-    pulsos: [0, 1].map(() => add(cap(THREE, 0.031 * s, 0.07 * s, Mt.pele, 8))),
-    maos: [0, 1].map(() => add(cap(THREE, 0.034 * s, D.mao, Mt.pele, 8))),
+    nariz: add(new THREE.Mesh(new THREE.SphereGeometry(0.017 * s * KH, 10, 8), Mt.pele)),
+    orelhas: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.024 * s * KH, 10, 8), Mt.pele))),
+    olhos: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.0165 * s * KH, 12, 10), Mt.olho))),
+    brilhos: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.0052 * s * KH, 6, 5), Mt.brilho))),
+    sobrancelhas: [0, 1].map(() => add(cap(THREE, 0.0055 * s * KH, 0.036 * s * KH, Mt.cabelo, 6))),
+    boca: add(new THREE.Mesh(new THREE.TorusGeometry(0.026 * s * KH, 0.0068 * s * KH, 6, 18, Math.PI * 0.62), Mt.boca)),
+    bochechas: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.017 * s * KH, 10, 8), Mt.bochecha))),
+    ombros: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.05 * s * KM, 14, 10), Mt.camisa))),
+    bracos: [0, 1].map(() => add(cap(THREE, 0.046 * s * KM, D.braco + 0.06 * s, Mt.camisa))),
+    antebracos: [0, 1].map(() => add(cap(THREE, (V.manga === 'longa' ? 0.043 : 0.036) * s * KM, D.antebraco + 0.05 * s, V.manga === 'longa' ? Mt.camisa : Mt.pele))),
+    pulsos: [0, 1].map(() => add(cap(THREE, 0.031 * s * KM, 0.07 * s, Mt.pele, 8))),
+    maos: [0, 1].map(() => add(cap(THREE, 0.037 * s * KM, D.mao, Mt.pele, 8))),
     dedos: [0, 1].map(() => add(cap(THREE, 0.0095 * s, 0.075 * s, Mt.pele, 6))),
-    coxas: [0, 1].map(() => add(cap(THREE, 0.074 * s, D.coxa + 0.08 * s, Mt.calca, 12))),
-    canelas: [0, 1].map(() => add(cap(THREE, 0.056 * s, D.canela + 0.04 * s, Mt.calca, 10))),
+    coxas: [0, 1].map(() => add(cap(THREE, 0.074 * s * KM, D.coxa + 0.08 * s, Mt.calca, 12))),
+    canelas: [0, 1].map(() => add(cap(THREE, 0.056 * s * KM, D.canela + 0.04 * s, Mt.calca, 10))),
     pes: [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.048 * s, 0.17 * s, 4, 10), Mt.sapato); m.castShadow = m.receiveShadow = true; m.geometry.rotateX(Math.PI / 2); m.geometry.scale(1.0, 0.72, 1); return add(m); }),
   };
   P.pelve.scale.set(0.132 * s, 0.09 * s, 0.076 * s);
-  P.cabeca.scale.set(0.094 * s, 0.118 * s, 0.106 * s);
-  P.cabelo.scale.set(0.1 * s, 0.124 * s, 0.113 * s);
-  if (V.penteado === 'longo') { P.rabo = add(cap(THREE, 0.075 * s, 0.32 * s, Mt.cabelo, 12)); P.rabo.scale.set(1.25, 1, 0.55); }
-  if (V.penteado === 'coque') P.coque = add(new THREE.Mesh(new THREE.SphereGeometry(0.052 * s, 14, 10), Mt.cabelo));
+  P.cabeca.scale.set(0.094 * s * KH, 0.112 * s * KH, 0.104 * s * KH);
+  P.cabelo.scale.set(0.102 * s * KH, 0.12 * s * KH, 0.113 * s * KH);
+  P.olhos.forEach(m => m.scale.set(0.85, 1.2, 0.55));
+  P.bochechas.forEach(m => m.scale.set(1.2, 0.8, 0.45));
+  if (V.penteado === 'longo') { P.rabo = add(cap(THREE, 0.08 * s * KH, 0.3 * s * KH, Mt.cabelo, 12)); P.rabo.scale.set(1.3, 1, 0.6); }
+  if (V.penteado === 'coque') P.coque = add(new THREE.Mesh(new THREE.SphereGeometry(0.056 * s * KH, 14, 10), Mt.cabelo));
   P.dedos.forEach(m => { m.visible = false; });
 
   const v = () => new THREE.Vector3(), q = new THREE.Quaternion();
@@ -151,7 +163,7 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
     }
     // pescoço e cabeça (olhar limitado a ±70° de yaw e ±35° de pitch)
     const topo = peito.clone().addScaledVector(eixo, 0.02 * s);
-    const cabC = topo.clone().addScaledVector(eixo, 0.14 * s).addScaledVector(fT, 0.015 * s);
+    const cabC = topo.clone().addScaledVector(eixo, 0.14 * s + 0.112 * s * (KH - 1)).addScaledVector(fT, 0.015 * s);
     let yawH = yawT, pitchH = e.inclinaCabeca || 0;
     if (e.olhar) {
       const d = new THREE.Vector3(e.olhar.x, e.olhar.y, e.olhar.z).sub(cabC);
@@ -162,11 +174,18 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
     entre(THREE, P.pescoco, topo, cabC.clone().addScaledVector(eixo, -0.06 * s));
     const rotH = new THREE.Euler(pitchH, yawH, 0, 'YXZ');
     P.cabeca.position.copy(cabC); P.cabeca.rotation.copy(rotH);
-    P.cabelo.position.copy(cabC).add(new THREE.Vector3(0, 0.012 * s, -0.012 * s).applyEuler(rotH)); P.cabelo.rotation.copy(rotH); P.cabelo.rotateX(-0.5);
-    P.nariz.position.copy(cabC).add(new THREE.Vector3(0, -0.012 * s, 0.1 * s).applyEuler(rotH)); P.nariz.rotation.copy(rotH); P.nariz.rotateX(0.25);
-    P.orelhas.forEach((o, i) => o.position.copy(cabC).add(new THREE.Vector3((i ? -1 : 1) * 0.093 * s, 0, -0.005 * s).applyEuler(rotH)));
-    if (P.rabo) { P.rabo.position.copy(cabC).add(new THREE.Vector3(0, -0.13 * s, -0.075 * s).applyEuler(rotH)); P.rabo.rotation.copy(rotH); P.rabo.rotateX(0.18); }
-    if (P.coque) P.coque.position.copy(cabC).add(new THREE.Vector3(0, 0.07 * s, -0.09 * s).applyEuler(rotH));
+    const kh = s * KH, naCabeca = (m, x, y, z) => { m.position.copy(cabC).add(new THREE.Vector3(x * kh, y * kh, z * kh).applyEuler(rotH)); m.rotation.copy(rotH); return m; };
+    naCabeca(P.cabelo, 0, 0.014, -0.012).rotateX(-0.5);
+    naCabeca(P.nariz, 0, -0.012, 0.102);
+    P.orelhas.forEach((o, i) => naCabeca(o, (i ? -1 : 1) * 0.092, -0.004, -0.004));
+    // rosto: olhos (com brilho), sobrancelhas, sorriso e bochechas, na superfície do elipsoide da cabeça
+    P.olhos.forEach((o, i) => naCabeca(o, (i ? -1 : 1) * 0.036, 0.014, 0.093));
+    P.brilhos.forEach((o, i) => naCabeca(o, (i ? -1 : 1) * 0.036 + 0.006, 0.021, 0.1));
+    P.sobrancelhas.forEach((o, i) => naCabeca(o, (i ? -1 : 1) * 0.037, 0.047, 0.087).rotateZ(Math.PI / 2 + (i ? -1 : 1) * 0.12));
+    naCabeca(P.boca, 0, -0.026, 0.096).rotateZ(Math.PI * 1.5 - Math.PI * 0.31);
+    P.bochechas.forEach((o, i) => naCabeca(o, (i ? -1 : 1) * 0.058, -0.022, 0.08).rotateY((i ? -1 : 1) * 0.55));
+    if (P.rabo) { naCabeca(P.rabo, 0, -0.11, -0.072).rotateX(0.18); }
+    if (P.coque) naCabeca(P.coque, 0, 0.068, -0.085);
     // braços: ombros no topo do tronco; mão por alvo (IK) ou pendurada com balanço
     for (let i = 0; i < 2; i++) {
       const sd = [1, -1][i];

@@ -358,7 +358,7 @@ sb = {
     'identidade': dict(poc['identidade'], personagem='pessoas estilizadas geradas no projeto (modelos/v2/pessoas.js), sem recursos de terceiros',
                        amostras_fundo=[], nota_amostras='definidas depois da revisão dos quadros'),
     **base,
-    'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js', 'bancada.js', '../modelos/v2/entorno.js'],
+    'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js', 'bancada.js', '../modelos/v2/entorno.js', '../modelos/v2/estilo.js', '../modelos/v2/texturas_estilo.js', '../modelos/v2/coplanares.js', '../modelos/v2/transito.js', '../../infra_v2/motor/src/acionamento.js'],
     'revisao_usuario': [],
     'planos': T,
 }

@@ -1,6 +1,7 @@
 // Cenas do EP04 completo (produção da prévia). Padrão mínimo: PoC V2 aprovada (mesmo modelo, luzes, câmeras e regras).
 // Regras herdadas: a posição da cabine vem SEMPRE de um perfil físico (ciencia/modelo.json); nada de keyframe de posição.
 // Pessoas e carrinho: tempos em tempo GLOBAL da narração (a mesma definição vale em planos vizinhos: continuidade).
+import { estilizar } from '/episodio_04_elevador/modelos/v2/estilo.js';
 import * as THREE from 'three';
 import { criarElevador, materiais } from '/episodio_04_elevador/modelos/elevador_v2.js';
 import { criarPessoa, trajetoria, marcha } from '/episodio_04_elevador/modelos/v2/pessoas.js';
@@ -10,7 +11,7 @@ import { criarEntorno, ambientarHalls, ambientarUsos } from '/episodio_04_elevad
 import { afastarCoplanares } from '/episodio_04_elevador/modelos/v2/coplanares.js';
 
 let MAT = null, MCG = null;
-const mats = () => (MAT = MAT || materiais(THREE));
+const mats = () => (MAT = MAT || estilizar(THREE, materiais(THREE)));   // v9: direção de arte da produção (modelos/v2/estilo.js)
 const matsCarga = () => (MCG = MCG || materiaisCarga(THREE, mats()));
 // Inox sem anisotropia (só na produção do EP04; a PoC V2 não muda). Na geometria com UV de mundo e chanfros (RoundedBox),
 // a anisotropia do MeshPhysicalMaterial gerava pixels isolados muito acima do limiar do bloom ("vaga-lumes") que piscavam
