@@ -65,7 +65,7 @@ def _fase(a, b):
     return dx, dy, r[k]
 
 
-def velocidade_tela(arquivos, tiles=(6, 10), contraste_min=14.0, pico_min=0.12, escala=0.5):
+def velocidade_tela(arquivos, tiles=(6, 10), contraste_min=14.0, pico_min=0.12, escala=0.5, razao_1d=0.15):
     """Para cada par de quadros consecutivos: velocidade (fração da largura por quadro) de cada bloco de alto contraste.
     Devolve lista por par: [(velocidade, bloco)] e o tamanho do bloco."""
     from PIL import Image
@@ -80,7 +80,19 @@ def velocidade_tela(arquivos, tiles=(6, 10), contraste_min=14.0, pico_min=0.12, 
                 A = a[j * th:(j + 1) * th, i * tw:(i + 1) * tw]; B = b[j * th:(j + 1) * th, i * tw:(i + 1) * tw]
                 if A.std() < contraste_min or B.std() < contraste_min: continue
                 dx, dy, pk = _fase((A - A.mean()) * jan, (B - B.mean()) * jan)
-                if pk >= pico_min: vs.append((float(np.hypot(dx, dy) / W), (i, j)))
+                if pk < pico_min: continue
+                d = np.hypot(dx, dy)
+                # problema da abertura: num bloco dominado por UMA borda reta, só o movimento perpendicular a ela é
+                # observável (e só ele é visto como "pulo"); o componente ao longo da borda sai arbitrário da correlação.
+                # Medido no P4 da v2 (q283→284): fase (−8, −2) px × busca exaustiva (0, 2) px; borda real 0,65 %/quadro.
+                gy, gx = np.gradient(A); w = jan
+                jxx, jyy, jxy = (w * gx * gx).sum(), (w * gy * gy).sum(), (w * gx * gy).sum()
+                tr, det = jxx + jyy, jxx * jyy - jxy * jxy
+                l1 = tr / 2 + np.sqrt(max(tr * tr / 4 - det, 0)); l2 = tr - l1
+                if tr > 0 and l2 < razao_1d * l1:
+                    nx, ny = (jxy, l1 - jxx) if abs(jxy) > 1e-9 else ((1.0, 0.0) if jxx >= jyy else (0.0, 1.0))
+                    d = abs(dx * nx + dy * ny) / np.hypot(nx, ny)
+                vs.append((float(d / W), (i, j)))
         res.append(vs); a = b
     return res
 

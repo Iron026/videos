@@ -1,11 +1,9 @@
 {
  "projeto": "episodio_04_elevador/poc_v2",
  "perfil": "previa",
- "passou": false,
+ "passou": true,
  "obrigatorios": 39,
- "falhas": [
-  "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)"
- ],
+ "falhas": [],
  "itens": [
   {
    "camada": 1,
@@ -322,10 +320,10 @@
   {
    "camada": 3,
    "nome": "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)",
-   "ok": false,
-   "valor": "3 quadros rápidos",
+   "ok": true,
+   "valor": "0 quadros rápidos",
    "limite": 0,
-   "nota": "P1: p95 1.6 %, máx 6.8 %, 0 q · P2: p95 1.9 %, máx 2.2 %, 0 q · P3: p95 2.2 %, máx 8.3 %, 0 q · P4: p95 1.5 %, máx 4.2 %, 3 q · P5: p95 2.0 %, máx 7.8 %, 0 q"
+   "nota": "P1: p95 1.3 %, máx 6.8 %, 0 q · P2: p95 1.5 %, máx 2.2 %, 0 q · P3: p95 1.9 %, máx 7.9 %, 0 q · P4: p95 1.5 %, máx 1.9 %, 0 q · P5: p95 1.9 %, máx 7.8 %, 0 q"
   },
   {
    "camada": 3,

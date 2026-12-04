@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 437,
  "duracao_s": 14.566666666666666,
- "hash_storyboard": "0958a93518f8f0c1",
+ "hash_storyboard": "e96862f462171d73",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -322,7 +322,7 @@
      }
     ]
    },
-   "_nota_camera": "v2b: câmera 12 % mais longe do alvo (a descida da cabine chegava a 3,2 % da largura por quadro, no limite da estroboscopia).",
+   "_nota_camera": "v2b: câmera 12 % mais longe do alvo. (v2c: os 'quadros rápidos' restantes eram falso positivo do detector — borda reta, problema da abertura; borda real 0,65 %/quadro — corrigido em visuais.py, câmera mantida.)",
    "palavra_idx": 22,
    "t0": 8.725,
    "q0": 262,
