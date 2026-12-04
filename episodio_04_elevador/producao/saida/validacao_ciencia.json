@@ -1,0 +1,392 @@
+{
+ "ok": true,
+ "total": 77,
+ "falhas": [],
+ "itens": [
+  {
+   "item": "escala única das setas = 2,0 m ↔ 17.658 N (bancada.js)",
+   "ok": true,
+   "detalhe": "ESCALA_N = 2.0 / 17658"
+  },
+  {
+   "item": "força resultante com cor própria (≠ ciano da energia elétrica)",
+   "ok": true,
+   "detalhe": "resultante #9be15d × energia #8fd6ff"
+  },
+  {
+   "item": "S14 rótulo '1.000 kg' = massa atual (cabine.centro)",
+   "ok": true,
+   "detalhe": "esperado 1000.0"
+  },
+  {
+   "item": "S15 rótulo '+ 800 kg' = paletes entrando × 400 kg",
+   "ok": true,
+   "detalhe": "2 palete(s)"
+  },
+  {
+   "item": "S16 seta0: peso da cabine = 1.000 kg + paletes a bordo",
+   "ok": true,
+   "detalhe": "1800.0 × 1800.0"
+  },
+  {
+   "item": "S16 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "17658.0 N"
+  },
+  {
+   "item": "S16 rótulo '1.800 kg' corresponde à seta seta0",
+   "ok": true,
+   "detalhe": "seta 1800.0 kg / 17658 N"
+  },
+  {
+   "item": "S17 seta0: peso da cabine = 1.000 kg + paletes a bordo",
+   "ok": true,
+   "detalhe": "1800.0 × 1800.0"
+  },
+  {
+   "item": "S17 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "17658.0 N"
+  },
+  {
+   "item": "S17 rótulo '17.658 N' corresponde à seta seta0",
+   "ok": true,
+   "detalhe": "seta 1800.0 kg / 17658 N"
+  },
+  {
+   "item": "S17 guincho[0]: massa no visor = cabine + paletes; sem contrapeso",
+   "ok": true,
+   "detalhe": "1800.0 kg"
+  },
+  {
+   "item": "S17 guincho[0]: subida em velocidade constante (visor = m·g = 17.658 N)",
+   "ok": true,
+   "detalhe": "constante"
+  },
+  {
+   "item": "S18 guincho[0]: massa no visor = cabine + paletes; sem contrapeso",
+   "ok": true,
+   "detalhe": "1800.0 kg"
+  },
+  {
+   "item": "S18 guincho[0]: subida em velocidade constante (visor = m·g = 17.658 N)",
+   "ok": true,
+   "detalhe": "constante"
+  },
+  {
+   "item": "S20 rótulo '1.400 kg' = massa atual (contrapeso.centro)",
+   "ok": true,
+   "detalhe": "esperado 1400.0"
+  },
+  {
+   "item": "S21 seta0: peso da cabine = 1.000 kg + paletes a bordo",
+   "ok": true,
+   "detalhe": "1800.0 × 1800.0"
+  },
+  {
+   "item": "S21 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "17658.0 N"
+  },
+  {
+   "item": "S21 seta1: peso do contrapeso (presente na cena)",
+   "ok": true,
+   "detalhe": "1400.0 × 1400.0"
+  },
+  {
+   "item": "S21 seta1: força = massa × g",
+   "ok": true,
+   "detalhe": "13734.0 N"
+  },
+  {
+   "item": "S21 rótulo '1.800 kg' corresponde à seta seta0.ponta",
+   "ok": true,
+   "detalhe": "seta 1800.0 kg / 17658 N"
+  },
+  {
+   "item": "S21 rótulo '1.400 kg' corresponde à seta seta1",
+   "ok": true,
+   "detalhe": "seta 1400.0 kg / 13734 N"
+  },
+  {
+   "item": "S22 seta0 (resultante) = |cabine − contrapeso|",
+   "ok": true,
+   "detalhe": "1800.0 kg × 1800.0 kg"
+  },
+  {
+   "item": "S22 seta0 (resultante) aponta para baixo do lado mais pesado",
+   "ok": true,
+   "detalhe": "cabine, dir -1"
+  },
+  {
+   "item": "S22 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "17658.0 N"
+  },
+  {
+   "item": "S22 seta1 (resultante) = |cabine − contrapeso|",
+   "ok": true,
+   "detalhe": "400.0 kg × 400.0 kg"
+  },
+  {
+   "item": "S22 seta1 (resultante) aponta para baixo do lado mais pesado",
+   "ok": true,
+   "detalhe": "cabine, dir -1"
+  },
+  {
+   "item": "S22 seta1: força = massa × g",
+   "ok": true,
+   "detalhe": "3924.0 N"
+  },
+  {
+   "item": "S22 rótulo '1.800 kg' corresponde à seta seta0",
+   "ok": true,
+   "detalhe": "seta 1800.0 kg / 17658 N"
+  },
+  {
+   "item": "S22 guincho[1]: massa no visor = cabine + paletes; sem contrapeso",
+   "ok": true,
+   "detalhe": "1800.0 kg"
+  },
+  {
+   "item": "S23 seta0 (resultante) = |cabine − contrapeso|",
+   "ok": true,
+   "detalhe": "1800.0 kg × 1800.0 kg"
+  },
+  {
+   "item": "S23 seta0 (resultante) aponta para baixo do lado mais pesado",
+   "ok": true,
+   "detalhe": "cabine, dir -1"
+  },
+  {
+   "item": "S23 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "17658.0 N"
+  },
+  {
+   "item": "S23 seta1 (resultante) = |cabine − contrapeso|",
+   "ok": true,
+   "detalhe": "400.0 kg × 400.0 kg"
+  },
+  {
+   "item": "S23 seta1 (resultante) aponta para baixo do lado mais pesado",
+   "ok": true,
+   "detalhe": "cabine, dir -1"
+  },
+  {
+   "item": "S23 seta1: força = massa × g",
+   "ok": true,
+   "detalhe": "3924.0 N"
+  },
+  {
+   "item": "S23 rótulo '1.800 kg' corresponde à seta seta0",
+   "ok": true,
+   "detalhe": "seta 1800.0 kg / 17658 N"
+  },
+  {
+   "item": "S23 rótulo '17.658 N' corresponde à seta seta0.ponta",
+   "ok": true,
+   "detalhe": "seta 1800.0 kg / 17658 N"
+  },
+  {
+   "item": "S23 rótulo '400 kg' corresponde à seta seta1",
+   "ok": true,
+   "detalhe": "seta 400.0 kg / 3924 N"
+  },
+  {
+   "item": "S23 rótulo '3.924 N' corresponde à seta seta1.ponta",
+   "ok": true,
+   "detalhe": "seta 400.0 kg / 3924 N"
+  },
+  {
+   "item": "S23 guincho[1]: massa no visor = cabine + paletes; sem contrapeso",
+   "ok": true,
+   "detalhe": "1800.0 kg"
+  },
+  {
+   "item": "S24 rótulo '1.000 kg' = massa atual (cabine.centro)",
+   "ok": true,
+   "detalhe": "esperado 1000.0"
+  },
+  {
+   "item": "S25 seta0: peso da cabine = 1.000 kg + paletes a bordo",
+   "ok": true,
+   "detalhe": "1000.0 × 1000.0"
+  },
+  {
+   "item": "S25 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "9810.0 N"
+  },
+  {
+   "item": "S25 seta1: peso do contrapeso (presente na cena)",
+   "ok": true,
+   "detalhe": "1400.0 × 1400.0"
+  },
+  {
+   "item": "S25 seta1: força = massa × g",
+   "ok": true,
+   "detalhe": "13734.0 N"
+  },
+  {
+   "item": "S25 seta2 (resultante) = |cabine − contrapeso|",
+   "ok": true,
+   "detalhe": "400.0 kg × 400.0 kg"
+  },
+  {
+   "item": "S25 seta2 (resultante) aponta para baixo do lado mais pesado",
+   "ok": true,
+   "detalhe": "contrapeso, dir -1"
+  },
+  {
+   "item": "S25 seta2: força = massa × g",
+   "ok": true,
+   "detalhe": "3924.0 N"
+  },
+  {
+   "item": "S25 rótulo '1.000 kg' corresponde à seta seta0",
+   "ok": true,
+   "detalhe": "seta 1000.0 kg / 9810 N"
+  },
+  {
+   "item": "S25 rótulo '1.400 kg' corresponde à seta seta1.ponta",
+   "ok": true,
+   "detalhe": "seta 1400.0 kg / 13734 N"
+  },
+  {
+   "item": "S25 rótulo '400 kg a mais' corresponde à seta seta2",
+   "ok": true,
+   "detalhe": "seta 400.0 kg / 3924 N"
+  },
+  {
+   "item": "S28 rótulo '+ 400 kg' = paletes entrando × 400 kg",
+   "ok": true,
+   "detalhe": "1 palete(s)"
+  },
+  {
+   "item": "S29 seta0: peso da cabine = 1.000 kg + paletes a bordo",
+   "ok": true,
+   "detalhe": "1400.0 × 1400.0"
+  },
+  {
+   "item": "S29 seta0: força = massa × g",
+   "ok": true,
+   "detalhe": "13734.0 N"
+  },
+  {
+   "item": "S29 seta1: peso do contrapeso (presente na cena)",
+   "ok": true,
+   "detalhe": "1400.0 × 1400.0"
+  },
+  {
+   "item": "S29 seta1: força = massa × g",
+   "ok": true,
+   "detalhe": "13734.0 N"
+  },
+  {
+   "item": "S29 rótulo '1.400 kg' corresponde à seta seta0.ponta",
+   "ok": true,
+   "detalhe": "seta 1400.0 kg / 13734 N"
+  },
+  {
+   "item": "S29 rótulo '1.400 kg' corresponde à seta seta1",
+   "ok": true,
+   "detalhe": "seta 1400.0 kg / 13734 N"
+  },
+  {
+   "item": "S30 seta0: massa em movimento = cabine + carga + contrapeso + inércia_eq",
+   "ok": true,
+   "detalhe": "2860.0 kg × esperado 2860.0 kg"
+  },
+  {
+   "item": "S30 seta0: parcela constante = atrito do modelo",
+   "ok": true,
+   "detalhe": "400.0 N"
+  },
+  {
+   "item": "S30: lados equilibrados durante o movimento (só inércia e perdas)",
+   "ok": true,
+   "detalhe": "cabine 1400.0 × contrapeso 1400.0"
+  },
+  {
+   "item": "S30: aceleração e velocidade da bancada dentro dos limites do modelo",
+   "ok": true,
+   "detalhe": "a 0.3 ≤ 0.8, v 0.2 ≤ 1.0"
+  },
+  {
+   "item": "continuidade S15→S16: paletes deixadas onde o plano seguinte as mostra",
+   "ok": true,
+   "detalhe": "[-0.31, 0.31] × [-0.31, 0.31]"
+  },
+  {
+   "item": "continuidade S28→S29: paletes deixadas onde o plano seguinte as mostra",
+   "ok": true,
+   "detalhe": "[-0.31] × [-0.31]"
+  },
+  {
+   "item": "S33: cabine cheia (1800 kg > contrapeso) descendo → motor como gerador",
+   "ok": true,
+   "detalhe": "2 paletes, sentido -1"
+  },
+  {
+   "item": "S34: cabine cheia (1800 kg > contrapeso) descendo → motor como gerador",
+   "ok": true,
+   "detalhe": "2 paletes, sentido -1"
+  },
+  {
+   "item": "S35: cabine cheia (1800 kg > contrapeso) descendo → motor como gerador",
+   "ok": true,
+   "detalhe": "2 paletes, sentido -1"
+  },
+  {
+   "item": "S26: cabine vazia (1000 kg < contrapeso) subindo → gravidade favorece",
+   "ok": true,
+   "detalhe": "sentido 1"
+  },
+  {
+   "item": "S39: cabine vazia (1000 kg < contrapeso) subindo → gravidade favorece",
+   "ok": true,
+   "detalhe": "sentido 1"
+  },
+  {
+   "item": "S31: cabine + 400 kg = contrapeso (equilíbrio)",
+   "ok": true,
+   "detalhe": "1 palete(s)"
+  },
+  {
+   "item": "regeneração mostrada como motor-gerador + inversor regenerativo",
+   "ok": true,
+   "detalhe": "quadro com inversor regenerativo inversor  motor como gerador inversor"
+  },
+  {
+   "item": "S16 q1335: setas medidas no quadro",
+   "ok": true,
+   "detalhe": "1 seta(s)"
+  },
+  {
+   "item": "S21 q1687: seta 13734 N na mesma escala da de 17658 N (±4 %)",
+   "ok": true,
+   "detalhe": "220.7 px × esperado 217.6 px (erro 1.4 %)"
+  },
+  {
+   "item": "S23 q1846: seta 3924 N na mesma escala da de 17658 N (±4 %)",
+   "ok": true,
+   "detalhe": "27.9 px × esperado 28.0 px (erro 0.3 %)"
+  },
+  {
+   "item": "S25 q2049: seta 9810 N na mesma escala da de 13734 N (±4 %)",
+   "ok": true,
+   "detalhe": "153.8 px × esperado 154.4 px (erro 0.4 %)"
+  },
+  {
+   "item": "S25 q2049: seta 3924 N na mesma escala da de 13734 N (±4 %)",
+   "ok": true,
+   "detalhe": "62.5 px × esperado 61.7 px (erro 1.2 %)"
+  },
+  {
+   "item": "S29 q2347: seta 13734 N na mesma escala da de 13734 N (±4 %)",
+   "ok": true,
+   "detalhe": "220.7 px × esperado 218.7 px (erro 0.9 %)"
+  }
+ ]
+}

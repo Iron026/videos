@@ -63,20 +63,49 @@ export function criarCarrinho(THREE, M, MC, { caixas = true } = {}) {
   };
 }
 
-// Palete (meio-palete 0,8 × 0,6 m) com caixas: representa 400 kg. Origem: centro no chão.
-export function criarPalete(THREE, M, MC, { altura = 0.95, semente = 1 } = {}) {
+// Palete (0,7 × 0,6 m) com caixas: representa 400 kg (unidade didática do episódio: 1 palete = 400 kg). Origem: centro no chão.
+// Longarinas ao longo de z (os garfos da paleteira entram por z), tábuas de cima ao longo de x.
+export function criarPalete(THREE, M, MC, { altura = 0.95, semente = 1, w = 0.7, d = 0.6 } = {}) {
   const g = new THREE.Group(); g.name = 'palete_400kg';
-  const w = 0.6, d = 0.8;
-  for (const z of [-d / 2 + 0.05, 0, d / 2 - 0.05]) g.add(caixa(THREE, M, -w / 2, w / 2, 0, 0.1, z - 0.05, z + 0.05, MC.madeira, null, 'palete_bloco', { raio: 0.004 }));
-  for (let k = 0; k < 5; k++) { const x = -w / 2 + 0.05 + k * (w - 0.1) / 4; g.add(caixa(THREE, M, x - 0.045, x + 0.045, 0.1, 0.122, -d / 2, d / 2, MC.madeira, null, 'palete_tabua', { raio: 0.003 })); }
-  // caixas em camadas (3 × 2 por camada)
+  for (const x of [-w / 2 + 0.045, 0, w / 2 - 0.045]) g.add(caixa(THREE, M, x - 0.045, x + 0.045, 0, 0.1, -d / 2, d / 2, MC.madeira, null, 'palete_longarina', { raio: 0.004 }));
+  for (let k = 0; k < 5; k++) { const z = -d / 2 + 0.05 + k * (d - 0.1) / 4; g.add(caixa(THREE, M, -w / 2, w / 2, 0.1, 0.122, z - 0.045, z + 0.045, MC.madeira, null, 'palete_tabua', { raio: 0.003 })); }
+  // caixas em camadas (2 × 2 por camada), levemente desalinhadas (determinístico)
   let a = semente * 7919; const r = () => ((a = (a * 1103515245 + 12345) >>> 0) / 4294967296);
   const camadas = Math.max(1, Math.round((altura - 0.12) / 0.27));
-  for (let c = 0; c < camadas; c++) for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) {
-    const bw = w / 2 - 0.012, bd = d / 3 - 0.012, bh = 0.26;
+  for (let c = 0; c < camadas; c++) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+    const bw = w / 2 - 0.012, bd = d / 2 - 0.012, bh = 0.26;
     const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), MC.pap); b.castShadow = b.receiveShadow = true; b.name = 'caixa_papelao';
-    b.position.set(-w / 4 + i * w / 2 + (r() - 0.5) * 0.008, 0.122 + 0.002 + c * 0.27 + bh / 2, -d / 3 + j * d / 3 + (r() - 0.5) * 0.008);
+    b.position.set(-w / 4 + i * w / 2 + (r() - 0.5) * 0.008, 0.122 + 0.002 + c * 0.27 + bh / 2, -d / 4 + j * d / 2 + (r() - 0.5) * 0.008);
     b.rotation.y = (r() - 0.5) * 0.03; g.add(b);
   }
   return { grupo: g, largura: w, profundidade: d, altura: 0.122 + camadas * 0.27 };
+}
+
+// Paleteira manual de garfos longos (leva 2 paletes em tandem). Origem: centro dos garfos no chão; frente (ponta dos garfos) = +z.
+// alcas(): pontos de pega no timão (mundo). rodar(dist): gira as rodas. erguer(h): sobe os garfos (0..0,08 m).
+export function criarPaleteira(THREE, M, MC, { garfo = 1.25 } = {}) {
+  const g = new THREE.Group(); g.name = 'paleteira';
+  const gar = new THREE.Group(); g.add(gar);
+  const L = garfo, zT = -L / 2;                 // traseira dos garfos
+  for (const s of [-1, 1]) {
+    gar.add(caixa(THREE, M, s * 0.18 - 0.08, s * 0.18 + 0.08, 0.035, 0.085, zT, L / 2 - 0.08, M.vermelho, null, 'garfo', { raio: 0.006 }));
+    gar.add(caixa(THREE, M, s * 0.18 - 0.06, s * 0.18 + 0.06, 0.035, 0.07, L / 2 - 0.08, L / 2, M.vermelho, null, 'garfo_ponta', { raio: 0.01 }));
+  }
+  gar.add(caixa(THREE, M, -0.27, 0.27, 0.035, 0.2, zT - 0.16, zT, M.vermelho, null, 'paleteira_corpo', { raio: 0.01 }));
+  // bomba hidráulica e timão (inclinado para trás)
+  g.add(cilindro(THREE, new THREE.Vector3(0, 0.12, zT - 0.12), new THREE.Vector3(0, 0.42, zT - 0.14), 0.05, M.acoEscuro, 'bomba', 16));
+  const topo = new THREE.Vector3(0, 1.0, zT - 0.42);
+  g.add(cilindro(THREE, new THREE.Vector3(0, 0.42, zT - 0.14), topo, 0.017, M.vermelho, 'timao', 12));
+  g.add(cilindro(THREE, topo.clone().add(new THREE.Vector3(-0.17, 0, 0)), topo.clone().add(new THREE.Vector3(0.17, 0, 0)), 0.018, M.borracha, 'timao_pega', 12));
+  // rodas: direção (atrás, sob a bomba) e roletes nas pontas dos garfos
+  const rodas = [];
+  const roda = (x, y, z, r, larg) => { const k = new THREE.Group(); k.position.set(x, y, z); g.add(k); const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r, larg, 20), M.borracha); p.rotation.z = Math.PI / 2; p.castShadow = true; k.add(p); rodas.push({ k, r }); };
+  roda(-0.06, 0.08, zT - 0.12, 0.08, 0.05); roda(0.06, 0.08, zT - 0.12, 0.08, 0.05);
+  for (const s of [-1, 1]) roda(s * 0.18, 0.035, L / 2 - 0.12, 0.035, 0.07);
+  return {
+    grupo: g, garfos: gar, comprimento: L,
+    alcas() { g.updateMatrixWorld(true); return [topo.clone().add(new THREE.Vector3(0.12, 0, 0)), topo.clone().add(new THREE.Vector3(-0.12, 0, 0))].map(p => p.applyMatrix4(g.matrixWorld)); },
+    rodar(dist) { for (const { k, r } of rodas) k.rotation.x = dist / r; },
+    erguer(h) { gar.position.y = h; },
+  };
 }

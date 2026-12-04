@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "6b880c849a3a170a",
+ "hash_storyboard": "f7e10de2280b7866",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -1915,9 +1915,124 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Cabine isolada sobre fundo da identidade, vazia: rótulo \"1 000 kg\".",
    "transicao_entrada": "corte",
+   "bancada": {
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "modelo didático"
+   ],
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "yaw0": 1.5707963267948966,
+     "carrinho": {
+      "tipo": "paleteira",
+      "recuo": 1.25,
+      "inclina": 0.12,
+      "paletes": [
+       0.31,
+       -0.31
+      ]
+     },
+     "movs": [
+      {
+       "de_t": 36.0,
+       "ate_t": 40.75,
+       "recuo": 1.25,
+       "pontos": [
+        [
+         -3.2,
+         2.5
+        ],
+        [
+         -1.2,
+         2.4
+        ],
+        [
+         0.3,
+         1.9
+        ],
+        [
+         0.78,
+         1.2
+        ],
+        [
+         0.8,
+         0.6
+        ],
+        [
+         0.8,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.000 kg",
+     "ancora": "cabine.centro",
+     "de_s": 2.15,
+     "lado": 1,
+     "estilo": "valor",
+     "d": [
+      0,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       2.6,
+       2.0,
+       6.2
+      ],
+      "alvo": [
+       0.75,
+       1.45,
+       0
+      ]
+     },
+     {
+      "pos": [
+       2.35,
+       1.95,
+       5.5
+      ],
+      "alvo": [
+       0.75,
+       1.4,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 107,
    "t0": 35.93,
    "q0": 1078,
@@ -1933,9 +2048,121 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Carga entra (caixas em palete): \"+ 800 kg\".",
    "transicao_entrada": "corte",
+   "bancada": {
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "yaw0": 1.5707963267948966,
+     "carrinho": {
+      "tipo": "paleteira",
+      "recuo": 1.25,
+      "inclina": 0.12,
+      "paletes": [
+       0.31,
+       -0.31
+      ]
+     },
+     "movs": [
+      {
+       "de_t": 36.0,
+       "ate_t": 40.75,
+       "recuo": 1.25,
+       "pontos": [
+        [
+         -3.2,
+         2.5
+        ],
+        [
+         -1.2,
+         2.4
+        ],
+        [
+         0.3,
+         1.9
+        ],
+        [
+         0.78,
+         1.2
+        ],
+        [
+         0.8,
+         0.6
+        ],
+        [
+         0.8,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "+ 800 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.75,
+     "lado": 1,
+     "estilo": "valor",
+     "d": [
+      0,
+      0.7,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "chaves": [
+     {
+      "pos": [
+       4.7,
+       2.5,
+       3.9
+      ],
+      "alvo": [
+       0.75,
+       0.95,
+       0.55
+      ]
+     },
+     {
+      "pos": [
+       4.45,
+       2.45,
+       3.6
+      ],
+      "alvo": [
+       0.75,
+       0.95,
+       0.45
+      ]
+     }
+    ]
+   },
    "palavra_idx": 118,
    "t0": 39.220000000000006,
    "q0": 1177,
@@ -1951,9 +2178,100 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Cabine cheia: um único vetor peso, \"1 800 kg\".",
    "transicao_entrada": "corte",
+   "bancada": {
+    "portas": [
+     [
+      0,
+      1
+     ],
+     [
+      1.1,
+      0
+     ]
+    ],
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "modelo didático"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine.centro",
+     "forca": 17658.0,
+     "massa_kg": 1800.0,
+     "dir": -1,
+     "cor": "papel",
+     "de_s": 1.9
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.800 kg",
+     "ancora": "seta0",
+     "de_s": 2.35,
+     "lado": 1
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       1.6,
+       2.3,
+       9.0
+      ],
+      "alvo": [
+       0.55,
+       1.0,
+       0
+      ]
+     },
+     {
+      "pos": [
+       1.6,
+       2.25,
+       8.2
+      ],
+      "alvo": [
+       0.55,
+       0.97,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 121,
    "t0": 40.900000000000006,
    "q0": 1227,
@@ -1969,9 +2287,98 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Experimento C1 SEM contrapeso: guincho de tambor (tração por atrito não funciona sem contrapeso). Força 17 658 N.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "guincho": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ],
+    "movimento": {
+     "tipo": "constante",
+     "v": 0.08,
+     "t0": 44.5
+    },
+    "massa_cabine": 1800.0
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "experimento simplificado",
+    "sem contrapeso"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine.centro",
+     "forca": 17658.0,
+     "massa_kg": 1800.0,
+     "dir": -1,
+     "cor": "papel",
+     "de_s": 0.0
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "17.658 N",
+     "ancora": "seta0",
+     "de_s": 0.3,
+     "lado": 1
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       0.2,
+       3.1,
+       12.8
+      ],
+      "alvo": [
+       -0.15,
+       2.55,
+       0
+      ]
+     },
+     {
+      "pos": [
+       0.2,
+       3.0500000000000003,
+       12.0
+      ],
+      "alvo": [
+       -0.15,
+       2.52,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 131,
    "t0": 44.71,
    "q0": 1341,
@@ -1987,9 +2394,79 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Close do motor/tambor: indicador de força alto; subida lenta.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "guincho": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ],
+    "movimento": {
+     "tipo": "constante",
+     "v": 0.08,
+     "t0": 44.5
+    },
+    "massa_cabine": 1800.0
+   },
+   "luz": {
+    "alvoLuz": [
+     -1.0,
+     0.8,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "peso a vencer: 17.658 N"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       0.2,
+       2.0,
+       2.9
+      ],
+      "alvo": [
+       -1.3,
+       0.8,
+       -0.15
+      ]
+     },
+     {
+      "pos": [
+       0.0,
+       1.95,
+       2.55
+      ],
+      "alvo": [
+       -1.3,
+       0.82,
+       -0.15
+      ]
+     }
+    ]
+   },
    "palavra_idx": 138,
    "t0": 46.59,
    "q0": 1398,
@@ -2005,9 +2482,85 @@
     "ocorrencia": 2,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "O contrapeso entra pelo outro lado da polia.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": {
+     "entra_t": 49.0,
+     "de": 1.5,
+     "dur": 1.2
+    },
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "modelo didático"
+   ],
+   "rotulos": [
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 0.9,
+     "lado": -1
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       -0.1,
+       3.5,
+       11.8
+      ],
+      "alvo": [
+       -0.15,
+       2.9,
+       0
+      ]
+     },
+     {
+      "pos": [
+       -0.1,
+       3.45,
+       11.2
+      ],
+      "alvo": [
+       -0.15,
+       2.87,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 144,
    "t0": 48.79,
    "q0": 1464,
@@ -2023,9 +2576,86 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Rótulo \"1 400 kg\" no contrapeso; os cabos ficam tensos dos dois lados.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": {
+     "entra_t": 49.0,
+     "de": 1.5,
+     "dur": 1.2
+    },
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "cabos tensos dos dois lados"
+   ],
+   "rotulos": [
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 0.15,
+     "lado": -1,
+     "estilo": "valor"
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       -1.4,
+       4.0,
+       7.4
+      ],
+      "alvo": [
+       -0.3,
+       3.35,
+       0
+      ]
+     },
+     {
+      "pos": [
+       -1.1,
+       4.05,
+       6.9
+      ],
+      "alvo": [
+       -0.25,
+       3.45,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 149,
    "t0": 50.46,
    "q0": 1514,
@@ -2041,9 +2671,111 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Dois vetores opostos: 1 800 kg × 1 400 kg.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "setas3d": [
+    {
+     "ancora": "cabine.centro",
+     "forca": 17658.0,
+     "massa_kg": 1800.0,
+     "dir": -1,
+     "cor": "papel",
+     "de_s": 0.15
+    },
+    {
+     "ancora": "contrapeso.centro",
+     "forca": 13734.0,
+     "massa_kg": 1400.0,
+     "dir": -1,
+     "cor": "destaque",
+     "de_s": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.800 kg",
+     "ancora": "seta0.ponta",
+     "de_s": 0.5,
+     "lado": 1,
+     "d": [
+      0,
+      0.2,
+      0
+     ]
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "seta1",
+     "de_s": 0.7,
+     "lado": -1,
+     "estilo": "valor"
+    }
+   ],
+   "avisos": [
+    "o contrapeso compensa o peso"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       -0.2,
+       2.6,
+       10.6
+      ],
+      "alvo": [
+       -0.35,
+       1.5,
+       0
+      ]
+     },
+     {
+      "pos": [
+       -0.2,
+       2.5500000000000003,
+       10.0
+      ],
+      "alvo": [
+       -0.35,
+       1.47,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 158,
    "t0": 53.345000000000006,
    "q0": 1600,
@@ -2059,9 +2791,150 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Lado a lado: 1 800 kg sem contrapeso × 400 kg com contrapeso.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ],
+    "compacta": true,
+    "empilhar": [
+     {
+      "dy": 7.6,
+      "guincho": true,
+      "compacta": true,
+      "cargas": [
+       {
+        "pos": [
+         0.0,
+         -0.31
+        ],
+        "semente": 11
+       },
+       {
+        "pos": [
+         0.0,
+         0.31
+        ],
+        "semente": 12
+       }
+      ],
+      "massa_cabine": 1800.0
+     }
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     6.5,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85,
+    "sombraTam": 10
+   },
+   "avisos": [
+    "força que o motor precisa vencer"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine2.centro",
+     "forca": 17658.0,
+     "massa_kg": 1800.0,
+     "dir": -1,
+     "cor": "resultante",
+     "de_s": 0.35,
+     "papel": "resultante sem contrapeso"
+    },
+    {
+     "ancora": "cabine.centro",
+     "forca": 3924.0,
+     "massa_kg": 400.0,
+     "dir": -1,
+     "cor": "resultante",
+     "de_s": 99,
+     "papel": "resultante com contrapeso"
+    }
+   ],
+   "setas_espessura": 1.7,
+   "rotulos": [
+    {
+     "texto": "sem contrapeso",
+     "ancora": "polia2",
+     "de_s": 0.2,
+     "lado": -1,
+     "d": [
+      -0.9,
+      0.9,
+      0
+     ]
+    },
+    {
+     "texto": "com contrapeso",
+     "ancora": "polia",
+     "de_s": 0.2,
+     "lado": -1,
+     "d": [
+      -0.9,
+      0.9,
+      0
+     ]
+    },
+    {
+     "texto": "1.800 kg",
+     "ancora": "seta0",
+     "de_s": 1.75,
+     "lado": 1
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       0.45,
+       6.9,
+       23.6
+      ],
+      "alvo": [
+       0.45,
+       6.8,
+       0
+      ]
+     },
+     {
+      "pos": [
+       0.45,
+       6.9,
+       22.6
+      ],
+      "alvo": [
+       0.45,
+       6.8,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 167,
    "t0": 56.415,
    "q0": 1692,
@@ -2077,9 +2950,168 @@
     "ocorrencia": 3,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "17 658 N × 3 924 N (mesma escala).",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 11
+     },
+     {
+      "pos": [
+       0.0,
+       0.31
+      ],
+      "semente": 12
+     }
+    ],
+    "compacta": true,
+    "empilhar": [
+     {
+      "dy": 7.6,
+      "guincho": true,
+      "compacta": true,
+      "cargas": [
+       {
+        "pos": [
+         0.0,
+         -0.31
+        ],
+        "semente": 11
+       },
+       {
+        "pos": [
+         0.0,
+         0.31
+        ],
+        "semente": 12
+       }
+      ],
+      "massa_cabine": 1800.0
+     }
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     6.5,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85,
+    "sombraTam": 10
+   },
+   "avisos": [
+    "mesma escala de força"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine2.centro",
+     "forca": 17658.0,
+     "massa_kg": 1800.0,
+     "dir": -1,
+     "cor": "resultante",
+     "de_s": -1,
+     "papel": "resultante sem contrapeso"
+    },
+    {
+     "ancora": "cabine.centro",
+     "forca": 3924.0,
+     "massa_kg": 400.0,
+     "dir": -1,
+     "cor": "resultante",
+     "de_s": 0.45,
+     "papel": "resultante com contrapeso"
+    }
+   ],
+   "setas_espessura": 1.7,
+   "rotulos": [
+    {
+     "texto": "sem contrapeso",
+     "ancora": "polia2",
+     "de_s": -1,
+     "lado": -1,
+     "d": [
+      -0.9,
+      0.9,
+      0
+     ]
+    },
+    {
+     "texto": "com contrapeso",
+     "ancora": "polia",
+     "de_s": -1,
+     "lado": -1,
+     "d": [
+      -0.9,
+      0.9,
+      0
+     ]
+    },
+    {
+     "texto": "1.800 kg",
+     "ancora": "seta0",
+     "de_s": -1,
+     "lado": 1
+    },
+    {
+     "texto": "17.658 N",
+     "ancora": "seta0.ponta",
+     "de_s": 1.2,
+     "lado": -1
+    },
+    {
+     "texto": "400 kg",
+     "ancora": "seta1",
+     "de_s": 0.9,
+     "lado": 1
+    },
+    {
+     "texto": "3.924 N",
+     "ancora": "seta1.ponta",
+     "de_s": 1.3,
+     "lado": -1
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       0.45,
+       6.9,
+       22.6
+      ],
+      "alvo": [
+       0.45,
+       6.8,
+       0
+      ]
+     },
+     {
+      "pos": [
+       0.45,
+       6.9,
+       21.9
+      ],
+      "alvo": [
+       0.45,
+       6.8,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 176,
    "t0": 59.475,
    "q0": 1784,
@@ -2095,9 +3127,85 @@
     "ocorrencia": 3,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Portas abrem: cabine vazia.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "portas": [
+     [
+      0,
+      0
+     ],
+     [
+      1.7,
+      0
+     ],
+     [
+      2.7,
+      1
+     ]
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "modelo didático"
+   ],
+   "rotulos": [
+    {
+     "texto": "1.000 kg",
+     "ancora": "cabine.centro",
+     "de_s": 2.75,
+     "lado": 1,
+     "estilo": "valor",
+     "d": [
+      0,
+      0.5,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       1.6,
+       1.75,
+       5.4
+      ],
+      "alvo": [
+       0.8,
+       1.35,
+       0
+      ]
+     },
+     {
+      "pos": [
+       1.4,
+       1.7,
+       4.7
+      ],
+      "alvo": [
+       0.8,
+       1.32,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 181,
    "t0": 61.660000000000004,
    "q0": 1850,
@@ -2113,9 +3221,116 @@
     "ocorrencia": 5,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Vetores invertem: o contrapeso é o lado mais pesado (−3 924 N).",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "agora o contrapeso pesa mais"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine.centro",
+     "forca": 9810.0,
+     "massa_kg": 1000.0,
+     "dir": -1,
+     "cor": "papel",
+     "de_s": 0.1
+    },
+    {
+     "ancora": "contrapeso.centro",
+     "forca": 13734.0,
+     "massa_kg": 1400.0,
+     "dir": -1,
+     "cor": "destaque",
+     "de_s": 0.1
+    },
+    {
+     "ancora": "contrapeso.centro",
+     "forca": 3924.0,
+     "massa_kg": 400.0,
+     "dir": -1,
+     "cor": "resultante",
+     "de_s": 1.1,
+     "d": [
+      -0.62,
+      0,
+      0.95
+     ],
+     "papel": "resultante (lado do contrapeso)"
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.000 kg",
+     "ancora": "seta0",
+     "de_s": 0.4,
+     "lado": -1
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "seta1.ponta",
+     "de_s": 0.5,
+     "lado": 1,
+     "estilo": "valor"
+    },
+    {
+     "texto": "400 kg a mais",
+     "ancora": "seta2",
+     "de_s": 1.4,
+     "lado": -1
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       -0.1,
+       2.6,
+       10.8
+      ],
+      "alvo": [
+       -0.25,
+       1.5,
+       0
+      ]
+     },
+     {
+      "pos": [
+       -0.1,
+       2.5500000000000003,
+       10.2
+      ],
+      "alvo": [
+       -0.25,
+       1.47,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 192,
    "t0": 65.08999999999999,
    "q0": 1953,
@@ -2385,9 +3600,124 @@
     "ocorrencia": 5,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Entram 400 kg de carga.",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "yaw0": 1.5707963267948966,
+     "carrinho": {
+      "tipo": "paleteira",
+      "recuo": 1.25,
+      "inclina": 0.12,
+      "paletes": [
+       0.31
+      ]
+     },
+     "movs": [
+      {
+       "de_t": 72.0,
+       "ate_t": 76.2,
+       "recuo": 1.25,
+       "pontos": [
+        [
+         -3.2,
+         2.5
+        ],
+        [
+         -1.2,
+         2.4
+        ],
+        [
+         0.3,
+         1.9
+        ],
+        [
+         0.78,
+         1.2
+        ],
+        [
+         0.8,
+         0.6
+        ],
+        [
+         0.8,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "+ 400 kg",
+     "ancora": "cabine.centro",
+     "de_s": 1.2,
+     "lado": 1,
+     "estilo": "valor",
+     "d": [
+      0,
+      0.7,
+      0
+     ]
+    }
+   ],
+   "avisos": [
+    "modelo didático"
+   ],
+   "camera": {
+    "fov": 42,
+    "chaves": [
+     {
+      "pos": [
+       4.7,
+       2.5,
+       3.9
+      ],
+      "alvo": [
+       0.75,
+       0.95,
+       0.55
+      ]
+     },
+     {
+      "pos": [
+       4.45,
+       2.45,
+       3.6
+      ],
+      "alvo": [
+       0.75,
+       0.95,
+       0.45
+      ]
+     }
+    ]
+   },
    "palavra_idx": 222,
    "t0": 74.27,
    "q0": 2228,
@@ -2403,9 +3733,114 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "Os dois lados equilibrados (≈ 0 N de desbalanço).",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 21
+     }
+    ],
+    "portas": [
+     [
+      0,
+      1
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "diferença de peso: 0 kg"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine.centro",
+     "forca": 13734.0,
+     "massa_kg": 1400.0,
+     "dir": -1,
+     "cor": "papel",
+     "de_s": 0.05
+    },
+    {
+     "ancora": "contrapeso.centro",
+     "forca": 13734.0,
+     "massa_kg": 1400.0,
+     "dir": -1,
+     "cor": "destaque",
+     "de_s": 0.05
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.400 kg",
+     "ancora": "seta0.ponta",
+     "de_s": 0.3,
+     "lado": 1,
+     "d": [
+      0,
+      0.15,
+      0
+     ]
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "seta1",
+     "de_s": 0.45,
+     "lado": -1,
+     "estilo": "valor"
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       -0.2,
+       2.6,
+       10.6
+      ],
+      "alvo": [
+       -0.35,
+       1.5,
+       0
+      ]
+     },
+     {
+      "pos": [
+       -0.2,
+       2.5500000000000003,
+       10.0
+      ],
+      "alvo": [
+       -0.35,
+       1.47,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 229,
    "t0": 76.69999999999999,
    "q0": 2301,
@@ -2421,9 +3856,103 @@
     "ocorrencia": 8,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "bancada",
    "objetivo": "O sistema acelera: só inércia e perdas mecânicas (força pequena, não nula).",
    "transicao_entrada": "corte",
+   "bancada": {
+    "contrapeso": true,
+    "cargas": [
+     {
+      "pos": [
+       0.0,
+       -0.31
+      ],
+      "semente": 21
+     }
+    ],
+    "movimento": {
+     "tipo": "suave",
+     "a": 0.3,
+     "v": 0.2,
+     "t0": 78.65,
+     "rampa": 0.25
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.4,
+     0
+    ],
+    "solDir": [
+     5,
+     8,
+     7
+    ],
+    "sol": 1.85
+   },
+   "avisos": [
+    "só inércia e perdas"
+   ],
+   "setas3d": [
+    {
+     "ancora": "cabine.centro",
+     "forca": 400.0,
+     "dir": 1,
+     "cor": "resultante",
+     "de_s": 0.1,
+     "d": [
+      0.0,
+      0.0,
+      0.95
+     ],
+     "dinamica": "aceleracao",
+     "massa_movimento": 2860.0,
+     "papel": "força do motor: inércia + atrito"
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "força pequena",
+     "ancora": "seta0",
+     "de_s": 0.6,
+     "lado": 1,
+     "d": [
+      0,
+      0.1,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       0.6,
+       3.4,
+       11.4
+      ],
+      "alvo": [
+       0.0,
+       2.8,
+       0
+      ]
+     },
+     {
+      "pos": [
+       0.5,
+       3.3,
+       10.6
+      ],
+      "alvo": [
+       0.05,
+       2.75,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 233,
    "t0": 78.33,
    "q0": 2350,
@@ -2468,10 +3997,10 @@
    "cargas_cabine": [
     {
      "pos": [
-      0.1,
-      -0.1
+      0.0,
+      -0.31
      ],
-     "semente": 3
+     "semente": 21
     }
    ],
    "rotulos": [
@@ -2674,17 +4203,16 @@
     {
      "pos": [
       0.0,
-      -0.3
+      -0.31
      ],
-     "semente": 1
+     "semente": 11
     },
     {
      "pos": [
       0.0,
-      0.42
+      0.31
      ],
-     "semente": 2,
-     "yaw": 0
+     "semente": 12
     }
    ],
    "setas": {
@@ -2784,6 +4312,22 @@
      "tau_em_t0": -75.63
     }
    },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.31
+     ],
+     "semente": 11
+    },
+    {
+     "pos": [
+      0.0,
+      0.31
+     ],
+     "semente": 12
+    }
+   ],
    "luz": {
     "alvoLuz": [
      -0.2,
@@ -2898,6 +4442,22 @@
      "tau_em_t0": -75.63
     }
    },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.31
+     ],
+     "semente": 11
+    },
+    {
+     "pos": [
+      0.0,
+      0.31
+     ],
+     "semente": 12
+    }
+   ],
    "extra": "energia_predio",
    "modelo": {
     "quadroAberto": true
@@ -4334,7 +5894,8 @@
   "../modelos/v2/texturas.js",
   "../modelos/v2/pessoas.js",
   "../modelos/v2/cargas.js",
-  "cenas_extra.js"
+  "cenas_extra.js",
+  "bancada.js"
  ],
  "validacao": {
   "coplanares": "mesma_orientacao+triangulos",

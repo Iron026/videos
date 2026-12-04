@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { criarElevador, materiais } from '/episodio_04_elevador/modelos/elevador_v2.js';
 import { criarPessoa, trajetoria, marcha } from '/episodio_04_elevador/modelos/v2/pessoas.js';
-import { criarCarrinho, criarPalete, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
+import { criarCarrinho, criarPalete, criarPaleteira, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
 import * as EXTRA from './cenas_extra.js';
 
 let MAT = null, MCG = null;
@@ -126,11 +126,11 @@ export function overlaySetas(plano, U, anc) {
 const juntarOverlays = (...fs) => { fs = fs.filter(Boolean); return fs.length ? (g, lt, t, o) => { for (const f of fs) f(g, lt, t, o); } : null; };
 
 // ---------- pessoas e carrinho (tempos globais) ----------
-function montarPessoas(plano, U, s, E, geo) {
+export function montarPessoas(plano, U, s, E, geo, yPisoFn = null) {
   const lista = [];
   const yHall = geo.niveis[plano.andar ?? 0] + 0.012;
   const P = geo.poco;
-  const yPiso = (x, z, t) => (z < P.z[1] + 0.02 && Math.abs(x) < 0.62) ? posicaoCabine(plano, U, t) : yHall;
+  const yPiso = yPisoFn || ((x, z, t) => (z < P.z[1] + 0.02 && Math.abs(x) < 0.62) ? posicaoCabine(plano, U, t) : yHall);
   for (const d of plano.pessoas || []) {
     const pe = criarPessoa(THREE, d.variante, d.extra || {});
     s.add(pe.grupo);
@@ -138,7 +138,10 @@ function montarPessoas(plano, U, s, E, geo) {
     const t0 = plano.t0 - 1.5, t1 = plano.t0 + plano.quadros / U.FPS + 0.1;
     const mc = marcha(THREE, pe, tr, { t0, t1, y: yPiso, cadencia: d.cadencia });
     let car = null;
-    if (d.carrinho) { car = criarCarrinho(THREE, mats(), matsCarga()); s.add(car.grupo); }
+    if (d.carrinho?.tipo === 'paleteira') {   // paleteira de garfos longos com paletes de 400 kg em tandem
+      car = criarPaleteira(THREE, mats(), matsCarga()); car.erguer(0.03); s.add(car.grupo);
+      for (const [k, z] of (d.carrinho.paletes || [-0.31, 0.31]).entries()) { const pl = criarPalete(THREE, mats(), matsCarga(), { semente: 11 + k }); pl.grupo.position.set(0, 0.085, z); car.garfos.add(pl.grupo); }
+    } else if (d.carrinho) { car = criarCarrinho(THREE, mats(), matsCarga()); s.add(car.grupo); }
     lista.push({ d, pe, tr, mc, car });
   }
   return {
@@ -150,7 +153,7 @@ function montarPessoas(plano, U, s, E, geo) {
           const e = tr.estado(t), m = e.mov, sCar = Math.min(m.L, e.s + (d.carrinho.recuo ?? 0.72));
           const p = m.curva.getPointAt(sCar / m.L), tg = m.curva.getTangentAt(Math.min(0.999, Math.max(0.001, sCar / m.L)));
           car.grupo.position.set(p.x, yPiso(p.x, p.z, t), p.z); car.grupo.rotation.y = Math.atan2(tg.x, tg.z); car.rodar(sCar);
-          extra.maos = car.alcas(); extra.inclina = 0.13;
+          extra.maos = car.alcas(); extra.inclina = d.carrinho.inclina ?? 0.13;
         }
         if (d.botao) {   // apertar botão: alcança, segura, volta
           const b = d.botao, w = sm((t - b.t) / 0.4) * (1 - sm((t - b.t - 0.4 - (b.segura ?? 0.35)) / 0.45));
@@ -234,6 +237,8 @@ export function elevador(plano, U) {
   };
   return cena;
 }
+
+export { bancada } from './bancada.js';
 
 // ---------- provisória (enquanto a cena definitiva do plano não existe): fundo da identidade + id ----------
 export function provisoria(plano, U) {

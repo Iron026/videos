@@ -104,13 +104,90 @@ for sid, pid in [('S09', 'P1'), ('S10', 'P2'), ('S11', 'P3'), ('S12', 'P4'), ('S
     plano(sid, 'elevador', antes=antes, cabine={'viagem': v}, luz=luz, poc_v2=pid, **q)
 
 # ---------------- atos 2–3 (bancada de forças: planos S14–S25, S28–S30 — cena 'bancada', construída à parte) ----------------
-for sid in ['S14', 'S15', 'S16', 'S17', 'S18', 'S19', 'S20', 'S21', 'S22', 'S23', 'S24', 'S25']:
-    plano(sid, 'provisoria')
+ROT_VALOR = lambda txt, anc, de, lado, **k: {kk: vv for kk, vv in dict({'texto': txt, 'ancora': anc, 'de_s': de, 'lado': lado, 'estilo': 'valor'}, **k).items() if vv is not None}
+# Forças (N) sempre derivadas de modelo.json; uma única escala de setas (bancada.js: 2,0 m ↔ 17.658 N)
+MOD = json.load(open(f'{R}/ciencia/modelo.json', encoding='utf-8'))
+VAL = {k: v['v'] for k, v in MOD['valores'].items()}
+G = VAL['g']; M_CAB = VAL['m_cabine']; M_CARGA = VAL['m_carga_nominal']; M_CP = VAL['m_contrapeso']
+N = lambda kg: round(kg * G, 6)
+CEN = MOD['cenarios']
+assert abs(CEN['c1_cheia_sem_contrapeso']['forca_resultante_N'] - N(M_CAB + M_CARGA)) < 1e-6
+assert abs(CEN['c2_cheia_com_contrapeso']['forca_resultante_N'] - N(M_CAB + M_CARGA - M_CP)) < 1e-6
+assert abs(CEN['c3_vazia_com_contrapeso']['forca_resultante_N'] - N(M_CAB - M_CP)) < 1e-6
+assert abs(CEN['c4_400kg_equilibrio']['forca_resultante_N'] - N(M_CAB + 400 - M_CP)) < 1e-6
+PALETE_KG = 400                                     # 1 palete = 400 kg (2 paletes = carga nominal de 800 kg)
+assert 2 * PALETE_KG == M_CARGA
+fmt_kg = lambda kg: f'{int(round(kg)):,}'.replace(',', '.') + ' kg'
+fmt_N = lambda n: f'{int(round(n)):,}'.replace(',', '.') + ' N'
+SETA = lambda anc, kg, dirc, cor, de, **k: dict({'ancora': anc, 'forca': N(abs(kg)), 'massa_kg': abs(kg), 'dir': dirc, 'cor': cor, 'de_s': de}, **k)
+ROT = lambda txt, anc, de, lado, **k: dict({'texto': txt, 'ancora': anc, 'de_s': de, 'lado': lado}, **k)
+DUAS = [{'pos': [0.0, -0.31], 'semente': 11}, {'pos': [0.0, 0.31], 'semente': 12}]      # 800 kg (mesma posição do fim da entrega)
+UMA = [{'pos': [0.0, -0.31], 'semente': 21}]                                         # 400 kg
+def paleteira(de_t, ate_t, paletes):
+    return {'variante': 'homem_camisa', 'yaw0': PI / 2, 'carrinho': {'tipo': 'paleteira', 'recuo': 1.25, 'inclina': 0.12, 'paletes': paletes},
+            'movs': [{'de_t': de_t, 'ate_t': ate_t, 'recuo': 1.25, 'pontos': [[-3.2, 2.5], [-1.2, 2.4], [0.3, 1.9], [0.78, 1.2], [0.8, 0.6], [0.8, 0.0]]}]}
+BAN_LUZ = {'alvoLuz': [0, 2.4, 0], 'solDir': [5, 8, 7], 'sol': 1.85}
+CAM_FRENTE = lambda z0, z1, y=2.5, ay=1.5, x=0.3, ax=0.1: {'fov': 40, 'chaves': [{'pos': [x, y, z0], 'alvo': [ax, ay, 0]}, {'pos': [x, y - 0.05, z1], 'alvo': [ax, ay - 0.03, 0]}]}
+
+plano('S14', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
+      pessoas=[paleteira(36.0, 40.75, [0.31, -0.31])],
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.15, 1, d=[0, 0.5, 0])],
+      camera={'fov': 40, 'chaves': [{'pos': [2.6, 2.0, 6.2], 'alvo': [0.75, 1.45, 0]}, {'pos': [2.35, 1.95, 5.5], 'alvo': [0.75, 1.4, 0]}]})
+plano('S15', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[paleteira(36.0, 40.75, [0.31, -0.31])],
+      rotulos=[ROT_VALOR('+ ' + fmt_kg(M_CARGA), 'cabine.centro', 0.75, 1, d=[0, 0.7, 0])],
+      camera={'fov': 42, 'chaves': [{'pos': [4.7, 2.5, 3.9], 'alvo': [0.75, 0.95, 0.55]}, {'pos': [4.45, 2.45, 3.6], 'alvo': [0.75, 0.95, 0.45]}]})
+plano('S16', 'bancada', bancada={'portas': [[0, 1], [1.1, 0]], 'cargas': DUAS}, luz=BAN_LUZ, avisos=['modelo didático'],
+      setas3d=[SETA('cabine.centro', M_CAB + M_CARGA, -1, 'papel', 1.9)],
+      rotulos=[ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', 2.35, 1)],
+      camera=CAM_FRENTE(9.0, 8.2, y=2.3, ay=1.0, x=1.6, ax=0.55))
+plano('S17', 'bancada', bancada={'guincho': True, 'cargas': DUAS, 'movimento': {'tipo': 'constante', 'v': 0.08, 't0': 44.5}, 'massa_cabine': M_CAB + M_CARGA},
+      luz=BAN_LUZ, avisos=['experimento simplificado', 'sem contrapeso'],
+      setas3d=[SETA('cabine.centro', M_CAB + M_CARGA, -1, 'papel', 0.0)],
+      rotulos=[ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0', 0.3, 1)],
+      camera=CAM_FRENTE(12.8, 12.0, y=3.1, ay=2.55, x=0.2, ax=-0.15))
+plano('S18', 'bancada', bancada={'guincho': True, 'cargas': DUAS, 'movimento': {'tipo': 'constante', 'v': 0.08, 't0': 44.5}, 'massa_cabine': M_CAB + M_CARGA},
+      luz=dict(BAN_LUZ, alvoLuz=[-1.0, 0.8, 0]), avisos=['peso a vencer: ' + fmt_N(N(M_CAB + M_CARGA))],
+      camera={'fov': 40, 'chaves': [{'pos': [0.2, 2.0, 2.9], 'alvo': [-1.3, 0.8, -0.15]}, {'pos': [0.0, 1.95, 2.55], 'alvo': [-1.3, 0.82, -0.15]}]})
+CP_ENTRA = {'entra_t': 49.0, 'de': 1.5, 'dur': 1.2}
+plano('S19', 'bancada', bancada={'contrapeso': CP_ENTRA, 'cargas': DUAS}, luz=BAN_LUZ, avisos=['modelo didático'],
+      rotulos=[ROT('contrapeso', 'contrapeso.centro', 0.9, -1)],
+      camera=CAM_FRENTE(11.8, 11.2, y=3.5, ay=2.9, x=-0.1, ax=-0.15))
+plano('S20', 'bancada', bancada={'contrapeso': CP_ENTRA, 'cargas': DUAS}, luz=BAN_LUZ, avisos=['cabos tensos dos dois lados'],
+      rotulos=[ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 0.15, -1)],
+      camera={'fov': 40, 'chaves': [{'pos': [-1.4, 4.0, 7.4], 'alvo': [-0.3, 3.35, 0]}, {'pos': [-1.1, 4.05, 6.9], 'alvo': [-0.25, 3.45, 0]}]})
+plano('S21', 'bancada', bancada={'contrapeso': True, 'cargas': DUAS}, luz=BAN_LUZ,
+      setas3d=[SETA('cabine.centro', M_CAB + M_CARGA, -1, 'papel', 0.15), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.35)],
+      rotulos=[ROT(fmt_kg(M_CAB + M_CARGA), 'seta0.ponta', 0.5, 1, d=[0, 0.2, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.7, -1)],
+      avisos=['o contrapeso compensa o peso'],
+      camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35))
+# comparação: duas bancadas empilhadas (formato vertical). Em cima: sem contrapeso (guincho); embaixo: com contrapeso.
+EMP = {'contrapeso': True, 'cargas': DUAS, 'compacta': True, 'empilhar': [{'dy': 7.6, 'guincho': True, 'compacta': True, 'cargas': DUAS, 'massa_cabine': M_CAB + M_CARGA}]}
+SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1, 'resultante', de_cima, papel='resultante sem contrapeso'),
+                                     SETA('cabine.centro', M_CAB + M_CARGA - M_CP, -1, 'resultante', de_baixo, papel='resultante com contrapeso')]
+CAM_EMP = lambda z0, z1: {'fov': 40, 'chaves': [{'pos': [0.45, 6.9, z0], 'alvo': [0.45, 6.8, 0]}, {'pos': [0.45, 6.9, z1], 'alvo': [0.45, 6.8, 0]}]}
+plano('S22', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['força que o motor precisa vencer'],
+      setas3d=SET_EMP(0.35, 99), setas_espessura=1.7,
+      rotulos=[ROT('sem contrapeso', 'polia2', 0.2, -1, d=[-0.9, 0.9, 0]), ROT('com contrapeso', 'polia', 0.2, -1, d=[-0.9, 0.9, 0]),
+               ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', 1.75, 1)],
+      camera=CAM_EMP(23.6, 22.6))
+plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['mesma escala de força'],
+      setas3d=SET_EMP(-1, 0.45), setas_espessura=1.7,
+      rotulos=[ROT('sem contrapeso', 'polia2', -1, -1, d=[-0.9, 0.9, 0]), ROT('com contrapeso', 'polia', -1, -1, d=[-0.9, 0.9, 0]),
+               ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', -1, 1), ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0.ponta', 1.2, -1),
+               ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
+      camera=CAM_EMP(22.6, 21.9))
+plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0], [2.7, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.75, 1, d=[0, 0.5, 0])],
+      camera={'fov': 40, 'chaves': [{'pos': [1.6, 1.75, 5.4], 'alvo': [0.8, 1.35, 0]}, {'pos': [1.4, 1.7, 4.7], 'alvo': [0.8, 1.32, 0]}]})
+plano('S25', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['agora o contrapeso pesa mais'],
+      setas3d=[SETA('cabine.centro', M_CAB, -1, 'papel', 0.1), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.1),
+               SETA('contrapeso.centro', M_CP - M_CAB, -1, 'resultante', 1.1, d=[-0.62, 0, 0.95], papel='resultante (lado do contrapeso)')],
+      rotulos=[ROT(fmt_kg(M_CAB), 'seta0', 0.4, -1), ROT_VALOR(fmt_kg(M_CP), 'seta1.ponta', 0.5, 1), ROT(fmt_kg(M_CP - M_CAB) + ' a mais', 'seta2', 1.4, -1)],
+      camera=CAM_FRENTE(10.8, 10.2, y=2.6, ay=1.5, x=-0.1, ax=-0.25))
 
 # cruzamentos no meio do plano (τ do cruzamento: subida 14,85 s; descida 14,20 s — os mesmos da PoC)
 meio = lambda pid: None
 def tau_cruza(sentido, t_meio): return round((14.85 if sentido > 0 else 14.20) - t_meio, 4)
-ROT_VALOR = lambda txt, anc, de, lado, **k: {kk: vv for kk, vv in dict({'texto': txt, 'ancora': anc, 'de_s': de, 'lado': lado, 'estilo': 'valor'}, **k).items() if vv is not None}
 plano('S26', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=CORTE_LUZ(15),
       objetivo='Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.',
       setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': 1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': -1, 'cor': 'destaque'}]},
@@ -122,10 +199,22 @@ plano('S27', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza
       rotulos=[{'texto': 'motor segura', 'ancora': 'motor', 'de_s': 1.0, 'lado': -1}, {'texto': 'freio pronto', 'ancora': 'freio', 'de_s': 1.9, 'lado': 1, 'd': [0, 0.25, 0]}],
       avisos=['velocidade máxima: 1,0 m/s'],
       camera={'fov': 40, 'chaves': [{'pos': [1.55, 32.3, 1.3], 'alvo': [-0.2, 31.95, -0.1]}, {'pos': [1.35, 32.35, 1.15], 'alvo': [-0.25, 32.0, -0.1]}]})
-for sid in ['S28', 'S29', 'S30']:
-    plano(sid, 'provisoria')
+plano('S28', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[paleteira(72.0, 76.2, [0.31])],
+      rotulos=[ROT_VALOR('+ ' + fmt_kg(PALETE_KG), 'cabine.centro', 1.2, 1, d=[0, 0.7, 0])], avisos=['modelo didático'],
+      camera={'fov': 42, 'chaves': [{'pos': [4.7, 2.5, 3.9], 'alvo': [0.75, 0.95, 0.55]}, {'pos': [4.45, 2.45, 3.6], 'alvo': [0.75, 0.95, 0.45]}]})
+plano('S29', 'bancada', bancada={'contrapeso': True, 'cargas': UMA, 'portas': [[0, 1], [0.9, 0]]}, luz=BAN_LUZ, avisos=['diferença de peso: 0 kg'],
+      setas3d=[SETA('cabine.centro', M_CAB + PALETE_KG, -1, 'papel', 0.05), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.05)],
+      rotulos=[ROT(fmt_kg(M_CAB + PALETE_KG), 'seta0.ponta', 0.3, 1, d=[0, 0.15, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.45, -1)],
+      camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35))
+# o motor só acelera o sistema e vence as perdas: F = (m_cab + 400 + m_cp + inércia_eq)·a(t) + atrito (modelo.json)
+MOV30 = {'tipo': 'suave', 'a': 0.3, 'v': 0.2, 't0': 78.65, 'rampa': 0.25}
+plano('S30', 'bancada', bancada={'contrapeso': True, 'cargas': UMA, 'movimento': MOV30}, luz=BAN_LUZ, avisos=['só inércia e perdas'],
+      setas3d=[{'ancora': 'cabine.centro', 'forca': VAL['atrito'], 'dir': 1, 'cor': 'resultante', 'de_s': 0.1, 'd': [0.0, 0.0, 0.95],
+                'dinamica': 'aceleracao', 'massa_movimento': M_CAB + PALETE_KG + M_CP + VAL['inercia_eq'], 'papel': 'força do motor: inércia + atrito'}],
+      rotulos=[ROT('força pequena', 'seta0', 0.6, 1, d=[0, 0.1, 0])],
+      camera={'fov': 40, 'chaves': [{'pos': [0.6, 3.4, 11.4], 'alvo': [0.0, 2.8, 0]}, {'pos': [0.5, 3.3, 10.6], 'alvo': [0.05, 2.75, 0]}]})
 plano('S31', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 83.57)}}, luz=CORTE_LUZ(14.5, solDir=[6, 8, -2], contra=0.9),
-      cargas_cabine=[{'pos': [0.1, -0.1], 'semente': 3}],
+      cargas_cabine=UMA,
       objetivo='Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.',
       rotulos=[ROT_VALOR('1.400 kg', 'cabine.centro', 0.3, None, ate_s=1.5, d=[0, 0.4, 0]), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.6, None)], avisos=['cabine + 400 kg = contrapeso'],
       camera={'fov': 40, 'chaves': [{'pos': [4.928, 18.526, -0.734], 'alvo': [0.0, 14.55, -0.42]}, {'pos': [4.536, 18.146, -0.644], 'alvo': [0.0, 14.45, -0.42]}]})
@@ -134,17 +223,17 @@ plano('S32', 'elevador', cabine={'x': 0}, luz=dict(MAQ_LUZ, spot={'i': 4, 'dist'
       rotulos=[{'texto': 'inversor', 'ancora': 'inversor', 'de_s': 0.6}], avisos=['quadro com inversor regenerativo'],
       camera={'fov': 44, 'chaves': [{'pos': [-1.0, 32.8, 0.4], 'alvo': [-1.28, 32.3, -1.55]}, {'pos': [-1.12, 32.62, 0.02], 'alvo': [-1.3, 32.3, -1.6]}]})
 plano('S33', 'elevador', cabine={'viagem': {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}}, luz=CORTE_LUZ(14.2),
-      cargas_cabine=[{'pos': [0.0, -0.3], 'semente': 1}, {'pos': [0.0, 0.42], 'semente': 2, 'yaw': 0}],
+      cargas_cabine=DUAS,
       objetivo='Cabine cheia descendo, contrapeso subindo: a gravidade favorece o movimento.',
       setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': -1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': 1, 'cor': 'destaque'}]},
       rotulos=[ROT_VALOR('1.800 kg', 'cabine.centro', 0.3, None, ate_s=1.6), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.8, None)], avisos=['cabine cheia descendo'],
       camera={'fov': 42, 'chaves': [{'pos': [4.4, 17.2, 2.6], 'alvo': [0, 14.3, -0.3]}, {'pos': [4.0, 16.6, 2.4], 'alvo': [0, 14.0, -0.3]}]})
 DESC_33 = {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}
-plano('S34', 'elevador', cabine={'viagem': DESC_33}, luz=MAQ_LUZ, extra='energia_motor', modelo={'quadroAberto': True}, fluxo={'de_s': 0.35, 'crescer': 1.1},
+plano('S34', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, luz=MAQ_LUZ, extra='energia_motor', modelo={'quadroAberto': True}, fluxo={'de_s': 0.35, 'crescer': 1.1},
       ancoras_extra={'inversor': [-1.3, 32.45, -1.62]},
       rotulos=[{'texto': 'motor como gerador', 'ancora': 'motor', 'de_s': 0.15, 'lado': -1}, {'texto': 'inversor', 'ancora': 'inversor', 'de_s': 1.3}],
       camera={'fov': 50, 'chaves': [{'pos': [1.2, 33.1, 1.4], 'alvo': [-0.7, 32.2, -0.8]}, {'pos': [1.0, 33.15, 1.2], 'alvo': [-0.8, 32.25, -0.9]}]})
-plano('S35', 'elevador', cabine={'viagem': DESC_33}, extra='energia_predio', modelo={'quadroAberto': True}, fluxo={'de_s': 0.2, 'crescer': 1.8},
+plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, extra='energia_predio', modelo={'quadroAberto': True}, fluxo={'de_s': 0.2, 'crescer': 1.8},
       ancoras_extra={'quadro_geral': [-1.3, 1.3, -1.45]},
       luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.3, 'env': 0.8, 'contra': 0.6},
       rotulos=[{'texto': 'quadro geral', 'ancora': 'quadro_geral', 'de_s': 1.4}], avisos=['parte da energia volta ao prédio'],
@@ -193,7 +282,7 @@ sb = {
     'identidade': dict(poc['identidade'], personagem='pessoas estilizadas geradas no projeto (modelos/v2/pessoas.js), sem recursos de terceiros',
                        amostras_fundo=[], nota_amostras='definidas depois da revisão dos quadros'),
     **base,
-    'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js'],
+    'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js', 'bancada.js'],
     'revisao_usuario': [],
     'planos': T,
 }
