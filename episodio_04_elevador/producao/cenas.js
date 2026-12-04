@@ -140,6 +140,29 @@ export function overlaySetas(plano, U, anc) {
     }
   };
 }
+// Projeção na tela da cabine e do contrapeso (caixas INVISÍVEIS, alfa 0, objeto: true): o validador científico confere
+// que um rótulo de massa fica associado ao objeto certo — p.ex. o "1.400 kg" do contrapeso não pode cair sobre a cabine.
+const _bx = new THREE.Box3(), _cn = new THREE.Vector3();
+export function overlayObjetos(plano, E) {
+  const alvos = [['cabine', E.partes.cab?.grupo], ['contrapeso', E.partes.cp?.grupo]].filter(([, gr]) => gr);
+  if (!alvos.length) return null;
+  return (g, lt, t, { telaDe, caixas }) => {
+    const W = g.canvas.width, H = g.canvas.height;
+    for (const [nome, gr] of alvos) {
+      if (!gr.visible) continue;
+      gr.updateMatrixWorld(true); _bx.setFromObject(gr);
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0;
+      for (let k = 0; k < 8; k++) {
+        _cn.set(k & 1 ? _bx.max.x : _bx.min.x, k & 2 ? _bx.max.y : _bx.min.y, k & 4 ? _bx.max.z : _bx.min.z);
+        const [x, y, z] = telaDe(_cn); if (z > 1) continue; n++;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      if (!n) continue;
+      x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
+      if (x1 > x0 && y1 > y0) caixas.push({ plano: plano.id, texto: 'obj:' + nome, x0, x1, y0, y1, alfa: 0, objeto: true });
+    }
+  };
+}
 const juntarOverlays = (...fs) => { fs = fs.filter(Boolean); return fs.length ? (g, lt, t, o) => { for (const f of fs) f(g, lt, t, o); } : null; };
 
 // ---------- pessoas e carrinho (tempos globais) ----------
@@ -269,7 +292,7 @@ export function elevador(plano, U) {
     pl.grupo.position.set(c.pos[0], 0.0, geo.cabine.centro_z + c.pos[1]); pl.grupo.rotation.y = c.yaw ?? 0;
     E.partes.cab.grupo.add(pl.grupo);
   }
-  const extras = [].concat(plano.extra || []).map(n => { if (!EXTRA[n]) throw new Error('extra desconhecido: ' + n); return EXTRA[n].montar(plano, U, s, E, geo); });
+  const extras = [].concat(plano.extra || []).map(n => { if (!EXTRA[n]) throw new Error('extra desconhecido: ' + n); return EXTRA[n].montar(plano, U, s, E, geo, { xCabine: t => posicaoCabine(plano, U, t) }); });
   const ctx = { overlay: juntarOverlays(...extras.map(x => x.overlay)), update: (...a) => extras.forEach(x => x.update?.(...a)) };
   semAnisotropia(s);
   // faces coplanares de mesma orientação (z-fighting): recua 0,5 mm a face menor de cada par (cópia da geometria; o modelo fica intacto)
@@ -277,7 +300,7 @@ export function elevador(plano, U) {
   afastarCoplanares(THREE, s);
   const cena = {
     scene: s, camera: camFn(plano, U, 0, E), ancoras: E.ancoras, elevador: E,
-    overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx.overlay),
+    overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx.overlay, overlayObjetos(plano, E)),
     update(lt, t) {
       const dt = 1 / (2 * U.FPS), x = posicaoCabine(plano, U, t), v = (posicaoCabine(plano, U, t + dt) - posicaoCabine(plano, U, t - dt)) / (2 * dt);
       E.definir({ x, v, portas: valorChaves(plano.cabine?.portas, lt, 0), freio: valorChaves(plano.freio, lt, 1) });

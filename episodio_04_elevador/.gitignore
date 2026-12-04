@@ -33,3 +33,5 @@ producao/__pycache__/
 producao/saida/stem_*.flac
 producao/saida/amostras_1080/
 producao/saida/*.mp4
+# versões anteriores da prévia (MP4 e relatórios copiados para comparação antes/depois): fora do git
+producao/saida/versoes/

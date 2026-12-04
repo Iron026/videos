@@ -207,11 +207,23 @@ plano('S25', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 1]]}, luz=BA
 # cruzamentos no meio do plano (τ do cruzamento: subida 14,85 s; descida 14,20 s — os mesmos da PoC)
 meio = lambda pid: None
 def tau_cruza(sentido, t_meio): return round((14.85 if sentido > 0 else 14.20) - t_meio, 4)
-plano('S26', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=CORTE_LUZ(15),
+# bloco físico de cada cena de viagem (validacao_ciencia.py + extras de energia): massas que a cena AFIRMA mostrar, coerentes
+# com as paletes desenhadas na cabine (400 kg cada). 'afirma' é o que a narração/cena diz que acontece; a validação calcula
+# a dinâmica quadro a quadro (massa × sentido × v × a × torque × potência) e recusa o plano se a física não confirmar.
+def FIS(cargas, afirma):
+    return {'m_cabine': M_CAB + PALETE_KG * len(cargas or []), 'm_contrapeso': M_CP, 'm_carga': PALETE_KG * len(cargas or []), 'afirma': afirma}
+# enquadramento lateral comum às demonstrações de massa (S26, S31, S33): cabine à esquerda, contrapeso à direita, os dois
+# inteiros no cruzamento; o total da cabine aponta para dentro dela (à esquerda) e o contrapeso para fora (à direita).
+# A soma (1.000 + carga) vai no aviso do topo: dois rótulos lado a lado não cabiam sem cobrir o outro objeto.
+CAM_MASSAS = lambda y: {'fov': 44, 'chaves': [{'pos': [9.4, y + 1.9, -1.37], 'alvo': [0.0, y, -0.72]}, {'pos': [8.9, y + 1.65, -1.32], 'alvo': [0.0, y - 0.05, -0.72]}]}
+plano('S26', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=CORTE_LUZ(15), fisica=FIS([], 'gravidade_favorece'),
       objetivo='Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.',
       setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': 1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': -1, 'cor': 'destaque'}]},
-      rotulos=[ROT_VALOR('1.000 kg', 'cabine.centro', 0.3, None, ate_s=1.2), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.4, None, d=[0, -0.6, 0])], avisos=['cabine vazia: o contrapeso pesa mais'],
-      camera={'fov': 40, 'chaves': [{'pos': [5.25, 15.55, -0.1], 'alvo': [0.0, 15.05, -0.3]}, {'pos': [4.8, 15.3, -0.2], 'alvo': [0.0, 14.95, -0.32]}]})
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 0.3, -1, d=[0, 0.4, -0.7]), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.2, 1, d=[0, -0.6, 0])],
+      avisos=['cabine vazia: o contrapeso pesa mais'],
+      # v9: enquadramento lateral das demonstrações de massa (S26, S31, S33): cabine à esquerda, contrapeso à direita. Na v8
+      # o close deixava o rótulo do contrapeso sem espaço, ele virava para a esquerda e cobria a cabine (validação de tela)
+      camera=CAM_MASSAS(14.55)),
 plano('S27', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=MAQ_LUZ, extra='torque', freio=[[0, 1]],
       objetivo='O motor segura o movimento (torque contrário ao giro) e o freio fica pronto; velocidade limitada.',
       torque={'itens': [{'de_s': 0.25, 'sentido': 1, 'cor': 'papel', 'raio': 1.17, 'a0': 2.95, 'arco': 0.84}, {'de_s': 1.0, 'sentido': -1, 'cor': 'energia', 'raio': 1.17, 'a0': 4.95, 'arco': 0.85}]},   # metade de cima da polia: fora da faixa de legenda
@@ -233,26 +245,35 @@ plano('S30', 'bancada', bancada={'contrapeso': True, 'cargas': UMA, 'movimento':
       rotulos=[ROT('força pequena', 'seta0', 0.6, 1, d=[0, 0.1, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [0.6, 3.0, 11.4], 'alvo': [0.0, 2.4, 0]}, {'pos': [0.5, 2.9, 10.6], 'alvo': [0.05, 2.35, 0]}]})
 plano('S31', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 83.57)}}, luz=CORTE_LUZ(14.5, solDir=[6, 8, -2], contra=0.9),
-      cargas_cabine=UMA,
+      cargas_cabine=UMA, fisica=FIS(UMA, 'equilibrio'),
       objetivo='Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.',
-      rotulos=[ROT_VALOR('1.400 kg', 'cabine.centro', 0.3, None, ate_s=1.5, d=[0, 0.4, 0]), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.6, None)], avisos=['cabine + 400 kg = contrapeso'],
-      camera={'fov': 40, 'chaves': [{'pos': [4.928, 18.526, -0.734], 'alvo': [0.0, 14.55, -0.42]}, {'pos': [4.536, 18.146, -0.644], 'alvo': [0.0, 14.45, -0.42]}]})
+      # v9: o total da cabine fica na tela o plano inteiro (antes sumia em 1,5 s e o rótulo do contrapeso ficava sozinho)
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB + PALETE_KG), 'cabine.centro', 0.3, -1, d=[0, 0.4, -0.7]), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.2, 1, d=[0, 0.7, 0])],
+      avisos=[f'cabine: {fmt_kg(M_CAB)[:-3]} + {fmt_kg(PALETE_KG)} = contrapeso'],
+      # v9: mesmo enquadramento lateral da regeneração (S33) — cabine à esquerda, contrapeso à direita, rótulos sem cruzar
+      # (na v8 o rótulo do contrapeso, sem espaço à direita, virava para a esquerda e caía em cima da cabine)
+      camera=CAM_MASSAS(14.55))
 plano('S32', 'elevador', cabine={'x': 0}, luz=dict(MAQ_LUZ, spot={'i': 4, 'dist': 4, 'ang': 0.55, 'pos': [-0.4, 33.4, -0.2], 'alvo': [-1.3, 32.2, -1.5]}),
       modelo={'quadroAberto': True}, ancoras_extra={'inversor': [-1.3, 32.45, -1.62]},
       rotulos=[{'texto': 'inversor', 'ancora': 'inversor', 'de_s': 0.6}], avisos=['quadro com inversor regenerativo'],
       camera={'fov': 44, 'chaves': [{'pos': [-1.0, 32.8, 0.4], 'alvo': [-1.28, 32.3, -1.55]}, {'pos': [-1.12, 32.62, 0.02], 'alvo': [-1.3, 32.3, -1.6]}]})
 plano('S33', 'elevador', cabine={'viagem': {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}}, luz=CORTE_LUZ(14.2),
-      cargas_cabine=DUAS,
-      objetivo='Cabine cheia descendo, contrapeso subindo: a gravidade favorece o movimento.',
+      cargas_cabine=DUAS, fisica=FIS(DUAS, 'regeneracao'),
+      objetivo='Cabine cheia (1.000 kg + 800 kg = 1.800 kg) descendo, contrapeso (1.400 kg) subindo: a diferença de 400 kg '
+               '(3.924 N) favorece o movimento.',
       setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': -1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': 1, 'cor': 'destaque'}]},
-      rotulos=[ROT_VALOR('1.800 kg', 'cabine.centro', 0.3, None, ate_s=1.6), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.8, None)], avisos=['cabine cheia descendo'],
-      camera={'fov': 42, 'chaves': [{'pos': [4.4, 17.2, 2.6], 'alvo': [0, 14.3, -0.3]}, {'pos': [4.0, 16.6, 2.4], 'alvo': [0, 14.0, -0.3]}]})
+      # v9 (correção científica): na v8 o rótulo da cabine sumia em 1,6 s e o "1.400 kg" do contrapeso, projetado por cima
+      # da cabine num close, parecia ser a massa da cabine. Agora: enquadramento lateral com os dois lados inteiros (o
+      # mesmo da demonstração de equilíbrio, S31), o total da cabine o plano todo, a soma no aviso e a diferença em newtons.
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB + 2 * PALETE_KG), 'cabine.centro', 0.2, -1, d=[0, 0.4, -0.7]), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.0, 1, d=[0, -0.7, 0])],
+      avisos=[f'cabine cheia: {fmt_kg(M_CAB)[:-3]} + {fmt_kg(2 * PALETE_KG)}', {'texto': f'diferença: {fmt_kg(2 * PALETE_KG + M_CAB - M_CP)} → {fmt_N(N(2 * PALETE_KG + M_CAB - M_CP))}', 'de_s': 1.6}],
+      camera=CAM_MASSAS(14.3))
 DESC_33 = {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}
-plano('S34', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, luz=MAQ_LUZ, extra='energia_motor', modelo={'quadroAberto': True}, fluxo={'de_s': 0.35, 'crescer': 1.1},
+plano('S34', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, fisica=FIS(DUAS, 'regeneracao'), luz=MAQ_LUZ, extra='energia_motor', modelo={'quadroAberto': True}, fluxo={'de_s': 0.35, 'crescer': 1.1},
       ancoras_extra={'inversor': [-1.3, 32.45, -1.62]},
       rotulos=[{'texto': 'motor como gerador', 'ancora': 'motor', 'de_s': 0.15, 'lado': -1}, {'texto': 'inversor', 'ancora': 'inversor', 'de_s': 1.3}],
       camera={'fov': 50, 'chaves': [{'pos': [1.2, 33.1, 1.4], 'alvo': [-0.7, 32.2, -0.8]}, {'pos': [1.0, 33.15, 1.2], 'alvo': [-0.8, 32.25, -0.9]}]})
-plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, extra='energia_predio', modelo={'quadroAberto': True}, fluxo={'de_s': 0.2, 'crescer': 1.8},
+plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, fisica=FIS(DUAS, 'regeneracao'), extra='energia_predio', modelo={'quadroAberto': True}, fluxo={'de_s': 0.2, 'crescer': 1.8},
       ancoras_extra={'quadro_geral': [-1.3, 1.3, -1.45]},
       luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.3, 'env': 0.8, 'contra': 0.6},
       rotulos=[{'texto': 'quadro geral', 'ancora': 'quadro_geral', 'de_s': 1.4}], avisos=['parte da energia volta ao prédio'],
@@ -275,10 +296,10 @@ plano('S36', 'elevador', andar=4, cabine={'viagem': SUB_C}, pessoas=[P_C], indic
                                     {'pos': [1.3, 13.5, 2.2], 'alvo': [0.52, 13.05, 1.3], 'fov': 50}]})
 plano('S37', 'elevador', andar=4, cabine={'viagem': SUB_C}, pessoas=[P_C2], indicador=True, botao_aceso=99.38, luz=dict(HALL_LUZ, alvoLuz=[-0.3, 13.2, 1.6], pontuais=[{'pos': [-0.3, 14.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 14.45, 2.05], 'i': 1.4, 'dist': 5}]), modelo=HALL_MOD,
       camera={'fov': 52, 'chaves': [{'pos': [1.6, 12.75, 2.8], 'alvo': [0.0, 14.2, 1.15]}, {'pos': [1.5, 12.8, 2.75], 'alvo': [0.0, 14.3, 1.15]}]})
-plano('S38', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(8.0 - 101.83, 3)}}, luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
+plano('S38', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(8.0 - 101.83, 3)}}, fisica=FIS([], 'sem_afirmacao'), luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
       setas={'de_s': 0.3, 'tam': 0.06, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 2.2], 'dir': 1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -2.2], 'dir': -1, 'cor': 'destaque'}]},
       camera={'fov': 32, 'chaves': [{'pos': [42.5, 19.5, 32.0], 'alvo': [-2.6, 16.5, -0.4]}, {'pos': [41.0, 19.8, 34.0], 'alvo': [-2.6, 16.5, -0.4]}]})
-plano('S39', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(16.0 - 103.57, 3)}}, luz=MAQ_LUZ,
+plano('S39', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(16.0 - 103.57, 3)}}, luz=MAQ_LUZ, fisica=FIS([], 'sem_afirmacao'),
       setas={'de_s': 0.3, 'tam': 0.075, 'itens': [{'ancora': 'polia_motriz', 'd': [0, -0.75, 0.28], 'dir': -1, 'cor': 'papel'}, {'ancora': 'polia_desvio', 'd': [0, -0.55, -0.05], 'dir': -1, 'cor': 'destaque'}]},
       avisos=['a gravidade age nos dois lados'],
       camera={'fov': 46, 'chaves': [{'pos': [1.65, 32.05, 0.95], 'alvo': [0, 31.45, -0.3]}, {'pos': [1.5, 31.95, 0.85], 'alvo': [0, 31.35, -0.32]}]})
@@ -322,6 +343,9 @@ for _p in T:
     if _p['id'] in ('S13', 'S35', 'S38'): _p['entorno'] = {'pedestres': 8}
     # S03 é time-lapse (×20): trânsito e pedestres em tempo real contradiriam o rótulo → cidade parada (carros estacionados)
     if _p['id'] == 'S03': _p['entorno'] = {'vida': False}
+    # planos da PoC (S09–S13) com viagem e setas na cabine/contrapeso: bloco físico para a validação dinâmica (só dados;
+    # não muda o desenho). Cabine vazia; não afirmam regime de energia.
+    if _p.get('poc_v2') and (_p.get('cabine') or {}).get('viagem'): _p['fisica'] = FIS(_p.get('cargas_cabine'), 'sem_afirmacao')
 
 # ---------------- montagem do storyboard ----------------
 base = {k: v for k, v in poc.items() if k not in ('planos', 'projeto', 'nota', 'voz', 'revisao_usuario', 'identidade')}

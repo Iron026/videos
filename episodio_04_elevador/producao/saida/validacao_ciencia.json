@@ -1,6 +1,6 @@
 {
  "ok": true,
- "total": 77,
+ "total": 193,
  "falhas": [],
  "itens": [
   {
@@ -359,6 +359,566 @@
    "detalhe": "quadro com inversor regenerativo inversor  motor como gerador inversor"
   },
   {
+   "item": "S09: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S09: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S09: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F -3524…-3524 N · T -881…-881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S09: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "S10: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S10: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S10: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F -3524…-3524 N · T -881…-881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S10: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "S11: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S11: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S11: seta 0 (cabine) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir 1 × esperado 1"
+  },
+  {
+   "item": "S11: seta 1 (contrapeso) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir -1 × esperado -1"
+  },
+  {
+   "item": "S11: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F -3524…-3524 N · T -881…-881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S11: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "S12: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S12: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S12: seta 0 (cabine) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir -1 × esperado -1"
+  },
+  {
+   "item": "S12: seta 1 (contrapeso) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir 1 × esperado 1"
+  },
+  {
+   "item": "S12: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v -0.99…-0.99 m/s · a -0.00…+0.00 m/s² · F -4324…-4324 N · T -1081…-1081 N·m · P +4281…+4281 W · modos ['motor']"
+  },
+  {
+   "item": "S12: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "S13: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S13: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S13: seta 0 (cabine) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir -1 × esperado -1"
+  },
+  {
+   "item": "S13: seta 1 (contrapeso) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir 1 × esperado 1"
+  },
+  {
+   "item": "S13: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v -0.99…-0.99 m/s · a -0.00…+0.00 m/s² · F -4324…-4324 N · T -1081…-1081 N·m · P +4281…+4281 W · modos ['motor']"
+  },
+  {
+   "item": "S13: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "S26: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "gravidade_favorece"
+  },
+  {
+   "item": "S26: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S26: rótulo '1.000 kg' = massa total da cabine",
+   "ok": true,
+   "detalhe": "esperado 1000 kg"
+  },
+  {
+   "item": "S26: rótulo '1.400 kg' = massa do contrapeso",
+   "ok": true,
+   "detalhe": "esperado 1400 kg"
+  },
+  {
+   "item": "S26: rótulo do contrapeso sempre acompanhado do total da cabine",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "S26: seta 0 (cabine) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir 1 × esperado 1"
+  },
+  {
+   "item": "S26: seta 1 (contrapeso) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir -1 × esperado -1"
+  },
+  {
+   "item": "S26: o lado mais pesado desce (a gravidade entrega potência ao eixo)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F -3524…-3524 N · T -881…-881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S26: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma gravidade_favorece"
+  },
+  {
+   "item": "S31: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "equilibrio"
+  },
+  {
+   "item": "S31: bloco físico = 1.000 kg + 1 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1400.0 × 1400.0 kg"
+  },
+  {
+   "item": "S31: rótulo '1.400 kg' = massa total da cabine",
+   "ok": true,
+   "detalhe": "esperado 1400 kg"
+  },
+  {
+   "item": "S31: rótulo '1.400 kg' = massa do contrapeso",
+   "ok": true,
+   "detalhe": "esperado 1400 kg"
+  },
+  {
+   "item": "S31: aviso 'cabine: 1.000 + 400 kg = contrapeso' = cabine vazia + carga a bordo",
+   "ok": true,
+   "detalhe": "1000 + 400 × 1000 + 400"
+  },
+  {
+   "item": "S31: rótulo do contrapeso sempre acompanhado do total da cabine",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "S31: lados equilibrados (força gravitacional resultante nula, sem regeneração sustentada)",
+   "ok": true,
+   "detalhe": "Δm +0 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F +400…+400 N · T +100…+100 N·m · P +396…+396 W · modos ['motor']"
+  },
+  {
+   "item": "S31: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma equilibrio"
+  },
+  {
+   "item": "S33: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "regeneracao"
+  },
+  {
+   "item": "S33: bloco físico = 1.000 kg + 2 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1800.0 × 1400.0 kg"
+  },
+  {
+   "item": "S33: rótulo '1.800 kg' = massa total da cabine",
+   "ok": true,
+   "detalhe": "esperado 1800 kg"
+  },
+  {
+   "item": "S33: rótulo '1.400 kg' = massa do contrapeso",
+   "ok": true,
+   "detalhe": "esperado 1400 kg"
+  },
+  {
+   "item": "S33: aviso 'cabine cheia: 1.000 + 800 kg' = cabine vazia + carga a bordo",
+   "ok": true,
+   "detalhe": "1000 + 800 × 1000 + 800"
+  },
+  {
+   "item": "S33: rótulo do contrapeso sempre acompanhado do total da cabine",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "S33: seta 0 (cabine) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir -1 × esperado -1"
+  },
+  {
+   "item": "S33: seta 1 (contrapeso) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir 1 × esperado 1"
+  },
+  {
+   "item": "S33: cabine em movimento no plano inteiro (regeneração exige movimento)",
+   "ok": true,
+   "detalhe": "0 quadros parados"
+  },
+  {
+   "item": "S33: motor como GERADOR com regeneração sustentada em todos os quadros",
+   "ok": true,
+   "detalhe": "Δm +400 kg · v -0.99…-0.99 m/s · a -0.00…+0.00 m/s² · F +3524…+3524 N · T +881…+881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S33: potência devolvida à instalação (v constante) = |P|·η",
+   "ok": true,
+   "detalhe": "P_mec -3489 W → rede -2965 W (η 0.85)"
+  },
+  {
+   "item": "S33: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma regeneracao"
+  },
+  {
+   "item": "S34: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "regeneracao"
+  },
+  {
+   "item": "S34: bloco físico = 1.000 kg + 2 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1800.0 × 1400.0 kg"
+  },
+  {
+   "item": "S34: cabine em movimento no plano inteiro (regeneração exige movimento)",
+   "ok": true,
+   "detalhe": "0 quadros parados"
+  },
+  {
+   "item": "S34: motor como GERADOR com regeneração sustentada em todos os quadros",
+   "ok": true,
+   "detalhe": "Δm +400 kg · v -0.99…-0.99 m/s · a -0.00…+0.00 m/s² · F +3524…+3524 N · T +881…+881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S34: potência devolvida à instalação (v constante) = |P|·η",
+   "ok": true,
+   "detalhe": "P_mec -3489 W → rede -2965 W (η 0.85)"
+  },
+  {
+   "item": "S34: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra energia_motor, afirma regeneracao"
+  },
+  {
+   "item": "S35: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "regeneracao"
+  },
+  {
+   "item": "S35: bloco físico = 1.000 kg + 2 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1800.0 × 1400.0 kg"
+  },
+  {
+   "item": "S35: cabine em movimento no plano inteiro (regeneração exige movimento)",
+   "ok": true,
+   "detalhe": "0 quadros parados"
+  },
+  {
+   "item": "S35: motor como GERADOR com regeneração sustentada em todos os quadros",
+   "ok": true,
+   "detalhe": "Δm +400 kg · v -0.99…-0.99 m/s · a -0.00…+0.00 m/s² · F +3524…+3524 N · T +881…+881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S35: potência devolvida à instalação (v constante) = |P|·η",
+   "ok": true,
+   "detalhe": "P_mec -3489 W → rede -2965 W (η 0.85)"
+  },
+  {
+   "item": "S35: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra energia_predio, afirma regeneracao"
+  },
+  {
+   "item": "S38: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S38: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S38: seta 0 (cabine) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir 1 × esperado 1"
+  },
+  {
+   "item": "S38: seta 1 (contrapeso) no sentido do movimento",
+   "ok": true,
+   "detalhe": "dir -1 × esperado -1"
+  },
+  {
+   "item": "S38: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F -3524…-3524 N · T -881…-881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S38: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "S39: viagem com massa/seta/energia na tela declara bloco físico",
+   "ok": true,
+   "detalhe": "sem_afirmacao"
+  },
+  {
+   "item": "S39: bloco físico = 1.000 kg + 0 palete(s) desenhada(s) × contrapeso 1400 kg",
+   "ok": true,
+   "detalhe": "1000.0 × 1400.0 kg"
+  },
+  {
+   "item": "S39: dinâmica calculada (o plano não afirma regime de energia)",
+   "ok": true,
+   "detalhe": "Δm -400 kg · v +0.99…+0.99 m/s · a -0.00…+0.00 m/s² · F -3524…-3524 N · T -881…-881 N·m · P -3489…-3489 W · modos ['gerador']"
+  },
+  {
+   "item": "S39: energia devolvida / motor-gerador só em plano cuja física afirma regeneração",
+   "ok": true,
+   "detalhe": "extra None, afirma sem_afirmacao"
+  },
+  {
+   "item": "acionamento: Δm·g = 400 kg × 9,81 = 3.924 N",
+   "ok": true,
+   "detalhe": "3924.000 × 3924.000"
+  },
+  {
+   "item": "acionamento: cheia descendo, v constante: P_mec = −(3.924 − 400)·1 = −3.524 W",
+   "ok": true,
+   "detalhe": "-3524.000 × -3524.000"
+  },
+  {
+   "item": "acionamento: cheia descendo, v constante: motor como GERADOR, regeneração sustentada",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: torque = F·r (881 N·m) e P = T·ω",
+   "ok": true,
+   "detalhe": "-3524.000 × -3524.000"
+  },
+  {
+   "item": "acionamento: potência devolvida à rede = |P|·η = 2.995 W",
+   "ok": true,
+   "detalhe": "2995.400 × 2995.400"
+  },
+  {
+   "item": "acionamento: vazia subindo, v constante: GERADOR (o contrapeso mais pesado desce)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: CONTROLE NEGATIVO: equilibrado (1.400 × 1.400) descendo a v constante → NÃO regenera (motor vence o atrito)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: CONTROLE NEGATIVO: equilibrado subindo a v constante → NÃO regenera",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: CONTROLE NEGATIVO: equilibrado e SEM atrito → potência nula, nada a regenerar",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: CONTROLE NEGATIVO: cheia SUBINDO → motor consome (P > 0)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: CONTROLE NEGATIVO: vazia DESCENDO → motor consome",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: cheia descendo devagar: ainda gera (3.924 N > 400 N de atrito)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: CONTROLE NEGATIVO: Δm = 40 kg (392 N) < atrito 400 N → NÃO há regeneração sustentada",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: equilibrado freando na descida: gerador só na frenagem (energia cinética), não sustentado",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: parado: modo \"parado\" (freio segura; nenhuma potência)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "acionamento: balanço 1800 kg (desce): ∫P dt = ΔEp + atrito·d",
+   "ok": true,
+   "detalhe": "-95148.001 × -95148.000"
+  },
+  {
+   "item": "acionamento: balanço 1400 kg (desce): ∫P dt = ΔEp + atrito·d",
+   "ok": true,
+   "detalhe": "10799.999 × 10800.000"
+  },
+  {
+   "item": "acionamento: balanço 1000 kg (sobe): ∫P dt = ΔEp + atrito·d",
+   "ok": true,
+   "detalhe": "-95148.001 × -95148.000"
+  },
+  {
+   "item": "acionamento: balanço 1800 kg (sobe): ∫P dt = ΔEp + atrito·d",
+   "ok": true,
+   "detalhe": "116747.999 × 116748.000"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 equilibrado (1 palete: 1.400 × 1.400 kg) descendo e afirmando regeneração",
+   "ok": true,
+   "detalhe": "S33: motor como GERADOR com regeneração sustentada em todos os quadros | S33: potência devolvida à instalação (v constante) = |P|·η"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S34 equilibrado (1.400 × 1.400 kg) com o motor como gerador",
+   "ok": true,
+   "detalhe": "S34: motor como GERADOR com regeneração sustentada em todos os quadros | S34: potência devolvida à instalação (v constante) = |P|·η"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S35 equilibrado (1.400 × 1.400 kg) devolvendo energia ao prédio",
+   "ok": true,
+   "detalhe": "S35: motor como GERADOR com regeneração sustentada em todos os quadros | S35: potência devolvida à instalação (v constante) = |P|·η"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S31 equilibrado com o texto \"motor como gerador\"",
+   "ok": true,
+   "detalhe": "S31: energia devolvida / motor-gerador só em plano cuja física afirma regeneração"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S31 equilibrado afirmando regeneração",
+   "ok": true,
+   "detalhe": "S31: motor como GERADOR com regeneração sustentada em todos os quadros | S31: potência devolvida à instalação (v constante) = |P|·η"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 com 1 palete desenhada e bloco físico ainda em 1.800 kg",
+   "ok": true,
+   "detalhe": "S33: bloco físico = 1.000 kg + 1 palete(s) desenhada(s) × contrapeso 1400 kg | S33: rótulo '1.400 kg' = massa total da cabine"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 cheio SUBINDO e afirmando regeneração",
+   "ok": true,
+   "detalhe": "S33: seta 0 (cabine) no sentido do movimento | S33: seta 1 (contrapeso) no sentido do movimento | S33: motor como GERADOR com regeneração sustentada em todos os quadros"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 com \"1.400 kg\" no total da cabine",
+   "ok": true,
+   "detalhe": "S33: rótulo '1.400 kg' = massa total da cabine"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 com o total da cabine sumindo antes do rótulo do contrapeso",
+   "ok": true,
+   "detalhe": "S33: rótulo do contrapeso sempre acompanhado do total da cabine"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 com a seta da cabine para cima",
+   "ok": true,
+   "detalhe": "S33: seta 0 (cabine) no sentido do movimento"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S35 sem bloco físico",
+   "ok": true,
+   "detalhe": "S35: viagem com massa/seta/energia na tela declara bloco físico"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 da prévia v8 (congelado em ciencia/controles/)",
+   "ok": true,
+   "detalhe": "S33: viagem com massa/seta/energia na tela declara bloco físico"
+  },
+  {
+   "item": "CONTROLE NEGATIVO recusado: S33 da prévia v8 com bloco físico correto (rótulos da v8)",
+   "ok": true,
+   "detalhe": "S33: rótulo do contrapeso sempre acompanhado do total da cabine"
+  },
+  {
+   "item": "continuidade S31 → S33: equilíbrio com 1 palete, depois regeneração com 2 paletes (carga visível muda junto com a massa)",
+   "ok": true,
+   "detalhe": "S31 1 palete(s) equilibrio → S33 2 regeneracao"
+  },
+  {
+   "item": "continuidade S33 → S34: mesma viagem e mesma carga (a energia mostrada vem da descida do S33)",
+   "ok": true,
+   "detalhe": "{'sentido': -1, 'tau_em_t0': -75.63} × {'sentido': -1, 'tau_em_t0': -75.63}"
+  },
+  {
+   "item": "continuidade S33 → S35: mesma viagem e mesma carga (a energia mostrada vem da descida do S33)",
+   "ok": true,
+   "detalhe": "{'sentido': -1, 'tau_em_t0': -75.63} × {'sentido': -1, 'tau_em_t0': -75.63}"
+  },
+  {
    "item": "S16 q1335: setas medidas no quadro",
    "ok": true,
    "detalhe": "1 seta(s)"
@@ -387,6 +947,26 @@
    "item": "S29 q2347: seta 13734 N na mesma escala da de 13734 N (±4 %)",
    "ok": true,
    "detalhe": "184.4 px × esperado 183.0 px (erro 0.8 %)"
+  },
+  {
+   "item": "tela: quadros de rótulo × objeto renderizados",
+   "ok": true,
+   "detalhe": "21/21 quadros de ['S26', 'S31', 'S33']"
+  },
+  {
+   "item": "tela: rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "tela: texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "tela: rótulo do contrapeso nunca sozinho (total da cabine junto)",
+   "ok": true,
+   "detalhe": ""
   }
  ]
 }

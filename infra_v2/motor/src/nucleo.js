@@ -136,7 +136,11 @@ function telaDe(c, v) { proj.copy(v).project(c.camera); return [(proj.x * 0.5 + 
 
 // Rótulos presos ao modelo (âncoras das cenas), com caixas registradas para os validadores
 const fonte = (peso, px) => `${peso} ${Math.round(px * P.escala)}px Montserrat`;
+// Rótulos: tamanho, afastamento e fundo vêm de SB.formato.rotulos (por projeto). Sem esse bloco o desenho é o mesmo
+// de sempre (PoC V2 bit a bit igual). Cada caixa registra a âncora (validadores: rótulo × objeto na tela).
+const RF = SB.formato.rotulos || {};
 function desenharRotulos(g, c, p, lt, alfa, caixas) {
+  const ER = RF.escala ?? 1, EV = RF.escala_valor ?? ER, AF = RF.afastar ?? 1;
   for (const r of (p.rotulos || [])) {
     const a = A.range(lt, r.de_s, r.de_s + 0.35) * (r.ate_s !== undefined ? 1 - A.range(lt, r.ate_s, r.ate_s + 0.3) : 1) * alfa;   // ate_s: some em 0,3 s
     if (a <= 0) continue;
@@ -144,40 +148,53 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
     if (!anc) throw new Error(`âncora ${r.ancora} não existe na cena ${p.cena}`);
     const pa = anc(); if (r.d) pa.add(new THREE.Vector3(...r.d));     // d: deslocamento opcional do ponto apontado (m)
     const [x, y] = telaDe(c, pa);
-    g.font = fonte(800, r.estilo === 'valor' ? 58 : 50);
-    const wt = g.measureText(r.texto).width;
+    const ek = r.estilo === 'valor' ? EV : ER;
+    g.font = fonte(800, r.estilo === 'valor' ? 58 * EV : 50 * ER);
+    const wt = g.measureText(r.texto).width, folga = RF.fundo ? 18 * P.escala : 0;
     let lado = r.lado ?? (x < W / 2 ? -1 : 1);
-    const cabe = l => { const tx = x + l * 120 * P.escala; return l < 0 ? tx - wt >= AS.x[0] * W : tx + wt <= AS.x[1] * W; };
+    const cabe = l => { const tx = x + l * 120 * AF * P.escala; return l < 0 ? tx - wt - folga >= AS.x[0] * W : tx + wt + folga <= AS.x[1] * W; };
     if (!cabe(lado) && cabe(-lado)) lado = -lado;
-    const dx = lado * 120 * P.escala, h = 58 * P.escala;
+    const dx = lado * 120 * AF * P.escala, h = 58 * P.escala * ek;
     // o texto nunca entra na faixa de legenda nem sai da área segura: sobe (ou desce) e a linha-guia continua presa ao objeto
-    let ty = y - 40 * P.escala;
+    let ty = y - 40 * P.escala * (r.subir ?? 1);
     if (ty + h / 2 > ZL[0] * H && ty - h / 2 < ZL[1] * H) ty = ZL[0] * H - h / 2 - 2;
     ty = Math.min(AS.y[1] * H - h / 2, Math.max(AS.y[0] * H + h / 2, ty));
     const dy = ty - y;
     g.save(); g.globalAlpha = a;
-    g.strokeStyle = ID.papel; g.lineWidth = Math.max(1, 3 * P.escala);
+    g.strokeStyle = ID.papel; g.lineWidth = Math.max(1, 3 * P.escala * (RF.linha ?? 1));
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * 0.8, y + dy); g.stroke();
-    g.beginPath(); g.arc(x, y, 5 * P.escala, 0, Math.PI * 2); g.fillStyle = ID.papel; g.fill();
+    g.beginPath(); g.arc(x, y, 5 * P.escala * (RF.linha ?? 1), 0, Math.PI * 2); g.fillStyle = ID.papel; g.fill();
+    const tx = x + dx;
+    if (RF.fundo) {        // pílula escura atrás do texto: contraste sobre qualquer fundo (metal, concreto, céu)
+      const w0 = g.measureText(r.texto).width, bx = dx < 0 ? tx - w0 - folga : tx - folga;
+      g.save(); g.fillStyle = RF.fundo; g.beginPath(); g.roundRect(bx, ty - h * 0.52, w0 + 2 * folga, h * 1.04, h * 0.52); g.fill(); g.restore();
+    }
     g.fillStyle = r.estilo === 'valor' ? ID.destaque : ID.papel;
     g.textAlign = dx < 0 ? 'right' : 'left'; g.textBaseline = 'middle';
     g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 8 * P.escala;
-    const tx = x + dx; g.fillText(r.texto, tx, ty);
-    const w = g.measureText(r.texto).width;
-    caixas.push({ plano: p.id, texto: r.texto, x0: dx < 0 ? tx - w : tx, x1: dx < 0 ? tx : tx + w, y0: ty - h / 2, y1: ty + h / 2, alfa: a });
+    g.fillText(r.texto, tx, ty);
+    const w = g.measureText(r.texto).width + folga;
+    caixas.push({ plano: p.id, texto: r.texto, x0: dx < 0 ? tx - w : tx - folga, x1: dx < 0 ? tx + folga : tx + w, y0: ty - h / 2, y1: ty + h / 2, alfa: a,
+                  ancora: r.ancora, ponto: [x, y] });
     g.restore();
   }
 }
 
 function desenharAvisos(g, p, lt, alfa, caixas) {
   const av = p.avisos || []; if (!av.length) return;
-  g.save(); g.globalAlpha = alfa * A.range(lt, 0.2, 0.5); g.font = fonte(600, 34);
+  const EA = SB.formato.avisos?.escala ?? 1;
+  g.save(); g.globalAlpha = alfa * A.range(lt, 0.2, 0.5); g.font = fonte(600, 34 * EA);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  av.forEach((s, k) => {
-    const y = H * 0.115 + k * 46 * P.escala;
-    U.pilula(g, s, W / 2, y, 34);
+  // cada aviso: texto, ou {texto, de_s} (entra em 0,3 s a partir de de_s; a linha fica reservada desde o início)
+  const a0 = g.globalAlpha;
+  av.forEach((item, k) => {
+    const s = typeof item === 'string' ? item : item.texto, ka = typeof item === 'string' ? 1 : A.range(lt, item.de_s, item.de_s + 0.3);
+    if (ka <= 0) return;
+    g.globalAlpha = a0 * ka;
+    const y = H * 0.115 + k * 46 * P.escala * EA;
+    U.pilula(g, s, W / 2, y, 34 * EA);
     g.fillStyle = 'rgba(246,244,236,0.9)'; g.fillText(s, W / 2, y);
-    const w = g.measureText(s).width; caixas.push({ plano: p.id, texto: s, x0: W / 2 - w / 2, x1: W / 2 + w / 2, y0: y - 34 * P.escala, y1: y, alfa: 1, aviso: true });
+    const w = g.measureText(s).width; caixas.push({ plano: p.id, texto: s, x0: W / 2 - w / 2, x1: W / 2 + w / 2, y0: y - 34 * P.escala * EA, y1: y, alfa: ka, aviso: true });
   });
   g.restore();
 }

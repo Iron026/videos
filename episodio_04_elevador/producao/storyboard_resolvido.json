@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "66414fcc5559a7ae",
+ "hash_storyboard": "8b1ee596d9ef9384",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -1474,6 +1474,12 @@
      }
     ]
    },
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
+   },
    "palavra_idx": 67,
    "t0": 21.45,
    "q0": 644,
@@ -1582,6 +1588,12 @@
    ],
    "revelacao_t": 27.13,
    "_nota_camera": "v2b: plano aberto e lento (câmera a ~6 m, desce 2,7 m enquanto o contrapeso desce 4,15 m). A v2 seguia o contrapeso de perto e o fundo andava 3–5 % da largura por quadro (39 quadros acima de 3 %, medido por ferramentas/visuais.py).",
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
+   },
    "palavra_idx": 73,
    "t0": 23.66,
    "q0": 710,
@@ -1719,6 +1731,12 @@
     ]
    },
    "_nota_rotulos": "v2c: o rótulo 'contrapeso' aponta 0,9 m abaixo do centro do contrapeso; no centro, o texto caía sobre o guarda-corpo amarelo do teto da cabine.",
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
+   },
    "palavra_idx": 82,
    "t0": 27.84,
    "q0": 835,
@@ -1818,6 +1836,12 @@
     ]
    },
    "_nota_camera": "v2b: câmera 12 % mais longe do alvo. (v2c: os 'quadros rápidos' restantes eram falso positivo do detector — borda reta, problema da abertura; borda real 0,65 %/quadro — corrigido em visuais.py, câmera mantida.)",
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
+   },
    "palavra_idx": 89,
    "t0": 30.174999999999997,
    "q0": 905,
@@ -1915,6 +1939,12 @@
    },
    "entorno": {
     "pedestres": 8
+   },
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
    },
    "palavra_idx": 95,
    "t0": 32.02,
@@ -3398,6 +3428,12 @@
     "env": 0.85,
     "contra": 0.8
    },
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "gravidade_favorece"
+   },
    "setas": {
     "de_s": 0.2,
     "tam": 0.085,
@@ -3429,13 +3465,19 @@
      "texto": "1.000 kg",
      "ancora": "cabine.centro",
      "de_s": 0.3,
+     "lado": -1,
      "estilo": "valor",
-     "ate_s": 1.2
+     "d": [
+      0,
+      0.4,
+      -0.7
+     ]
     },
     {
      "texto": "1.400 kg",
      "ancora": "contrapeso.centro",
-     "de_s": 1.4,
+     "de_s": 1.2,
+     "lado": 1,
      "estilo": "valor",
      "d": [
       0,
@@ -3448,30 +3490,30 @@
     "cabine vazia: o contrapeso pesa mais"
    ],
    "camera": {
-    "fov": 40,
+    "fov": 44,
     "chaves": [
      {
       "pos": [
-       5.25,
-       15.55,
-       -0.1
+       9.4,
+       16.45,
+       -1.37
       ],
       "alvo": [
        0.0,
-       15.05,
-       -0.3
+       14.55,
+       -0.72
       ]
      },
      {
       "pos": [
-       4.8,
-       15.3,
-       -0.2
+       8.9,
+       16.2,
+       -1.32
       ],
       "alvo": [
        0.0,
-       14.95,
-       -0.32
+       14.5,
+       -0.72
       ]
      }
     ]
@@ -4034,54 +4076,66 @@
      "semente": 21
     }
    ],
+   "fisica": {
+    "m_cabine": 1400.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 400,
+    "afirma": "equilibrio"
+   },
    "rotulos": [
     {
      "texto": "1.400 kg",
      "ancora": "cabine.centro",
      "de_s": 0.3,
+     "lado": -1,
      "estilo": "valor",
-     "ate_s": 1.5,
      "d": [
       0,
       0.4,
-      0
+      -0.7
      ]
     },
     {
      "texto": "1.400 kg",
      "ancora": "contrapeso.centro",
-     "de_s": 1.6,
-     "estilo": "valor"
+     "de_s": 1.2,
+     "lado": 1,
+     "estilo": "valor",
+     "d": [
+      0,
+      0.7,
+      0
+     ]
     }
    ],
    "avisos": [
-    "cabine + 400 kg = contrapeso"
+    "cabine: 1.000 + 400 kg = contrapeso"
    ],
    "camera": {
-    "fov": 40,
+    "fov": 44,
     "chaves": [
      {
       "pos": [
-       4.928,
-       18.526,
-       -0.734
+       9.4,
+       16.45,
+       -1.37
       ],
       "alvo": [
        0.0,
        14.55,
-       -0.42
+       -0.72
       ]
      },
      {
       "pos": [
-       4.536,
-       18.146,
-       -0.644
+       8.9,
+       16.2,
+       -1.32
       ],
       "alvo": [
        0.0,
-       14.45,
-       -0.42
+       14.5,
+       -0.72
       ]
      }
     ]
@@ -4205,7 +4259,7 @@
     "antes_s": 0.12
    },
    "cena": "elevador",
-   "objetivo": "Cabine cheia descendo, contrapeso subindo: a gravidade favorece o movimento.",
+   "objetivo": "Cabine cheia (1.000 kg + 800 kg = 1.800 kg) descendo, contrapeso (1.400 kg) subindo: a diferença de 400 kg (3.924 N) favorece o movimento.",
    "transicao_entrada": "corte",
    "cabine": {
     "viagem": {
@@ -4246,6 +4300,12 @@
      "semente": 12
     }
    ],
+   "fisica": {
+    "m_cabine": 1800.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 800,
+    "afirma": "regeneracao"
+   },
    "setas": {
     "de_s": 0.2,
     "tam": 0.085,
@@ -4276,45 +4336,60 @@
     {
      "texto": "1.800 kg",
      "ancora": "cabine.centro",
-     "de_s": 0.3,
+     "de_s": 0.2,
+     "lado": -1,
      "estilo": "valor",
-     "ate_s": 1.6
+     "d": [
+      0,
+      0.4,
+      -0.7
+     ]
     },
     {
      "texto": "1.400 kg",
      "ancora": "contrapeso.centro",
-     "de_s": 1.8,
-     "estilo": "valor"
+     "de_s": 1.0,
+     "lado": 1,
+     "estilo": "valor",
+     "d": [
+      0,
+      -0.7,
+      0
+     ]
     }
    ],
    "avisos": [
-    "cabine cheia descendo"
+    "cabine cheia: 1.000 + 800 kg",
+    {
+     "texto": "diferença: 400 kg → 3.924 N",
+     "de_s": 1.6
+    }
    ],
    "camera": {
-    "fov": 42,
+    "fov": 44,
     "chaves": [
      {
       "pos": [
-       4.4,
-       17.2,
-       2.6
+       9.4,
+       16.2,
+       -1.37
       ],
       "alvo": [
-       0,
+       0.0,
        14.3,
-       -0.3
+       -0.72
       ]
      },
      {
       "pos": [
-       4.0,
-       16.6,
-       2.4
+       8.9,
+       15.950000000000001,
+       -1.32
       ],
       "alvo": [
-       0,
-       14.0,
-       -0.3
+       0.0,
+       14.25,
+       -0.72
       ]
      }
     ]
@@ -4359,6 +4434,12 @@
      "semente": 12
     }
    ],
+   "fisica": {
+    "m_cabine": 1800.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 800,
+    "afirma": "regeneracao"
+   },
    "luz": {
     "alvoLuz": [
      -0.2,
@@ -4489,6 +4570,12 @@
      "semente": 12
     }
    ],
+   "fisica": {
+    "m_cabine": 1800.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 800,
+    "afirma": "regeneracao"
+   },
    "extra": "energia_predio",
    "modelo": {
     "quadroAberto": true
@@ -4913,6 +5000,12 @@
      "tau_em_t0": -93.83
     }
    },
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
+   },
    "luz": {
     "alvoLuz": [
      -2,
@@ -5044,6 +5137,12 @@
       -0.1
      ]
     }
+   },
+   "fisica": {
+    "m_cabine": 1000.0,
+    "m_contrapeso": 1400.0,
+    "m_carga": 0,
+    "afirma": "sem_afirmacao"
    },
    "setas": {
     "de_s": 0.3,

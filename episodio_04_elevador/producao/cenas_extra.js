@@ -2,6 +2,7 @@
 // Desenhos 2D seguem a identidade (papel/destaque/fundo) e registram caixas para os validadores (área segura, legenda).
 import * as THREE from 'three';
 import { caixa, cilindro } from '/episodio_04_elevador/modelos/v2/base.js';
+import { estadoAcionamento } from '/motor/src/acionamento.js';
 
 const V3 = a => new THREE.Vector3(...a);
 const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -41,15 +42,32 @@ function caminhoPrumada(geo) {
   return [[-1.3, yL1 + 1.55, zR0 + 0.25], [-1.3, yL1 + 0.12, zR0 + 0.3], [-1.3, yL1 + 0.12, -1.62], [-1.3, 1.9, -1.62], [-1.3, 1.2, -1.5]];
 }
 
+// Estado do acionamento DERIVADO da física (massas declaradas no plano × viagem da cabine): o fluxo de energia só é
+// desenhado no sentido motor → inversor → prédio se o motor estiver de fato como gerador. Uma cena que afirma
+// regeneração com os lados equilibrados (ou a cabine cheia subindo) PARA o render com erro, em vez de sair errada.
+export function estadoDoPlano(plano, U, fis, t) {
+  const F = plano.fisica, V = U.CURVAS.valores;
+  if (!F || !fis) throw new Error(`${plano.id}: cena de energia sem bloco 'fisica' (massas) no storyboard`);
+  const h = 1 / 60, x0 = fis.xCabine(t - h), x1 = fis.xCabine(t), x2 = fis.xCabine(t + h);
+  const v = (x2 - x0) / (2 * h), a = (x2 - 2 * x1 + x0) / (h * h);
+  return Object.assign(estadoAcionamento(F.m_cabine, F.m_contrapeso, v, a, { g: V.g.v, atrito: V.atrito.v, inerciaEq: V.inercia_eq.v, eta: V.rendimento.v }), { v, a });
+}
+function exigirGerador(plano, U, fis, t) {
+  const e = estadoDoPlano(plano, U, fis, t);
+  if (e.modo !== 'gerador' || !e.regenSustentada)
+    throw new Error(`${plano.id} t=${t.toFixed(2)}: fluxo de regeneração pedido, mas a física dá modo '${e.modo}' (m_cab ${plano.fisica.m_cabine} kg, m_cp ${plano.fisica.m_contrapeso} kg, v ${e.v.toFixed(2)} m/s, P ${e.P.toFixed(0)} W)`);
+  return e;
+}
+
 export const energia_motor = {
-  montar(plano, U, s, E, geo) {
+  montar(plano, U, s, E, geo, fis) {
     const pl = polilinha(caminhoMotorQuadro(geo)), cfg = plano.fluxo || {};
-    return { overlay(g, lt, t, { telaDe }) { desenharFluxo(g, telaDe, pl, lt, { de: cfg.de_s ?? 0.3, crescer: cfg.crescer ?? 1.0, raio: cfg.raio ?? 0.011 }); } };
+    return { overlay(g, lt, t, { telaDe }) { exigirGerador(plano, U, fis, t); desenharFluxo(g, telaDe, pl, lt, { de: cfg.de_s ?? 0.3, crescer: cfg.crescer ?? 1.0, raio: cfg.raio ?? 0.011 }); } };
   },
 };
 
 export const energia_predio = {
-  montar(plano, U, s, E, geo) {
+  montar(plano, U, s, E, geo, fis) {
     const M = E.M, cfg = plano.fluxo || {};
     // prumada (eletrocalha vertical) e quadro geral no térreo
     const yL1 = geo.piso_casa_maquinas;
@@ -58,6 +76,7 @@ export const energia_predio = {
     s.add(caixa(THREE, M, -1.62, -1.03, 1.55, 1.7, -1.4, -1.396, M.sinalVerde, null, 'quadro_geral_visor'));
     const p1 = polilinha(caminhoMotorQuadro(geo)), p2 = polilinha(caminhoPrumada(geo));
     return { overlay(g, lt, t, { telaDe }) {
+      exigirGerador(plano, U, fis, t);
       desenharFluxo(g, telaDe, p1, lt + 1.2, { de: 0, crescer: 0.6, raio: cfg.raio ?? 0.008 });
       desenharFluxo(g, telaDe, p2, lt, { de: cfg.de_s ?? 0.4, crescer: cfg.crescer ?? 1.6, espaco: 1.6, vel: 4.5, raio: cfg.raio ?? 0.008 });
     } };
