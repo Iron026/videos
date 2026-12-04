@@ -19,3 +19,11 @@ poc_v2/saida/*.wav
 poc_v2/saida/_tmp*
 poc_v2/saida/_video_*.mp4
 poc_v2/saida/stem_musica.flac
+# produção (episódio completo): áudio e quadros gerados ficam fora do git
+producao/voz/*.wav
+producao/quadros/
+producao/saida/*.wav
+producao/saida/_tmp*
+producao/saida/_video_*.mp4
+producao/saida/stem_musica.flac
+producao/__pycache__/

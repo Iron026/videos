@@ -1,0 +1,1507 @@
+{
+ "projeto": "episodio_04_elevador/producao",
+ "fps": 30,
+ "quadros": 3544,
+ "duracao_s": 118.13333333333334,
+ "hash_storyboard": "3670d52bcacd43b1",
+ "arredondamento": "floor(t*fps+0.5+1e-6)",
+ "planos": [
+  {
+   "id": "S01",
+   "inicio": {
+    "palavra": "Imagine",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "elevador",
+   "objetivo": "Hall do térreo, plano médio: portas abertas; duas pessoas e um carrinho com caixas entram na cabine.",
+   "transicao_entrada": "abertura",
+   "cabine": {
+    "x": 0,
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.2,
+       "ate_t": 2.0,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -3.0,
+         2.15
+        ],
+        [
+         -1.2,
+         2.1
+        ],
+        [
+         -0.3,
+         1.75
+        ],
+        [
+         -0.22,
+         1.0
+        ],
+        [
+         -0.22,
+         -0.12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.6,
+       "ate_t": 2.35,
+       "pontos": [
+        [
+         -2.6,
+         2.3
+        ],
+        [
+         -1.0,
+         2.25
+        ],
+        [
+         0.25,
+         1.6
+        ],
+        [
+         0.28,
+         0.9
+        ],
+        [
+         0.28,
+         0.42
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 2.45,
+       "yaw": 0.0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "indicador": true,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "camera": {
+    "fov": 64,
+    "chaves": [
+     {
+      "pos": [
+       0.8,
+       1.62,
+       2.86
+      ],
+      "alvo": [
+       -0.2,
+       1.0,
+       0.5
+      ]
+     },
+     {
+      "pos": [
+       0.7,
+       1.6,
+       2.84
+      ],
+      "alvo": [
+       -0.08,
+       1.02,
+       0.4
+      ]
+     }
+    ]
+   },
+   "palavra_idx": 0,
+   "t0": 0.0,
+   "q0": 0,
+   "q1": 70,
+   "t1": 2.3333333333333335,
+   "quadros": 70,
+   "falas": "Imagine levantar quase duas toneladas"
+  },
+  {
+   "id": "S02",
+   "inicio": {
+    "palavra": "até",
+    "ocorrencia": 1,
+    "antes_s": 0.08
+   },
+   "cena": "provisoria",
+   "objetivo": "Portas fecham; a câmera inclina pelo poço até o último andar: escala da altura.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 5,
+   "t0": 2.34,
+   "q0": 70,
+   "q1": 127,
+   "t1": 4.233333333333333,
+   "quadros": 57,
+   "falas": "até o último andar de um prédio."
+  },
+  {
+   "id": "S03",
+   "inicio": {
+    "palavra": "Agora",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Prédio em corte, vista externa: viagens sucessivas em tempo acelerado, indicado discretamente (×20).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 12,
+   "t0": 4.22,
+   "q0": 127,
+   "q1": 223,
+   "t1": 7.433333333333334,
+   "quadros": 96,
+   "falas": "Agora imagine fazer isso dezenas de vezes por dia."
+  },
+  {
+   "id": "S04",
+   "inicio": {
+    "palavra": "Parece",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Casa de máquinas no escuro: só o contorno do motor, luz rasante — a expectativa de algo enorme.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 21,
+   "t0": 7.43,
+   "q0": 223,
+   "q1": 320,
+   "t1": 10.666666666666666,
+   "quadros": 97,
+   "falas": "Parece que seria necessário um motor extremamente potente, não é?"
+  },
+  {
+   "id": "S05",
+   "inicio": {
+    "palavra": "Mas",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Volta ao hall; a parede ao lado da porta se abre em corte e revela o poço.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 31,
+   "t0": 10.67,
+   "q0": 320,
+   "q1": 432,
+   "t1": 14.4,
+   "quadros": 112,
+   "falas": "Mas os elevadores utilizam um segredo escondido atrás das paredes."
+  },
+  {
+   "id": "S06",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Cabine em corte lateral com os passageiros: \"elevador de tração\".",
+   "transicao_entrada": "corte",
+   "palavra_idx": 41,
+   "t0": 14.41,
+   "q0": 432,
+   "q1": 513,
+   "t1": 17.1,
+   "quadros": 81,
+   "falas": "Quando você entra em um elevador de tração, sua cabine está"
+  },
+  {
+   "id": "S07",
+   "inicio": {
+    "palavra": "suspensa",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Do teto da cabine, os terminais e molas; a câmera sobe pelos 5 cabos.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 52,
+   "t0": 17.084999999999997,
+   "q0": 513,
+   "q1": 580,
+   "t1": 19.333333333333332,
+   "quadros": 67,
+   "falas": "suspensa por cabos de aço que passam por uma"
+  },
+  {
+   "id": "S08",
+   "inicio": {
+    "palavra": "polia",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Os cabos abraçam a polia motriz; a câmera corre pelo eixo até o motor sem engrenagem (freio aberto).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 61,
+   "t0": 19.345,
+   "q0": 580,
+   "q1": 644,
+   "t1": 21.466666666666665,
+   "quadros": 64,
+   "falas": "polia movimentada por um motor elétrico."
+  },
+  {
+   "id": "S09",
+   "inicio": {
+    "palavra": "Mas",
+    "ocorrencia": 2,
+    "antes_s": 0.25
+   },
+   "cena": "elevador",
+   "objetivo": "PoC P1: o olhar segue os cabos para a outra extremidade.",
+   "transicao_entrada": "abertura",
+   "cabine": {
+    "viagem": {
+     "id": "subida",
+     "sentido": 1,
+     "tau_em_t0": -14.3
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "destaque": 0,
+    "luzCabine": 0,
+    "spot": {
+     "i": 5,
+     "dist": 4,
+     "ang": 0.5,
+     "pos": [
+      0.9,
+      33.6,
+      0.9
+     ],
+     "alvo": [
+      -0.1,
+      31.8,
+      -0.1
+     ]
+    }
+   },
+   "poc_v2": "P1",
+   "camera": {
+    "fov": 38,
+    "chaves": [
+     {
+      "pos": [
+       1.9,
+       32.72,
+       1.55
+      ],
+      "alvo": [
+       -0.22,
+       31.86,
+       -0.12
+      ]
+     },
+     {
+      "pos": [
+       1.7,
+       32.66,
+       1.3
+      ],
+      "alvo": [
+       -0.12,
+       31.72,
+       -0.25
+      ]
+     },
+     {
+      "pos": [
+       1.55,
+       32.6,
+       1.12
+      ],
+      "alvo": [
+       -0.04,
+       31.55,
+       -0.36
+      ]
+     }
+    ]
+   },
+   "palavra_idx": 67,
+   "t0": 21.45,
+   "q0": 644,
+   "q1": 710,
+   "t1": 23.666666666666668,
+   "quadros": 66,
+   "falas": "Mas, na outra extremidade desses cabos,"
+  },
+  {
+   "id": "S10",
+   "inicio": {
+    "palavra": "existe",
+    "ocorrencia": 1,
+    "antes_s": 0.1
+   },
+   "cena": "elevador",
+   "objetivo": "PoC P2: descida junto aos cabos; revelação NA palavra \"contrapeso\" (26,62 s).",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "subida",
+     "sentido": 1,
+     "tau_em_t0": -14.3
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     19,
+     -0.6
+    ],
+    "solDir": [
+     7,
+     9,
+     3
+    ],
+    "sombraTam": 6,
+    "sombraLonge": 40,
+    "sol": 2.0,
+    "env": 0.8,
+    "contra": 0.9,
+    "spot": {
+     "i": 9,
+     "dist": 5,
+     "ang": 0.42,
+     "ancora": "contrapeso.centro",
+     "pos_rel": [
+      1.9,
+      1.6,
+      1.42
+     ],
+     "revelacao": true
+    }
+   },
+   "poc_v2": "P2",
+   "camera": {
+    "fov": 36,
+    "segurar_s": 0.35,
+    "chaves": [
+     {
+      "pos": [
+       4.9,
+       22.2,
+       1.5
+      ],
+      "alvo": [
+       0,
+       20.2,
+       -0.92
+      ]
+     },
+     {
+      "pos": [
+       5.15,
+       20.85,
+       1.55
+      ],
+      "alvo": [
+       0,
+       18.85,
+       -0.92
+      ]
+     },
+     {
+      "pos": [
+       5.3,
+       19.5,
+       1.6
+      ],
+      "alvo": [
+       0,
+       17.5,
+       -0.92
+      ]
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 3.48,
+     "lado": -1,
+     "estilo": "valor"
+    }
+   ],
+   "revelacao_t": 27.13,
+   "_nota_camera": "v2b: plano aberto e lento (câmera a ~6 m, desce 2,7 m enquanto o contrapeso desce 4,15 m). A v2 seguia o contrapeso de perto e o fundo andava 3–5 % da largura por quadro (39 quadros acima de 3 %, medido por ferramentas/visuais.py).",
+   "palavra_idx": 73,
+   "t0": 23.66,
+   "q0": 710,
+   "q1": 835,
+   "t1": 27.833333333333332,
+   "quadros": 125,
+   "falas": "existe algo que você provavelmente nunca viu. Um contrapeso."
+  },
+  {
+   "id": "S11",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 2,
+    "antes_s": 0.15
+   },
+   "cena": "elevador",
+   "objetivo": "PoC P3: cabine sobe, contrapeso desce; cruzamento.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "subida",
+     "sentido": 1,
+     "tau_em_t0": -14.3
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     15,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8
+   },
+   "poc_v2": "P3",
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       5.25,
+       15.55,
+       -0.1
+      ],
+      "alvo": [
+       0.0,
+       15.05,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       4.8,
+       15.3,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       14.95,
+       -0.32
+      ]
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "cabine",
+     "ancora": "cabine.centro",
+     "de_s": 0.25,
+     "lado": -1,
+     "ate_s": 0.72
+    },
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 0.25,
+     "lado": 1,
+     "ate_s": 0.72,
+     "d": [
+      0,
+      -0.9,
+      0
+     ]
+    },
+    {
+     "texto": "cabine",
+     "ancora": "cabine.centro",
+     "de_s": 1.65,
+     "lado": -1
+    },
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.65,
+     "lado": 1,
+     "d": [
+      0,
+      -0.9,
+      0
+     ]
+    }
+   ],
+   "setas": {
+    "de_s": 0.15,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0.3,
+       1.25
+      ],
+      "dir": 1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       -0.1,
+       -0.55
+      ],
+      "dir": -1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "_nota_rotulos": "v2c: o rótulo 'contrapeso' aponta 0,9 m abaixo do centro do contrapeso; no centro, o texto caía sobre o guarda-corpo amarelo do teto da cabine.",
+   "palavra_idx": 82,
+   "t0": 27.84,
+   "q0": 835,
+   "q1": 905,
+   "t1": 30.166666666666668,
+   "quadros": 70,
+   "falas": "Quando a cabine sobe, o contrapeso desce."
+  },
+  {
+   "id": "S12",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 3,
+    "antes_s": 0.1
+   },
+   "cena": "elevador",
+   "objetivo": "PoC P4: viagem de descida, o contrapeso sobe atrás da cabine.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "descida",
+     "sentido": -1,
+     "tau_em_t0": -16.95
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     14.5,
+     -0.5
+    ],
+    "solDir": [
+     6,
+     8,
+     -2
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.9
+   },
+   "poc_v2": "P4",
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       4.928,
+       18.526,
+       -0.734
+      ],
+      "alvo": [
+       0.0,
+       14.55,
+       -0.42
+      ]
+     },
+     {
+      "pos": [
+       4.536,
+       18.146,
+       -0.644
+      ],
+      "alvo": [
+       0.0,
+       14.45,
+       -0.42
+      ]
+     }
+    ]
+   },
+   "setas": {
+    "de_s": 0.1,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0.2,
+       1.25
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -0.6
+      ],
+      "dir": 1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "_nota_camera": "v2b: câmera 12 % mais longe do alvo. (v2c: os 'quadros rápidos' restantes eram falso positivo do detector — borda reta, problema da abertura; borda real 0,65 %/quadro — corrigido em visuais.py, câmera mantida.)",
+   "palavra_idx": 89,
+   "t0": 30.174999999999997,
+   "q0": 905,
+   "q1": 961,
+   "t1": 32.03333333333333,
+   "quadros": 56,
+   "falas": "Quando a cabine desce, ele sobe."
+  },
+  {
+   "id": "S13",
+   "inicio": {
+    "palavra": "E",
+    "ocorrencia": 1,
+    "antes_s": 0.05
+   },
+   "cena": "elevador",
+   "objetivo": "PoC P5: afastamento até o prédio inteiro em corte.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "descida",
+     "sentido": -1,
+     "tau_em_t0": -16.95
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -2,
+     15,
+     0
+    ],
+    "solDir": [
+     30,
+     45,
+     30
+    ],
+    "sombraTam": 24,
+    "sombraLonge": 120,
+    "sol": 2.5,
+    "env": 0.8,
+    "contra": 0.6
+   },
+   "poc_v2": "P5",
+   "camera": {
+    "de": [
+     7.6,
+     18.6,
+     7.2
+    ],
+    "para": [
+     44.0,
+     20.0,
+     33.0
+    ],
+    "alvo_de": [
+     0.0,
+     14.6,
+     -0.3
+    ],
+    "alvo_para": [
+     -2.6,
+     16.5,
+     -0.4
+    ],
+    "fov": 32,
+    "log": true,
+    "segurar_s": 1.0
+   },
+   "setas": {
+    "de_s": 0.5,
+    "ate_s": 3.3,
+    "tam": 0.06,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       2.2
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -2.2
+      ],
+      "dir": 1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "palavra_idx": 95,
+   "t0": 32.02,
+   "q0": 961,
+   "q1": 1078,
+   "t1": 35.93333333333333,
+   "quadros": 117,
+   "falas": "E é justamente esse equilíbrio de forças que reduz o esforço necessário."
+  },
+  {
+   "id": "S14",
+   "inicio": {
+    "palavra": "Para",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Cabine isolada sobre fundo da identidade, vazia: rótulo \"1 000 kg\".",
+   "transicao_entrada": "corte",
+   "palavra_idx": 107,
+   "t0": 35.93,
+   "q0": 1078,
+   "q1": 1177,
+   "t1": 39.233333333333334,
+   "quadros": 99,
+   "falas": "Para entender, imagine uma cabine que pesa mil quilos e consegue"
+  },
+  {
+   "id": "S15",
+   "inicio": {
+    "palavra": "transportar",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Carga entra (caixas em palete): \"+ 800 kg\".",
+   "transicao_entrada": "corte",
+   "palavra_idx": 118,
+   "t0": 39.220000000000006,
+   "q0": 1177,
+   "q1": 1227,
+   "t1": 40.9,
+   "quadros": 50,
+   "falas": "transportar mais oitocentos."
+  },
+  {
+   "id": "S16",
+   "inicio": {
+    "palavra": "Com",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Cabine cheia: um único vetor peso, \"1 800 kg\".",
+   "transicao_entrada": "corte",
+   "palavra_idx": 121,
+   "t0": 40.900000000000006,
+   "q0": 1227,
+   "q1": 1341,
+   "t1": 44.7,
+   "quadros": 114,
+   "falas": "Com a cabine completamente carregada, temos mil e oitocentos quilos."
+  },
+  {
+   "id": "S17",
+   "inicio": {
+    "palavra": "Sem",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Experimento C1 SEM contrapeso: guincho de tambor (tração por atrito não funciona sem contrapeso). Força 17 658 N.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 131,
+   "t0": 44.71,
+   "q0": 1341,
+   "q1": 1398,
+   "t1": 46.6,
+   "quadros": 57,
+   "falas": "Sem um contrapeso, o motor teria que"
+  },
+  {
+   "id": "S18",
+   "inicio": {
+    "palavra": "vencer",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Close do motor/tambor: indicador de força alto; subida lenta.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 138,
+   "t0": 46.59,
+   "q0": 1398,
+   "q1": 1464,
+   "t1": 48.8,
+   "quadros": 66,
+   "falas": "vencer todo esse peso para levantá-la."
+  },
+  {
+   "id": "S19",
+   "inicio": {
+    "palavra": "Agora",
+    "ocorrencia": 2,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "O contrapeso entra pelo outro lado da polia.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 144,
+   "t0": 48.79,
+   "q0": 1464,
+   "q1": 1514,
+   "t1": 50.46666666666667,
+   "quadros": 50,
+   "falas": "Agora, vamos colocar mil e"
+  },
+  {
+   "id": "S20",
+   "inicio": {
+    "palavra": "quatrocentos",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Rótulo \"1 400 kg\" no contrapeso; os cabos ficam tensos dos dois lados.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 149,
+   "t0": 50.46,
+   "q0": 1514,
+   "q1": 1600,
+   "t1": 53.333333333333336,
+   "quadros": 86,
+   "falas": "quatrocentos quilos do outro lado. O peso do contrapeso"
+  },
+  {
+   "id": "S21",
+   "inicio": {
+    "palavra": "compensa",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Dois vetores opostos: 1 800 kg × 1 400 kg.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 158,
+   "t0": 53.345000000000006,
+   "q0": 1600,
+   "q1": 1692,
+   "t1": 56.4,
+   "quadros": 92,
+   "falas": "compensa grande parte do peso da cabine carregada. A"
+  },
+  {
+   "id": "S22",
+   "inicio": {
+    "palavra": "diferença",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Lado a lado: 1 800 kg sem contrapeso × 400 kg com contrapeso.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 167,
+   "t0": 56.415,
+   "q0": 1692,
+   "q1": 1784,
+   "t1": 59.46666666666667,
+   "quadros": 92,
+   "falas": "diferença, que antes correspondia a mil e oitocentos quilos,"
+  },
+  {
+   "id": "S23",
+   "inicio": {
+    "palavra": "agora",
+    "ocorrencia": 3,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "17 658 N × 3 924 N (mesma escala).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 176,
+   "t0": 59.475,
+   "q0": 1784,
+   "q1": 1850,
+   "t1": 61.666666666666664,
+   "quadros": 66,
+   "falas": "agora corresponde a apenas quatrocentos."
+  },
+  {
+   "id": "S24",
+   "inicio": {
+    "palavra": "Mas",
+    "ocorrencia": 3,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Portas abrem: cabine vazia.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 181,
+   "t0": 61.660000000000004,
+   "q0": 1850,
+   "q1": 1953,
+   "t1": 65.1,
+   "quadros": 103,
+   "falas": "Mas existe um detalhe interessante. Quando a cabine está vazia, o"
+  },
+  {
+   "id": "S25",
+   "inicio": {
+    "palavra": "contrapeso",
+    "ocorrencia": 5,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Vetores invertem: o contrapeso é o lado mais pesado (−3 924 N).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 192,
+   "t0": 65.08999999999999,
+   "q0": 1953,
+   "q1": 2055,
+   "t1": 68.5,
+   "quadros": 102,
+   "falas": "contrapeso fica mais pesado do que ela. Nesse caso, a própria"
+  },
+  {
+   "id": "S26",
+   "inicio": {
+    "palavra": "gravidade",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "A cabine vazia tende a subir: o sistema \"quer\" andar sozinho.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 203,
+   "t0": 68.49,
+   "q0": 2055,
+   "q1": 2136,
+   "t1": 71.2,
+   "quadros": 81,
+   "falas": "gravidade ajuda a cabine a subir. E o motor precisa"
+  },
+  {
+   "id": "S27",
+   "inicio": {
+    "palavra": "controlar",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Motor segura (torque contrário) e o freio está pronto; velocidade limitada.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 213,
+   "t0": 71.19,
+   "q0": 2136,
+   "q1": 2228,
+   "t1": 74.26666666666667,
+   "quadros": 92,
+   "falas": "controlar esse movimento para que ela não acelere demais."
+  },
+  {
+   "id": "S28",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 5,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Entram 400 kg de carga.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 222,
+   "t0": 74.27,
+   "q0": 2228,
+   "q1": 2301,
+   "t1": 76.7,
+   "quadros": 73,
+   "falas": "Quando a cabine transporta quatrocentos quilos, os"
+  },
+  {
+   "id": "S29",
+   "inicio": {
+    "palavra": "dois",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Os dois lados equilibrados (≈ 0 N de desbalanço).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 229,
+   "t0": 76.69999999999999,
+   "q0": 2301,
+   "q1": 2350,
+   "t1": 78.33333333333333,
+   "quadros": 49,
+   "falas": "dois lados ficam equilibrados."
+  },
+  {
+   "id": "S30",
+   "inicio": {
+    "palavra": "O",
+    "ocorrencia": 8,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "O sistema acelera: só inércia e perdas mecânicas (força pequena, não nula).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 233,
+   "t0": 78.33,
+   "q0": 2350,
+   "q1": 2458,
+   "t1": 81.93333333333334,
+   "quadros": 108,
+   "falas": "O motor ainda precisa acelerar o sistema e vencer as perdas mecânicas,"
+  },
+  {
+   "id": "S31",
+   "inicio": {
+    "palavra": "mas",
+    "ocorrencia": 4,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Os dois lados lado a lado, equilibrados.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 245,
+   "t0": 81.945,
+   "q0": 2458,
+   "q1": 2556,
+   "t1": 85.2,
+   "quadros": 98,
+   "falas": "mas praticamente não existe diferença de peso entre os lados."
+  },
+  {
+   "id": "S32",
+   "inicio": {
+    "palavra": "Alguns",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Quadro de comando com inversor regenerativo (porta aberta).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 255,
+   "t0": 85.19999999999999,
+   "q0": 2556,
+   "q1": 2642,
+   "t1": 88.06666666666666,
+   "quadros": 86,
+   "falas": "Alguns elevadores conseguem ir ainda mais longe."
+  },
+  {
+   "id": "S33",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 6,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Cabine cheia descendo / vazia subindo: a gravidade favorece o movimento.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 262,
+   "t0": 88.07,
+   "q0": 2642,
+   "q1": 2748,
+   "t1": 91.6,
+   "quadros": 106,
+   "falas": "Quando a gravidade favorece o movimento, o motor pode funcionar como um"
+  },
+  {
+   "id": "S34",
+   "inicio": {
+    "palavra": "gerador",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "O motor passa a gerador: fluxo de energia discreto do motor ao quadro.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 274,
+   "t0": 91.58999999999999,
+   "q0": 2748,
+   "q1": 2820,
+   "t1": 94.0,
+   "quadros": 72,
+   "falas": "gerador, transformando parte dessa energia em"
+  },
+  {
+   "id": "S35",
+   "inicio": {
+    "palavra": "eletricidade",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "A energia segue pela eletrocalha até a instalação do prédio (parte dela, não toda).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 280,
+   "t0": 93.99,
+   "q0": 2820,
+   "q1": 2910,
+   "t1": 97.0,
+   "quadros": 90,
+   "falas": "eletricidade que retorna à instalação elétrica do prédio."
+  },
+  {
+   "id": "S36",
+   "inicio": {
+    "palavra": "Tudo",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Dedo aperta o botão da botoeira do pavimento.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 288,
+   "t0": 97.0,
+   "q0": 2910,
+   "q1": 3010,
+   "t1": 100.33333333333333,
+   "quadros": 100,
+   "falas": "Tudo isso acontece enquanto você simplesmente aperta um botão e"
+  },
+  {
+   "id": "S37",
+   "inicio": {
+    "palavra": "espera",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Pessoa espera; indicador de andar muda.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 298,
+   "t0": 100.33,
+   "q0": 3010,
+   "q1": 3055,
+   "t1": 101.83333333333333,
+   "quadros": 45,
+   "falas": "espera chegar ao seu andar. O"
+  },
+  {
+   "id": "S38",
+   "inicio": {
+    "palavra": "segredo",
+    "ocorrencia": 2,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Prédio inteiro em corte, sistema completo funcionando.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 304,
+   "t0": 101.835,
+   "q0": 3055,
+   "q1": 3107,
+   "t1": 103.56666666666666,
+   "quadros": 52,
+   "falas": "segredo para levantar toneladas"
+  },
+  {
+   "id": "S39",
+   "inicio": {
+    "palavra": "não",
+    "ocorrencia": 4,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "A polia com os dois lados pendurados: gravidade dos dois lados, não vencida.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 308,
+   "t0": 103.57499999999999,
+   "q0": 3107,
+   "q1": 3181,
+   "t1": 106.03333333333333,
+   "quadros": 74,
+   "falas": "não é vencer toda a força da gravidade. É"
+  },
+  {
+   "id": "S40",
+   "inicio": {
+    "palavra": "utilizar",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Volta ao enquadramento da abertura.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 317,
+   "t0": 106.02499999999999,
+   "q0": 3181,
+   "q1": 3293,
+   "t1": 109.76666666666667,
+   "quadros": 112,
+   "falas": "utilizar a própria gravidade para ajudar a movimentar o elevador."
+  },
+  {
+   "id": "S41",
+   "inicio": {
+    "palavra": "Gostou",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Portas abrem: conclusão.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 327,
+   "t0": 109.77,
+   "q0": 3293,
+   "q1": 3354,
+   "t1": 111.8,
+   "quadros": 61,
+   "falas": "Gostou de descobrir como isso funciona?"
+  },
+  {
+   "id": "S42",
+   "inicio": {
+    "palavra": "Curta",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "CTA discreto: ícone em \"Curta\"; nome do canal em \"siga\" (evento interno).",
+   "transicao_entrada": "corte",
+   "palavra_idx": 333,
+   "t0": 111.81,
+   "q0": 3354,
+   "q1": 3421,
+   "t1": 114.03333333333333,
+   "quadros": 67,
+   "falas": "Curta o vídeo e siga o De Olho no Invisível para"
+  },
+  {
+   "id": "S43",
+   "inicio": {
+    "palavra": "descobrir",
+    "ocorrencia": 2,
+    "antes_s": 0.12
+   },
+   "cena": "provisoria",
+   "objetivo": "Pessoas saem da cabine; o CTA permanece discreto; o vídeo termina com a fala, sem vinheta separada.",
+   "transicao_entrada": "corte",
+   "palavra_idx": 344,
+   "t0": 114.03,
+   "q0": 3421,
+   "q1": 3544,
+   "t1": 118.13333333333334,
+   "quadros": 123,
+   "falas": "descobrir os segredos escondidos nas coisas que você usa todos os dias."
+  }
+ ],
+ "avisos": [
+  "S07: início a 0.550 quadro — perto de meio quadro (conferido pela regra única de arredondamento)",
+  "S09: início a 0.500 quadro — perto de meio quadro (conferido pela regra única de arredondamento)",
+  "S22: início a 0.450 quadro — perto de meio quadro (conferido pela regra única de arredondamento)"
+ ],
+ "erros": [],
+ "formato": {
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "previa": [
+   540,
+   960
+  ],
+  "zona_legenda": [
+   0.7,
+   0.79
+  ],
+  "area_segura": {
+   "x": [
+    0.06,
+    0.94
+   ],
+   "y": [
+    0.06,
+    0.86
+   ]
+  }
+ },
+ "identidade": {
+  "fundo": "#202B57",
+  "papel": "#F6F4EC",
+  "destaque": "#F3B544",
+  "fonte": "Montserrat",
+  "personagem": "pessoas estilizadas geradas no projeto (modelos/v2/pessoas.js), sem recursos de terceiros",
+  "amostras_fundo": [],
+  "nota_amostras": "definidas depois da revisão dos quadros"
+ },
+ "voz": {
+  "arquivo": "voz/narracao_completa.wav",
+  "palavras": "voz/palavras.json",
+  "atraso_s": 0.0,
+  "licenca": "ElevenLabs (narração do canal). Licença comercial A CONFIRMAR pelo usuário antes de publicar."
+ },
+ "ciencia": "../ciencia/modelo.json",
+ "modulos": [
+  "../modelos/elevador_v2.js",
+  "../modelos/v2/base.js",
+  "../modelos/v2/texturas.js",
+  "../modelos/v2/pessoas.js",
+  "../modelos/v2/cargas.js",
+  "cenas_extra.js"
+ ],
+ "validacao": {
+  "coplanares": "mesma_orientacao+triangulos",
+  "nota": "Faces coplanares de orientação OPOSTA (duas peças encostadas face a face, ex.: chapa sobre suporte) não produzem z-fighting: só uma delas é visível de cada lado. Reprova-se apenas sobreposição coplanar de faces voltadas para o MESMO lado.",
+  "nota_triangulos": "Pares confirmados pela área comum REAL entre triângulos (recorte 2D), não pela caixa envolvente da união das faces de cada malha naquele plano — malhas fundidas e instanciadas geram caixas que cobrem vazios. Controle negativo: 5 casos sintéticos (ferramentas/testes/coplanares_controle.py)."
+ },
+ "revisao_usuario": [],
+ "legendas": {
+  "estilo": "blocos_acompanhados",
+  "max_palavras": 4,
+  "max_car": 24,
+  "max_s": 1.8,
+  "destaques": [
+   "contrapeso",
+   "contrapeso.",
+   "equilíbrio",
+   "esforço"
+  ],
+  "substituicoes": [
+   [
+    "mil e oitocentos quilos",
+    "1.800 kg"
+   ],
+   [
+    "mil e quatrocentos quilos",
+    "1.400 kg"
+   ],
+   [
+    "quatrocentos quilos",
+    "400 kg"
+   ],
+   [
+    "pra",
+    "para"
+   ]
+  ],
+  "nota": "Blocos curtos (≤ 4 palavras / ≤ 24 caracteres) com acompanhamento palavra a palavra; destaque moderado em 3 palavras-chave; números em algarismos; 'para' em vez de 'pra'.",
+  "destaque_contorno": [
+   "&H00140C08&",
+   2
+  ],
+  "nota_contorno": "v2c: palavras destacadas (âmbar) com contorno escuro 2 px mais grosso: contraste sobre superfícies claras."
+ }
+}

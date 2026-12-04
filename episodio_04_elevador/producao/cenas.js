@@ -1,0 +1,237 @@
+// Cenas do EP04 completo (produção da prévia). Padrão mínimo: PoC V2 aprovada (mesmo modelo, luzes, câmeras e regras).
+// Regras herdadas: a posição da cabine vem SEMPRE de um perfil físico (ciencia/modelo.json); nada de keyframe de posição.
+// Pessoas e carrinho: tempos em tempo GLOBAL da narração (a mesma definição vale em planos vizinhos: continuidade).
+import * as THREE from 'three';
+import { criarElevador, materiais } from '/episodio_04_elevador/modelos/elevador_v2.js';
+import { criarPessoa, trajetoria, marcha } from '/episodio_04_elevador/modelos/v2/pessoas.js';
+import { criarCarrinho, criarPalete, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
+import * as EXTRA from './cenas_extra.js';
+
+let MAT = null, MCG = null;
+const mats = () => (MAT = MAT || materiais(THREE));
+const matsCarga = () => (MCG = MCG || materiaisCarga(THREE, mats()));
+const V3 = a => new THREE.Vector3(...a);
+const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+// ---------- estado da cabine: viagem (perfil físico) ou parada num nível; portas por chaves (tempo local) ----------
+export function posicaoCabine(plano, U, t) {
+  const c = plano.cabine || {};
+  const v = c.viagem || plano.viagem;
+  if (!v) return c.x ?? 0;
+  const P = U.CURVAS[v.perfil || 'perfil_viagem'];
+  const tau = (v.tau_em_t0 + t) * (v.escala_tempo || 1);
+  const s = U.A.amostrar(P.x_m, P.fps, tau);
+  const base = v.base ?? (v.sentido > 0 ? 0 : P.distancia_m);
+  return base + (v.sentido > 0 ? s : -s);
+}
+export function valorChaves(ch, lt, padrao = 0) {
+  if (!ch || !ch.length) return padrao;
+  if (lt <= ch[0][0]) return ch[0][1];
+  for (let k = 0; k + 1 < ch.length; k++) if (lt <= ch[k + 1][0]) return U_lerp(ch[k][1], ch[k + 1][1], sm((lt - ch[k][0]) / Math.max(1e-6, ch[k + 1][0] - ch[k][0])));
+  return ch[ch.length - 1][1];
+}
+const U_lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- palco: identidade no fundo; mesmo conjunto de luzes da PoC V2 ----------
+export function palco(U, o) {
+  const s = new THREE.Scene();
+  s.background = U.corFundo(o.fundo || U.ID.fundo);
+  s.fog = new THREE.Fog(s.background.clone(), o.nevoa?.[0] ?? 60, o.nevoa?.[1] ?? 150);
+  s.environment = U.ENV; s.environmentIntensity = o.env ?? 0.85;
+  const alvo = V3(o.alvoLuz || [0, 1, 0]);
+  const key = new THREE.DirectionalLight(o.corSol ?? 0xfff0dc, o.sol ?? 2.3);
+  key.position.copy(alvo).add(V3(o.solDir ?? [6, 7, 4]));
+  key.target.position.copy(alvo);
+  if (U.P.sombras) {
+    key.castShadow = true; key.shadow.mapSize.set(U.P.mapa_sombra || 1024, U.P.mapa_sombra || 1024);
+    const c = key.shadow.camera, e = o.sombraTam ?? 5; c.left = c.bottom = -e; c.right = c.top = e; c.near = 0.5; c.far = o.sombraLonge ?? 40;
+    key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 3;
+  }
+  const rim = new THREE.DirectionalLight(o.corContra ?? 0xa8c2ff, o.contra ?? 0.7);
+  rim.position.copy(alvo).add(V3(o.contraDir ?? [-5, 6, -8])); rim.target.position.copy(alvo);
+  const hemi = new THREE.HemisphereLight(0xd6e2ff, 0x3a332c, o.ceu ?? 0.45);
+  const spot = new THREE.SpotLight(0xffe0b0, 0, 7, 0.32, 0.75, 1.6);
+  s.add(key, key.target, rim, rim.target, hemi, spot, spot.target);
+  // luzes pontuais extras (ex.: luminárias do hall): [{pos, cor, i, dist}]
+  for (const l of o.pontuais || []) { const p = new THREE.PointLight(l.cor ?? 0xfff1dc, l.i ?? 1, l.dist ?? 4, 1.6); p.position.set(...l.pos); s.add(p); }
+  return { s, spot, key, rim, hemi };
+}
+
+// ---------- câmeras ----------
+const vec = (v, E) => Array.isArray(v) ? V3(v) : E.ancoras[v.ancora]().add(V3(v.d || [0, 0, 0]));
+export function cameraChaves(plano, U, lt, E) {
+  const c = plano.camera, dur = plano.quadros / U.FPS - (c.segurar_s ?? 0) - (c.atraso_s ?? 0);
+  const curvas = { linear: x => x, cubica: U.A.easeInOut, suave: x => x * x * (3 - 2 * x) };
+  const u = (curvas[c.curva || 'suave'])(Math.min(1, Math.max(0, (lt - (c.atraso_s ?? 0)) / dur)));
+  const ch = c.chaves, n = ch.length - 1;
+  const cam = new THREE.PerspectiveCamera(c.fov, U.W / U.H, c.perto ?? 0.05, c.longe ?? 400);
+  if (n === 0) { const p = vec(ch[0].pos, E), a = vec(ch[0].alvo, E); U.A.posicionar(cam, [p.x, p.y, p.z], [a.x, a.y, a.z]); return cam; }
+  let i = Math.min(n - 1, Math.floor(u * n)); const s = u * n - i;
+  const P = ch.map(k => vec(k.pos, E)), A = ch.map(k => vec(k.alvo, E));
+  const cr = (L) => { const p0 = L[Math.max(0, i - 1)], p1 = L[i], p2 = L[i + 1], p3 = L[Math.min(n, i + 2)];
+    const s2 = s * s, s3 = s2 * s;
+    return new THREE.Vector3().addScaledVector(p0, -0.5 * s3 + s2 - 0.5 * s).addScaledVector(p1, 1.5 * s3 - 2.5 * s2 + 1).addScaledVector(p2, -1.5 * s3 + 2 * s2 + 0.5 * s).addScaledVector(p3, 0.5 * s3 - 0.5 * s2); };
+  cam.fov = U.A.lerp(ch[i].fov ?? c.fov, ch[i + 1].fov ?? c.fov, s); cam.updateProjectionMatrix();
+  const p = cr(P), a = cr(A);
+  U.A.posicionar(cam, [p.x, p.y, p.z], [a.x, a.y, a.z]);
+  return cam;
+}
+export function cameraLog(plano, U, lt) {
+  const c = plano.camera, dur = plano.quadros / U.FPS - (c.segurar_s ?? 0);
+  const cam = new THREE.PerspectiveCamera(c.fov, U.W / U.H, c.perto ?? 0.05, c.longe ?? 400);
+  const u = Math.min(1, lt / dur), kl = U.A.smooth(u) * 0.35 + u * 0.65;
+  const alvo = c.alvo_de.map((x, j) => U.A.lerp(x, c.alvo_para[j], kl));
+  const o0 = V3(c.de).sub(V3(c.alvo_de)), o1 = V3(c.para).sub(V3(c.alvo_para));
+  const d = o0.length() * Math.pow(o1.length() / o0.length(), kl);
+  const dir = o0.clone().normalize().lerp(o1.clone().normalize(), kl).normalize();
+  U.A.posicionar(cam, [alvo[0] + dir.x * d, alvo[1] + dir.y * d, alvo[2] + dir.z * d], alvo);
+  return cam;
+}
+const camDe = (plano) => plano.camera?.log ? cameraLog : cameraChaves;
+
+// ---------- setas ↑/↓ 2D presas aos objetos (as mesmas da PoC V2) ----------
+export function seta(g, x, y, dir, cor, tam, alfa) {
+  const h = tam, w = tam * 0.42, hc = tam * 0.42;
+  g.save(); g.globalAlpha *= alfa; g.translate(x, y); if (dir < 0) g.scale(1, -1);
+  g.beginPath();
+  g.moveTo(0, -h / 2); g.lineTo(w, -h / 2 + hc); g.lineTo(w * 0.36, -h / 2 + hc); g.lineTo(w * 0.36, h / 2);
+  g.lineTo(-w * 0.36, h / 2); g.lineTo(-w * 0.36, -h / 2 + hc); g.lineTo(-w, -h / 2 + hc); g.closePath();
+  g.shadowColor = 'rgba(5,8,25,0.55)'; g.shadowBlur = tam * 0.12;
+  g.fillStyle = cor; g.fill(); g.shadowBlur = 0;
+  g.lineWidth = Math.max(1, tam * 0.035); g.strokeStyle = 'rgba(20,26,50,0.65)'; g.stroke();
+  g.restore();
+}
+export function overlaySetas(plano, U, anc) {
+  const cfg = plano.setas; if (!cfg) return null;
+  return (g, lt, t, { telaDe, caixas }) => {
+    const W = g.canvas.width, H = g.canvas.height, AS = U.AS;
+    for (const s of cfg.itens) {
+      const a = U.A.range(lt, cfg.de_s ?? 0, (cfg.de_s ?? 0) + 0.35) * (1 - U.A.range(lt, cfg.ate_s ?? 99, (cfg.ate_s ?? 99) + 0.3));
+      if (a <= 0) continue;
+      const v = anc[s.ancora]().add(V3(s.d || [0, 0, 0]));
+      let [x, y] = telaDe(v); const tam = (cfg.tam ?? 0.085) * W;
+      x = Math.min(AS.x[1] * W - tam * 0.5, Math.max(AS.x[0] * W + tam * 0.5, x));
+      y = Math.min(AS.y[1] * H - tam * 0.6, Math.max(AS.y[0] * H + tam * 0.6, y));
+      if (y + tam / 2 > U.ZL[0] * H && y - tam / 2 < U.ZL[1] * H) y = U.ZL[0] * H - tam / 2 - 2;
+      seta(g, x, y, s.dir, s.cor === 'destaque' ? U.ID.destaque : U.ID.papel, tam, a);
+      caixas.push({ plano: plano.id, texto: s.dir > 0 ? '↑' : '↓', x0: x - tam * 0.42, x1: x + tam * 0.42, y0: y - tam / 2, y1: y + tam / 2, alfa: a });
+    }
+  };
+}
+const juntarOverlays = (...fs) => { fs = fs.filter(Boolean); return fs.length ? (g, lt, t, o) => { for (const f of fs) f(g, lt, t, o); } : null; };
+
+// ---------- pessoas e carrinho (tempos globais) ----------
+function montarPessoas(plano, U, s, E, geo) {
+  const lista = [];
+  const yHall = geo.niveis[plano.andar ?? 0] + 0.012;
+  const P = geo.poco;
+  const yPiso = (x, z, t) => (z < P.z[1] + 0.02 && Math.abs(x) < 0.62) ? posicaoCabine(plano, U, t) : yHall;
+  for (const d of plano.pessoas || []) {
+    const pe = criarPessoa(THREE, d.variante, d.extra || {});
+    s.add(pe.grupo);
+    const tr = trajetoria(THREE, d.movs || [{ de_t: -99, ate_t: -98, pontos: [d.pos, [d.pos[0] + 1e-3, d.pos[1] + 1e-3]] }], d.giros || [], d.yaw0 ?? 0);
+    const t0 = plano.t0 - 1.5, t1 = plano.t0 + plano.quadros / U.FPS + 0.1;
+    const mc = marcha(THREE, pe, tr, { t0, t1, y: yPiso, cadencia: d.cadencia });
+    let car = null;
+    if (d.carrinho) { car = criarCarrinho(THREE, mats(), matsCarga()); s.add(car.grupo); }
+    lista.push({ d, pe, tr, mc, car });
+  }
+  return {
+    lista,
+    atualizar(t) {
+      for (const { d, pe, tr, mc, car } of lista) {
+        const extra = {};
+        if (car) {   // carrinho na mesma curva, à frente da pessoa (recuo do deslocamento)
+          const e = tr.estado(t), m = e.mov, sCar = Math.min(m.L, e.s + (d.carrinho.recuo ?? 0.72));
+          const p = m.curva.getPointAt(sCar / m.L), tg = m.curva.getTangentAt(Math.min(0.999, Math.max(0.001, sCar / m.L)));
+          car.grupo.position.set(p.x, yPiso(p.x, p.z, t), p.z); car.grupo.rotation.y = Math.atan2(tg.x, tg.z); car.rodar(sCar);
+          extra.maos = car.alcas(); extra.inclina = 0.13;
+        }
+        if (d.botao) {   // apertar botão: alcança, segura, volta
+          const b = d.botao, w = sm((t - b.t) / 0.4) * (1 - sm((t - b.t - 0.4 - (b.segura ?? 0.35)) / 0.45));
+          if (w > 0) { const m = [null, null]; m[b.mao ?? 1] = V3(b.alvo); extra.maos = m; extra.pesoMao = [b.mao === 0 ? w : 0, b.mao === 0 ? 0 : w]; extra.aponta = [b.mao === 0, b.mao !== 0]; }
+        }
+        if (d.olhar) extra.olhar = Array.isArray(d.olhar) ? V3(d.olhar) : E.ancoras[d.olhar]();
+        if (d.olhar_de !== undefined) extra.pesoOlhar = sm((t - d.olhar_de) / 0.5);
+        pe.posar(mc.pose(t, extra));
+      }
+    },
+  };
+}
+
+// ---------- indicador de andar (display sobre a porta) e botão aceso ----------
+function montarIndicador(U, s, geo, andar, o) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+  const y0 = geo.niveis[andar], zH0 = geo.poco.z[1] + geo.poco.parede;
+  const caixaM = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.12, 0.012), mats().acoEscuro); caixaM.position.set(0, y0 + 2.48, zH0 + 0.022); s.add(caixaM); caixaM.name = 'indicador_caixa';
+  const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.095), mat); tela.position.set(0, y0 + 2.48, zH0 + 0.0285); s.add(tela); tela.name = 'indicador_tela';
+  let ult = '';
+  return (x, v) => {
+    const k = Math.round(x / 3), txt = (k === 0 ? 'T' : String(k)) + (v > 0.05 ? '▲' : v < -0.05 ? '▼' : '');
+    if (txt === ult) return; ult = txt;
+    g.fillStyle = '#05070c'; g.fillRect(0, 0, 256, 96);
+    g.fillStyle = '#dff1ff'; g.font = '700 64px Montserrat, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(txt, 128, 52); tex.needsUpdate = true;
+  };
+}
+function montarBotao(U, s, geo, andar) {
+  const y0 = geo.niveis[andar], zH0 = geo.poco.z[1] + geo.poco.parede, vao = geo.cabine.porta.vao / 2;
+  const m = new THREE.MeshStandardMaterial({ color: 0xcfd6dc, metalness: 0.6, roughness: 0.3, emissive: 0x9fd8ff, emissiveIntensity: 0 });
+  const anel = new THREE.Mesh(new THREE.TorusGeometry(0.0175, 0.0028, 8, 28), m); anel.position.set(vao + 0.21, y0 + 1.07, zH0 + 0.0285); s.add(anel); anel.name = 'botao_anel';
+  return (k) => { m.emissiveIntensity = 2.2 * k; };
+}
+
+// ---------- cena genérica do elevador no prédio (hall, poço em corte, casa de máquinas, prédio inteiro) ----------
+export function elevador(plano, U) {
+  const o = plano.luz || {}, geo = U.CURVAS.geometria, mo = plano.modelo || {};
+  const { s, spot, key } = palco(U, o);
+  const E = criarElevador(THREE, geo, Object.assign({ materiais: mats(), corteX: geo.poco.x[1] }, mo));
+  s.add(E.grupo);
+  E.grupo.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  for (const l of E.luzesCabine) l.intensity = o.luzCabine ?? 0.7;
+  for (const nome of mo.ocultar || []) E.grupo.traverse(m => { if (m.isMesh && m.name.startsWith(nome)) m.visible = false; });
+  const pessoas = montarPessoas(plano, U, s, E, geo);
+  const ind = plano.indicador ? montarIndicador(U, s, geo, plano.andar ?? 0, plano.indicador) : null;
+  const bot = plano.botao_aceso ? montarBotao(U, s, geo, plano.andar ?? 0) : null;
+  const camFn = camDe(plano);
+  const extra = plano.extra ? EXTRA[plano.extra] : null;
+  const ctx = extra ? extra.montar?.(plano, U, s, E, geo) : null;
+  const cena = {
+    scene: s, camera: camFn(plano, U, 0, E), ancoras: E.ancoras, elevador: E,
+    overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx?.overlay),
+    update(lt, t) {
+      const dt = 1 / (2 * U.FPS), x = posicaoCabine(plano, U, t), v = (posicaoCabine(plano, U, t + dt) - posicaoCabine(plano, U, t - dt)) / (2 * dt);
+      E.definir({ x, v, portas: valorChaves(plano.cabine?.portas, lt, 0), freio: valorChaves(plano.freio, lt, 1) });
+      E.destacarContrapeso(plano.revelacao_t !== undefined ? U.A.smooth((t - plano.revelacao_t) / 0.4) : (o.destaque ?? 1));
+      { const u = plano.revelacao_t !== undefined ? t - plano.revelacao_t : -1;
+        E.pulsoContrapeso(u <= 0.1 ? 0 : U.A.smooth((u - 0.1) / 0.25) * Math.exp(-Math.max(0, u - 0.35) / 0.35)); }
+      pessoas.atualizar(t);
+      if (ind) ind(x, v);
+      if (bot) bot(sm((t - plano.botao_aceso) / 0.12));
+      if (o.spot) {
+        const k = o.spot.revelacao ? U.A.smooth((t - plano.revelacao_t) / 0.4) : o.spot.de_s !== undefined ? sm((lt - o.spot.de_s) / 0.4) : 1, alvo = o.spot.ancora ? E.ancoras[o.spot.ancora]() : V3(o.spot.alvo);
+        spot.intensity = o.spot.i * k; spot.distance = o.spot.dist ?? 6; spot.angle = o.spot.ang ?? 0.4;
+        spot.position.copy(o.spot.pos_rel ? alvo.clone().add(V3(o.spot.pos_rel)) : V3(o.spot.pos)); spot.target.position.copy(alvo);
+      }
+      if (ctx?.update) ctx.update(lt, t, x, v);
+      cena.camera = camFn(plano, U, lt, E);
+      return { exposicao: valorChaves(o.exposicao_chaves, lt, o.exposicao ?? 1.0) };
+    },
+  };
+  return cena;
+}
+
+// ---------- provisória (enquanto a cena definitiva do plano não existe): fundo da identidade + id ----------
+export function provisoria(plano, U) {
+  const { s } = palco(U, { alvoLuz: [0, 0, 0] });
+  const cam = new THREE.PerspectiveCamera(40, U.W / U.H, 0.1, 100); cam.position.set(0, 0, 5);
+  return {
+    scene: s, camera: cam, ancoras: {},
+    overlay: (g) => { const W = g.canvas.width; g.fillStyle = U.ID.papel; g.font = `800 ${Math.round(W * 0.09)}px Montserrat`; g.textAlign = 'center'; g.fillText(plano.id + ' (provisório)', W / 2, g.canvas.height * 0.4); },
+    update() { return {}; },
+  };
+}
+
+
