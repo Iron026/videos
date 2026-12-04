@@ -286,15 +286,18 @@ plano('S39', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(16.
 DESC_FIM = {'sentido': -1, 'tau_em_t0': -80.6}
 P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         # saída em passo normal (pico ≈ 1,3 m/s; começava em 114,75 s e chegava a ~1,5 m/s com passada longa demais)
-        # prévia completa: passo mais calmo (pico ≈ 1,0 m/s, quem empurra carrinho carregado); a 1,3 m/s as pernas perto da
+        # prévia completa: passo calmo (pico ≈ 0,75 m/s, quem empurra carrinho carregado no fim do episódio); a 1,3 m/s as pernas perto da
         # câmera davam quadros rápidos no verificador (S43). Termina depois do fim do vídeo: sai do quadro andando.
-        'movs': [{'de_t': 114.2, 'ate_t': 119.4, 'recuo': 0.72, 'pontos': [[-0.25, -0.31], [-0.23, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
+        'movs': [{'de_t': 114.2, 'ate_t': 121.0, 'recuo': 0.72,
+                  # reto e centrado na porta (carrinho de 0,5 m numa abertura de 0,8 m) e só vira depois de sair: a curva antiga
+                  # começava dentro da cabine e o carrinho/braço tocavam o painel frontal (validação v4, S43)
+                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.05, 1.75], [-0.45, 2.2], [-1.4, 2.35], [-3.2, 2.4]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # sai pela esquerda, à frente do homem, na faixa junto à parede das portas (z ≈ 1,55; a câmera está em z ≈ 2,8).
         # Antes: saía pela direita rente à câmera (salto em S43). Começa ainda no CTA (a cena segue rodando), em passo normal
         # (pico ≈ 1,3 m/s; a 1,7 m/s numa curva fechada a passada ficava exagerada) e com a curva mais aberta.
         # prévia completa: pico ≈ 0,9 m/s (era 1,1 m/s; mesmas razões do homem acima)
-        'movs': [{'de_t': 112.9, 'ate_t': 118.8, 'pontos': [[0.21, 0.5], [0.15, 0.88], [0.08, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
+        'movs': [{'de_t': 112.9, 'ate_t': 118.8, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),
@@ -303,7 +306,9 @@ CTA = {'curta': ancora_tempo('Curta', 1), 'siga': ancora_tempo('siga', 1), 'nome
 plano('S42', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
       camera={'fov': 66, 'chaves': [{'pos': [1.1, 2.37, 2.78], 'alvo': [-0.18, 0.9, 0.46]}, {'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}]})
 plano('S43', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
-      camera={'fov': 66, 'curva': 'linear', 'chaves': [{'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}, {'pos': [0.94, 2.3, 2.76], 'alvo': [-0.08, 0.94, 0.4]}]})
+      camera={'fov': 66, 'curva': 'linear', 'chaves': [{'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}, {'pos': [0.94, 2.3, 2.76], 'alvo': [-0.08, 0.95, 0.4]}]})
+      # alvo final y 0,94 → 0,95 (≈0,2°): com 0,94 um canto da parede_frontal (y = 3 m) caía exatamente no plano da câmera
+      # em q3519 (|w| < 5e-6) e o SwiftShader recortava errado o triângulo (concreto por cima do hall em 1 quadro)
 
 # ---------------- ambientes (direção de arte: o mecanismo dentro de um prédio real numa cidade real) ----------------
 # Todas as cenas 'elevador' recebem o entorno (modelos/v2/entorno.js: céu, bairro, ruas, vegetação, veículos, entrada
