@@ -152,11 +152,11 @@ def CAM_FRENTE(z0, z1, y=2.5, ay=1.5, x=0.3, ax=0.1, k=1.0, dy=0.0):
                                    'alvo': [round(a + (dy if i == 1 else 0), 4) for i, a in enumerate(alvo)]} for pos, alvo in ch]}
 
 plano('S14', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
-      pessoas=[paleteira(35.6, 40.75, [0.31, -0.31])],
+      pessoas=[paleteira(35.0, 40.75, [0.31, -0.31])],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.15, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [2.6, 2.0, 6.2], 'alvo': [0.75, 1.45, 0]}, {'pos': [2.35, 1.95, 5.5], 'alvo': [0.75, 1.4, 0]}]})
-# v9: a paleteira parte 0,4 s antes (35,6 s, ainda fora do quadro): velocidade de cruzeiro 8 % menor (q1177 a 3,1 %/quadro)
-plano('S15', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[paleteira(35.6, 40.75, [0.31, -0.31])],
+# v9: a paleteira parte 1,0 s antes (35,0 s, ainda fora do quadro): cruzeiro 17 % mais lento (q1173–1177 a 3,0–3,1 %/quadro)
+plano('S15', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[paleteira(35.0, 40.75, [0.31, -0.31])],
       rotulos=[ROT_VALOR('+ ' + fmt_kg(M_CARGA), 'cabine.centro', 0.75, 1, d=[0, 0.7, 0])],
       camera={'fov': 42, 'chaves': [{'pos': [4.7, 2.5, 3.9], 'alvo': [0.75, 0.95, 0.55]}, {'pos': [4.45, 2.45, 3.6], 'alvo': [0.75, 0.95, 0.45]}]})
 plano('S16', 'bancada', bancada={'portas': [[0, 1], [1.1, 0]], 'cargas': DUAS}, luz=BAN_LUZ, avisos=['modelo didático'],
@@ -321,14 +321,16 @@ P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
                   # começava dentro da cabine e o carrinho/braço tocavam o painel frontal (validação v4, S43)
                   # v9: a curva de saída fica em z ≈ 2,05 (era 2,35–2,4, a ~0,4 m do plano da câmera em z 2,78): passava rente à
                   # lente a > 3 %/quadro (q3484, q3511–3515)
-                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.07, 1.6], [-0.4, 1.95], [-1.4, 2.05], [-3.2, 2.1]]}]}
+                  # e o caminho termina em x −2,3 (era −3,2; fora do quadro a partir de x ≈ −0,6): mesmo tempo, cruzeiro ~25 % mais lento
+                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.07, 1.6], [-0.4, 1.95], [-1.4, 2.05], [-2.3, 2.1]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # sai pela esquerda, à frente do homem, na faixa junto à parede das portas (z ≈ 1,55; a câmera está em z ≈ 2,8).
         # Antes: saía pela direita rente à câmera (salto em S43). Começa ainda no CTA (a cena segue rodando), em passo normal
         # (pico ≈ 1,3 m/s; a 1,7 m/s numa curva fechada a passada ficava exagerada) e com a curva mais aberta.
         # prévia completa: pico ≈ 0,9 m/s (era 1,1 m/s; mesmas razões do homem acima)
-        # v9: ate_t 119,4 (era 118,8): 10 % mais lenta (q3440 a 3,2 %/quadro)
-        'movs': [{'de_t': 112.9, 'ate_t': 119.4, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
+        # v9: ate_t 119,4 (era 118,8) e caminho até x −1,9 (era −3,2; fora do quadro já em x ≈ −0,5): cruzeiro ~35 % mais lento
+        # na saída da cabine, de frente para a câmera (q3440–3444 a 3,2 %/quadro)
+        'movs': [{'de_t': 112.9, 'ate_t': 119.4, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-1.9, 1.6]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),

@@ -71,6 +71,7 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
     tronco: 0.47 * s, ombro: 0.168 * s * V.ombro, braco: 0.29 * s, antebraco: 0.255 * s, mao: 0.095 * s, pescoco: 0.085 * s,
   };
   D.pernaMax = (D.coxa + D.canela) * 0.988;
+  D.rAnte = (V.manga === 'longa' ? 0.039 : 0.034) * s * KM;
   D.yQuadril = D.tornozelo + D.pernaMax;
   const g = new THREE.Group(); g.name = 'pessoa';
   const add = m => { g.add(m); m.name = 'pessoa'; return m; };
@@ -88,10 +89,12 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
     boca: add(new THREE.Mesh(new THREE.TorusGeometry(0.026 * s * KH, 0.0068 * s * KH, 6, 18, Math.PI * 0.62), Mt.boca)),
     bochechas: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.017 * s * KH, 10, 8), Mt.bochecha))),
     ombros: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.05 * s * KM, 14, 10), Mt.camisa))),
-    // v9: 18 segmentos radiais (eram 10: facetado e encontro serrilhado no cotovelo, S36) + junta esférica no cotovelo
-    bracos: [0, 1].map(() => add(cap(THREE, 0.046 * s * KM, D.braco + 0.06 * s, Mt.camisa, 18))),
-    antebracos: [0, 1].map(() => add(cap(THREE, (V.manga === 'longa' ? 0.043 : 0.036) * s * KM, D.antebraco + 0.05 * s, V.manga === 'longa' ? Mt.camisa : Mt.pele, 18))),
-    cotovelos: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry((V.manga === 'longa' ? 0.0445 : 0.037) * s * KM, 18, 12), V.manga === 'longa' ? Mt.camisa : Mt.pele))),
+    // v9: 18 segmentos radiais (eram 10: facetado) e cotovelo limpo: as pontas arredondadas do braço ficam CENTRADAS nas juntas
+    // (a do cotovelo é a própria articulação) e o antebraço é mais fino (0,039 × 0,046) — o antebraço sai da esfera do cotovelo
+    // num círculo nítido. Antes, duas cápsulas de raios quase iguais se cruzavam e a manga ficava serrilhada (S36).
+    bracos: [0, 1].map(() => add(cap(THREE, 0.046 * s * KM, D.braco + 2 * 0.046 * s * KM, Mt.camisa, 18))),
+    // no punho a manga continua terminando 2,5 cm além do pulso (como antes): a cápsula vai de cotovelo − r até pulso + 2,5 cm
+    antebracos: [0, 1].map(() => add(cap(THREE, D.rAnte, D.antebraco + D.rAnte + 0.025 * s, V.manga === 'longa' ? Mt.camisa : Mt.pele, 18))),
     pulsos: [0, 1].map(() => add(cap(THREE, 0.031 * s * KM, 0.07 * s, Mt.pele, 8))),
     maos: [0, 1].map(() => add(cap(THREE, 0.037 * s * KM, D.mao, Mt.pele, 8))),
     dedos: [0, 1].map(() => add(cap(THREE, 0.0095 * s, 0.075 * s, Mt.pele, 6))),
@@ -204,7 +207,7 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
       const alvo = w > 0 ? solto.clone().lerp(new THREE.Vector3(dado.x, dado.y, dado.z), w) : solto;
       const dica = fT.clone().multiplyScalar(-1).addScaledVector(lT, sd * 0.25).lerp(new THREE.Vector3(0, -1, 0).addScaledVector(lT, sd * 0.8).addScaledVector(fT, -0.4), w);
       const [cot, pu] = ik2(THREE, om, alvo, D.braco, D.antebraco, dica);
-      entre(THREE, P.bracos[i], om, cot); entre(THREE, P.antebracos[i], cot, pu); P.cotovelos[i].position.copy(cot);
+      entre(THREE, P.bracos[i], om, cot); { const u = pu.clone().sub(cot).normalize(); entre(THREE, P.antebracos[i], cot.clone().addScaledVector(u, -D.rAnte), pu.clone().addScaledVector(u, 0.025 * s)); }
       const dirM = pu.clone().sub(cot).normalize();
       const pm = pu.clone().addScaledVector(dirM, D.mao * 0.55);
       entre(THREE, P.pulsos[i], pu.clone().addScaledVector(dirM, -0.02 * s), pu.clone().addScaledVector(dirM, 0.03 * s));

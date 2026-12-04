@@ -223,7 +223,7 @@
    "distancia_m": 4.0,
    "teto_abaixo_da_voz_lu": 21,
    "plano": "S14–S15",
-   "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 35.93 a 40.75 s (movimento do storyboard: 35.6–40.75 s)"
+   "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 35.93 a 40.75 s (movimento do storyboard: 35.0–40.75 s)"
   },
   {
    "id": "passos_s14_paleteira",
@@ -239,21 +239,19 @@
    "dur_s": 0.4,
    "fade_ms": 15,
    "instantes": [
-    36.215,
-    36.736,
-    37.132,
-    37.623,
-    38.057,
-    38.548,
-    38.982,
-    39.347,
-    39.793,
-    40.293,
-    40.722
+    36.278,
+    36.657,
+    37.207,
+    37.653,
+    38.203,
+    38.653,
+    39.48,
+    39.955,
+    40.509
    ],
    "distancia_m": 4.0,
    "teto_abaixo_da_voz_lu": 21,
-   "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
    "plano": "S14–S15"
   },
   {
@@ -578,19 +576,18 @@
    "dur_s": 0.4,
    "fade_ms": 15,
    "instantes": [
-    113.499,
-    113.862,
-    114.461,
-    114.952,
-    115.436,
-    116.048,
-    116.515,
-    117.127,
-    117.594
+    113.532,
+    113.895,
+    114.54,
+    115.182,
+    115.773,
+    116.415,
+    117.057,
+    117.698
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
-   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 8 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
    "plano": "S42–S43"
   },
   {
@@ -622,11 +619,11 @@
     114.165,
     114.548,
     114.911,
-    115.515,
-    116.027,
-    116.615,
-    117.182,
-    117.611
+    115.552,
+    116.148,
+    116.752,
+    117.369,
+    117.923
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
