@@ -1,0 +1,207 @@
+{
+ "projeto": "episodio_04_elevador/poc_v2",
+ "perfil": "previa",
+ "quadros": 437,
+ "duracao_s": 14.566666666666666,
+ "quando": "2026-12-04T01:18:26",
+ "nulo_soma_stems_dbfs": -198.6,
+ "loudness": [
+  {
+   "passo": 0,
+   "ganho_db": 4.8,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.2,
+   "aac_dbtp": -2.1
+  }
+ ],
+ "efeitos": [
+  {
+   "id": "motor_maquina",
+   "instante_s": 0.0,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -34.8,
+   "folga_min_mascaramento_antes_db": 25.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -33.28,
+   "teto": -34.8
+  },
+  {
+   "id": "casa_de_maquinas",
+   "instante_s": 0.0,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -38.8,
+   "folga_min_mascaramento_antes_db": 12.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.74,
+   "teto": -38.8
+  },
+  {
+   "id": "poco_viagem",
+   "instante_s": 2.1,
+   "fala_ativa_lufs": -18.9,
+   "efeito_lufs_final": -47.2,
+   "folga_min_mascaramento_antes_db": 2.1,
+   "corte_mascaramento_db": 9.9,
+   "alvo_regra_perspectiva": -37.25,
+   "teto": -36.9
+  },
+  {
+   "id": "poco_afastando",
+   "instante_s": 10.4,
+   "fala_ativa_lufs": -18.2,
+   "efeito_lufs_final": -46.66,
+   "folga_min_mascaramento_antes_db": 16.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -46.66,
+   "teto": -40.2
+  }
+ ],
+ "legendas": [
+  {
+   "inicio": 0.25,
+   "fim": 1.535,
+   "texto": "Mas, na outra extremidade",
+   "palavras": 4
+  },
+  {
+   "inicio": 1.535,
+   "fim": 2.31,
+   "texto": "desses cabos,",
+   "palavras": 2
+  },
+  {
+   "inicio": 2.31,
+   "fim": 3.515,
+   "texto": "existe algo que você",
+   "palavras": 4
+  },
+  {
+   "inicio": 3.515,
+   "fim": 5.17,
+   "texto": "provavelmente nunca viu.",
+   "palavras": 3
+  },
+  {
+   "inicio": 5.17,
+   "fim": 6.54,
+   "texto": "Um contrapeso.",
+   "palavras": 2
+  },
+  {
+   "inicio": 6.54,
+   "fim": 7.665,
+   "texto": "Quando a cabine sobe,",
+   "palavras": 4
+  },
+  {
+   "inicio": 7.665,
+   "fim": 8.825,
+   "texto": "o contrapeso desce.",
+   "palavras": 3
+  },
+  {
+   "inicio": 8.825,
+   "fim": 9.925,
+   "texto": "Quando a cabine desce,",
+   "palavras": 4
+  },
+  {
+   "inicio": 9.925,
+   "fim": 10.62,
+   "texto": "ele sobe.",
+   "palavras": 2
+  },
+  {
+   "inicio": 10.62,
+   "fim": 11.74,
+   "texto": "E é justamente esse",
+   "palavras": 4
+  },
+  {
+   "inicio": 11.74,
+   "fim": 13.08,
+   "texto": "equilíbrio de forças que",
+   "palavras": 4
+  },
+  {
+   "inicio": 13.08,
+   "fim": 14.72,
+   "texto": "reduz o esforço necessário.",
+   "palavras": 4
+  }
+ ],
+ "arquivos": {
+  "episodio_04_elevador_poc_v2_previa_master_sem_legendas.mp4": "8b95592e5201e4670d8e625a3ac37d1130d534c5edb29b44f8c26d115e8aff44",
+  "episodio_04_elevador_poc_v2_previa_com_legendas.mp4": "19eff9bd280c4ab8bd118891a107bcbfb1a17844d19e8a88f19c60ed1b790504",
+  "legendas_previa.ass": "014bcae25fd68a77e8f395e2670337bbd67f57a03139a55f817dfecc15198c18"
+ },
+ "mix": {
+  "_nota": "PoC v2: voz intacta (prioridade), música em camada independente e efeitos diegéticos reais (gravações CC0 do Freesound, licença conferida na página de cada som; registro com autor, URL e SHA-256 em ../som/registro_sfx.json). Nada sintetizado.",
+  "voz": {
+   "db": 0.0,
+   "funcao": "narração original (ElevenLabs, 1,15×), trecho 21,45–36,00 s, sem processamento"
+  },
+  "musica": {
+   "arquivo": "../som/biblioteca/664150.mp3",
+   "inicio_s": 1.5,
+   "db": 0.5,
+   "abaixa_banda_voz_db": 6.0,
+   "fade_in_ms": 900,
+   "fade_out_ms": 700,
+   "licenca": "CC0 1.0 (domínio público; uso comercial sem atribuição) — 'Ambient Cinematic Texture [90bpm] [F Sharp Minor]', deadrobotmusic, https://freesound.org/people/deadrobotmusic/sounds/664150/",
+   "funcao": "textura discreta e contínua sob a voz"
+  },
+  "efeitos": [
+   {
+    "id": "motor_maquina",
+    "arquivo": "../som/biblioteca/77791.mp3",
+    "ini_s": 7.0,
+    "dur_s": 2.6,
+    "fade_ms": 250,
+    "instante_s": 0.0,
+    "distancia_m": 1.6,
+    "teto_abaixo_da_voz_lu": 16,
+    "fonte": "77791 'elevator sounds_mixdown' (CC0) — zumbido grave estável do motor",
+    "plano": "P1"
+   },
+   {
+    "id": "casa_de_maquinas",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 0.5,
+    "dur_s": 2.6,
+    "fade_ms": 300,
+    "instante_s": 0.0,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "553896 'elevator machine room hallway' (CC0) — tom da sala",
+    "plano": "P1"
+   },
+   {
+    "id": "poco_viagem",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 15.0,
+    "dur_s": 8.5,
+    "fade_ms": 500,
+    "instante_s": 2.1,
+    "distancia_m": 2.5,
+    "teto_abaixo_da_voz_lu": 18,
+    "fonte": "498688 'KONE MonoSpace with EcoDisc hoisting machine shaft sounds 2' (CC0) — máquina gearless real ouvida do poço; trecho sem o tranco de 13,5 s",
+    "plano": "P2–P4"
+   },
+   {
+    "id": "poco_afastando",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 23.5,
+    "dur_s": 2.6,
+    "fade_ms": 900,
+    "instante_s": 10.4,
+    "distancia_m": 8.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "mesma gravação, mais distante: a câmera sai do prédio",
+    "plano": "P5"
+   }
+  ],
+  "fora_de_proposito": "sem whoosh, sem impacto, sem bipe; portas fechadas neste trecho (sem som de porta)",
+  "_nota_v2b": "Revisão após a validação: música −5,5 dB e efeitos 2 LU mais baixos (voz − resto p5 era 5,9 dB; meta do Manual ≥ 10 dB). A voz não foi alterada."
+ }
+}

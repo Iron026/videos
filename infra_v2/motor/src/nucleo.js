@@ -138,7 +138,7 @@ function telaDe(c, v) { proj.copy(v).project(c.camera); return [(proj.x * 0.5 + 
 const fonte = (peso, px) => `${peso} ${Math.round(px * P.escala)}px Montserrat`;
 function desenharRotulos(g, c, p, lt, alfa, caixas) {
   for (const r of (p.rotulos || [])) {
-    const a = A.range(lt, r.de_s, r.de_s + 0.35) * alfa;
+    const a = A.range(lt, r.de_s, r.de_s + 0.35) * (r.ate_s !== undefined ? 1 - A.range(lt, r.ate_s, r.ate_s + 0.3) : 1) * alfa;   // ate_s: some em 0,3 s
     if (a <= 0) continue;
     const anc = c.ancoras[r.ancora];
     if (!anc) throw new Error(`âncora ${r.ancora} não existe na cena ${p.cena}`);
@@ -148,7 +148,12 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
     let lado = r.lado ?? (x < W / 2 ? -1 : 1);
     const cabe = l => { const tx = x + l * 120 * P.escala; return l < 0 ? tx - wt >= AS.x[0] * W : tx + wt <= AS.x[1] * W; };
     if (!cabe(lado) && cabe(-lado)) lado = -lado;
-    const dx = lado * 120 * P.escala, dy = -40 * P.escala;
+    const dx = lado * 120 * P.escala, h = 58 * P.escala;
+    // o texto nunca entra na faixa de legenda nem sai da área segura: sobe (ou desce) e a linha-guia continua presa ao objeto
+    let ty = y - 40 * P.escala;
+    if (ty + h / 2 > ZL[0] * H && ty - h / 2 < ZL[1] * H) ty = ZL[0] * H - h / 2 - 2;
+    ty = Math.min(AS.y[1] * H - h / 2, Math.max(AS.y[0] * H + h / 2, ty));
+    const dy = ty - y;
     g.save(); g.globalAlpha = a;
     g.strokeStyle = ID.papel; g.lineWidth = Math.max(1, 3 * P.escala);
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * 0.8, y + dy); g.stroke();
@@ -156,8 +161,8 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
     g.fillStyle = r.estilo === 'valor' ? ID.destaque : ID.papel;
     g.textAlign = dx < 0 ? 'right' : 'left'; g.textBaseline = 'middle';
     g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 8 * P.escala;
-    const tx = x + dx, ty = y + dy; g.fillText(r.texto, tx, ty);
-    const w = g.measureText(r.texto).width, h = 58 * P.escala;
+    const tx = x + dx; g.fillText(r.texto, tx, ty);
+    const w = g.measureText(r.texto).width;
     caixas.push({ plano: p.id, texto: r.texto, x0: dx < 0 ? tx - w : tx, x1: dx < 0 ? tx : tx + w, y0: ty - h / 2, y1: ty + h / 2, alfa: a });
     g.restore();
   }
@@ -236,6 +241,10 @@ window.exportarGeometria = (t) => {
       out.push({ nome: o.isInstancedMesh ? `${nome}#${q}` : nome, plano: planos[i].id, b64: btoa(s) });
     }
   });
+  // câmera do instante (para o teste de proximidade): posição, matrizes de vista e projeção, campo de visão
+  const cm = c.camera; cm.updateMatrixWorld(true);
+  window.cameraExportada = { pos: cm.getWorldPosition(new THREE.Vector3()).toArray(), fov: cm.fov, aspecto: cm.aspect, perto: cm.near,
+    vista: cm.matrixWorldInverse.toArray(), projecao: cm.projectionMatrix.toArray() };
   return out;
 };
 

@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 540
+PlayResY: 960
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: L,Montserrat Thin ExtraBold,38,&H00ECF4F6,&H00ECF4F6,&H00301B10,&H64000000,0,0,0,0,100,100,0,0,1,2,1,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.53,L,,0,0,0,,{\pos(270,715)}Mas, {\alpha&H8C&\t(365,455,\alpha&H00&)}na {\alpha&H8C&\t(525,615,\alpha&H00&)}outra {\alpha&H8C&\t(765,855,\alpha&H00&)}extremidade
+Dialogue: 0,0:00:01.53,0:00:02.31,L,,0,0,0,,{\pos(270,715)}desses {\alpha&H8C&\t(280,370,\alpha&H00&)}cabos,
+Dialogue: 0,0:00:02.31,0:00:03.52,L,,0,0,0,,{\pos(270,715)}existe {\alpha&H8C&\t(385,475,\alpha&H00&)}algo {\alpha&H8C&\t(605,695,\alpha&H00&)}que {\alpha&H8C&\t(805,895,\alpha&H00&)}você
+Dialogue: 0,0:00:03.52,0:00:05.17,L,,0,0,0,,{\pos(270,715)}provavelmente {\alpha&H8C&\t(680,770,\alpha&H00&)}nunca {\alpha&H8C&\t(1140,1230,\alpha&H00&)}viu.
+Dialogue: 0,0:00:05.17,0:00:06.54,L,,0,0,0,,{\pos(270,715)}Um {\c&H0044B5F3&\alpha&H8C&\t(510,600,\alpha&H00&)}contrapeso.
+Dialogue: 0,0:00:06.54,0:00:07.67,L,,0,0,0,,{\pos(270,715)}Quando {\alpha&H8C&\t(185,275,\alpha&H00&)}a {\alpha&H8C&\t(345,435,\alpha&H00&)}cabine {\alpha&H8C&\t(605,695,\alpha&H00&)}sobe,
+Dialogue: 0,0:00:07.67,0:00:08.82,L,,0,0,0,,{\pos(270,715)}o {\c&H0044B5F3&\alpha&H8C&\t(180,270,\alpha&H00&)}contrapeso {\alpha&H8C&\t(560,650,\alpha&H00&)}desce.
+Dialogue: 0,0:00:08.82,0:00:09.93,L,,0,0,0,,{\pos(270,715)}Quando {\alpha&H8C&\t(140,230,\alpha&H00&)}a {\alpha&H8C&\t(320,410,\alpha&H00&)}cabine {\alpha&H8C&\t(540,630,\alpha&H00&)}desce,
+Dialogue: 0,0:00:09.93,0:00:10.62,L,,0,0,0,,{\pos(270,715)}ele {\alpha&H8C&\t(160,250,\alpha&H00&)}sobe.
+Dialogue: 0,0:00:10.62,0:00:11.74,L,,0,0,0,,{\pos(270,715)}E {\alpha&H8C&\t(140,230,\alpha&H00&)}é {\alpha&H8C&\t(380,470,\alpha&H00&)}justamente {\alpha&H8C&\t(880,970,\alpha&H00&)}esse
+Dialogue: 0,0:00:11.74,0:00:13.08,L,,0,0,0,,{\pos(270,715)}{\c&H0044B5F3&}equilíbrio {\alpha&H8C&\t(540,630,\alpha&H00&)}de {\alpha&H8C&\t(760,850,\alpha&H00&)}forças {\alpha&H8C&\t(1040,1130,\alpha&H00&)}que
+Dialogue: 0,0:00:13.08,0:00:14.72,L,,0,0,0,,{\pos(270,715)}reduz {\alpha&H8C&\t(260,350,\alpha&H00&)}o {\c&H0044B5F3&\alpha&H8C&\t(440,530,\alpha&H00&)}esforço {\alpha&H8C&\t(800,890,\alpha&H00&)}necessário.

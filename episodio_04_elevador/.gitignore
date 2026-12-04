@@ -11,3 +11,11 @@ __pycache__/
 kit/*
 !kit/.gitkeep
 poc/saida/stem_musica.flac
+som/biblioteca/
+# PoC v2: mesmas regras da v1
+poc_v2/voz/*.wav
+poc_v2/quadros/
+poc_v2/saida/*.wav
+poc_v2/saida/_tmp*
+poc_v2/saida/_video_*.mp4
+poc_v2/saida/stem_musica.flac

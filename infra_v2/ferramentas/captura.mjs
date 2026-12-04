@@ -50,7 +50,8 @@ else if (modo === 'quadros') {
     const d = path.join(saida, `t${t.toFixed(2)}`); fs.mkdirSync(d, { recursive: true });
     const ms = await pg.evaluate((t) => window.exportarGeometria(t), t);
     const mats = ms.map((m, k) => { const arq = `m${String(k).padStart(3, '0')}.bin`; fs.writeFileSync(path.join(d, arq), Buffer.from(m.b64, 'base64')); return { nome: m.nome, arquivo: arq, plano: m.plano }; });
-    fs.writeFileSync(path.join(d, 'cena.json'), JSON.stringify({ materiais: mats, instante: t }));
+    const camera = await pg.evaluate(() => window.cameraExportada || null);
+    fs.writeFileSync(path.join(d, 'cena.json'), JSON.stringify({ materiais: mats, instante: t, camera }));
     console.log(JSON.stringify({ t, malhas: mats.length, pasta: d }));
   }
 }

@@ -75,6 +75,67 @@ def ass(palavras, atraso, W, H, zona, fonte, px):
     return '\n'.join(out) + '\n', reg
 
 
+def ass_blocos(palavras, atraso, W, H, zona, fonte, px, cfg):
+    """Legendas em blocos curtos (≤ max_palavras / ≤ max_car, quebra na pontuação, sem palavra isolada quando dá para juntar),
+    com acompanhamento palavra a palavra (as palavras ainda não ditas ficam esmaecidas e acendem no seu início real),
+    destaque moderado de palavras-chave e substituições de grafia (ex.: números por extenso → algarismos).
+    O texto do SRT sai limpo (sem marcação)."""
+    mp, mc, mx_s = cfg.get('max_palavras', 4), cfg.get('max_car', 24), cfg.get('max_s', 1.8)
+    subs = [(a.lower().split(), b) for a, b in cfg.get('substituicoes', [])]
+    chaves = {k.lower() for k in cfg.get('destaques', [])}
+    # 1) substituições por sequência de palavras (a palavra resultante herda o início da 1ª e o fim da última)
+    ws, i = [], 0
+    limpa = lambda t: t.lower().strip('.,:;!?')
+    while i < len(palavras):
+        for seq, rep in subs:
+            if [limpa(w['w']) for w in palavras[i:i + len(seq)]] == seq:
+                pont = palavras[i + len(seq) - 1]['w'][-1] if palavras[i + len(seq) - 1]['w'][-1] in '.,:;!?' else ''
+                ws.append(dict(w=rep + pont, s=palavras[i]['s'], e=palavras[i + len(seq) - 1]['e'])); i += len(seq); break
+        else:
+            ws.append(dict(w=palavras[i]['w'], s=palavras[i]['s'], e=palavras[i]['e'])); i += 1
+    # 2) blocos
+    grupos, g = [], []
+    for k, w in enumerate(ws):
+        txt = ' '.join(x['w'] for x in g + [w])
+        if g and (len(g) >= mp or len(txt) > mc or w['e'] - g[0]['s'] > mx_s):
+            grupos.append(g); g = []
+        g.append(w)
+        if w['w'][-1] in '.,:;!?': grupos.append(g); g = []
+    if g: grupos.append(g)
+    # 3) palavra isolada: junta ao bloco vizinho da mesma frase quando cabe (≤ max_car + 4)
+    k = 0
+    while k < len(grupos):
+        if len(grupos[k]) == 1 and len(grupos) > 1:
+            ant = grupos[k - 1] if k > 0 else None
+            if ant and ant[-1]['w'][-1] not in '.!?' and len(' '.join(x['w'] for x in ant + grupos[k])) <= mc + 4:
+                ant += grupos.pop(k); continue
+            if k + 1 < len(grupos) and grupos[k][0]['w'][-1] not in '.!?' and len(' '.join(x['w'] for x in grupos[k] + grupos[k + 1])) <= mc + 4:
+                grupos[k + 1] = grupos[k] + grupos[k + 1]; grupos.pop(k); continue
+        k += 1
+    ts = lambda s: f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
+    y = int(H * (zona[0] + zona[1]) / 2)
+    cor_d = cfg.get('cor_destaque_ass', '&H0044B5F3&'); esm = cfg.get('alfa_futuro_ass', '&H8C&')
+    out = [f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n",
+           "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+           f"Style: L,{fonte},{px},&H00ECF4F6,&H00ECF4F6,&H00301B10,&H64000000,0,0,0,0,100,100,0,0,1,{max(2, px // 14)},{max(1, px // 28)},5,60,60,0,1\n",
+           "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    reg = []
+    for k, g in enumerate(grupos):
+        s = g[0]['s'] + atraso
+        e = (grupos[k + 1][0]['s'] + atraso) if k + 1 < len(grupos) else g[-1]['e'] + atraso + 0.4
+        e = min(e, g[-1]['e'] + atraso + 0.6)
+        partes = []
+        for w in g:
+            ms = max(0, int(round((w['s'] + atraso - s) * 1000)))
+            cor = f"\\c{cor_d}" if limpa(w['w']) in chaves else ''
+            fade = f"\\alpha{esm}\\t({ms},{ms + 90},\\alpha&H00&)" if ms > 0 else ''
+            partes.append(f"{{{cor}{fade}}}{w['w']}" if (cor or fade) else w['w'])
+        txt = ' '.join(w['w'] for w in g)
+        out.append(f"Dialogue: 0,{ts(s)},{ts(e)},L,,0,0,0,,{{\\pos({W // 2},{y})}}{' '.join(partes)}")
+        reg.append(dict(inicio=round(s, 3), fim=round(e, 3), texto=txt, palavras=len(g)))
+    return '\n'.join(out) + '\n', reg
+
+
 def main():
     a = sys.argv[1:]; proj = os.path.join(INFRA, a[0])
     perfil = a[a.index('--perfil') + 1] if '--perfil' in a else 'previa'
@@ -181,7 +242,10 @@ def main():
 
     # ---------- legendas (queimadas) a partir dos mesmos quadros/áudio ----------
     px = int(76 * W / 1080)
-    txt, reg_leg = ass(pal, atraso, W, H, sb['formato']['zona_legenda'], 'Montserrat Thin ExtraBold', px)
+    if sb.get('legendas', {}).get('estilo') == 'blocos_acompanhados':
+        txt, reg_leg = ass_blocos(pal, atraso, W, H, sb['formato']['zona_legenda'], 'Montserrat Thin ExtraBold', px, sb['legendas'])
+    else:
+        txt, reg_leg = ass(pal, atraso, W, H, sb['formato']['zona_legenda'], 'Montserrat Thin ExtraBold', px)
     fa = os.path.join(saida, f'legendas_{perfil}.ass'); open(fa, 'w', encoding='utf-8').write(txt)
     final = os.path.join(saida, f'{sb["projeto"].replace("/", "_")}_{perfil}_com_legendas.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master, '-vf', f"ass={fa}:fontsdir={os.path.join(INFRA, 'fontes')}",

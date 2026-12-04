@@ -1,0 +1,48 @@
+1
+00:00:00,250 --> 00:00:01,534
+Mas, na outra extremidade
+
+2
+00:00:01,534 --> 00:00:02,310
+desses cabos,
+
+3
+00:00:02,310 --> 00:00:03,515
+existe algo que você
+
+4
+00:00:03,515 --> 00:00:05,169
+provavelmente nunca viu.
+
+5
+00:00:05,169 --> 00:00:06,540
+Um contrapeso.
+
+6
+00:00:06,540 --> 00:00:07,665
+Quando a cabine sobe,
+
+7
+00:00:07,665 --> 00:00:08,824
+o contrapeso desce.
+
+8
+00:00:08,824 --> 00:00:09,925
+Quando a cabine desce,
+
+9
+00:00:09,925 --> 00:00:10,619
+ele sobe.
+
+10
+00:00:10,619 --> 00:00:11,740
+E é justamente esse
+
+11
+00:00:11,740 --> 00:00:13,080
+equilíbrio de forças que
+
+12
+00:00:13,080 --> 00:00:14,720
+reduz o esforço necessário.
+

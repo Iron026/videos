@@ -1,0 +1,510 @@
+{
+ "projeto": "episodio_04_elevador/poc_v2",
+ "fps": 30,
+ "quadros": 437,
+ "duracao_s": 14.566666666666666,
+ "hash_storyboard": "0958a93518f8f0c1",
+ "arredondamento": "floor(t*fps+0.5+1e-6)",
+ "planos": [
+  {
+   "id": "P1",
+   "inicio": {
+    "palavra": "Mas",
+    "ocorrencia": 1,
+    "antes_s": 0.25
+   },
+   "cena": "maquina",
+   "objetivo": "Casa de máquinas: a polia motriz gira e puxa os cabos; o olhar segue os cabos para 'a outra extremidade'.",
+   "viagem": {
+    "id": "subida",
+    "sentido": 1,
+    "tau_em_t0": 7.15
+   },
+   "camera": {
+    "fov": 38,
+    "chaves": [
+     {
+      "pos": [
+       1.9,
+       32.72,
+       1.55
+      ],
+      "alvo": [
+       -0.22,
+       31.86,
+       -0.12
+      ]
+     },
+     {
+      "pos": [
+       1.7,
+       32.66,
+       1.3
+      ],
+      "alvo": [
+       -0.12,
+       31.72,
+       -0.25
+      ]
+     },
+     {
+      "pos": [
+       1.55,
+       32.6,
+       1.12
+      ],
+      "alvo": [
+       -0.04,
+       31.55,
+       -0.36
+      ]
+     }
+    ]
+   },
+   "transicao_entrada": "abertura",
+   "palavra_idx": 0,
+   "t0": 0.0,
+   "q0": 0,
+   "q1": 66,
+   "t1": 2.2,
+   "quadros": 66,
+   "falas": "Mas, na outra extremidade desses cabos,"
+  },
+  {
+   "id": "P2",
+   "inicio": {
+    "palavra": "existe",
+    "ocorrencia": 1,
+    "antes_s": 0.1
+   },
+   "cena": "descida_ao_contrapeso",
+   "objetivo": "Corte lateral do poço: a câmera desce junto com os cabos do lado do contrapeso e o revela na palavra 'contrapeso'.",
+   "viagem": {
+    "id": "subida",
+    "sentido": 1,
+    "tau_em_t0": 7.15
+   },
+   "camera": {
+    "fov": 36,
+    "segurar_s": 0.35,
+    "chaves": [
+     {
+      "pos": [
+       4.9,
+       22.2,
+       1.5
+      ],
+      "alvo": [
+       0,
+       20.2,
+       -0.92
+      ]
+     },
+     {
+      "pos": [
+       5.15,
+       20.85,
+       1.55
+      ],
+      "alvo": [
+       0,
+       18.85,
+       -0.92
+      ]
+     },
+     {
+      "pos": [
+       5.3,
+       19.5,
+       1.6
+      ],
+      "alvo": [
+       0,
+       17.5,
+       -0.92
+      ]
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 3.48,
+     "lado": -1
+    }
+   ],
+   "transicao_entrada": "corte",
+   "revelacao_t": 5.68,
+   "_nota_camera": "v2b: plano aberto e lento (câmera a ~6 m, desce 2,7 m enquanto o contrapeso desce 4,15 m). A v2 seguia o contrapeso de perto e o fundo andava 3–5 % da largura por quadro (39 quadros acima de 3 %, medido por ferramentas/visuais.py).",
+   "palavra_idx": 6,
+   "t0": 2.21,
+   "q0": 66,
+   "q1": 192,
+   "t1": 6.4,
+   "quadros": 126,
+   "falas": "existe algo que você provavelmente nunca viu. Um contrapeso."
+  },
+  {
+   "id": "P3",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 1,
+    "antes_s": 0.15
+   },
+   "cena": "corte_lateral",
+   "objetivo": "Plano lateral do poço em corte: a cabine sobe e o contrapeso desce; os dois se cruzam.",
+   "viagem": {
+    "id": "subida",
+    "sentido": 1,
+    "tau_em_t0": 7.15
+   },
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       5.25,
+       15.55,
+       -0.1
+      ],
+      "alvo": [
+       0.0,
+       15.05,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       4.8,
+       15.3,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       14.95,
+       -0.32
+      ]
+     }
+    ]
+   },
+   "transicao_entrada": "corte",
+   "rotulos": [
+    {
+     "texto": "cabine",
+     "ancora": "cabine.centro",
+     "de_s": 0.25,
+     "lado": -1,
+     "ate_s": 1.05
+    },
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 0.25,
+     "lado": 1,
+     "ate_s": 1.05
+    },
+    {
+     "texto": "cabine",
+     "ancora": "cabine.centro",
+     "de_s": 1.65,
+     "lado": -1
+    },
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.65,
+     "lado": 1
+    }
+   ],
+   "setas": {
+    "de_s": 0.15,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0.3,
+       1.25
+      ],
+      "dir": 1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       -0.1,
+       -0.55
+      ],
+      "dir": -1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "_nota_rotulos": "Os rótulos somem perto do cruzamento (1,05–1,65 s do plano) e voltam depois: medido no manifesto, as caixas se sobrepunham entre 1,40 e 1,50 s.",
+   "palavra_idx": 15,
+   "t0": 6.39,
+   "q0": 192,
+   "q1": 262,
+   "t1": 8.733333333333333,
+   "quadros": 70,
+   "falas": "Quando a cabine sobe, o contrapeso desce."
+  },
+  {
+   "id": "P4",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 2,
+    "antes_s": 0.1
+   },
+   "cena": "tres_quartos",
+   "objetivo": "Outra viagem, agora descendo: vista 3/4 pelo corte; o contrapeso passa subindo atrás da cabine.",
+   "viagem": {
+    "id": "descida",
+    "sentido": -1,
+    "tau_em_t0": 4.5
+   },
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       4.928,
+       18.526,
+       -0.734
+      ],
+      "alvo": [
+       0.0,
+       14.55,
+       -0.42
+      ]
+     },
+     {
+      "pos": [
+       4.536,
+       18.146,
+       -0.644
+      ],
+      "alvo": [
+       0.0,
+       14.45,
+       -0.42
+      ]
+     }
+    ]
+   },
+   "transicao_entrada": "corte",
+   "setas": {
+    "de_s": 0.1,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0.2,
+       1.25
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -0.6
+      ],
+      "dir": 1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "_nota_camera": "v2b: câmera 12 % mais longe do alvo (a descida da cabine chegava a 3,2 % da largura por quadro, no limite da estroboscopia).",
+   "palavra_idx": 22,
+   "t0": 8.725,
+   "q0": 262,
+   "q1": 317,
+   "t1": 10.566666666666666,
+   "quadros": 55,
+   "falas": "Quando a cabine desce, ele sobe."
+  },
+  {
+   "id": "P5",
+   "inicio": {
+    "palavra": "E",
+    "ocorrencia": 1,
+    "antes_s": 0.05
+   },
+   "cena": "predio_inteiro",
+   "objetivo": "Afastamento até o prédio inteiro em corte: o sistema completo (cabine, contrapeso, casa de máquinas) em escala.",
+   "viagem": {
+    "id": "descida",
+    "sentido": -1,
+    "tau_em_t0": 4.5
+   },
+   "camera": {
+    "de": [
+     7.6,
+     18.6,
+     7.2
+    ],
+    "para": [
+     44.0,
+     20.0,
+     33.0
+    ],
+    "alvo_de": [
+     0.0,
+     14.6,
+     -0.3
+    ],
+    "alvo_para": [
+     -2.6,
+     16.5,
+     -0.4
+    ],
+    "fov": 32,
+    "log": true,
+    "segurar_s": 1.0
+   },
+   "transicao_entrada": "corte",
+   "setas": {
+    "de_s": 0.5,
+    "ate_s": 3.3,
+    "tam": 0.06,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       2.2
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -2.2
+      ],
+      "dir": 1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "palavra_idx": 28,
+   "t0": 10.569999999999999,
+   "q0": 317,
+   "q1": 437,
+   "t1": 14.566666666666666,
+   "quadros": 120,
+   "falas": "E é justamente esse equilíbrio de forças que reduz o esforço necessário."
+  }
+ ],
+ "avisos": [],
+ "erros": [],
+ "formato": {
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "previa": [
+   540,
+   960
+  ],
+  "zona_legenda": [
+   0.7,
+   0.79
+  ],
+  "area_segura": {
+   "x": [
+    0.06,
+    0.94
+   ],
+   "y": [
+    0.06,
+    0.86
+   ]
+  }
+ },
+ "identidade": {
+  "fundo": "#202B57",
+  "papel": "#F6F4EC",
+  "destaque": "#F3B544",
+  "fonte": "Montserrat",
+  "personagem": "ausente na PoC: nenhum plano do trecho exige ação de personagem",
+  "amostras_fundo": [
+   {
+    "quadro": 412,
+    "x": 0.9,
+    "y": 0.4
+   },
+   {
+    "quadro": 415,
+    "x": 0.93,
+    "y": 0.3
+   }
+  ],
+  "nota_amostras": "Céu visível só no enquadramento final do P5 (antes do fade). Bordas evitadas: a vinheta escurece de propósito."
+ },
+ "voz": {
+  "arquivo": "voz/trecho_21.45_36.00.wav",
+  "palavras": "voz/palavras.json",
+  "atraso_s": 0.0,
+  "licenca": "ElevenLabs (narração do canal). Licença comercial A CONFIRMAR pelo usuário antes de publicar."
+ },
+ "ciencia": "../ciencia/modelo.json",
+ "modulos": [
+  "../modelos/elevador_v2.js",
+  "../modelos/v2/base.js",
+  "../modelos/v2/texturas.js"
+ ],
+ "validacao": {
+  "coplanares": "mesma_orientacao+triangulos",
+  "nota": "Faces coplanares de orientação OPOSTA (duas peças encostadas face a face, ex.: chapa sobre suporte) não produzem z-fighting: só uma delas é visível de cada lado. Reprova-se apenas sobreposição coplanar de faces voltadas para o MESMO lado.",
+  "nota_triangulos": "Pares confirmados pela área comum REAL entre triângulos (recorte 2D), não pela caixa envolvente da união das faces de cada malha naquele plano — malhas fundidas e instanciadas geram caixas que cobrem vazios. Controle negativo: 5 casos sintéticos (ferramentas/testes/coplanares_controle.py)."
+ },
+ "revisao_usuario": [
+  "A máquina (motor, freio, polia com canais) e os cabos estão convincentes e com acabamento profissional (P1)?",
+  "O contrapeso é revelado exatamente na palavra 'contrapeso', sem cintilação na descida (P2)?",
+  "Cabine e contrapeso se distinguem sem narração, e os movimentos opostos ficam claros com as setas (P3–P4)?",
+  "A cabine é reconhecível como elevador moderno (interior pelo recorte, portas, operador, guarda-corpo)?",
+  "Os andares (hall, portas, apartamentos) e a iluminação têm qualidade cinematográfica suficiente (P5)?"
+ ],
+ "legendas": {
+  "estilo": "blocos_acompanhados",
+  "max_palavras": 4,
+  "max_car": 24,
+  "max_s": 1.8,
+  "destaques": [
+   "contrapeso",
+   "contrapeso.",
+   "equilíbrio",
+   "esforço"
+  ],
+  "substituicoes": [
+   [
+    "mil e oitocentos quilos",
+    "1.800 kg"
+   ],
+   [
+    "mil e quatrocentos quilos",
+    "1.400 kg"
+   ],
+   [
+    "quatrocentos quilos",
+    "400 kg"
+   ],
+   [
+    "pra",
+    "para"
+   ]
+  ],
+  "nota": "Blocos curtos (≤ 4 palavras / ≤ 24 caracteres) com acompanhamento palavra a palavra; destaque moderado em 3 palavras-chave; números em algarismos; 'para' em vez de 'pra'."
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "instantes": [
+  {
+   "plano": "P1",
+   "t": 0.28,
+   "x_esperado": 6.3307
+  },
+  {
+   "plano": "P1",
+   "t": 0.83,
+   "x_esperado": 6.8752
+  },
+  {
+   "plano": "P1",
+   "t": 1.38,
+   "x_esperado": 7.4197
+  },
+  {
+   "plano": "P1",
+   "t": 1.93,
+   "x_esperado": 7.9642
+  },
+  {
+   "plano": "P2",
+   "t": 2.73,
+   "x_esperado": 8.7562
+  },
+  {
+   "plano": "P2",
+   "t": 3.78,
+   "x_esperado": 9.7957
+  },
+  {
+   "plano": "P2",
+   "t": 4.83,
+   "x_esperado": 10.8352
+  },
+  {
+   "plano": "P2",
+   "t": 5.88,
+   "x_esperado": 11.8747
+  },
+  {
+   "plano": "P3",
+   "t": 6.69,
+   "x_esperado": 12.6766
+  },
+  {
+   "plano": "P3",
+   "t": 7.28,
+   "x_esperado": 13.2607
+  },
+  {
+   "plano": "P3",
+   "t": 7.86,
+   "x_esperado": 13.8349
+  },
+  {
+   "plano": "P3",
+   "t": 8.44,
+   "x_esperado": 14.4091
+  },
+  {
+   "plano": "P4",
+   "t": 8.96,
+   "x_esperado": 14.6996
+  },
+  {
+   "plano": "P4",
+   "t": 9.42,
+   "x_esperado": 14.2442
+  },
+  {
+   "plano": "P4",
+   "t": 9.88,
+   "x_esperado": 13.7888
+  },
+  {
+   "plano": "P4",
+   "t": 10.34,
+   "x_esperado": 13.3334
+  },
+  {
+   "plano": "P5",
+   "t": 11.07,
+   "x_esperado": 12.6107
+  },
+  {
+   "plano": "P5",
+   "t": 12.07,
+   "x_esperado": 11.6207
+  },
+  {
+   "plano": "P5",
+   "t": 13.07,
+   "x_esperado": 10.6307
+  },
+  {
+   "plano": "P5",
+   "t": 14.07,
+   "x_esperado": 9.6407
+  },
+  {
+   "plano": "P3",
+   "t": 7.83,
+   "x_esperado": 13.8052
+  },
+  {
+   "plano": "P4",
+   "t": 9.83,
+   "x_esperado": 13.8383
+  }
+ ],
+ "erros_m": {
+  "cabine": 3.9825439301921506e-07,
+  "contrapeso": 9.429931608906372e-07,
+  "ponta_cab": 7.263183583461341e-07,
+  "ponta_cp": 8.972167933052333e-07,
+  "topo_cab": 8.392333974427402e-07,
+  "topo_cp": 3.8146972514141453e-07,
+  "ang_m": 2.968760252741731e-06,
+  "ang_d": 2.8271934091606e-06
+ },
+ "variacao_comprimento_m": 1.9073486328125e-06,
+ "colisoes": [],
+ "fora_do_poco": []
+}
