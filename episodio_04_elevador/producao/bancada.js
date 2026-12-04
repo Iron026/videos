@@ -95,7 +95,7 @@ function montarBancada(U, geo, cfg, s) {
   const bx = (x0, x1, y0, y1, z0, z1, mat, nome, op) => add(caixa(THREE, M, x0, x1, y0, y1, z0, z1, mat, null, nome, op));
   // laje com fosso sob a cabine
   const fx = [0.05, 1.55], fz = [-0.85, 0.85], yF = cfg.compacta ? -0.75 : -1.5;   // compacta: fosso raso (não invade a bancada de baixo)
-  const LX = cfg.compacta ? 2.45 : 4.5, LZ = cfg.compacta ? [-1.4, 1.5] : [-2.6, 5.5];   // compacta: bancadas empilhadas
+  const LX = cfg.compacta ? 2.45 : 4.5, LZ = cfg.compacta ? [-1.4, 1.5] : [-2.6, 18];   // compacta: bancadas empilhadas; normal: a laje vai até atrás da câmera (sem borda flutuando no fundo)
   bx(-LX, fx[0], -0.35, 0, LZ[0], LZ[1], M.concreto, 'laje');
   bx(fx[1], LX, -0.35, 0, LZ[0], LZ[1], M.concreto, 'laje');
   bx(fx[0], fx[1], -0.35, 0, LZ[0], fz[0], M.concreto, 'laje');

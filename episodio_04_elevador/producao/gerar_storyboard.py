@@ -79,10 +79,10 @@ plano('S05b', 'elevador', transicao='fusao_0.5', ancora=('segredo', 1), antes=0.
       luz=dict(HALL_LUZ, sol=1.8, pontuais=[{'pos': [-0.3, 2.45, 2.05], 'i': 0.8, 'dist': 4}, {'pos': [-1.8, 2.45, 2.05], 'i': 0.8, 'dist': 4}]), objetivo='A parede ao lado da porta "se abre": o corte revela o poço e a cabine com os passageiros.',
       camera={'fov': 50, 'chaves': [{'pos': [2.25, 1.6, 2.62], 'alvo': [-0.15, 1.15, 0.9]}, {'pos': [3.05, 1.75, 2.25], 'alvo': [-0.05, 1.2, 0.25]}]})
 plano('S06', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORTE_LUZ(2.5, luzCabine=0.9),
-      rotulos=[{'texto': 'elevador de tração', 'ancora': 'cabine.topo', 'de_s': 0.9, 'lado': 1, 'd': [0, 0.3, 0]}],
+      rotulos=[{'texto': 'elevador de tração', 'ancora': 'cabine.centro', 'de_s': 0.9, 'lado': -1, 'd': [0.27, 0.9, -0.36]}],
       camera={'fov': 48, 'chaves': [{'pos': [3.3, 1.9, 2.5], 'alvo': {'ancora': 'cabine.centro', 'd': [0, -0.1, 0]}}, {'pos': [3.1, 3.0, 2.3], 'alvo': {'ancora': 'cabine.centro', 'd': [0, 0.1, 0]}}]})
 plano('S07', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORTE_LUZ(6, luzCabine=0.9),
-      rotulos=[{'texto': '5 cabos de aço', 'ancora': 'cabos.meio_cabine', 'de_s': 0.5, 'lado': 1, 'd': [0, -5.5, 0]}],
+      rotulos=[{'texto': '5 cabos de aço', 'ancora': 'cabos.meio_cabine', 'de_s': 0.5, 'lado': 1, 'd': [-0.09, -5.5, 0.16]}],
       # posição da câmera presa ao teto da cabine (sobe com ela desde o 1º quadro). Antes era fixa no início da curva
       # suave e o teto vinha de encontro à lente (salto no verificador, q518). Mesmos pontos inicial e final de antes:
       # teto em y = x + 3,0 com x = 1,747 → 3,958 m no plano.
@@ -135,7 +135,12 @@ def paleteira(de_t, ate_t, paletes):
     return {'variante': 'homem_camisa', 'yaw0': PI / 2, 'carrinho': {'tipo': 'paleteira', 'recuo': 1.25, 'inclina': 0.12, 'paletes': paletes},
             'movs': [{'de_t': de_t, 'ate_t': ate_t, 'recuo': 1.25, 'pontos': [[-3.2, 2.5], [-1.2, 2.4], [0.3, 1.9], [0.78, 1.2], [0.8, 0.6], [0.8, 0.0]]}]}
 BAN_LUZ = {'alvoLuz': [0, 2.4, 0], 'solDir': [5, 8, 7], 'sol': 1.85}
-CAM_FRENTE = lambda z0, z1, y=2.5, ay=1.5, x=0.3, ax=0.1: {'fov': 40, 'chaves': [{'pos': [x, y, z0], 'alvo': [ax, ay, 0]}, {'pos': [x, y - 0.05, z1], 'alvo': [ax, ay - 0.03, 0]}]}
+def CAM_FRENTE(z0, z1, y=2.5, ay=1.5, x=0.3, ax=0.1, k=1.0, dy=0.0):
+    # k: afasta a câmera do alvo (mesma direção); dy: desce câmera e alvo juntos (o quadro sobe na tela).
+    # Usados para manter as setas de força acima da faixa de legenda e dentro da área segura (camada 1 da validação).
+    ch = [([x, y, z0], [ax, ay, 0]), ([x, y - 0.05, z1], [ax, ay - 0.03, 0])]
+    return {'fov': 40, 'chaves': [{'pos': [round(a + (p - a) * k + (dy if i == 1 else 0), 4) for i, (p, a) in enumerate(zip(pos, alvo))],
+                                   'alvo': [round(a + (dy if i == 1 else 0), 4) for i, a in enumerate(alvo)]} for pos, alvo in ch]}
 
 plano('S14', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
       pessoas=[paleteira(36.0, 40.75, [0.31, -0.31])],
@@ -147,12 +152,12 @@ plano('S15', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[pale
 plano('S16', 'bancada', bancada={'portas': [[0, 1], [1.1, 0]], 'cargas': DUAS}, luz=BAN_LUZ, avisos=['modelo didático'],
       setas3d=[SETA('cabine.centro', M_CAB + M_CARGA, -1, 'papel', 1.9)],
       rotulos=[ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', 2.35, 1)],
-      camera=CAM_FRENTE(9.0, 8.2, y=2.3, ay=1.0, x=1.6, ax=0.55))
+      camera=CAM_FRENTE(9.0, 8.2, y=2.3, ay=1.0, x=1.6, ax=0.55, k=1.16, dy=-0.75))
 plano('S17', 'bancada', bancada={'guincho': True, 'cargas': DUAS, 'movimento': {'tipo': 'constante', 'v': 0.08, 't0': 44.5}, 'massa_cabine': M_CAB + M_CARGA},
       luz=BAN_LUZ, avisos=['experimento simplificado', 'sem contrapeso'],
       setas3d=[SETA('cabine.centro', M_CAB + M_CARGA, -1, 'papel', 0.0)],
       rotulos=[ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0', 0.3, 1)],
-      camera=CAM_FRENTE(12.8, 12.0, y=3.1, ay=2.55, x=0.2, ax=-0.15))
+      camera=CAM_FRENTE(12.8, 12.0, y=3.1, ay=2.55, x=0.2, ax=-0.15, k=1.08, dy=-1.75))
 plano('S18', 'bancada', bancada={'guincho': True, 'cargas': DUAS, 'movimento': {'tipo': 'constante', 'v': 0.08, 't0': 44.5}, 'massa_cabine': M_CAB + M_CARGA},
       luz=dict(BAN_LUZ, alvoLuz=[-1.0, 0.8, 0]), avisos=['peso a vencer: ' + fmt_N(N(M_CAB + M_CARGA))],
       camera={'fov': 40, 'chaves': [{'pos': [0.2, 2.0, 2.9], 'alvo': [-1.3, 0.8, -0.15]}, {'pos': [0.0, 1.95, 2.55], 'alvo': [-1.3, 0.82, -0.15]}]})
@@ -165,14 +170,14 @@ plano('S20', 'bancada', bancada={'contrapeso': CP_ENTRA, 'cargas': DUAS}, luz=BA
       camera={'fov': 40, 'chaves': [{'pos': [-1.4, 4.0, 7.4], 'alvo': [-0.3, 3.35, 0]}, {'pos': [-1.1, 4.05, 6.9], 'alvo': [-0.25, 3.45, 0]}]})
 plano('S21', 'bancada', bancada={'contrapeso': True, 'cargas': DUAS}, luz=BAN_LUZ,
       setas3d=[SETA('cabine.centro', M_CAB + M_CARGA, -1, 'papel', 0.15), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.35)],
-      rotulos=[ROT(fmt_kg(M_CAB + M_CARGA), 'seta0.ponta', 0.5, 1, d=[0, 0.2, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.7, -1)],
+      rotulos=[ROT(fmt_kg(M_CAB + M_CARGA), 'seta0.ponta', 0.5, 1, d=[0, 0.2, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.7, -1, d=[0, 0.5, 0])],
       avisos=['o contrapeso compensa o peso'],
-      camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35))
+      camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35, k=1.2, dy=-0.9))
 # comparação: duas bancadas empilhadas (formato vertical). Em cima: sem contrapeso (guincho); embaixo: com contrapeso.
 EMP = {'contrapeso': True, 'cargas': DUAS, 'compacta': True, 'empilhar': [{'dy': 7.6, 'guincho': True, 'compacta': True, 'cargas': DUAS, 'massa_cabine': M_CAB + M_CARGA}]}
 SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1, 'resultante', de_cima, papel='resultante sem contrapeso'),
                                      SETA('cabine.centro', M_CAB + M_CARGA - M_CP, -1, 'resultante', de_baixo, papel='resultante com contrapeso')]
-CAM_EMP = lambda z0, z1: {'fov': 40, 'chaves': [{'pos': [0.45, 6.9, z0], 'alvo': [0.45, 6.8, 0]}, {'pos': [0.45, 6.9, z1], 'alvo': [0.45, 6.8, 0]}]}
+CAM_EMP = lambda z0, z1, dy=0.0: {'fov': 40, 'chaves': [{'pos': [0.45, 6.9 + dy, z0], 'alvo': [0.45, 6.8 + dy, 0]}, {'pos': [0.45, 6.9 + dy, z1], 'alvo': [0.45, 6.8 + dy, 0]}]}
 plano('S22', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['força que o motor precisa vencer'],
       setas3d=SET_EMP(0.35, 99), setas_espessura=1.7,
       rotulos=[ROT('sem contrapeso', 'polia2', 0.2, -1, d=[-0.9, 0.9, 0]), ROT('com contrapeso', 'polia', 0.2, -1, d=[-0.9, 0.9, 0]),
@@ -183,15 +188,15 @@ plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], somb
       rotulos=[ROT('sem contrapeso', 'polia2', -1, -1, d=[-0.9, 0.9, 0]), ROT('com contrapeso', 'polia', -1, -1, d=[-0.9, 0.9, 0]),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', -1, 1), ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0.ponta', 1.2, -1),
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
-      camera=CAM_EMP(22.6, 21.9))
+      camera=CAM_EMP(22.6, 21.9, dy=-0.75))
 plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0], [2.7, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.75, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [1.6, 1.75, 5.4], 'alvo': [0.8, 1.35, 0]}, {'pos': [1.4, 1.7, 4.7], 'alvo': [0.8, 1.32, 0]}]})
 plano('S25', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['agora o contrapeso pesa mais'],
       setas3d=[SETA('cabine.centro', M_CAB, -1, 'papel', 0.1), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.1),
                SETA('contrapeso.centro', M_CP - M_CAB, -1, 'resultante', 1.1, d=[-0.62, 0, 0.95], papel='resultante (lado do contrapeso)')],
-      rotulos=[ROT(fmt_kg(M_CAB), 'seta0', 0.4, -1), ROT_VALOR(fmt_kg(M_CP), 'seta1.ponta', 0.5, 1), ROT(fmt_kg(M_CP - M_CAB) + ' a mais', 'seta2', 1.4, -1)],
-      camera=CAM_FRENTE(10.8, 10.2, y=2.6, ay=1.5, x=-0.1, ax=-0.25))
+      rotulos=[ROT(fmt_kg(M_CAB), 'seta0', 0.4, -1), ROT_VALOR(fmt_kg(M_CP), 'seta1.ponta', 0.5, 1), ROT(fmt_kg(M_CP - M_CAB) + ' a mais', 'seta2', 1.4, -1, d=[0, 0.45, 0])],
+      camera=CAM_FRENTE(10.8, 10.2, y=2.6, ay=1.5, x=-0.1, ax=-0.25, dy=-0.3))
 
 # cruzamentos no meio do plano (τ do cruzamento: subida 14,85 s; descida 14,20 s — os mesmos da PoC)
 meio = lambda pid: None
@@ -203,7 +208,7 @@ plano('S26', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza
       camera={'fov': 40, 'chaves': [{'pos': [5.25, 15.55, -0.1], 'alvo': [0.0, 15.05, -0.3]}, {'pos': [4.8, 15.3, -0.2], 'alvo': [0.0, 14.95, -0.32]}]})
 plano('S27', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=MAQ_LUZ, extra='torque', freio=[[0, 1]],
       objetivo='O motor segura o movimento (torque contrário ao giro) e o freio fica pronto; velocidade limitada.',
-      torque={'itens': [{'de_s': 0.25, 'sentido': 1, 'cor': 'papel', 'raio': 0.95, 'a0': 1.7, 'arco': 1.3}, {'de_s': 1.0, 'sentido': -1, 'cor': 'energia', 'raio': 1.17, 'a0': 3.1, 'arco': 1.3}]},
+      torque={'itens': [{'de_s': 0.25, 'sentido': 1, 'cor': 'papel', 'raio': 1.17, 'a0': 2.95, 'arco': 0.84}, {'de_s': 1.0, 'sentido': -1, 'cor': 'energia', 'raio': 1.17, 'a0': 4.95, 'arco': 0.85}]},   # metade de cima da polia: fora da faixa de legenda
       rotulos=[{'texto': 'motor segura', 'ancora': 'motor', 'de_s': 1.0, 'lado': -1}, {'texto': 'freio pronto', 'ancora': 'freio', 'de_s': 1.9, 'lado': 1, 'd': [0, 0.25, 0]}],
       avisos=['velocidade máxima: 1,0 m/s'],
       camera={'fov': 40, 'chaves': [{'pos': [1.55, 32.3, 1.3], 'alvo': [-0.2, 31.95, -0.1]}, {'pos': [1.35, 32.35, 1.15], 'alvo': [-0.25, 32.0, -0.1]}]})
@@ -212,15 +217,15 @@ plano('S28', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 1]]}, luz=BA
       camera={'fov': 42, 'chaves': [{'pos': [4.7, 2.5, 3.9], 'alvo': [0.75, 0.95, 0.55]}, {'pos': [4.45, 2.45, 3.6], 'alvo': [0.75, 0.95, 0.45]}]})
 plano('S29', 'bancada', bancada={'contrapeso': True, 'cargas': UMA, 'portas': [[0, 1], [0.9, 0]]}, luz=BAN_LUZ, avisos=['diferença de peso: 0 kg'],
       setas3d=[SETA('cabine.centro', M_CAB + PALETE_KG, -1, 'papel', 0.05), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.05)],
-      rotulos=[ROT(fmt_kg(M_CAB + PALETE_KG), 'seta0.ponta', 0.3, 1, d=[0, 0.15, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.45, -1)],
-      camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35))
+      rotulos=[ROT(fmt_kg(M_CAB + PALETE_KG), 'seta0.ponta', 0.3, 1, d=[0, 0.15, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.45, -1, d=[0, 0.5, 0])],
+      camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35, k=1.2, dy=-0.9))
 # o motor só acelera o sistema e vence as perdas: F = (m_cab + 400 + m_cp + inércia_eq)·a(t) + atrito (modelo.json)
 MOV30 = {'tipo': 'suave', 'a': 0.3, 'v': 0.2, 't0': 78.65, 'rampa': 0.25}
 plano('S30', 'bancada', bancada={'contrapeso': True, 'cargas': UMA, 'movimento': MOV30}, luz=BAN_LUZ, avisos=['só inércia e perdas'],
       setas3d=[{'ancora': 'cabine.centro', 'forca': VAL['atrito'], 'dir': 1, 'cor': 'resultante', 'de_s': 0.1, 'd': [0.0, 0.0, 0.95],
                 'dinamica': 'aceleracao', 'massa_movimento': M_CAB + PALETE_KG + M_CP + VAL['inercia_eq'], 'papel': 'força do motor: inércia + atrito'}],
       rotulos=[ROT('força pequena', 'seta0', 0.6, 1, d=[0, 0.1, 0])],
-      camera={'fov': 40, 'chaves': [{'pos': [0.6, 3.4, 11.4], 'alvo': [0.0, 2.8, 0]}, {'pos': [0.5, 3.3, 10.6], 'alvo': [0.05, 2.75, 0]}]})
+      camera={'fov': 40, 'chaves': [{'pos': [0.6, 3.0, 11.4], 'alvo': [0.0, 2.4, 0]}, {'pos': [0.5, 2.9, 10.6], 'alvo': [0.05, 2.35, 0]}]})
 plano('S31', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 83.57)}}, luz=CORTE_LUZ(14.5, solDir=[6, 8, -2], contra=0.9),
       cargas_cabine=UMA,
       objetivo='Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.',

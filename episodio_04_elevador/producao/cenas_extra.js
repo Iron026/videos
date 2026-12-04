@@ -86,7 +86,10 @@ export const torque = {
         const a = sm((lt - it.de_s) / 0.35) * (1 - sm((lt - (it.ate_s ?? 99)) / 0.3)); if (a <= 0) continue;
         const rr = r * (it.raio ?? 1), a0 = it.a0 ?? -2.4, a1 = a0 + it.sentido * (it.arco ?? 1.6);
         arcoSeta(g, cx, cy, rr, a0, a1, it.cor === 'destaque' ? U.ID.destaque : it.cor === 'energia' ? COR_ENERGIA : U.ID.papel, W * 0.012, a);
-        caixas.push({ plano: plano.id, texto: '⟳', x0: cx - rr, x1: cx + rr, y0: cy - rr, y1: cy + rr, alfa: a, seta: true });
+        // caixa = extensão do arco desenhado (amostrado) + ponta da seta, não o círculo inteiro
+        const pad = W * 0.012 * 2.6; let bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9;
+        for (let k = 0; k <= 24; k++) { const an = a0 + (a1 - a0) * k / 24, px = cx + rr * Math.cos(an), py = cy + rr * Math.sin(an); bx0 = Math.min(bx0, px); bx1 = Math.max(bx1, px); by0 = Math.min(by0, py); by1 = Math.max(by1, py); }
+        caixas.push({ plano: plano.id, texto: '⟳', x0: bx0 - pad, x1: bx1 + pad, y0: by0 - pad, y1: by1 + pad, alfa: a, seta: true });
       }
     } };
   },
