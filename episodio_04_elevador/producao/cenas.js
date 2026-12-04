@@ -6,6 +6,7 @@ import { criarElevador, materiais } from '/episodio_04_elevador/modelos/elevador
 import { criarPessoa, trajetoria, marcha } from '/episodio_04_elevador/modelos/v2/pessoas.js';
 import { criarCarrinho, criarPalete, criarPaleteira, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
 import * as EXTRA from './cenas_extra.js';
+import { criarEntorno, ambientarHalls, ambientarUsos } from '/episodio_04_elevador/modelos/v2/entorno.js';
 
 let MAT = null, MCG = null;
 const mats = () => (MAT = MAT || materiais(THREE));
@@ -25,6 +26,7 @@ export function semAnisotropia(grupo) {
   grupo.traverse(m => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(semAniso) : semAniso(m.material); });
 }
 const V3 = a => new THREE.Vector3(...a);
+const rngPed = (semente) => { let a = semente >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
 // ---------- estado da cabine: viagem (perfil físico) ou parada num nível; portas por chaves (tempo local) ----------
@@ -222,7 +224,40 @@ export function elevador(plano, U) {
   for (const l of E.luzesCabine) l.intensity = o.luzCabine ?? 0.7;
   for (const [k, v] of Object.entries(plano.ancoras_extra || {})) E.ancoras[k] = () => V3(v);
   for (const nome of mo.ocultar || []) E.grupo.traverse(m => { if (m.isMesh && m.name.startsWith(nome)) m.visible = false; });
-  const pessoas = montarPessoas(plano, U, s, E, geo);
+  // ambientes (produção): entorno urbano com céu e névoa atmosférica + ambientação dos halls por andar.
+  // plano.entorno = false desliga (ex.: fundo neutro intencional); {nevoa: [perto, longe], vida: false} ajusta.
+  const amb = plano.entorno === false ? null : Object.assign({}, plano.entorno || {});
+  let ent = null, ceu = null, extrasPessoas = [];
+  if (amb) {
+    const ext = mo.predioExt || { x: [-7.0, mo.corteX ?? geo.poco.x[1]], z: [-5.0, 5.0] };
+    ent = criarEntorno(THREE, mats(), { pegada: { x: [ext.x[0], Math.min(ext.x[1], mo.corteX ?? geo.poco.x[1])], z: ext.z }, vida: amb.vida });
+    s.add(ent.grupo); ceu = ent.grupo.getObjectByName('ceu');
+    s.background = ent.nevoa.cor.clone();
+    s.fog = new THREE.Fog(ent.nevoa.cor.clone(), amb.nevoa?.[0] ?? ent.nevoa.perto, amb.nevoa?.[1] ?? ent.nevoa.longe);
+    s.add(ambientarHalls(THREE, mats(), geo, { corteX: mo.corteX ?? geo.poco.x[1] }));
+    // uso misto: térreo = recepção, 1–4 = escritórios → a mobília residencial sorteada da V2 sai só desses andares
+    for (const m of E.partes.predio?.grupo.children || []) if (m.isMesh && (m.name === 'apto_frente' || m.name === 'apto_fundo')) {
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      if (m.geometry.boundingBox.min.y < geo.niveis[5] - 0.5) m.visible = false;
+    }
+    s.add(ambientarUsos(THREE, mats(), geo, { corteX: mo.corteX ?? geo.poco.x[1] }));
+    // pedestres nas calçadas (planos externos): caminhadas retas a ~1,3 m/s, centradas no meio do plano
+    if (amb.pedestres) {
+      const dur = plano.quadros / U.FPS, tm = plano.t0 + dur / 2, Rp = rngPed(4242 + Math.round(plano.t0 * 10));
+      const vias = [[[-25, 8.6], [9, 8.6]], [[10, 9.4], [-25, 9.4]], [[-20, 19.7], [10, 19.7]], [[12.3, -20], [12.3, 6.5]], [[2.2, 7.4], [9.2, -6]], [[23.7, 8], [23.7, -25]], [[-3, 19.1], [-24, 19.1]], [[12.9, 5.5], [12.9, -22]]];
+      const vari = ['homem_camisa', 'mulher_terracota', 'homem_verde', 'mulher_jaqueta'], camisas = [0x8a9aa8, 0x6b4f3a, 0xd8d2c4, 0x3b5d78, 0x9b3d3d, 0x5e6b4a, 0x2c2f36, 0xc9a26a];
+      extrasPessoas = vias.slice(0, amb.pedestres).map(([a, b], k) => {
+        const v = 1.15 + 0.3 * Rp(), L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], meio = 0.35 + 0.3 * Rp();
+        const c = [a[0] + u[0] * L * meio, a[1] + u[1] * L * meio], m = v * (dur + 4) / 2;
+        return { variante: vari[k % 4], extra: { camisa: camisas[Math.floor(Rp() * camisas.length)] }, yaw0: Math.atan2(u[0], u[1]),
+                 movs: [{ de_t: tm - (dur + 4) / 2, ate_t: tm + (dur + 4) / 2, pontos: [[c[0] - u[0] * m, c[1] - u[1] * m], [c[0] + u[0] * m, c[1] + u[1] * m]] }] };
+      });
+    }
+  }
+  const extEnt = mo.predioExt || { x: [-7.0, mo.corteX ?? geo.poco.x[1]], z: [-5.0, 5.0] }, xEnt1 = Math.min(extEnt.x[1], mo.corteX ?? geo.poco.x[1]);
+  const yPisoP = (x, z, t) => (!ent || (x > extEnt.x[0] && x < xEnt1 && z > extEnt.z[0] && z < extEnt.z[1] + 0.05)) ?
+    ((z < geo.poco.z[1] + 0.02 && Math.abs(x) < 0.62) ? posicaoCabine(plano, U, t) : geo.niveis[plano.andar ?? 0] + 0.012) : ent.nivelCalcada;
+  const pessoas = montarPessoas(extrasPessoas.length ? Object.assign({}, plano, { pessoas: [...(plano.pessoas || []), ...extrasPessoas] }) : plano, U, s, E, geo, yPisoP);
   const ind = plano.indicador ? montarIndicador(U, s, geo, plano.andar ?? 0, plano.indicador) : null;
   const bot = plano.botao_aceso ? montarBotao(U, s, geo, plano.andar ?? 0) : null;
   const camFn = camDe(plano);
@@ -254,6 +289,7 @@ export function elevador(plano, U) {
       }
       ctx.update(lt, t, x, v);
       cena.camera = camFn(plano, U, lt, E);
+      if (ent) { ent.atualizar(t); ceu.position.copy(cena.camera.position); }
       return { exposicao: valorChaves(o.exposicao_chaves, lt, o.exposicao ?? 1.0) };
     },
   };

@@ -48,7 +48,8 @@
   "../modelos/v2/pessoas.js",
   "../modelos/v2/cargas.js",
   "cenas_extra.js",
-  "bancada.js"
+  "bancada.js",
+  "../modelos/v2/entorno.js"
  ],
  "fim": {
   "apos_ultima_palavra_s": 0.25
@@ -537,6 +538,9 @@
       ]
      }
     ]
+   },
+   "entorno": {
+    "vida": false
    }
   },
   {
@@ -1908,6 +1912,9 @@
       "cor": "destaque"
      }
     ]
+   },
+   "entorno": {
+    "pedestres": 8
    }
   },
   {
@@ -4384,6 +4391,9 @@
       ]
      }
     ]
+   },
+   "entorno": {
+    "pedestres": 8
    }
   },
   {
@@ -4784,6 +4794,9 @@
       ]
      }
     ]
+   },
+   "entorno": {
+    "pedestres": 8
    }
   },
   {

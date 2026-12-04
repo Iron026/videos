@@ -290,6 +290,16 @@ plano('S42', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': 
 plano('S43', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
       camera={'fov': 66, 'curva': 'linear', 'chaves': [{'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}, {'pos': [0.94, 2.3, 2.76], 'alvo': [-0.08, 0.94, 0.4]}]})
 
+# ---------------- ambientes (direção de arte: o mecanismo dentro de um prédio real numa cidade real) ----------------
+# Todas as cenas 'elevador' recebem o entorno (modelos/v2/entorno.js: céu, bairro, ruas, vegetação, veículos, entrada
+# integrada ao terreno) e os halls ambientados por andar. Planos externos ganham pedestres nas calçadas.
+# A bancada (S14–S25, S28–S30) mantém o fundo neutro da identidade DE PROPÓSITO: é o experimento didático (modelo
+# simplificado fora do prédio), e o fundo limpo concentra a leitura nas forças.
+for _p in T:
+    if _p['id'] in ('S13', 'S35', 'S38'): _p['entorno'] = {'pedestres': 8}
+    # S03 é time-lapse (×20): trânsito e pedestres em tempo real contradiriam o rótulo → cidade parada (carros estacionados)
+    if _p['id'] == 'S03': _p['entorno'] = {'vida': False}
+
 # ---------------- montagem do storyboard ----------------
 base = {k: v for k, v in poc.items() if k not in ('planos', 'projeto', 'nota', 'voz', 'revisao_usuario', 'identidade')}
 sb = {
@@ -301,7 +311,7 @@ sb = {
     'identidade': dict(poc['identidade'], personagem='pessoas estilizadas geradas no projeto (modelos/v2/pessoas.js), sem recursos de terceiros',
                        amostras_fundo=[], nota_amostras='definidas depois da revisão dos quadros'),
     **base,
-    'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js', 'bancada.js'],
+    'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js', 'bancada.js', '../modelos/v2/entorno.js'],
     'revisao_usuario': [],
     'planos': T,
 }
