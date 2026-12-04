@@ -34,9 +34,9 @@ DESCIDA = {'id': 'descida', 'sentido': -1, 'tau_em_t0': 4.50 - OFF_POC}      # i
 # ---------------- pessoas (tempos globais) ----------------
 PI = 3.141592653589793
 P_A = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': PI / 2,
-       'movs': [{'de_t': -2.2, 'ate_t': 2.0, 'recuo': 0.72, 'pontos': [[-3.0, 2.15], [-1.2, 2.1], [-0.3, 1.75], [-0.22, 1.0], [-0.22, -0.12]]}]}
+       'movs': [{'de_t': -2.2, 'ate_t': 2.0, 'recuo': 0.72, 'pontos': [[-1.9, 1.6], [-1.1, 1.55], [-0.4, 1.35], [-0.22, 0.8], [-0.22, -0.12]]}]}
 P_B = {'variante': 'mulher_terracota', 'yaw0': PI / 2,
-       'movs': [{'de_t': -2.6, 'ate_t': 2.35, 'pontos': [[-2.6, 2.3], [-1.0, 2.25], [0.25, 1.6], [0.28, 0.9], [0.28, 0.42]]}],
+       'movs': [{'de_t': -2.6, 'ate_t': 2.35, 'pontos': [[-1.8, 1.95], [-0.8, 1.9], [0.2, 1.4], [0.28, 0.85], [0.28, 0.42]]}],
        'giros': [{'t': 2.45, 'yaw': 0.0, 'dur': 0.7}]}
 HALL_LUZ = {'alvoLuz': [-0.3, 1.2, 1.6], 'solDir': [6, 5, 4], 'sombraTam': 4, 'sombraLonge': 30, 'sol': 1.2, 'env': 0.75, 'contra': 0.35, 'ceu': 0.35,
             'luzCabine': 0.9, 'pontuais': [{'pos': [-0.3, 2.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 2.45, 2.05], 'i': 1.4, 'dist': 5}, {'pos': [0.0, 2.2, 0.15], 'i': 0.6, 'dist': 2.5}]}
@@ -55,9 +55,9 @@ def plano(pid, cena='provisoria', antes=0.12, **kw):
     p = {'id': pid, 'inicio': ini, 'cena': cena, 'objetivo': obj, 'transicao_entrada': kw.pop('transicao', 'corte')}
     p.update(kw); T.append(p); return p
 
-plano('S01', 'elevador', antes=0.0, transicao='abertura', cabine={'x': 0, 'portas': [[0, 1]]}, pessoas=[P_A, P_B], indicador=True, luz=HALL_LUZ,
+plano('S01', 'elevador', antes=0.0, transicao='corte', cabine={'x': 0, 'portas': [[0, 1]]}, pessoas=[P_A, P_B], indicador=True, luz=HALL_LUZ,
       modelo=HALL_MOD,
-      camera={'fov': 64, 'chaves': [{'pos': [0.8, 1.62, 2.86], 'alvo': [-0.2, 1.0, 0.5]}, {'pos': [0.7, 1.6, 2.84], 'alvo': [-0.08, 1.02, 0.4]}]})
+      camera={'fov': 66, 'chaves': [{'pos': [1.25, 2.42, 2.8], 'alvo': [-0.3, 0.85, 0.55]}, {'pos': [1.15, 2.38, 2.78], 'alvo': [-0.2, 0.88, 0.45]}]})
 CORTE_LUZ = lambda y, **k: dict({'alvoLuz': [0, y, -0.3], 'solDir': [6, 6, 5], 'sombraTam': 5, 'sombraLonge': 40, 'sol': 2.2, 'env': 0.85, 'contra': 0.8}, **k)
 MAQ_LUZ = {'alvoLuz': [-0.2, 31.8, -0.1], 'solDir': [5, 6, 6], 'sombraTam': 3.2, 'sombraLonge': 25, 'sol': 2.4, 'env': 0.9, 'contra': 0.8, 'luzCabine': 0,
            'spot': {'i': 5, 'dist': 4, 'ang': 0.5, 'pos': [0.9, 33.6, 0.9], 'alvo': [-0.1, 31.8, -0.1]}}
@@ -70,7 +70,7 @@ plano('S03', 'elevador', cabine={'sequencia': [{'t_ini': 1.0, 'sentido': 1, 'bas
 plano('S04', 'elevador', cabine={'x': 0}, freio=[[0, 0]],
       luz={'alvoLuz': [-0.3, 32.0, -0.1], 'solDir': [-1.5, 0.35, -2.5], 'sombraTam': 3, 'sombraLonge': 25, 'sol': 1.6, 'corSol': 0xffd9a8, 'env': 0.04, 'contra': 1.1, 'corContra': 0xffe2bd, 'contraDir': [-3, 0.5, -3.5], 'ceu': 0.0, 'luzCabine': 0, 'destaque': 0, 'exposicao': 0.62},
       camera={'fov': 40, 'chaves': [{'pos': [1.75, 32.35, 1.95], 'alvo': [-0.35, 32.0, -0.1]}, {'pos': [1.35, 32.28, 1.55], 'alvo': [-0.3, 32.0, -0.1]}]})
-HALL_CAM0 = {'pos': [0.8, 1.62, 2.86], 'alvo': [-0.2, 1.0, 0.5]}
+HALL_CAM0 = {'pos': [1.25, 2.42, 2.8], 'alvo': [-0.3, 0.85, 0.55]}
 plano('S05', 'elevador', cabine={'x': 0, 'portas': [[0, 0]]}, pessoas=[P_A, P_B], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD,
       camera={'fov': 50, 'chaves': [{'pos': [2.95, 1.66, 2.76], 'alvo': [-0.25, 1.2, 1.0]}, {'pos': [2.25, 1.6, 2.62], 'alvo': [-0.15, 1.15, 0.9]}]})
 plano('S05b', 'elevador', transicao='fusao_0.5', ancora=('segredo', 1), antes=0.1, cabine={'x': 0, 'portas': [[0, 0]]}, pessoas=[P_A, P_B],
@@ -260,16 +260,17 @@ DESC_FIM = {'sentido': -1, 'tau_em_t0': -80.6}
 P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         'movs': [{'de_t': 114.75, 'ate_t': 118.3, 'recuo': 0.72, 'pontos': [[-0.2, -0.36], [-0.2, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
-        'movs': [{'de_t': 114.3, 'ate_t': 116.9, 'pontos': [[0.27, 0.5], [0.3, 1.35], [0.9, 1.95], [2.6, 2.2]]}]}
+        # sai pela esquerda, à frente do homem e mais ao fundo do hall (antes saía pela direita rente à câmera: salto em S43)
+        'movs': [{'de_t': 114.3, 'ate_t': 117.9, 'pontos': [[0.27, 0.5], [0.27, 1.3], [-0.2, 1.95], [-1.3, 2.4], [-3.2, 2.45]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
-plano('S40', 'elevador', **HALL_FIM, camera={'fov': 64, 'chaves': [HALL_CAM0, {'pos': [0.75, 1.61, 2.85], 'alvo': [-0.17, 1.0, 0.48]}]})
+plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),
-      camera={'fov': 64, 'chaves': [{'pos': [0.75, 1.61, 2.85], 'alvo': [-0.17, 1.0, 0.48]}, {'pos': [0.68, 1.6, 2.84], 'alvo': [-0.12, 1.0, 0.45]}]})
+      camera={'fov': 66, 'chaves': [{'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}, {'pos': [1.1, 2.37, 2.78], 'alvo': [-0.18, 0.9, 0.46]}]})
 CTA = {'curta': ancora_tempo('Curta', 1), 'siga': ancora_tempo('siga', 1), 'nome': ancora_tempo('De', 2), 'y': 0.14}
 plano('S42', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
-      camera={'fov': 64, 'chaves': [{'pos': [0.68, 1.6, 2.84], 'alvo': [-0.12, 1.0, 0.45]}, {'pos': [0.6, 1.58, 2.83], 'alvo': [-0.08, 1.0, 0.42]}]})
+      camera={'fov': 66, 'chaves': [{'pos': [1.1, 2.37, 2.78], 'alvo': [-0.18, 0.9, 0.46]}, {'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}]})
 plano('S43', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
-      camera={'fov': 64, 'curva': 'linear', 'chaves': [{'pos': [0.6, 1.58, 2.83], 'alvo': [-0.08, 1.0, 0.42]}, {'pos': [0.5, 1.56, 2.82], 'alvo': [-0.05, 1.0, 0.4]}]})
+      camera={'fov': 66, 'curva': 'linear', 'chaves': [{'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}, {'pos': [0.94, 2.3, 2.76], 'alvo': [-0.08, 0.94, 0.4]}]})
 
 # ---------------- montagem do storyboard ----------------
 base = {k: v for k, v in poc.items() if k not in ('planos', 'projeto', 'nota', 'voz', 'revisao_usuario', 'identidade')}

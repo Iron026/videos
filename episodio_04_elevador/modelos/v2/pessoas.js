@@ -257,7 +257,7 @@ export function marcha(THREE, pessoa, traj, opts) {
         // o pé que está mais para trás em relação ao sentido do movimento dá o passo
         const vv = vel(t).normalize(), atras = [0, 1].map(i => pes[i].pos.clone().sub(traj.estado(t).pos).dot(vv));
         const i = atras[0] < atras[1] ? 0 : 1;
-        const Tpasso = Math.min(0.64, Math.max(Tbase * 0.85, 0.6 * s / v)), tl = t + Math.min(Tbal, Tpasso * 0.72), alvo = ideal(tl, i, 0.3 * Tpasso);
+        const Tpasso = Math.min(0.64, Math.max(Tbase * 0.8, 0.52 * s / v)), tl = t + Math.min(Tbal, Tpasso * 0.72), alvo = ideal(tl, i, 0.45 * Tpasso);   // passo ≤ 0,52·altura; o pé pousa ~meio passo à frente do corpo (o corpo passa sobre ele)
         pes[i].passos.push(emBal = { i, t0: t, t1: tl, de: pes[i].pos.clone(), para: alvo.p, yawDe: pes[i].yaw, yawPara: alvo.y, alto: 0.075 * s });
         tProx = t + Tpasso;
       }

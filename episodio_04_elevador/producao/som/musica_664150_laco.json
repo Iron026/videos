@@ -1,0 +1,20 @@
+{
+ "fonte": "Freesound 664150 (CC0 1.0) — Ambient Cinematic Texture [90bpm] [F Sharp Minor], deadrobotmusic",
+ "sha256_fonte": "bab80a00069c6b061b841ff5af3471e406d63c2ad19190b6306ced4935d84c3c",
+ "duracao_fonte_s": 53.333,
+ "grade_compasso_s": 2.6667,
+ "fase_s": 0.397,
+ "saida_laco_s": 40.397,
+ "retorno_laco_s": 11.063,
+ "distancia_espectral": 0.012,
+ "emenda_cruzada_s": 2.0,
+ "emendas_na_saida_s": [
+  40.397,
+  69.73,
+  99.063
+ ],
+ "duracao_saida_s": 125.0,
+ "pico_saida": 0.0814,
+ "sha256_saida": "34a099d0e47939d78f841bf7d5fbae4b57aa920925a858487f5fd97ceded2ed9",
+ "nota": "só cortes e emendas da gravação CC0 (nada sintetizado); o arquivo .flac é regenerado por este script"
+}

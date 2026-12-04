@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { criarCabine, criarContrapeso, polia, materiais } from '/episodio_04_elevador/modelos/elevador_v2.js';
 import { caixa, cilindro } from '/episodio_04_elevador/modelos/v2/base.js';
 import { criarPalete, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
-import { palco, cameraChaves, valorChaves, montarPessoas } from './cenas.js';
+import { palco, cameraChaves, valorChaves, montarPessoas, semAnisotropia } from './cenas.js';
 
 export const ESCALA_N = 2.0 / 17658;          // m de seta por newton
 export const COR_RESULTANTE = '#9be15d';
@@ -239,6 +239,7 @@ export function bancada(plano, U) {
   // pessoas (piso da bancada: y = 0)
   const P = montarPessoas(plano, U, s, { ancoras: anc }, geo, () => 0.0);
   const E = { ancoras: anc };
+  semAnisotropia(s);
   const cena = {
     scene: s, camera: cameraChaves(plano, U, 0, E), ancoras: anc,
     overlay(g, lt, t, { telaDe, caixas }) {

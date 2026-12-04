@@ -10,6 +10,20 @@ import * as EXTRA from './cenas_extra.js';
 let MAT = null, MCG = null;
 const mats = () => (MAT = MAT || materiais(THREE));
 const matsCarga = () => (MCG = MCG || materiaisCarga(THREE, mats()));
+// Inox sem anisotropia (só na produção do EP04; a PoC V2 não muda). Na geometria com UV de mundo e chanfros (RoundedBox),
+// a anisotropia do MeshPhysicalMaterial gerava pixels isolados muito acima do limiar do bloom ("vaga-lumes") que piscavam
+// com o movimento das folhas de porta (S41, q3301–3305). Diagnóstico: tingir a folha de vermelho tingiu os pontos;
+// rugosidade e mapa de normais não os alteravam; anisotropia 0 os eliminou (0 reprovações no verificador). Demais
+// parâmetros (cor, mapa escovado, rugosidade, normais) idênticos aos da V2.
+const MSA = new Map();
+const semAniso = (x) => {
+  if (!x || !(x.anisotropy > 0)) return x;
+  if (!MSA.has(x)) MSA.set(x, Object.assign(x.clone(), { anisotropy: 0 }));
+  return MSA.get(x);
+};
+export function semAnisotropia(grupo) {
+  grupo.traverse(m => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(semAniso) : semAniso(m.material); });
+}
 const V3 = a => new THREE.Vector3(...a);
 const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
@@ -213,6 +227,7 @@ export function elevador(plano, U) {
   }
   const extras = [].concat(plano.extra || []).map(n => { if (!EXTRA[n]) throw new Error('extra desconhecido: ' + n); return EXTRA[n].montar(plano, U, s, E, geo); });
   const ctx = { overlay: juntarOverlays(...extras.map(x => x.overlay)), update: (...a) => extras.forEach(x => x.update?.(...a)) };
+  semAnisotropia(s);
   const cena = {
     scene: s, camera: camFn(plano, U, 0, E), ancoras: E.ancoras, elevador: E,
     overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx.overlay),

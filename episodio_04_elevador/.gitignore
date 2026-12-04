@@ -26,4 +26,5 @@ producao/saida/*.wav
 producao/saida/_tmp*
 producao/saida/_video_*.mp4
 producao/saida/stem_musica.flac
+producao/som/*.flac
 producao/__pycache__/
