@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "5247726a0838f508",
+ "hash_storyboard": "b1c5e28fcddfbd8c",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -5142,8 +5142,8 @@
      "yaw0": 0.0,
      "movs": [
       {
-       "de_t": 114.2,
-       "ate_t": 121.0,
+       "de_t": 113.9,
+       "ate_t": 120.7,
        "recuo": 0.72,
        "pontos": [
         [
@@ -5350,8 +5350,8 @@
      "yaw0": 0.0,
      "movs": [
       {
-       "de_t": 114.2,
-       "ate_t": 121.0,
+       "de_t": 113.9,
+       "ate_t": 120.7,
        "recuo": 0.72,
        "pontos": [
         [
@@ -5554,8 +5554,8 @@
      "yaw0": 0.0,
      "movs": [
       {
-       "de_t": 114.2,
-       "ate_t": 121.0,
+       "de_t": 113.9,
+       "ate_t": 120.7,
        "recuo": 0.72,
        "pontos": [
         [
@@ -5765,8 +5765,8 @@
      "yaw0": 0.0,
      "movs": [
       {
-       "de_t": 114.2,
-       "ate_t": 121.0,
+       "de_t": 113.9,
+       "ate_t": 120.7,
        "recuo": 0.72,
        "pontos": [
         [

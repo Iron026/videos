@@ -288,7 +288,7 @@ P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         # saída em passo normal (pico ≈ 1,3 m/s; começava em 114,75 s e chegava a ~1,5 m/s com passada longa demais)
         # prévia completa: passo calmo (pico ≈ 0,75 m/s, quem empurra carrinho carregado no fim do episódio); a 1,3 m/s as pernas perto da
         # câmera davam quadros rápidos no verificador (S43). Termina depois do fim do vídeo: sai do quadro andando.
-        'movs': [{'de_t': 114.2, 'ate_t': 121.0, 'recuo': 0.72,
+        'movs': [{'de_t': 113.9, 'ate_t': 120.7, 'recuo': 0.72,   # 0,3 s antes (era 114,2): fora do quadro antes do fade final (q3529 reprovava no render)
                   # reto e centrado na porta (carrinho de 0,5 m numa abertura de 0,8 m) e só vira depois de sair: a curva antiga
                   # começava dentro da cabine e o carrinho/braço tocavam o painel frontal (validação v4, S43)
                   'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.05, 1.75], [-0.45, 2.2], [-1.4, 2.35], [-3.2, 2.4]]}]}
