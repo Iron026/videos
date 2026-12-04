@@ -246,7 +246,7 @@ plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, extra='
       luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.3, 'env': 0.8, 'contra': 0.6},
       rotulos=[{'texto': 'quadro geral', 'ancora': 'quadro_geral', 'de_s': 1.4}], avisos=['parte da energia volta ao prédio'],
       # grua em velocidade constante (pico 2/3 do da curva suave): o padrão repetitivo dos andares saltava no verificador
-      camera={'fov': 34, 'curva': 'linear', 'chaves': [{'pos': [26, 30, 22], 'alvo': [-1.3, 25, -1]}, {'pos': [30, 15, 30], 'alvo': [-1.3, 10.5, -1]}]})
+      camera={'fov': 34, 'curva': 'linear', 'chaves': [{'pos': [26, 29, 22], 'alvo': [-1.3, 22, -1]}, {'pos': [28.2, 22.5, 26.5], 'alvo': [-1.3, 13, -1]}]})
 P_C = {'variante': 'homem_verde', 'yaw0': 1.4,
        # chega junto à parede das portas (z ≈ 1,9), longe da câmera (z ≈ 2,2–2,75): passava rente à lente (salto)
        # passo calmo (pico ≈ 1,15 m/s): começa a andar ainda fora de cena
