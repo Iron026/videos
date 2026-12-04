@@ -170,8 +170,15 @@ export function montarPessoas(plano, U, s, E, geo, yPisoFn = null) {
           extra.maos = car.alcas(); extra.inclina = d.carrinho.inclina ?? 0.13;
         }
         if (d.botao) {   // apertar botão: alcança, segura, volta
-          const b = d.botao, w = sm((t - b.t) / 0.4) * (1 - sm((t - b.t - 0.4 - (b.segura ?? 0.35)) / 0.45));
-          if (w > 0) { const m = [null, null]; m[b.mao ?? 1] = V3(b.alvo); extra.maos = m; extra.pesoMao = [b.mao === 0 ? w : 0, b.mao === 0 ? 0 : w]; extra.aponta = [b.mao === 0, b.mao !== 0]; }
+          // b.alvo é onde a PONTA DO DEDO toca (centro do botão). O IK leva o PULSO ao alvo; por isso o pulso para antes,
+          // recuado na direção do ombro pelo comprimento mão + dedo (antes o pulso ia ao botão e a mão entrava na parede).
+          const b = d.botao, ta = b.alcance ?? 0.55, tv = b.volta ?? 0.6;
+          const w = sm((t - b.t) / ta) * (1 - sm((t - b.t - ta - (b.segura ?? 0.35)) / tv));
+          if (w > 0) {
+            const ponta = V3(b.alvo), c = tr.estado(t).pos, om = new THREE.Vector3(c.x, yPiso(c.x, c.z, t) + 0.82 * pe.V.altura, c.z);
+            const u = ponta.clone().sub(om).normalize(), pulso = ponta.clone().addScaledVector(u, -(pe.D.mao * 0.55 + 0.075 * pe.s + 0.004));
+            const m = [null, null]; m[b.mao ?? 1] = pulso; extra.maos = m; extra.pesoMao = [b.mao === 0 ? w : 0, b.mao === 0 ? 0 : w]; extra.aponta = [b.mao === 0, b.mao !== 0];
+          }
         }
         if (d.olhar) extra.olhar = Array.isArray(d.olhar) ? V3(d.olhar) : E.ancoras[d.olhar]();
         if (d.olhar_de !== undefined) extra.pesoOlhar = sm((t - d.olhar_de) / 0.5);

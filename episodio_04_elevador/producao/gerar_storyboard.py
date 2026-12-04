@@ -83,7 +83,13 @@ plano('S06', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORT
       camera={'fov': 48, 'chaves': [{'pos': [3.3, 1.9, 2.5], 'alvo': {'ancora': 'cabine.centro', 'd': [0, -0.1, 0]}}, {'pos': [3.1, 3.0, 2.3], 'alvo': {'ancora': 'cabine.centro', 'd': [0, 0.1, 0]}}]})
 plano('S07', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORTE_LUZ(6, luzCabine=0.9),
       rotulos=[{'texto': '5 cabos de aço', 'ancora': 'cabos.meio_cabine', 'de_s': 0.5, 'lado': 1, 'd': [0, -5.5, 0]}],
-      camera={'fov': 56, 'chaves': [{'pos': [0.85, 5.75, 0.6], 'alvo': {'ancora': 'cabine.topo', 'd': [0, 0.05, 0]}}, {'pos': [0.8, 7.75, 0.55], 'alvo': [0, 11.8, 0.12]}]})
+      # posição da câmera presa ao teto da cabine (sobe com ela desde o 1º quadro). Antes era fixa no início da curva
+      # suave e o teto vinha de encontro à lente (salto no verificador, q518). Mesmos pontos inicial e final de antes:
+      # teto em y = x + 3,0 com x = 1,747 → 3,958 m no plano.
+      # Giro total reduzido (~150° → ~55°; curva suave: lento perto do guarda-corpo, mais rápido só diante das paredes): começa quase na horizontal sobre os terminais e molas
+      # e termina olhando os cabos subirem; o giro de cima para baixo inteiro em 2,2 s saltava no verificador.
+      camera={'fov': 56, 'chaves': [{'pos': {'ancora': 'cabine.topo', 'd': [0.95, 0.5, 0.55]}, 'alvo': {'ancora': 'cabine.topo', 'd': [0, 0.45, 0]}},
+                                    {'pos': {'ancora': 'cabine.topo', 'd': [0.85, 0.55, 0.45]}, 'alvo': {'ancora': 'cabine.topo', 'd': [0, 1.6, 0]}}]})
 plano('S08', 'elevador', cabine={'viagem': SUBIDA}, luz=MAQ_LUZ,
       rotulos=[{'texto': 'polia', 'ancora': 'polia_motriz', 'de_s': 0.2, 'ate_s': 1.25, 'lado': 1}, {'texto': 'motor elétrico', 'ancora': 'motor', 'de_s': 1.4, 'lado': -1}],
       camera={'fov': 42, 'chaves': [{'pos': [1.1, 32.45, 1.35], 'alvo': [0, 31.85, -0.1]}, {'pos': [0.75, 32.6, 1.45], 'alvo': [-0.25, 32.0, -0.1]}, {'pos': [0.35, 32.7, 1.45], 'alvo': [-0.5, 32.15, -0.1]}]})
@@ -239,15 +245,22 @@ plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, extra='
       ancoras_extra={'quadro_geral': [-1.3, 1.3, -1.45]},
       luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.3, 'env': 0.8, 'contra': 0.6},
       rotulos=[{'texto': 'quadro geral', 'ancora': 'quadro_geral', 'de_s': 1.4}], avisos=['parte da energia volta ao prédio'],
-      camera={'fov': 34, 'chaves': [{'pos': [26, 30, 22], 'alvo': [-1.3, 25, -1]}, {'pos': [30, 15, 30], 'alvo': [-1.3, 10.5, -1]}]})
+      # grua em velocidade constante (pico 2/3 do da curva suave): o padrão repetitivo dos andares saltava no verificador
+      camera={'fov': 34, 'curva': 'linear', 'chaves': [{'pos': [26, 30, 22], 'alvo': [-1.3, 25, -1]}, {'pos': [30, 15, 30], 'alvo': [-1.3, 10.5, -1]}]})
 P_C = {'variante': 'homem_verde', 'yaw0': 1.4,
-       'movs': [{'de_t': 96.4, 'ate_t': 98.85, 'pontos': [[-2.3, 2.25], [-0.6, 2.05], [0.42, 1.62]]}],
+       # chega junto à parede das portas (z ≈ 1,9), longe da câmera (z ≈ 2,2–2,75): passava rente à lente (salto)
+       # passo calmo (pico ≈ 1,15 m/s): começa a andar ainda fora de cena
+       'movs': [{'de_t': 95.6, 'ate_t': 98.85, 'pontos': [[-2.3, 1.95], [-0.6, 1.88], [0.47, 1.56]]}],
        'giros': [{'t': 98.6, 'yaw': PI, 'dur': 0.55}],
-       'botao': {'t': 98.95, 'mao': 1, 'alvo': [0.61, 12 + 1.07, 1.19 + 0.04], 'segura': 0.3}}
+       # mão do lado do botão (0); alvo = ponta do dedo no anel (y 1,07; o dedo chegava ~5 cm acima com o alvo no centro)
+       'botao': {'t': 98.83, 'mao': 0, 'alvo': [0.61, 12 + 1.02, 1.19 + 0.04], 'segura': 0.3}}
 P_C2 = dict(P_C, olhar=[0, 12 + 2.48, 1.2], olhar_de=100.2)
 SUB_C = {'sentido': 1, 'tau_em_t0': -95.5}
 plano('S36', 'elevador', andar=4, cabine={'viagem': SUB_C}, pessoas=[P_C], indicador=True, botao_aceso=99.38, luz=dict(HALL_LUZ, alvoLuz=[-0.3, 13.2, 1.6], pontuais=[{'pos': [-0.3, 14.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 14.45, 2.05], 'i': 1.4, 'dist': 5}]), modelo=HALL_MOD,
-      camera={'fov': 50, 'chaves': [{'pos': [1.9, 13.6, 2.75], 'alvo': [0.2, 13.0, 1.3]}, {'pos': [1.25, 13.3, 2.15], 'alvo': [0.55, 13.08, 1.25]}, {'pos': [0.98, 13.18, 1.78], 'alvo': [0.62, 13.07, 1.2], 'fov': 40}]})
+      # plano médio → aproximação até mão + botão (antes: close extremo no botão, o braço entrava pela borda do quadro e o
+      # toque não aparecia). O dedo toca o anel quando ele acende (99,38 s).
+      camera={'fov': 64, 'atraso_s': 1.0, 'chaves': [{'pos': [1.75, 13.85, 2.75], 'alvo': [0.3, 13.0, 1.4]}, {'pos': [1.5, 13.65, 2.45], 'alvo': [0.45, 13.03, 1.35], 'fov': 56},
+                                    {'pos': [1.3, 13.5, 2.2], 'alvo': [0.52, 13.05, 1.3], 'fov': 50}]})
 plano('S37', 'elevador', andar=4, cabine={'viagem': SUB_C}, pessoas=[P_C2], indicador=True, botao_aceso=99.38, luz=dict(HALL_LUZ, alvoLuz=[-0.3, 13.2, 1.6], pontuais=[{'pos': [-0.3, 14.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 14.45, 2.05], 'i': 1.4, 'dist': 5}]), modelo=HALL_MOD,
       camera={'fov': 52, 'chaves': [{'pos': [1.6, 12.75, 2.8], 'alvo': [0.0, 14.2, 1.15]}, {'pos': [1.5, 12.8, 2.75], 'alvo': [0.0, 14.3, 1.15]}]})
 plano('S38', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(8.0 - 101.83, 3)}}, luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
