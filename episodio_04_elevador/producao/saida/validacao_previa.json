@@ -1,0 +1,427 @@
+{
+ "projeto": "episodio_04_elevador/producao",
+ "perfil": "previa",
+ "passou": false,
+ "obrigatorios": 41,
+ "falhas": [
+  "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)"
+ ],
+ "itens": [
+  {
+   "camada": 1,
+   "nome": "final: resolução e fps",
+   "ok": true,
+   "valor": "540×960 @ 30/1",
+   "limite": "540×960 @ 30",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final: quadros = storyboard",
+   "ok": true,
+   "valor": "3544",
+   "limite": 3544,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final: áudio termina no último quadro",
+   "ok": true,
+   "valor": "118.133 s",
+   "limite": "118.133 ± 1 quadro",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final: decodifica inteiro sem erro",
+   "ok": true,
+   "valor": "sem erros",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: resolução e fps",
+   "ok": true,
+   "valor": "540×960 @ 30/1",
+   "limite": "540×960 @ 30",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: quadros = storyboard",
+   "ok": true,
+   "valor": "3544",
+   "limite": 3544,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: áudio termina no último quadro",
+   "ok": true,
+   "valor": "118.133 s",
+   "limite": "118.133 ± 1 quadro",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: decodifica inteiro sem erro",
+   "ok": true,
+   "valor": "sem erros",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "quadros pretos fora das fusões declaradas",
+   "ok": true,
+   "valor": 0,
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "padrão alternado de quadros repetidos (herdada Ep. 02)",
+   "ok": true,
+   "valor": 0,
+   "limite": 0,
+   "nota": "3544 quadros; pares quase idênticos: 144"
+  },
+  {
+   "camada": 1,
+   "nome": "loudness integrada no AAC",
+   "ok": true,
+   "valor": "-14.2 LUFS",
+   "limite": "−14 ± 0,5",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "pico verdadeiro no AAC",
+   "ok": true,
+   "valor": "-2.1 dBTP",
+   "limite": "≤ −1,5",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "compatibilidade mono (perda de loudness L+R)",
+   "ok": true,
+   "valor": "3.00 LU",
+   "limite": "≤ 3,5 (estéreo idêntico ≈ 3,0)",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "diferença L−R (fonte de cancelamento em mono)",
+   "ok": null,
+   "valor": "-9.3 dBFS",
+   "limite": "",
+   "nota": "música é estéreo; voz e efeito são centrais"
+  },
+  {
+   "camada": 1,
+   "nome": "silêncio no fim (últimos 50 ms)",
+   "ok": true,
+   "valor": "-70.6 dBFS",
+   "limite": "< −50",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "cliques (salto de 2ª diferença > 12× RMS local e > 0,25)",
+   "ok": true,
+   "valor": 0,
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "sincronia voz no MP4 × stem de voz",
+   "ok": true,
+   "valor": "0.00 ms",
+   "limite": "≤ 2 ms",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "legenda começa na palavra (tempo real)",
+   "ok": true,
+   "valor": "máx 0.0 ms em 108 legendas",
+   "limite": "≤ 1 quadro",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "toda palavra aparece em alguma legenda",
+   "ok": true,
+   "valor": "356/356",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "legendas em blocos curtos, sem excesso de palavras isoladas",
+   "ok": true,
+   "valor": "6 de 108 blocos com 1 palavra · maior bloco 28 caracteres",
+   "limite": "≤ 15 % · ≤ 30 car.",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master e final com o MESMO áudio",
+   "ok": true,
+   "valor": "idêntico",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final difere do master só na faixa da legenda",
+   "ok": true,
+   "valor": "fora 0.32 · dentro 5.91",
+   "limite": "fora < 0,6 (ruído do codificador)",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master = quadros renderizados (PSNR em luminância nas amostras; índice: q casa melhor com q que com q±1)",
+   "ok": true,
+   "valor": "mín 41.3 dB (Y) · índice 5/5",
+   "limite": "> 35 dB (só codificação)",
+   "nota": "RGB mín 37.3 dB (inclui a subamostragem de cor 4:2:0)"
+  },
+  {
+   "camada": 1,
+   "nome": "textos dentro da área segura e fora da faixa de legenda",
+   "ok": true,
+   "valor": "0 de 5702 caixas",
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "textos e setas sem sobreposição entre si (alfa ≥ 0,3)",
+   "ok": true,
+   "valor": "0 pares",
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "cor de fundo = identidade (#202B57)",
+   "ok": null,
+   "valor": "erro máx ? níveis em 0 amostras",
+   "limite": "≤ 3",
+   "nota": "sem amostras declaradas no storyboard (identidade.amostras_fundo)"
+  },
+  {
+   "camada": 2,
+   "nome": "modelo físico + geometria: 50 testes numéricos",
+   "ok": true,
+   "valor": "todos passaram",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "ciência do episódio (storyboard × modelo; setas medidas nos quadros): 77 verificações",
+   "ok": true,
+   "valor": "todas passaram",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "instantes medidos nos planos do prédio com viagem (22 planos)",
+   "ok": true,
+   "valor": "71 instantes",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "cabine segue o perfil físico (plataforma medida × x(t) do modelo)",
+   "ok": true,
+   "valor": "erro máx 0.001 mm em 71 instantes",
+   "limite": "< 1 mm",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "contrapeso = y_alça₀ − x (cabo inextensível 1:1)",
+   "ok": true,
+   "valor": "erro máx 0.001 mm",
+   "limite": "< 1 mm",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "cabos presos nas alças (cabine e contrapeso)",
+   "ok": true,
+   "valor": "erro máx 0.001 mm em 710 pernas",
+   "limite": "< 1 mm",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "cabos chegam ao centro das polias (tangência vertical)",
+   "ok": true,
+   "valor": "erro máx 0.001 mm",
+   "limite": "< 1 mm",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "comprimento das pernas verticais constante (soma medida)",
+   "ok": true,
+   "valor": "variação 0.002 mm em 71 instantes",
+   "limite": "< 1 mm",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "polia motriz gira sem escorregar (θ medido × −x/r)",
+   "ok": true,
+   "valor": "erro máx 0.0002° em 71 instantes",
+   "limite": "< 0,01°",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "polia de desvio gira sem escorregar (θ medido × −x/r)",
+   "ok": true,
+   "valor": "erro máx 0.0003° em 71 instantes",
+   "limite": "< 0,01°",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "sem interpenetração: peças móveis × estrutura, cabine × contrapeso, cabos × lajes (caixas envolventes, > 1 mm)",
+   "ok": true,
+   "valor": "0 pares",
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "cabine e contrapeso dentro do poço (planta)",
+   "ok": true,
+   "valor": "0 peças fora",
+   "limite": 0,
+   "nota": "[]"
+  },
+  {
+   "camada": 2,
+   "nome": "ambientes (entorno, halls, usos) fora do poço: vértices dentro do volume interno do poço",
+   "ok": true,
+   "valor": "0 malhas",
+   "limite": 0,
+   "nota": "[]"
+  },
+  {
+   "camada": 3,
+   "nome": "nada perto demais da câmera (menor distância câmera × geometria visível)",
+   "ok": true,
+   "valor": "mín 0.55 m (S07 t=17.15 cabo_lado_cabine)",
+   "limite": "≥ 0.5 m",
+   "nota": "S01: 1.58 m revestimento · S02: 2.35 m parede_frontal · S03: 8.20 m chao · S04: 1.81 m laje_casa_maquinas · S05: 1.14 m laje_andar · S05b: 1.82 m chao · S06: 2.10 m laje_andar · S07: 0.55 m cabo_lado_cabine · S08: 1.39 m porca_freio · S09: 1.69 m laje_casa_maquinas · S10: 4.83 m acabamento_poco · S11: 3.97 m acabamento_poco · S12: 3.62 m acabamento_poco · S13: 7.17 m laje_andar · S14: 1.95 m laje · S15: 3.80 m laje · S16: 1.70 m laje · S17: 1.34 m laje · S18: 2.26 m visor_caixa · S19: 3.45 m laje · S20: 4.00 m laje · S21: 1.87 m laje · S22: 21.10 m laje · S23: 20.43 m laje · S24: 1.70 m laje · S25: 2.25 m laje · S26: 3.97 m acabamento_poco · S27: 1.69 m polia_motriz_aro · S28: 3.80 m laje · S29: 1.87 m laje · S30: 2.90 m laje · S31: 3.62 m acabamento_poco · S32: 1.45 m quadro_caixa · S33: 3.23 m revestimento · S34: 1.74 m manopla_liberacao · S35: 30.28 m vidro · S36: 0.85 m pessoa · S37: 1.39 m pessoa · S38: 43.51 m ENT:poste_luminaria · S39: 1.07 m laje_casa_maquinas · S40: 1.59 m revestimento · S41: 1.58 m revestimento · S42: 1.57 m revestimento · S43: 1.56 m revestimento"
+  },
+  {
+   "camada": 3,
+   "nome": "faces coplanares entre peças (herdada Ep. 02, geometria exportada do motor) — mesma orientação, área real por triângulo",
+   "ok": true,
+   "valor": "0 pares",
+   "limite": 0,
+   "nota": " (pela caixa da união, critério anterior: 29593 candidatos; nenhum com área comum real)"
+  },
+  {
+   "camada": 3,
+   "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
+   "ok": null,
+   "valor": "S01: pior 29 blocos, 39 quadros · S02: pior 79 blocos, 55 quadros · S03: pior 3 blocos, 37 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 16 blocos, 23 quadros · S05b: pior 18 blocos, 23 quadros · S06: pior 11 blocos, 48 quadros · S07: pior 37 blocos, 65 quadros · S08: pior 89 blocos, 57 quadros · S09: pior 42 blocos, 58 quadros · S10: pior 11 blocos, 71 quadros · S11: pior 82 blocos, 68 quadros · S12: pior 75 blocos, 54 quadros · S13: pior 44 blocos, 88 quadros · S14: pior 82 blocos, 35 quadros · S15: pior 76 blocos, 36 quadros · S16: pior 4 blocos, 9 quadros · S17: pior 2 blocos, 4 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 28 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 3 quadros · S22: pior 2 blocos, 5 quadros · S23: pior 2 blocos, 2 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 6 blocos, 5 quadros · S26: pior 78 blocos, 79 quadros · S27: pior 8 blocos, 68 quadros · S28: pior 55 blocos, 50 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 28 quadros · S31: pior 75 blocos, 96 quadros · S32: pior 0 blocos, 0 quadros · S33: pior 68 blocos, 104 quadros · S34: pior 21 blocos, 70 quadros · S35: pior 17 blocos, 70 quadros · S36: pior 29 blocos, 66 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 12 blocos, 72 quadros · S40: pior 0 blocos, 0 quadros · S41: pior 14 blocos, 21 quadros · S42: pior 2 blocos, 4 quadros · S43: pior 51 blocos, 100 quadros",
+   "limite": "",
+   "nota": "folha: ../episodio_04_elevador/producao/saida/cintilacao_previa.png"
+  },
+  {
+   "camada": 3,
+   "nome": "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)",
+   "ok": false,
+   "valor": "10 quadros rápidos",
+   "limite": 0,
+   "nota": "S01: p95 1.9 %, máx 6.1 %, 0 q (anterior 1 q) · S02: p95 2.6 %, máx 9.3 %, 1 q (anterior 5 q) · S03: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S04: p95 0.4 %, máx 8.5 %, 0 q (anterior 0 q) · S05: p95 0.8 %, máx 1.2 %, 0 q (anterior 0 q) · S05b: p95 1.5 %, máx 3.3 %, 0 q (anterior 0 q) · S06: p95 2.2 %, máx 6.3 %, 0 q (anterior 0 q) · S07: p95 1.5 %, máx 3.9 %, 0 q (anterior 0 q) · S08: p95 1.6 %, máx 4.4 %, 0 q (anterior 2 q) · S09: p95 1.3 %, máx 8.5 %, 0 q (anterior 0 q) · S10: p95 1.5 %, máx 2.2 %, 0 q (anterior 0 q) · S11: p95 1.9 %, máx 8.2 %, 0 q (anterior 0 q) · S12: p95 1.5 %, máx 1.9 %, 0 q (anterior 1 q) · S13: p95 1.9 %, máx 8.2 %, 0 q (anterior 0 q) · S14: p95 1.7 %, máx 5.6 %, 0 q (anterior 0 q) · S15: p95 1.5 %, máx 5.9 %, 1 q (anterior 1 q) · S16: p95 0.0 %, máx 5.6 %, 0 q (anterior 0 q) · S17: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S18: p95 0.4 %, máx 0.5 %, 0 q (anterior 0 q) · S19: p95 0.0 %, máx 3.7 %, 0 q (anterior 0 q) · S20: p95 0.0 %, máx 3.7 %, 0 q (anterior 1 q) · S21: p95 0.0 %, máx 4.4 %, 0 q (anterior 0 q) · S22: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S23: p95 0.0 %, máx 1.1 %, 0 q (anterior 0 q) · S24: p95 0.4 %, máx 1.2 %, 0 q (anterior 0 q) · S25: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S26: p95 1.9 %, máx 4.5 %, 0 q (anterior 0 q) · S27: p95 0.4 %, máx 8.4 %, 0 q (anterior 0 q) · S28: p95 1.9 %, máx 7.5 %, 0 q (anterior 1 q) · S29: p95 0.0 %, máx 3.3 %, 0 q (anterior 0 q) · S30: p95 0.0 %, máx 3.7 %, 0 q (anterior 0 q) · S31: p95 1.5 %, máx 2.3 %, 0 q (anterior 0 q) · S32: p95 0.4 %, máx 6.3 %, 0 q (anterior 2 q) · S33: p95 1.5 %, máx 1.9 %, 0 q (anterior 0 q) · S34: p95 0.4 %, máx 4.1 %, 0 q (anterior 0 q) · S35: p95 1.1 %, máx 3.3 %, 0 q (anterior 0 q) · S36: p95 1.9 %, máx 9.1 %, 3 q (anterior 3 q) · S37: p95 0.4 %, máx 2.6 %, 0 q (anterior 0 q) · S38: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S39: p95 0.5 %, máx 3.4 %, 0 q (anterior 0 q) · S40: p95 0.0 %, máx 1.9 %, 0 q (anterior 0 q) · S41: p95 0.4 %, máx 1.3 %, 0 q (anterior 0 q) · S42: p95 0.0 %, máx 2.9 %, 0 q (anterior 0 q) · S43: p95 2.4 %, máx 11.5 %, 5 q (anterior 8 q) · detector anterior (só comparação, sem veredito): 25 q"
+  },
+  {
+   "camada": 3,
+   "nome": "emendas entre blocos de render (diferença na emenda × vizinhas)",
+   "ok": true,
+   "valor": "0 suspeitas",
+   "limite": 0,
+   "nota": "[]"
+  },
+  {
+   "camada": 4,
+   "nome": "voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala",
+   "ok": null,
+   "valor": "p5 13.0 dB · mediana 20.8 dB",
+   "limite": "Manual: p5 ≥ 10 dB",
+   "nota": ""
+  },
+  {
+   "camada": 4,
+   "nome": "LRA",
+   "ok": null,
+   "valor": "2.0 LU",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "timbre e naturalidade da voz provisória (Kokoro)",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "presença e caráter da música",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "o som da porca (gravação real) combina com a imagem",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "ritmo dos cortes e fusões",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "legibilidade das legendas no celular",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "a vista explodida comunica a montagem",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  }
+ ]
+}
