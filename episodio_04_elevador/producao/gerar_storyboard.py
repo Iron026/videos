@@ -37,7 +37,8 @@ P_A = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': PI / 2,
        'movs': [{'de_t': -2.2, 'ate_t': 2.0, 'recuo': 0.72, 'pontos': [[-1.9, 1.6], [-1.1, 1.55], [-0.4, 1.35], [-0.22, 0.8], [-0.22, -0.12]]}]}
 P_B = {'variante': 'mulher_terracota', 'yaw0': PI / 2,
        'movs': [{'de_t': -2.6, 'ate_t': 2.35, 'pontos': [[-1.8, 1.95], [-0.8, 1.9], [0.2, 1.4], [0.28, 0.85], [0.28, 0.42]]}],
-       'giros': [{'t': 2.45, 'yaw': 0.0, 'dur': 0.7}]}
+       # v9: giro em 1,0 s (era 0,7 s): visto de cima em S02, braço e cabelo girando passavam de 3 %/quadro (q81)
+       'giros': [{'t': 2.45, 'yaw': 0.0, 'dur': 1.0}]}
 HALL_LUZ = {'alvoLuz': [-0.3, 1.2, 1.6], 'solDir': [6, 5, 4], 'sombraTam': 4, 'sombraLonge': 30, 'sol': 1.2, 'env': 0.75, 'contra': 0.35, 'ceu': 0.35,
             'luzCabine': 0.9, 'pontuais': [{'pos': [-0.3, 2.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 2.45, 2.05], 'i': 1.4, 'dist': 5}, {'pos': [0.0, 2.2, 0.15], 'i': 0.6, 'dist': 2.5}]}
 
@@ -94,8 +95,10 @@ plano('S07', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORT
       # Câmera atrás dos cabos (lado do contrapeso), olhando para baixo e para a frente: o lado +x do poço é o corte aberto do
       # modelo e não entra no quadro; cabos, guias, paredes e guarda-corpo ficam a ≥ 0,5 m da lente (regra de proximidade;
       # do lado das portas a parede frontal ficava a 0,26 m).
-      camera={'fov': 56, 'chaves': [{'pos': {'ancora': 'cabine.topo', 'd': [-0.2, 0.75, -0.53]}, 'alvo': {'ancora': 'cabine.topo', 'd': [-0.1, -0.58, -0.05]}},
-                                    {'pos': {'ancora': 'cabine.topo', 'd': [-0.2, 1.6, -0.53]}, 'alvo': {'ancora': 'cabine.topo', 'd': [-0.1, -0.58, 0.0]}}]})
+      # v9: com as paredes limpas (juntas nítidas) a parede no alto do quadro passava a 3,2–3,5 %/quadro (q553–556): a câmera
+      # sobe menos que antes além da cabine (+0,6 m em vez de +0,85 m no plano) e olha um pouco mais para baixo.
+      camera={'fov': 56, 'chaves': [{'pos': {'ancora': 'cabine.topo', 'd': [-0.2, 0.75, -0.53]}, 'alvo': {'ancora': 'cabine.topo', 'd': [-0.1, -0.68, -0.05]}},
+                                    {'pos': {'ancora': 'cabine.topo', 'd': [-0.2, 1.35, -0.53]}, 'alvo': {'ancora': 'cabine.topo', 'd': [-0.1, -0.68, 0.0]}}]})
 plano('S08', 'elevador', cabine={'viagem': SUBIDA}, luz=MAQ_LUZ,
       rotulos=[{'texto': 'polia', 'ancora': 'polia_motriz', 'de_s': 0.2, 'ate_s': 1.25, 'lado': 1}, {'texto': 'motor elétrico', 'ancora': 'motor', 'de_s': 1.4, 'lado': -1}],
       camera={'fov': 42, 'chaves': [{'pos': [0.88, 32.52, 1.38], 'alvo': [-0.15, 31.94, -0.1]}, {'pos': [0.66, 32.62, 1.43], 'alvo': [-0.3, 32.04, -0.1]}, {'pos': [0.35, 32.7, 1.45], 'alvo': [-0.5, 32.15, -0.1]}]})
@@ -149,10 +152,11 @@ def CAM_FRENTE(z0, z1, y=2.5, ay=1.5, x=0.3, ax=0.1, k=1.0, dy=0.0):
                                    'alvo': [round(a + (dy if i == 1 else 0), 4) for i, a in enumerate(alvo)]} for pos, alvo in ch]}
 
 plano('S14', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
-      pessoas=[paleteira(36.0, 40.75, [0.31, -0.31])],
+      pessoas=[paleteira(35.6, 40.75, [0.31, -0.31])],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.15, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [2.6, 2.0, 6.2], 'alvo': [0.75, 1.45, 0]}, {'pos': [2.35, 1.95, 5.5], 'alvo': [0.75, 1.4, 0]}]})
-plano('S15', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[paleteira(36.0, 40.75, [0.31, -0.31])],
+# v9: a paleteira parte 0,4 s antes (35,6 s, ainda fora do quadro): velocidade de cruzeiro 8 % menor (q1177 a 3,1 %/quadro)
+plano('S15', 'bancada', bancada={'portas': [[0, 1]]}, luz=BAN_LUZ, pessoas=[paleteira(35.6, 40.75, [0.31, -0.31])],
       rotulos=[ROT_VALOR('+ ' + fmt_kg(M_CARGA), 'cabine.centro', 0.75, 1, d=[0, 0.7, 0])],
       camera={'fov': 42, 'chaves': [{'pos': [4.7, 2.5, 3.9], 'alvo': [0.75, 0.95, 0.55]}, {'pos': [4.45, 2.45, 3.6], 'alvo': [0.75, 0.95, 0.45]}]})
 plano('S16', 'bancada', bancada={'portas': [[0, 1], [1.1, 0]], 'cargas': DUAS}, luz=BAN_LUZ, avisos=['modelo didático'],
@@ -201,7 +205,8 @@ plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0]
 plano('S25', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 1]]}, luz=BAN_LUZ, avisos=['agora o contrapeso pesa mais'],
       setas3d=[SETA('cabine.centro', M_CAB, -1, 'papel', 0.1), SETA('contrapeso.centro', M_CP, -1, 'destaque', 0.1),
                SETA('contrapeso.centro', M_CP - M_CAB, -1, 'resultante', 1.1, d=[-0.62, 0, 0.95], papel='resultante (lado do contrapeso)')],
-      rotulos=[ROT(fmt_kg(M_CAB), 'seta0', 0.4, -1), ROT_VALOR(fmt_kg(M_CP), 'seta1.ponta', 0.5, 1), ROT(fmt_kg(M_CP - M_CAB) + ' a mais', 'seta2', 1.4, -1, d=[0, 0.45, 0])],
+      # v9: com o texto maior, o "1.400 kg" alcançava a seta da cabine; agora fica colado à ponta da seta do contrapeso
+      rotulos=[ROT(fmt_kg(M_CAB), 'seta0', 0.4, -1), ROT_VALOR(fmt_kg(M_CP), 'seta1.ponta', 0.5, 1, afastar=0.4), ROT(fmt_kg(M_CP - M_CAB) + ' a mais', 'seta2', 1.4, -1, d=[0, 0.45, 0])],
       camera=CAM_FRENTE(10.8, 10.2, y=2.6, ay=1.5, x=-0.1, ax=-0.25, dy=-0.3))
 
 # cruzamentos no meio do plano (τ do cruzamento: subida 14,85 s; descida 14,20 s — os mesmos da PoC)
@@ -283,7 +288,9 @@ P_C = {'variante': 'homem_verde', 'yaw0': 1.4,
        # chega junto à parede das portas (z ≈ 1,9), longe da câmera (z ≈ 2,2–2,75): passava rente à lente (salto)
        # passo calmo (pico ≈ 1,15 m/s): começa a andar ainda fora de cena
        # prévia completa: começa 0,7 s antes (pico ≈ 0,95 m/s): a 1,15 m/s as pernas davam quadros rápidos no verificador
-       'movs': [{'de_t': 94.9, 'ate_t': 98.85, 'pontos': [[-2.3, 1.95], [-0.6, 1.88], [0.47, 1.56]]}],
+       # v9: começa em 93,4 s (era 94,9; mesma chegada): pico ≈ 0,66 m/s e, no trecho visível, já na rampa de desaceleração.
+       # A 0,95 m/s, a 1 m da lente, cabeça e pernas passavam de 3 %/quadro (q2932–2942)
+       'movs': [{'de_t': 93.4, 'ate_t': 98.85, 'pontos': [[-2.3, 1.95], [-0.6, 1.88], [0.47, 1.56]]}],
        'giros': [{'t': 98.6, 'yaw': PI, 'dur': 0.55}],
        # mão do lado do botão (0); alvo = ponta do dedo no anel (y 1,07; o dedo chegava ~5 cm acima com o alvo no centro)
        'botao': {'t': 98.83, 'mao': 0, 'alvo': [0.61, 12 + 1.02, 1.19 + 0.04], 'segura': 0.3}}
@@ -312,13 +319,16 @@ P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         'movs': [{'de_t': 113.9, 'ate_t': 120.7, 'recuo': 0.72,   # 0,3 s antes (era 114,2): fora do quadro antes do fade final (q3529 reprovava no render)
                   # reto e centrado na porta (carrinho de 0,5 m numa abertura de 0,8 m) e só vira depois de sair: a curva antiga
                   # começava dentro da cabine e o carrinho/braço tocavam o painel frontal (validação v4, S43)
-                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.05, 1.75], [-0.45, 2.2], [-1.4, 2.35], [-3.2, 2.4]]}]}
+                  # v9: a curva de saída fica em z ≈ 2,05 (era 2,35–2,4, a ~0,4 m do plano da câmera em z 2,78): passava rente à
+                  # lente a > 3 %/quadro (q3484, q3511–3515)
+                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.07, 1.6], [-0.4, 1.95], [-1.4, 2.05], [-3.2, 2.1]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # sai pela esquerda, à frente do homem, na faixa junto à parede das portas (z ≈ 1,55; a câmera está em z ≈ 2,8).
         # Antes: saía pela direita rente à câmera (salto em S43). Começa ainda no CTA (a cena segue rodando), em passo normal
         # (pico ≈ 1,3 m/s; a 1,7 m/s numa curva fechada a passada ficava exagerada) e com a curva mais aberta.
         # prévia completa: pico ≈ 0,9 m/s (era 1,1 m/s; mesmas razões do homem acima)
-        'movs': [{'de_t': 112.9, 'ate_t': 118.8, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
+        # v9: ate_t 119,4 (era 118,8): 10 % mais lenta (q3440 a 3,2 %/quadro)
+        'movs': [{'de_t': 112.9, 'ate_t': 119.4, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),
@@ -362,5 +372,8 @@ sb = {
     'revisao_usuario': [],
     'planos': T,
 }
+# v9 (legibilidade em celular): números e rótulos um pouco maiores, pílula escura translúcida atrás do texto (contraste sobre
+# metal, concreto ou céu) e linha-guia um pouco mais grossa. O motor só usa estes blocos quando presentes (PoC V2 intacta).
+sb['formato'] = dict(sb['formato'], rotulos={'escala': 1.14, 'escala_valor': 1.12, 'fundo': 'rgba(14,18,34,0.52)', 'linha': 1.25, 'conter': True}, avisos={'escala': 1.16})
 json.dump(sb, open(f'{AQUI}/storyboard.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(T), 'planos')

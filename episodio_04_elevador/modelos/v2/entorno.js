@@ -5,7 +5,7 @@
 // perto do prédio (o mapa de sombra continua o da V2). Determinístico: sementes fixas, nenhum Math.random.
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng } from './texturas.js';
-import { simularTransito } from './transito.js';
+import { simularTransito, CICLO, VERDE } from './transito.js';
 
 const G = -0.2;          // superfície da rua (topo da laje 'chao' da V2)
 const MEIO_FIO = 0.15;   // calçadas e lotes ficam 15 cm acima da rua
@@ -357,6 +357,27 @@ export function criarEntorno(THREE, M, o = {}) {
   { const sm = acumulador(THREE);
     for (const [x, z] of [[12.6, 8.6], [23.4, 8.6], [12.6, 19.4], [23.4, 19.4]]) { sm.caixa(x - 0.06, x + 0.06, GC, GC + 3.4, z - 0.06, z + 0.06, 1); sm.caixa(x - 0.16, x + 0.16, GC + 2.6, GC + 3.5, z - 0.12, z + 0.12, 1); }
     sem(new THREE.Mesh(sm.geometria(), E.semaforo), 'semaforo'); }
+  // v9: lâmpadas dos semáforos (vermelho/amarelo/verde) nas quatro faces de cada caixa: faces ±x sinalizam a rua 0 (carros
+  // ao longo de x), faces ±z a rua 1. Estado pelo MESMO ciclo da simulação de trânsito (transito.js): verde da fase, com os
+  // 2 s finais em amarelo (só visual), vermelho no resto. Lâmpada apagada = tom escuro da cor (lê como semáforo de dia).
+  const lampadas = [];
+  { const CORES = [[0xff3b2f, 0x4a1512], [0xffc21a, 0x4a3a10], [0x3bea6a, 0x123d1f]];
+    for (let rua = 0; rua < 2; rua++) for (let k = 0; k < 3; k++) {
+      const gs = [];
+      for (const [x, z] of [[12.6, 8.6], [23.4, 8.6], [12.6, 19.4], [23.4, 19.4]]) for (const sd of [-1, 1]) {
+        const g = new THREE.CylinderGeometry(0.068, 0.068, 0.03, 16); g.rotateX(Math.PI / 2);
+        if (rua === 0) g.rotateY(Math.PI / 2);
+        const y = GC + 3.05 + (1 - k) * 0.27;
+        g.translate(rua === 0 ? x + sd * 0.165 : x, y, rua === 0 ? z : z + sd * 0.125); gs.push(g);
+      }
+      const mat = new THREE.MeshStandardMaterial({ color: CORES[k][1], emissive: CORES[k][0], emissiveIntensity: 0, roughness: 0.35 });
+      const m = new THREE.Mesh(mergeGeometries(gs), mat); sem(m, 'semaforo_lampada'); lampadas.push({ rua, k, mat, cores: CORES[k] });
+    } }
+  const estadoSemaforo = (rua, t) => {         // 0 vermelho, 1 amarelo, 2 verde
+    const f = ((t % CICLO) + CICLO) % CICLO, [a, b] = VERDE[rua];
+    return f >= a && f < b - 2 ? 2 : f >= b - 2 && f < b ? 1 : 0;
+  };
+  const acenderSemaforos = (t) => { for (const L of lampadas) { const on = estadoSemaforo(L.rua, t) === L.k; L.mat.emissiveIntensity = on ? 2.4 : 0; L.mat.color.setHex(on ? L.cores[0] : L.cores[1]); } };
 
   // carros: peças instanciadas (pintura com cor por instância, vidros, pneus, faróis); estacionados + em movimento
   const carros = [];
@@ -405,6 +426,7 @@ export function criarEntorno(THREE, M, o = {}) {
     return c.rua === 0 ? [d, c.faixa, c.sentido > 0 ? 0 : Math.PI] : [c.faixa, -d, c.sentido > 0 ? Math.PI / 2 : -Math.PI / 2];
   };
   const atualizar = (t) => {
+    acenderSemaforos(t);
     moveis.forEach((c, k) => { const [x, z, yaw] = posMovel(c, t); porCarro(pecasMov, k, x, z, yaw); });
     for (const im of pecasMov) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
   };
@@ -465,7 +487,9 @@ export function ambientarHalls(THREE, M, geo, o = {}) {
       S(Lf, -2.17, -1.33, y0 + 1.03, y0 + 2.07, zH0 + 0.015, zH0 + 0.03);
       placa('EDIFÍCIO AURORA', [['9–5', 'Residencial'], ['4–1', 'Escritórios'], ['T', 'Recepção · Correio']], -2.13, -1.37, 1.07, 2.03, { w: 512, h: 660 });
       S(Lt, -1.1, 1.1, y0 + 0.012, y0 + 0.02, 2.05, 2.75);            // tapete de entrada
-      vasos.push([-1.18, y0, 1.42, 1.25]);
+      // v9: vaso no fundo do hall (era x −1,18: ficava cortado na borda esquerda dos planos do térreo — S01, S40–S43 — sem
+      // caber inteiro no quadro sem tapar a porta); longe também da saída da mulher em S43 (z 1,58 até x −3,2)
+      vasos.push([-3.7, y0, 1.42, 1.25]);
     } else if (k <= 4) {
       S(Lm, -2.25, -1.1, y0 + 0.09, y0 + 2.6, zH0 + 0.015, zH0 + 0.03);
       for (let i = 0; i < 9; i++) S(Lm, -2.22 + i * 0.125, -2.18 + i * 0.125, y0 + 0.09, y0 + 2.6, zH0 + 0.03, zH0 + 0.045);

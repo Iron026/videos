@@ -152,19 +152,24 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
     g.font = fonte(800, r.estilo === 'valor' ? 58 * EV : 50 * ER);
     const wt = g.measureText(r.texto).width, folga = RF.fundo ? 18 * P.escala : 0;
     let lado = r.lado ?? (x < W / 2 ? -1 : 1);
-    const cabe = l => { const tx = x + l * 120 * AF * P.escala; return l < 0 ? tx - wt - folga >= AS.x[0] * W : tx + wt + folga <= AS.x[1] * W; };
-    if (!cabe(lado) && cabe(-lado)) lado = -lado;
-    const dx = lado * 120 * AF * P.escala, h = 58 * P.escala * ek;
+    const AFr = AF * (r.afastar ?? 1);    // afastar por rótulo (padrão 1: desenho original)
+    const cabe = l => { const tx = x + l * 120 * AFr * P.escala; return l < 0 ? tx - wt - folga >= AS.x[0] * W : tx + wt + folga <= AS.x[1] * W; };
+    if (!r.fixo && !cabe(lado) && cabe(-lado)) lado = -lado;     // fixo: nunca troca de lado (com conter, desliza)
+    const dx = lado * 120 * AFr * P.escala, h = 58 * P.escala * ek;
     // o texto nunca entra na faixa de legenda nem sai da área segura: sobe (ou desce) e a linha-guia continua presa ao objeto
     let ty = y - 40 * P.escala * (r.subir ?? 1);
     if (ty + h / 2 > ZL[0] * H && ty - h / 2 < ZL[1] * H) ty = ZL[0] * H - h / 2 - 2;
     ty = Math.min(AS.y[1] * H - h / 2, Math.max(AS.y[0] * H + h / 2, ty));
     const dy = ty - y;
+    let tx = x + dx;      // x + dx·0,8 = fim da linha-guia (tx − dx·0,2): idêntico ao desenho original quando não desliza
+    if (RF.conter) {      // sem espaço dos dois lados: desliza o texto para dentro da área segura (a linha-guia continua no objeto)
+      const xmin = AS.x[0] * W + folga, xmax = AS.x[1] * W - folga;
+      tx = dx < 0 ? Math.min(Math.max(tx, xmin + wt), xmax) : Math.max(Math.min(tx, xmax - wt), xmin);
+    }
     g.save(); g.globalAlpha = a;
     g.strokeStyle = ID.papel; g.lineWidth = Math.max(1, 3 * P.escala * (RF.linha ?? 1));
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * 0.8, y + dy); g.stroke();
+    g.beginPath(); g.moveTo(x, y); g.lineTo(RF.conter ? tx - dx * 0.2 : x + dx * 0.8, y + dy); g.stroke();
     g.beginPath(); g.arc(x, y, 5 * P.escala * (RF.linha ?? 1), 0, Math.PI * 2); g.fillStyle = ID.papel; g.fill();
-    const tx = x + dx;
     if (RF.fundo) {        // pílula escura atrás do texto: contraste sobre qualquer fundo (metal, concreto, céu)
       const w0 = g.measureText(r.texto).width, bx = dx < 0 ? tx - w0 - folga : tx - folga;
       g.save(); g.fillStyle = RF.fundo; g.beginPath(); g.roundRect(bx, ty - h * 0.52, w0 + 2 * folga, h * 1.04, h * 0.52); g.fill(); g.restore();

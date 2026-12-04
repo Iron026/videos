@@ -34,6 +34,15 @@ def fenomeno(ctx):
     except Exception as e:
         item(2, 'ciência do episódio (validacao_ciencia.py)', False, f'não executou: {e}; {r.stderr[-300:]}')
 
+    # ---- 2b. efeitos sincronizados com a animação (passos no pouso do pé, clique no toque do botão, rodízio no movimento) ----
+    r = subprocess.run([sys.executable, os.path.join(proj, 'som', 'sincronia.py'), '--conferir'], capture_output=True, text=True, cwd=proj)
+    try:
+        sc = json.loads(r.stdout.strip().splitlines()[-1])
+        item(2, f"sons sincronizados com a animação (sincronia.py: {sc['efeitos']} efeitos, {sc['passos']} passos)", sc['ok'] and r.returncode == 0,
+             'mix.json = pousos/toques/movimentos atuais' if sc['ok'] else '; '.join(sc['diferencas'])[:300])
+    except Exception as e:
+        item(2, 'sons sincronizados com a animação (sincronia.py)', False, f'não executou: {e}; {r.stderr[-300:]}')
+
     # ---- 3. geometria medida nos planos do prédio com viagem ----
     mod = json.load(open(os.path.normpath(os.path.join(proj, sb['ciencia'])), encoding='utf-8'))
     G, PV = mod['geometria'], mod['perfil_viagem']

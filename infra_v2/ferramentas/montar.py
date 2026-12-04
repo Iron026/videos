@@ -188,7 +188,18 @@ def main():
 
     efx = np.zeros(n, np.float32); reg_efx = []
     for e in mix['efeitos']:
-        x = dec(os.path.join(proj, e['arquivo']), e['ini_s'], e['dur_s']); x = rampa(x, e['fade_ms'], e['fade_ms'])
+        if 'instantes' in e:
+            # efeito pontual repetido (passos, batidas): cada ocorrência é um trecho curto de `amostras` (início no arquivo,
+            # em rodízio) colocado no instante exato do evento visual (ex.: pouso do pé calculado pela marcha). O grupo inteiro
+            # é nivelado UMA vez (mesma perspectiva, teto e margem de mascaramento de um efeito comum): passos do mesmo
+            # personagem não variam de nível entre si.
+            ts = e['instantes']; x = np.zeros(int(round((ts[-1] - ts[0] + e['dur_s']) * SR)) + 1, np.float32)
+            for k, ti in enumerate(ts):
+                c = rampa(dec(os.path.join(proj, e['arquivo']), e['amostras'][k % len(e['amostras'])], e['dur_s']), e['fade_ms'], e['fade_ms'])
+                j = int(round((ti - ts[0]) * SR)); x[j:j + len(c)] += c[:len(x) - j]
+            e = dict(e, instante_s=ts[0], dur_s=len(x) / SR)
+        else:
+            x = dec(os.path.join(proj, e['arquivo']), e['ini_s'], e['dur_s']); x = rampa(x, e['fade_ms'], e['fade_ms'])
         # perspectiva: voz −18 LU a 2,4 m, menos 20·log10(d/2,4); referência: loudness da fala ativa em ±0,8 s
         t0 = e['instante_s']; j0, j1 = int((t0 - 0.8) * SR), int((t0 + e['dur_s'] + 0.8) * SR)
         Iv, _ = lufs(voz[max(0, j0):j1]); Ix, _ = lufs(x)

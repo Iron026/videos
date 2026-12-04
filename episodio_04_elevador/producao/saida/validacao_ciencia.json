@@ -1,6 +1,6 @@
 {
  "ok": true,
- "total": 193,
+ "total": 183,
  "falhas": [],
  "itens": [
   {
@@ -917,56 +917,6 @@
    "item": "continuidade S33 → S35: mesma viagem e mesma carga (a energia mostrada vem da descida do S33)",
    "ok": true,
    "detalhe": "{'sentido': -1, 'tau_em_t0': -75.63} × {'sentido': -1, 'tau_em_t0': -75.63}"
-  },
-  {
-   "item": "S16 q1335: setas medidas no quadro",
-   "ok": true,
-   "detalhe": "1 seta(s)"
-  },
-  {
-   "item": "S21 q1687: seta 13734 N na mesma escala da de 17658 N (±4 %)",
-   "ok": true,
-   "detalhe": "184.4 px × esperado 182.2 px (erro 1.2 %)"
-  },
-  {
-   "item": "S23 q1846: seta 3924 N na mesma escala da de 17658 N (±4 %)",
-   "ok": true,
-   "detalhe": "27.9 px × esperado 28.0 px (erro 0.3 %)"
-  },
-  {
-   "item": "S25 q2049: seta 9810 N na mesma escala da de 13734 N (±4 %)",
-   "ok": true,
-   "detalhe": "154.8 px × esperado 155.4 px (erro 0.4 %)"
-  },
-  {
-   "item": "S25 q2049: seta 3924 N na mesma escala da de 13734 N (±4 %)",
-   "ok": true,
-   "detalhe": "62.9 px × esperado 62.2 px (erro 1.2 %)"
-  },
-  {
-   "item": "S29 q2347: seta 13734 N na mesma escala da de 13734 N (±4 %)",
-   "ok": true,
-   "detalhe": "184.4 px × esperado 183.0 px (erro 0.8 %)"
-  },
-  {
-   "item": "tela: quadros de rótulo × objeto renderizados",
-   "ok": true,
-   "detalhe": "21/21 quadros de ['S26', 'S31', 'S33']"
-  },
-  {
-   "item": "tela: rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
-   "ok": true,
-   "detalhe": ""
-  },
-  {
-   "item": "tela: texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
-   "ok": true,
-   "detalhe": ""
-  },
-  {
-   "item": "tela: rótulo do contrapeso nunca sozinho (total da cabine junto)",
-   "ok": true,
-   "detalhe": ""
   }
  ]
 }

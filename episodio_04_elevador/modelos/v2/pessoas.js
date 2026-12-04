@@ -20,10 +20,15 @@ const Y = [0, 1, 0];
 
 // tronco anatômico por revolução (quadril → cintura → peito → ombros → base do pescoço), achatado na profundidade
 function troncoLathe(THREE, s, mat) {
-  const pr = [[0.14, -0.15], [0.15, -0.08], [0.152, -0.02], [0.14, 0.1], [0.146, 0.22], [0.162, 0.33], [0.164, 0.41], [0.15, 0.455], [0.115, 0.49], [0.062, 0.515], [0.001, 0.525]];
-  const g = new THREE.LatheGeometry(pr.map(([r, y]) => new THREE.Vector2(r * s, y * s)), 28);
+  // v9: barra levemente aberta (raio 0,168 em baixo, era 0,14): com coxas mais grossas (KM) a calça furava a barra e a borda
+  // ficava serrilhada (S36); mais segmentos e um vivo de barra (toro) dão um acabamento limpo
+  const pr = [[0.168, -0.14], [0.16, -0.085], [0.153, -0.02], [0.14, 0.1], [0.146, 0.22], [0.162, 0.33], [0.164, 0.41], [0.15, 0.455], [0.115, 0.49], [0.062, 0.515], [0.001, 0.525]];
+  const g = new THREE.LatheGeometry(pr.map(([r, y]) => new THREE.Vector2(r * s, y * s)), 44);
   g.scale(1.1, 1, 0.66); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+  const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true;
+  const gb = new THREE.TorusGeometry(0.168 * s, 0.0085 * s, 8, 44); gb.rotateX(Math.PI / 2); gb.translate(0, -0.14 * s, 0); gb.scale(1.1, 1, 0.66);
+  const barra = new THREE.Mesh(gb, mat); barra.name = 'pessoa'; barra.castShadow = barra.receiveShadow = true; m.add(barra);
+  return m;
 }
 
 // ---------- IK de 2 ossos: junta do meio (joelho/cotovelo) a partir da raiz A, alvo T, comprimentos l1, l2, dica de dobra ----------
@@ -83,13 +88,15 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
     boca: add(new THREE.Mesh(new THREE.TorusGeometry(0.026 * s * KH, 0.0068 * s * KH, 6, 18, Math.PI * 0.62), Mt.boca)),
     bochechas: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.017 * s * KH, 10, 8), Mt.bochecha))),
     ombros: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(0.05 * s * KM, 14, 10), Mt.camisa))),
-    bracos: [0, 1].map(() => add(cap(THREE, 0.046 * s * KM, D.braco + 0.06 * s, Mt.camisa))),
-    antebracos: [0, 1].map(() => add(cap(THREE, (V.manga === 'longa' ? 0.043 : 0.036) * s * KM, D.antebraco + 0.05 * s, V.manga === 'longa' ? Mt.camisa : Mt.pele))),
+    // v9: 18 segmentos radiais (eram 10: facetado e encontro serrilhado no cotovelo, S36) + junta esférica no cotovelo
+    bracos: [0, 1].map(() => add(cap(THREE, 0.046 * s * KM, D.braco + 0.06 * s, Mt.camisa, 18))),
+    antebracos: [0, 1].map(() => add(cap(THREE, (V.manga === 'longa' ? 0.043 : 0.036) * s * KM, D.antebraco + 0.05 * s, V.manga === 'longa' ? Mt.camisa : Mt.pele, 18))),
+    cotovelos: [0, 1].map(() => add(new THREE.Mesh(new THREE.SphereGeometry((V.manga === 'longa' ? 0.0445 : 0.037) * s * KM, 18, 12), V.manga === 'longa' ? Mt.camisa : Mt.pele))),
     pulsos: [0, 1].map(() => add(cap(THREE, 0.031 * s * KM, 0.07 * s, Mt.pele, 8))),
     maos: [0, 1].map(() => add(cap(THREE, 0.037 * s * KM, D.mao, Mt.pele, 8))),
     dedos: [0, 1].map(() => add(cap(THREE, 0.0095 * s, 0.075 * s, Mt.pele, 6))),
-    coxas: [0, 1].map(() => add(cap(THREE, 0.074 * s * KM, D.coxa + 0.08 * s, Mt.calca, 12))),
-    canelas: [0, 1].map(() => add(cap(THREE, 0.056 * s * KM, D.canela + 0.04 * s, Mt.calca, 10))),
+    coxas: [0, 1].map(() => add(cap(THREE, 0.074 * s * KM, D.coxa + 0.08 * s, Mt.calca, 20))),
+    canelas: [0, 1].map(() => add(cap(THREE, 0.056 * s * KM, D.canela + 0.04 * s, Mt.calca, 18))),
     pes: [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.048 * s, 0.17 * s, 4, 10), Mt.sapato); m.castShadow = m.receiveShadow = true; m.geometry.rotateX(Math.PI / 2); m.geometry.scale(1.0, 0.72, 1); return add(m); }),
   };
   P.pelve.scale.set(0.132 * s, 0.09 * s, 0.076 * s);
@@ -197,7 +204,7 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
       const alvo = w > 0 ? solto.clone().lerp(new THREE.Vector3(dado.x, dado.y, dado.z), w) : solto;
       const dica = fT.clone().multiplyScalar(-1).addScaledVector(lT, sd * 0.25).lerp(new THREE.Vector3(0, -1, 0).addScaledVector(lT, sd * 0.8).addScaledVector(fT, -0.4), w);
       const [cot, pu] = ik2(THREE, om, alvo, D.braco, D.antebraco, dica);
-      entre(THREE, P.bracos[i], om, cot); entre(THREE, P.antebracos[i], cot, pu);
+      entre(THREE, P.bracos[i], om, cot); entre(THREE, P.antebracos[i], cot, pu); P.cotovelos[i].position.copy(cot);
       const dirM = pu.clone().sub(cot).normalize();
       const pm = pu.clone().addScaledVector(dirM, D.mao * 0.55);
       entre(THREE, P.pulsos[i], pu.clone().addScaledVector(dirM, -0.02 * s), pu.clone().addScaledVector(dirM, 0.03 * s));
