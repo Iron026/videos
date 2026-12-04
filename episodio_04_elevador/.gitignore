@@ -28,3 +28,8 @@ producao/saida/_video_*.mp4
 producao/saida/stem_musica.flac
 producao/som/*.flac
 producao/__pycache__/
+# prévia completa: stems derivados e amostras 1080 (quadros renderizados) ficam fora do git;
+# os MP4 da prévia são versionados só depois de validados (git add -f na entrega)
+producao/saida/stem_*.flac
+producao/saida/amostras_1080/
+producao/saida/*.mp4

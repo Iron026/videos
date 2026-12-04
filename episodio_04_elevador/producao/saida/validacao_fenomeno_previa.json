@@ -1,0 +1,724 @@
+{
+ "instantes": [
+  {
+   "plano": "S06",
+   "t": 14.85,
+   "x_esperado": 0.02698
+  },
+  {
+   "plano": "S06",
+   "t": 15.75,
+   "x_esperado": 0.44926
+  },
+  {
+   "plano": "S06",
+   "t": 16.65,
+   "x_esperado": 1.3015
+  },
+  {
+   "plano": "S07",
+   "t": 17.47,
+   "x_esperado": 2.1133
+  },
+  {
+   "plano": "S07",
+   "t": 18.22,
+   "x_esperado": 2.8558
+  },
+  {
+   "plano": "S07",
+   "t": 18.96,
+   "x_esperado": 3.5884
+  },
+  {
+   "plano": "S08",
+   "t": 19.69,
+   "x_esperado": 4.3111
+  },
+  {
+   "plano": "S08",
+   "t": 20.4,
+   "x_esperado": 5.014
+  },
+  {
+   "plano": "S08",
+   "t": 21.11,
+   "x_esperado": 5.7169
+  },
+  {
+   "plano": "S09",
+   "t": 21.83,
+   "x_esperado": 6.4297
+  },
+  {
+   "plano": "S09",
+   "t": 22.57,
+   "x_esperado": 7.1623
+  },
+  {
+   "plano": "S09",
+   "t": 23.3,
+   "x_esperado": 7.885
+  },
+  {
+   "plano": "S10",
+   "t": 24.36,
+   "x_esperado": 8.9344
+  },
+  {
+   "plano": "S10",
+   "t": 25.75,
+   "x_esperado": 10.3105
+  },
+  {
+   "plano": "S10",
+   "t": 27.14,
+   "x_esperado": 11.6866
+  },
+  {
+   "plano": "S11",
+   "t": 28.22,
+   "x_esperado": 12.7558
+  },
+  {
+   "plano": "S11",
+   "t": 29.0,
+   "x_esperado": 13.528
+  },
+  {
+   "plano": "S11",
+   "t": 29.78,
+   "x_esperado": 14.3002
+  },
+  {
+   "plano": "S12",
+   "t": 30.48,
+   "x_esperado": 14.6303
+  },
+  {
+   "plano": "S12",
+   "t": 31.1,
+   "x_esperado": 14.0165
+  },
+  {
+   "plano": "S12",
+   "t": 31.72,
+   "x_esperado": 13.4027
+  },
+  {
+   "plano": "S13",
+   "t": 32.68,
+   "x_esperado": 12.4523
+  },
+  {
+   "plano": "S13",
+   "t": 33.98,
+   "x_esperado": 11.1653
+  },
+  {
+   "plano": "S13",
+   "t": 35.28,
+   "x_esperado": 9.8783
+  },
+  {
+   "plano": "S26",
+   "t": 68.95,
+   "x_esperado": 12.7855
+  },
+  {
+   "plano": "S26",
+   "t": 69.85,
+   "x_esperado": 13.6765
+  },
+  {
+   "plano": "S26",
+   "t": 70.75,
+   "x_esperado": 14.5675
+  },
+  {
+   "plano": "S27",
+   "t": 71.71,
+   "x_esperado": 15.5179
+  },
+  {
+   "plano": "S27",
+   "t": 72.73,
+   "x_esperado": 16.5277
+  },
+  {
+   "plano": "S27",
+   "t": 73.76,
+   "x_esperado": 17.5474
+  },
+  {
+   "plano": "S31",
+   "t": 82.48,
+   "x_esperado": 12.5974
+  },
+  {
+   "plano": "S31",
+   "t": 83.57,
+   "x_esperado": 13.6765
+  },
+  {
+   "plano": "S31",
+   "t": 84.66,
+   "x_esperado": 14.7556
+  },
+  {
+   "plano": "S33",
+   "t": 88.66,
+   "x_esperado": 15.1253
+  },
+  {
+   "plano": "S33",
+   "t": 89.83,
+   "x_esperado": 13.967
+  },
+  {
+   "plano": "S33",
+   "t": 91.01,
+   "x_esperado": 12.7988
+  },
+  {
+   "plano": "S34",
+   "t": 92.0,
+   "x_esperado": 11.8187
+  },
+  {
+   "plano": "S34",
+   "t": 92.8,
+   "x_esperado": 11.0267
+  },
+  {
+   "plano": "S34",
+   "t": 93.6,
+   "x_esperado": 10.2347
+  },
+  {
+   "plano": "S35",
+   "t": 94.5,
+   "x_esperado": 9.3437
+  },
+  {
+   "plano": "S35",
+   "t": 95.5,
+   "x_esperado": 8.3537
+  },
+  {
+   "plano": "S35",
+   "t": 96.5,
+   "x_esperado": 7.3637
+  },
+  {
+   "plano": "S36",
+   "t": 97.56,
+   "x_esperado": 1.0144
+  },
+  {
+   "plano": "S36",
+   "t": 98.67,
+   "x_esperado": 2.1133
+  },
+  {
+   "plano": "S36",
+   "t": 99.78,
+   "x_esperado": 3.2122
+  },
+  {
+   "plano": "S37",
+   "t": 100.58,
+   "x_esperado": 4.0042
+  },
+  {
+   "plano": "S37",
+   "t": 101.08,
+   "x_esperado": 4.4992
+  },
+  {
+   "plano": "S37",
+   "t": 101.58,
+   "x_esperado": 4.9942
+  },
+  {
+   "plano": "S38",
+   "t": 102.12,
+   "x_esperado": 7.1821
+  },
+  {
+   "plano": "S38",
+   "t": 102.7,
+   "x_esperado": 7.7563
+  },
+  {
+   "plano": "S38",
+   "t": 103.28,
+   "x_esperado": 8.3305
+  },
+  {
+   "plano": "S39",
+   "t": 103.98,
+   "x_esperado": 15.2209
+  },
+  {
+   "plano": "S39",
+   "t": 104.8,
+   "x_esperado": 16.0327
+  },
+  {
+   "plano": "S39",
+   "t": 105.62,
+   "x_esperado": 16.8445
+  },
+  {
+   "plano": "S40",
+   "t": 106.66,
+   "x_esperado": 2.2256
+  },
+  {
+   "plano": "S40",
+   "t": 107.9,
+   "x_esperado": 0.998
+  },
+  {
+   "plano": "S40",
+   "t": 109.14,
+   "x_esperado": 0.08394
+  },
+  {
+   "plano": "S41",
+   "t": 110.11,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S41",
+   "t": 110.78,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S41",
+   "t": 111.46,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S42",
+   "t": 112.17,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S42",
+   "t": 112.92,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S42",
+   "t": 113.66,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S43",
+   "t": 114.72,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S43",
+   "t": 116.08,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S43",
+   "t": 117.45,
+   "x_esperado": 0.0
+  },
+  {
+   "plano": "S11",
+   "t": 29.3,
+   "x_esperado": 13.825
+  },
+  {
+   "plano": "S12",
+   "t": 31.3,
+   "x_esperado": 13.8185
+  },
+  {
+   "plano": "S26",
+   "t": 70.0,
+   "x_esperado": 13.825
+  },
+  {
+   "plano": "S31",
+   "t": 83.73,
+   "x_esperado": 13.8349
+  },
+  {
+   "plano": "S33",
+   "t": 89.97,
+   "x_esperado": 13.8284
+  }
+ ],
+ "erros_m": {
+  "cabine": 9.368896520811631e-07,
+  "contrapeso": 9.399414153676844e-07,
+  "ponta_cab": 9.460449206244448e-07,
+  "ponta_cp": 9.307861290608344e-07,
+  "topo_cab": 8.392333974427402e-07,
+  "topo_cp": 3.8146972514141453e-07,
+  "ang_m": 3.133018733336712e-06,
+  "ang_d": 4.9228209668683576e-06
+ },
+ "variacao_comprimento_m": 1.9073486328125e-06,
+ "colisoes": [
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "ceu",
+   130.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "calcada",
+   7.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "meio_fio",
+   73.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "vizinho_concreto",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "vizinho_claro",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "vizinho_residencial",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "vizinho_tijolo",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "vizinho_vidro",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "vizinho_terreo_comercial",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "soco_granito",
+   130.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:plataforma",
+   "jardineiras",
+   57.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "ceu",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "vizinho_concreto",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "vizinho_claro",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "vizinho_residencial",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "vizinho_tijolo",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "vizinho_vidro",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "vizinho_terreo_comercial",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "soco_granito",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "jardineiras",
+   20.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "ceu",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_concreto",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_claro",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_residencial",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_tijolo",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_vidro",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_terreo_comercial",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "soco_granito",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "jardineiras",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "uso_andar",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "ceu",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_concreto",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_claro",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_residencial",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_tijolo",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_vidro",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_terreo_comercial",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "soco_granito",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "jardineiras",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "uso_andar",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "ceu",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_concreto",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_claro",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_residencial",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_tijolo",
+   50.0
+  ],
+  [
+   "S06",
+   14.85,
+   "CAB:parede_lateral",
+   "vizinho_vidro",
+   50.0
+  ]
+ ],
+ "fora_do_poco": [],
+ "sem_exportar": []
+}
