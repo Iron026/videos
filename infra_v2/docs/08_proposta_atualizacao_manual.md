@@ -30,3 +30,6 @@ As etapas 4–11 viram o fluxo de `04_arquitetura_e_fluxo.md` (um comando por et
 - [ ] Objeto, personagem ou cenário que aparece em mais de um episódio vai para `motor/src/objetos/`, com âncoras.
 - [ ] Ferramenta nova só se nenhuma existente fizer aquilo. Correção pontual = edição de dados, não script por rodada.
 - [ ] `validar.py` aprovado (camadas 1–3) antes de mostrar ao usuário; camada 5 é a revisão do usuário.
+
+---
+_Complemento: `10_adendo_manual_v9.md` (lições da prévia v9 do EP04: regras gerais × particularidades do episódio). Também não aplicado._
