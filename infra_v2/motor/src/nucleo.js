@@ -142,7 +142,8 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
     if (a <= 0) continue;
     const anc = c.ancoras[r.ancora];
     if (!anc) throw new Error(`âncora ${r.ancora} não existe na cena ${p.cena}`);
-    const [x, y] = telaDe(c, anc());
+    const pa = anc(); if (r.d) pa.add(new THREE.Vector3(...r.d));     // d: deslocamento opcional do ponto apontado (m)
+    const [x, y] = telaDe(c, pa);
     g.font = fonte(800, r.estilo === 'valor' ? 58 : 50);
     const wt = g.measureText(r.texto).width;
     let lado = r.lado ?? (x < W / 2 ? -1 : 1);

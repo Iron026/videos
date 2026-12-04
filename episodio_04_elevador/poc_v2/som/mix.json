@@ -7,12 +7,13 @@
  "musica": {
   "arquivo": "../som/biblioteca/664150.mp3",
   "inicio_s": 1.5,
-  "db": 0.5,
+  "db": -1.5,
   "abaixa_banda_voz_db": 6.0,
   "fade_in_ms": 900,
   "fade_out_ms": 700,
   "licenca": "CC0 1.0 (domínio público; uso comercial sem atribuição) — 'Ambient Cinematic Texture [90bpm] [F Sharp Minor]', deadrobotmusic, https://freesound.org/people/deadrobotmusic/sounds/664150/",
-  "funcao": "textura discreta e contínua sob a voz"
+  "funcao": "textura discreta e contínua sob a voz",
+  "segura_pausa_s": 0.9
  },
  "efeitos": [
   {
@@ -23,7 +24,7 @@
    "fade_ms": 250,
    "instante_s": 0.0,
    "distancia_m": 1.6,
-   "teto_abaixo_da_voz_lu": 16,
+   "teto_abaixo_da_voz_lu": 17,
    "fonte": "77791 'elevator sounds_mixdown' (CC0) — zumbido grave estável do motor",
    "plano": "P1"
   },
@@ -35,7 +36,7 @@
    "fade_ms": 300,
    "instante_s": 0.0,
    "distancia_m": 3.0,
-   "teto_abaixo_da_voz_lu": 20,
+   "teto_abaixo_da_voz_lu": 21,
    "fonte": "553896 'elevator machine room hallway' (CC0) — tom da sala",
    "plano": "P1"
   },
@@ -47,7 +48,7 @@
    "fade_ms": 500,
    "instante_s": 2.1,
    "distancia_m": 2.5,
-   "teto_abaixo_da_voz_lu": 18,
+   "teto_abaixo_da_voz_lu": 19,
    "fonte": "498688 'KONE MonoSpace with EcoDisc hoisting machine shaft sounds 2' (CC0) — máquina gearless real ouvida do poço; trecho sem o tranco de 13,5 s",
    "plano": "P2–P4"
   },
@@ -59,11 +60,12 @@
    "fade_ms": 900,
    "instante_s": 10.4,
    "distancia_m": 8.0,
-   "teto_abaixo_da_voz_lu": 22,
+   "teto_abaixo_da_voz_lu": 23,
    "fonte": "mesma gravação, mais distante: a câmera sai do prédio",
    "plano": "P5"
   }
  ],
  "fora_de_proposito": "sem whoosh, sem impacto, sem bipe; portas fechadas neste trecho (sem som de porta)",
- "_nota_v2b": "Revisão após a validação: música −5,5 dB e efeitos 2 LU mais baixos (voz − resto p5 era 5,9 dB; meta do Manual ≥ 10 dB). A voz não foi alterada."
+ "_nota_v2b": "Revisão após a validação: música −5,5 dB e efeitos 2 LU mais baixos (voz − resto p5 era 5,9 dB; meta do Manual ≥ 10 dB). A voz não foi alterada.",
+ "_nota_v2c": "Música −2 dB e teto dos efeitos +1 LU abaixo da voz (pedido do usuário após a PoC V2): margem voz − resto no celular ≥ 12 dB (Manual: 10); música mantida audível (~25 dB abaixo da voz). Pausas curtas da fala mantêm o abaixamento da música (segura_pausa_s)."
 }

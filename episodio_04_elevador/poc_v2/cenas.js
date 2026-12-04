@@ -120,6 +120,9 @@ function fabrica(o, camFn = cameraChaves, extra = null) {
         const dt = 1 / (2 * U.FPS), v = (posicaoCabine(plano, U, t + dt) - posicaoCabine(plano, U, t - dt)) / (2 * dt);   // do perfil físico
         E.definir({ x: posicaoCabine(plano, U, t), v, portas: 0, freio: 1 });
         E.destacarContrapeso(plano.revelacao_t !== undefined ? U.A.smooth((t - plano.revelacao_t) / 0.4) : (o.destaque ?? 1));
+        // v2c: pulso de brilho na palavra (sobe em 0,15 s, some em ~0,8 s): reforça a revelação sem piscar
+        { const u = plano.revelacao_t !== undefined ? t - plano.revelacao_t : -1;   // só depois da palavra (antes, a armação cinza ficava rosada)
+          E.pulsoContrapeso(u <= 0.1 ? 0 : U.A.smooth((u - 0.1) / 0.25) * Math.exp(-Math.max(0, u - 0.35) / 0.35)); }
         cena.camera = camFn(plano, U, lt, E);
         if (extra) extra(cena, E, spot, lt, t, plano, U);
         return { exposicao: o.exposicao ?? 1.0 };
@@ -137,7 +140,7 @@ export const maquina = fabrica({ alvoLuz: [-0.2, 31.8, -0.1], solDir: [5, 6, 6],
 export const descida_ao_contrapeso = fabrica({ alvoLuz: [0, 19, -0.6], solDir: [7, 9, 3], sombraTam: 6, sombraLonge: 40, sol: 2.0, env: 0.8, contra: 0.9 }, cameraChaves,
   (cena, E, spot, lt, t, plano, U) => {
     const k = U.A.smooth((t - plano.revelacao_t) / 0.4), c = E.ancoras['contrapeso.centro']();
-    spot.intensity = 7 * k; spot.distance = 5; spot.angle = 0.42; spot.position.set(1.9, c.y + 1.6, 0.5); spot.target.position.copy(c);
+    spot.intensity = 9 * k; spot.distance = 5; spot.angle = 0.42; spot.position.set(1.9, c.y + 1.6, 0.5); spot.target.position.copy(c);
   });
 
 // P3 — corte lateral 3/4: a cabine sobe, o contrapeso desce, os dois se cruzam (setas presas aos objetos)

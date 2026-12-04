@@ -89,7 +89,7 @@
    "camada": 1,
    "nome": "loudness integrada no AAC",
    "ok": true,
-   "valor": "-14.2 LUFS",
+   "valor": "-14.0 LUFS",
    "limite": "−14 ± 0,5",
    "nota": ""
   },
@@ -97,7 +97,7 @@
    "camada": 1,
    "nome": "pico verdadeiro no AAC",
    "ok": true,
-   "valor": "-2.1 dBTP",
+   "valor": "-2.0 dBTP",
    "limite": "≤ −1,5",
    "nota": ""
   },
@@ -105,7 +105,7 @@
    "camada": 1,
    "nome": "compatibilidade mono (perda de loudness L+R)",
    "ok": true,
-   "valor": "3.10 LU",
+   "valor": "3.00 LU",
    "limite": "≤ 3,5 (estéreo idêntico ≈ 3,0)",
    "nota": ""
   },
@@ -113,7 +113,7 @@
    "camada": 1,
    "nome": "diferença L−R (fonte de cancelamento em mono)",
    "ok": null,
-   "valor": "-18.2 dBFS",
+   "valor": "-19.2 dBFS",
    "limite": "",
    "nota": "música é estéreo; voz e efeito são centrais"
   },
@@ -121,7 +121,7 @@
    "camada": 1,
    "nome": "silêncio no fim (últimos 50 ms)",
    "ok": true,
-   "valor": "-72.8 dBFS",
+   "valor": "-74.9 dBFS",
    "limite": "< −50",
    "nota": ""
   },
@@ -177,7 +177,7 @@
    "camada": 1,
    "nome": "final difere do master só na faixa da legenda",
    "ok": true,
-   "valor": "fora 0.40 · dentro 5.65",
+   "valor": "fora 0.41 · dentro 6.59",
    "limite": "fora < 0,6 (ruído do codificador)",
    "nota": ""
   },
@@ -185,15 +185,15 @@
    "camada": 1,
    "nome": "master = quadros renderizados (PSNR em luminância nas amostras; índice: q casa melhor com q que com q±1)",
    "ok": true,
-   "valor": "mín 39.5 dB (Y) · índice 5/5",
+   "valor": "mín 39.1 dB (Y) · índice 5/5",
    "limite": "> 35 dB (só codificação)",
-   "nota": "RGB mín 34.9 dB (inclui a subamostragem de cor 4:2:0)"
+   "nota": "RGB mín 34.8 dB (inclui a subamostragem de cor 4:2:0)"
   },
   {
    "camada": 1,
    "nome": "textos dentro da área segura e fora da faixa de legenda",
    "ok": true,
-   "valor": "0 de 399 caixas",
+   "valor": "0 de 379 caixas",
    "limite": 0,
    "nota": ""
   },
@@ -313,7 +313,7 @@
    "camada": 3,
    "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
    "ok": null,
-   "valor": "P1: pior 43 blocos, 58 quadros · P2: pior 11 blocos, 75 quadros · P3: pior 83 blocos, 68 quadros · P4: pior 82 blocos, 53 quadros · P5: pior 56 blocos, 90 quadros",
+   "valor": "P1: pior 43 blocos, 58 quadros · P2: pior 10 blocos, 75 quadros · P3: pior 80 blocos, 68 quadros · P4: pior 82 blocos, 53 quadros · P5: pior 56 blocos, 90 quadros",
    "limite": "",
    "nota": "folha: episodio_04_elevador/poc_v2/saida/cintilacao_previa.png"
   },
@@ -323,7 +323,7 @@
    "ok": true,
    "valor": "0 quadros rápidos",
    "limite": 0,
-   "nota": "P1: p95 1.3 %, máx 6.8 %, 0 q · P2: p95 1.5 %, máx 2.2 %, 0 q · P3: p95 1.9 %, máx 7.9 %, 0 q · P4: p95 1.5 %, máx 1.9 %, 0 q · P5: p95 1.9 %, máx 7.8 %, 0 q"
+   "nota": "P1: p95 1.3 %, máx 6.8 %, 0 q · P2: p95 1.5 %, máx 2.2 %, 0 q · P3: p95 1.9 %, máx 2.7 %, 0 q · P4: p95 1.5 %, máx 1.9 %, 0 q · P5: p95 1.9 %, máx 7.8 %, 0 q"
   },
   {
    "camada": 3,
@@ -337,7 +337,7 @@
    "camada": 4,
    "nome": "voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala",
    "ok": null,
-   "valor": "p5 10.6 dB · mediana 20.0 dB",
+   "valor": "p5 11.9 dB · mediana 21.7 dB",
    "limite": "Manual: p5 ≥ 10 dB",
    "nota": ""
   },

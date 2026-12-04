@@ -3,15 +3,22 @@
  "perfil": "previa",
  "quadros": 437,
  "duracao_s": 14.566666666666666,
- "quando": "2026-12-04T02:20:40",
- "nulo_soma_stems_dbfs": -198.6,
+ "quando": "2026-12-04T10:06:48",
+ "nulo_soma_stems_dbfs": -204.6,
  "loudness": [
   {
    "passo": 0,
    "ganho_db": 4.8,
    "teto_limitador_db": -2.2,
-   "aac_lufs": -14.2,
+   "aac_lufs": -14.3,
    "aac_dbtp": -2.1
+  },
+  {
+   "passo": 1,
+   "ganho_db": 5.1,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.0,
+   "aac_dbtp": -2.0
   }
  ],
  "efeitos": [
@@ -19,31 +26,31 @@
    "id": "motor_maquina",
    "instante_s": 0.0,
    "fala_ativa_lufs": -18.8,
-   "efeito_lufs_final": -34.8,
-   "folga_min_mascaramento_antes_db": 25.2,
+   "efeito_lufs_final": -35.8,
+   "folga_min_mascaramento_antes_db": 26.2,
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -33.28,
-   "teto": -34.8
+   "teto": -35.8
   },
   {
    "id": "casa_de_maquinas",
    "instante_s": 0.0,
    "fala_ativa_lufs": -18.8,
-   "efeito_lufs_final": -38.8,
-   "folga_min_mascaramento_antes_db": 12.2,
+   "efeito_lufs_final": -39.8,
+   "folga_min_mascaramento_antes_db": 13.2,
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -38.74,
-   "teto": -38.8
+   "teto": -39.8
   },
   {
    "id": "poco_viagem",
    "instante_s": 2.1,
    "fala_ativa_lufs": -18.9,
    "efeito_lufs_final": -47.2,
-   "folga_min_mascaramento_antes_db": 2.1,
-   "corte_mascaramento_db": 9.9,
+   "folga_min_mascaramento_antes_db": 2.7,
+   "corte_mascaramento_db": 9.3,
    "alvo_regra_perspectiva": -37.25,
-   "teto": -36.9
+   "teto": -37.9
   },
   {
    "id": "poco_afastando",
@@ -53,7 +60,7 @@
    "folga_min_mascaramento_antes_db": 16.1,
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -46.66,
-   "teto": -40.2
+   "teto": -41.2
   }
  ],
  "legendas": [
@@ -131,9 +138,9 @@
   }
  ],
  "arquivos": {
-  "episodio_04_elevador_poc_v2_previa_master_sem_legendas.mp4": "8b95592e5201e4670d8e625a3ac37d1130d534c5edb29b44f8c26d115e8aff44",
-  "episodio_04_elevador_poc_v2_previa_com_legendas.mp4": "19eff9bd280c4ab8bd118891a107bcbfb1a17844d19e8a88f19c60ed1b790504",
-  "legendas_previa.ass": "014bcae25fd68a77e8f395e2670337bbd67f57a03139a55f817dfecc15198c18"
+  "episodio_04_elevador_poc_v2_previa_master_sem_legendas.mp4": "7ee03146db0999f515df014fd87b544c32a8894ff0efd7543c06cda0fa1bef0f",
+  "episodio_04_elevador_poc_v2_previa_com_legendas.mp4": "fa14732908372474cd55db6d20faa52963c89a3cd759fc8f7381d02e4ff05710",
+  "legendas_previa.ass": "7afb892ecd4b2a27d1df6dcd136bcd9aab93b7f196d47b27cc3e5da89a51a874"
  },
  "mix": {
   "_nota": "PoC v2: voz intacta (prioridade), música em camada independente e efeitos diegéticos reais (gravações CC0 do Freesound, licença conferida na página de cada som; registro com autor, URL e SHA-256 em ../som/registro_sfx.json). Nada sintetizado.",
@@ -144,12 +151,13 @@
   "musica": {
    "arquivo": "../som/biblioteca/664150.mp3",
    "inicio_s": 1.5,
-   "db": 0.5,
+   "db": -1.5,
    "abaixa_banda_voz_db": 6.0,
    "fade_in_ms": 900,
    "fade_out_ms": 700,
    "licenca": "CC0 1.0 (domínio público; uso comercial sem atribuição) — 'Ambient Cinematic Texture [90bpm] [F Sharp Minor]', deadrobotmusic, https://freesound.org/people/deadrobotmusic/sounds/664150/",
-   "funcao": "textura discreta e contínua sob a voz"
+   "funcao": "textura discreta e contínua sob a voz",
+   "segura_pausa_s": 0.9
   },
   "efeitos": [
    {
@@ -160,7 +168,7 @@
     "fade_ms": 250,
     "instante_s": 0.0,
     "distancia_m": 1.6,
-    "teto_abaixo_da_voz_lu": 16,
+    "teto_abaixo_da_voz_lu": 17,
     "fonte": "77791 'elevator sounds_mixdown' (CC0) — zumbido grave estável do motor",
     "plano": "P1"
    },
@@ -172,7 +180,7 @@
     "fade_ms": 300,
     "instante_s": 0.0,
     "distancia_m": 3.0,
-    "teto_abaixo_da_voz_lu": 20,
+    "teto_abaixo_da_voz_lu": 21,
     "fonte": "553896 'elevator machine room hallway' (CC0) — tom da sala",
     "plano": "P1"
    },
@@ -184,7 +192,7 @@
     "fade_ms": 500,
     "instante_s": 2.1,
     "distancia_m": 2.5,
-    "teto_abaixo_da_voz_lu": 18,
+    "teto_abaixo_da_voz_lu": 19,
     "fonte": "498688 'KONE MonoSpace with EcoDisc hoisting machine shaft sounds 2' (CC0) — máquina gearless real ouvida do poço; trecho sem o tranco de 13,5 s",
     "plano": "P2–P4"
    },
@@ -196,12 +204,13 @@
     "fade_ms": 900,
     "instante_s": 10.4,
     "distancia_m": 8.0,
-    "teto_abaixo_da_voz_lu": 22,
+    "teto_abaixo_da_voz_lu": 23,
     "fonte": "mesma gravação, mais distante: a câmera sai do prédio",
     "plano": "P5"
    }
   ],
   "fora_de_proposito": "sem whoosh, sem impacto, sem bipe; portas fechadas neste trecho (sem som de porta)",
-  "_nota_v2b": "Revisão após a validação: música −5,5 dB e efeitos 2 LU mais baixos (voz − resto p5 era 5,9 dB; meta do Manual ≥ 10 dB). A voz não foi alterada."
+  "_nota_v2b": "Revisão após a validação: música −5,5 dB e efeitos 2 LU mais baixos (voz − resto p5 era 5,9 dB; meta do Manual ≥ 10 dB). A voz não foi alterada.",
+  "_nota_v2c": "Música −2 dB e teto dos efeitos +1 LU abaixo da voz (pedido do usuário após a PoC V2): margem voz − resto no celular ≥ 12 dB (Manual: 10); música mantida audível (~25 dB abaixo da voz). Pausas curtas da fala mantêm o abaixamento da música (segura_pausa_s)."
  }
 }

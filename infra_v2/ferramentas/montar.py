@@ -127,7 +127,7 @@ def ass_blocos(palavras, atraso, W, H, zona, fonte, px, cfg):
         partes = []
         for w in g:
             ms = max(0, int(round((w['s'] + atraso - s) * 1000)))
-            cor = f"\\c{cor_d}" if limpa(w['w']) in chaves else ''
+            cor = (f"\\c{cor_d}" + (f"\\3c{cfg['destaque_contorno'][0]}\\bord{max(2, px // 14) + cfg['destaque_contorno'][1]}" if cfg.get('destaque_contorno') else '')) if limpa(w['w']) in chaves else ''
             fade = f"\\alpha{esm}\\t({ms},{ms + 90},\\alpha&H00&)" if ms > 0 else ''
             partes.append(f"{{{cor}{fade}}}{w['w']}" if (cor or fade) else w['w'])
         txt = ' '.join(w['w'] for w in g)
@@ -176,7 +176,9 @@ def main():
     # abaixamento só na banda da voz, com ataque 80 ms e retorno 0,5 s, guiado pelas janelas de fala (±0,15 s)
     sos = butter(4, [250, 4000], 'bandpass', fs=SR, output='sos')
     banda = sosfiltfilt(sos, mus, axis=0).astype(np.float32); resto = mus - banda
-    alvo = np.convolve(fala.astype(np.float32), np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same') > 0.001
+    # segura_pausa_s (opcional): mantém o abaixamento em pausas curtas da fala (respiração entre frases); padrão 0,3 s = antes
+    js = int(M.get('segura_pausa_s', 0.3) * SR)
+    alvo = np.convolve(fala.astype(np.float32), np.ones(js) / js, 'same') > 0.001
     g = np.ones(n, np.float32); red = 10 ** (-M['abaixa_banda_voz_db'] / 20); cur = 1.0
     a_at, a_ret = math.exp(-1 / (0.08 * SR)), math.exp(-1 / (0.5 * SR))
     for k in range(n):

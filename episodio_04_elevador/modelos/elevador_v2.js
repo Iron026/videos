@@ -326,8 +326,9 @@ function criarCabine(THREE, M, geo, o) {
   bx(0.30, 0.44, yr + gH - 0.06, yr + gH - 0.02, zb0 + 0.02, zb0 + 0.05, M.luzFria, 'luz_topo');
 
   // luz interna (o interior aparece pelo recorte): alcance curto para não vazar no poço sem sombra
+  // v2c: z = +0,15 (antes −0,1): mais longe do inox do fundo, onde o brilho especular saía como mancha
   const luzes = [];
-  if (o.luzCabine !== false) for (const yy of [2.05]) { const l = new THREE.PointLight(0xfff0dc, 0, 0.95, 1.2); l.position.set(-0.15, yy, zc - 0.1); raiz.add(l); luzes.push(l); }
+  if (o.luzCabine !== false) for (const yy of [2.05]) { const l = new THREE.PointLight(0xfff0dc, 0, 0.95, 1.2); l.position.set(-0.15, yy, zc + 0.15); raiz.add(l); luzes.push(l); }
 
   return {
     grupo: raiz, luzes, alturaTopoArcada: topo + 0.10,
@@ -839,6 +840,8 @@ export function criarElevador(THREE, geo, o = {}) {
     },
     // cor da armação do contrapeso: neutra (k = 0) → âmbar (k = 1); usada na revelação, na palavra "contrapeso"
     destacarContrapeso(k) { est.destaque = k; M.cpQuadro.color.lerpColors(corNeutra, corCP, Math.max(0, Math.min(1, k))); return api; },
+    // pulso de brilho âmbar na armação (0..1), no instante da revelação; material compartilhado: zerar fora dela
+    pulsoContrapeso(p) { M.cpQuadro.emissive.setHex(0xffa424); M.cpQuadro.emissiveIntensity = 0.4 * Math.max(0, p); return api; },
     ancoras: {
       'cabine.centro': () => v3(THREE, 0, est.x + 1.2, geo.cabine.centro_z),
       'cabine.topo': () => v3(THREE, 0, yAlcaCab(est.x), geo.cabine.centro_z),

@@ -96,7 +96,7 @@ export function materiais(THREE) {
     aco: F({ color: 0xc9cdd1, metalness: 1, roughness: 0.18 }),                   // usinado (polia, tambor, eixo)
     acoEscuro: S({ color: 0x5a5f65, metalness: 0.9, roughness: 0.42 }),           // parafusos, porcas
     inox: F({ map: esc.map, normalMap: esc.normalMap, normalScale: new THREE.Vector2(0.35, 0.35), metalness: 1, roughness: 0.24, anisotropy: 0.5 }),
-    inoxInterno: F({ map: esc.map, normalMap: esc.normalMap, normalScale: new THREE.Vector2(0.12, 0.12), color: 0xf4f1ea, metalness: 1, roughness: 0.32, anisotropy: 0.2 }),
+    inoxInterno: F({ map: esc.map, normalMap: esc.normalMap, normalScale: new THREE.Vector2(0.12, 0.12), color: 0xf4f1ea, metalness: 0.9, roughness: 0.56, anisotropy: 0.2, envMapIntensity: 0.8 }),   // v2c: mais fosco (reflexo das luminárias saía como mancha)
     espelho: S({ color: 0xe9edf0, metalness: 1, roughness: 0.04 }),
     // pinturas industriais (dielétricas + verniz): metalness baixa
     maquina: F({ color: 0x2f5a78, metalness: 0.1, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.32, ...nP(0.25) }),

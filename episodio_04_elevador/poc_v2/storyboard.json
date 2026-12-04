@@ -176,7 +176,8 @@
      "texto": "contrapeso",
      "ancora": "contrapeso.centro",
      "de_s": 3.48,
-     "lado": -1
+     "lado": -1,
+     "estilo": "valor"
     }
    ],
    "transicao_entrada": "corte",
@@ -233,14 +234,19 @@
      "ancora": "cabine.centro",
      "de_s": 0.25,
      "lado": -1,
-     "ate_s": 1.05
+     "ate_s": 0.72
     },
     {
      "texto": "contrapeso",
      "ancora": "contrapeso.centro",
      "de_s": 0.25,
      "lado": 1,
-     "ate_s": 1.05
+     "ate_s": 0.72,
+     "d": [
+      0,
+      -0.9,
+      0
+     ]
     },
     {
      "texto": "cabine",
@@ -252,7 +258,12 @@
      "texto": "contrapeso",
      "ancora": "contrapeso.centro",
      "de_s": 1.65,
-     "lado": 1
+     "lado": 1,
+     "d": [
+      0,
+      -0.9,
+      0
+     ]
     }
    ],
    "setas": {
@@ -281,7 +292,7 @@
      }
     ]
    },
-   "_nota_rotulos": "Os rótulos somem perto do cruzamento (1,05–1,65 s do plano) e voltam depois: medido no manifesto, as caixas se sobrepunham entre 1,40 e 1,50 s."
+   "_nota_rotulos": "v2c: o rótulo 'contrapeso' aponta 0,9 m abaixo do centro do contrapeso; no centro, o texto caía sobre o guarda-corpo amarelo do teto da cabine."
   },
   {
    "id": "P4",
@@ -468,6 +479,11 @@
     "para"
    ]
   ],
-  "nota": "Blocos curtos (≤ 4 palavras / ≤ 24 caracteres) com acompanhamento palavra a palavra; destaque moderado em 3 palavras-chave; números em algarismos; 'para' em vez de 'pra'."
+  "nota": "Blocos curtos (≤ 4 palavras / ≤ 24 caracteres) com acompanhamento palavra a palavra; destaque moderado em 3 palavras-chave; números em algarismos; 'para' em vez de 'pra'.",
+  "destaque_contorno": [
+   "&H00140C08&",
+   2
+  ],
+  "nota_contorno": "v2c: palavras destacadas (âmbar) com contorno escuro 2 px mais grosso: contraste sobre superfícies claras."
  }
 }
