@@ -276,12 +276,15 @@ def camada3(item, run, sb, proj, perfil, fps, geo, rapido, pq, g, W, H):
         # por quadro em ≥ 3 blocos, persistentes (o mesmo bloco > 2,4 % num quadro vizinho). Calibração: acusa o P2 da v1, que o
         # usuário viu "piscar"; nenhum outro plano da v1.
         import visuais
-        vel_txt, vel_ruins = [], 0
+        vel_txt, vel_ruins, vel_ant = [], 0, 0
         for p in sb['planos']:
-            r = visuais.resumo_velocidade(visuais.velocidade_tela([os.path.join(pq, p['id'], f'q{q:05d}.png') for q in range(p['q0'], p['q1'])]))
-            vel_ruins += len(r['quadros_rapidos'])
-            vel_txt.append(f"{p['id']}: p95 {r['p95'] * 100:.1f} %, máx {r['max'] * 100:.1f} %, {len(r['quadros_rapidos'])} q")
-        item(3, 'velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)', vel_ruins == 0, f'{vel_ruins} quadros rápidos', 0, ' · '.join(vel_txt))
+            fs_v = [os.path.join(pq, p['id'], f'q{q:05d}.png') for q in range(p['q0'], p['q1'])]
+            r = visuais.resumo_velocidade(visuais.velocidade_tela(fs_v))
+            ra = visuais.resumo_velocidade(visuais.velocidade_tela(fs_v, modo='anterior'))     # detector anterior, só para comparação
+            vel_ruins += len(r['quadros_rapidos']); vel_ant += len(ra['quadros_rapidos'])
+            vel_txt.append(f"{p['id']}: p95 {r['p95'] * 100:.1f} %, máx {r['max'] * 100:.1f} %, {len(r['quadros_rapidos'])} q (anterior {len(ra['quadros_rapidos'])} q)")
+        item(3, 'velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)', vel_ruins == 0, f'{vel_ruins} quadros rápidos', 0,
+             ' · '.join(vel_txt) + f' · detector anterior (só comparação, sem veredito): {vel_ant} q')
         # emendas de bloco: a diferença entre o último quadro de um bloco e o primeiro do seguinte não destoa das vizinhas
         bloco = json.load(open(os.path.join(INFRA, 'config/perfis.json')))['verificacao']['bloco']; sus = []
         for p in sb['planos']:

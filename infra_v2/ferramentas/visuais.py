@@ -9,7 +9,7 @@
 
 Uso avulso:
   python3 ferramentas/visuais.py proximidade <pasta_cena> [...]
-  python3 ferramentas/visuais.py velocidade <pasta_quadros_do_plano>"""
+  python3 ferramentas/visuais.py velocidade <pasta_quadros_do_plano> [--anterior | --comparar]"""
 import json, os, sys, glob
 import numpy as np
 
@@ -65,7 +65,13 @@ def _fase(a, b):
     return dx, dy, r[k]
 
 
-def velocidade_tela(arquivos, tiles=(6, 10), contraste_min=14.0, pico_min=0.12, escala=0.5, razao_1d=0.15):
+# Modos do detector: 'normal' (v2c, componente normal em blocos 1D) e 'anterior' (correlação de fase pura, como na PoC V2
+# até a correção). O modo anterior é preservado para comparação: razao_1d = 0 desliga a projeção e reproduz o antigo exatamente.
+MODOS = {'normal': 0.15, 'anterior': 0.0}
+
+
+def velocidade_tela(arquivos, tiles=(6, 10), contraste_min=14.0, pico_min=0.12, escala=0.5, razao_1d=0.15, modo=None):
+    if modo is not None: razao_1d = MODOS[modo]
     """Para cada par de quadros consecutivos: velocidade (fração da largura por quadro) de cada bloco de alto contraste.
     Devolve lista por par: [(velocidade, bloco)] e o tamanho do bloco."""
     from PIL import Image
@@ -89,7 +95,7 @@ def velocidade_tela(arquivos, tiles=(6, 10), contraste_min=14.0, pico_min=0.12, 
                 jxx, jyy, jxy = (w * gx * gx).sum(), (w * gy * gy).sum(), (w * gx * gy).sum()
                 tr, det = jxx + jyy, jxx * jyy - jxy * jxy
                 l1 = tr / 2 + np.sqrt(max(tr * tr / 4 - det, 0)); l2 = tr - l1
-                if tr > 0 and l2 < razao_1d * l1:
+                if razao_1d > 0 and tr > 0 and l2 < razao_1d * l1:
                     nx, ny = (jxy, l1 - jxx) if abs(jxy) > 1e-9 else ((1.0, 0.0) if jxx >= jyy else (0.0, 1.0))
                     d = abs(dx * nx + dy * ny) / np.hypot(nx, ny)
                 vs.append((float(d / W), (i, j)))
@@ -118,4 +124,5 @@ if __name__ == '__main__':
         for d in sys.argv[2:]: print(d, proximidade(d))
     else:
         fs = sorted(glob.glob(os.path.join(sys.argv[2], 'q*.png')))
-        r = resumo_velocidade(velocidade_tela(fs)); print({k: (v if k != 'quadros_rapidos' else len(v)) for k, v in r.items()})
+        for modo in (['normal', 'anterior'] if '--comparar' in sys.argv else ['anterior'] if '--anterior' in sys.argv else ['normal']):
+            r = resumo_velocidade(velocidade_tela(fs, modo=modo)); print(modo, {k: (v if k != 'quadros_rapidos' else len(v)) for k, v in r.items()})
