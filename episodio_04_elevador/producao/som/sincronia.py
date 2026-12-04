@@ -50,10 +50,10 @@ BOTAO = ('../som/biblioteca/331212.mp3', [0.17, 0.56], "331212 'elevator button 
 # Rodízio: trechos contínuos (sem batidas fortes isoladas) de rodas pequenas rolando, durante o movimento do carrinho
 # dentro do plano. Paleteira (2 paletes, 800 kg): 488128 'PalletJack_PANNED' (mtbusler, CC0), trecho de rolagem estável
 # 3–8 s. Carrinho de mão: 877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0), mais leve e mais distante.
-# (início no arquivo, duração máxima utilizável). 877389: rolagem estável 0–3 s e uma batida de junta de piso em 3,0 s
-# (coerente com rodas pequenas passando pelo rejunte do porcelanato do hall); depois de 4,5 s há outras batidas.
+# (início no arquivo, duração máxima utilizável). 877389: rolagem estável com duas batidas leves de junta de piso em 3,0 e
+# 3,75 s (coerente com rodas pequenas passando pelo rejunte do porcelanato do hall); a próxima, mais forte, é em 5,75 s.
 RODIZIO = {'paleteira': ('../som/biblioteca/488128.mp3', (3.0, 5.0), 4.0, 21, "488128 'PalletJack_PANNED' (mtbusler, CC0)"),
-           'carrinho': ('../som/biblioteca/877389.mp3', (0.0, 4.5), 3.5, 22, "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0)")}
+           'carrinho': ('../som/biblioteca/877389.mp3', (0.0, 5.5), 3.5, 22, "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0)")}
 GERADOS = ('passos_', 'botao_', 'rodizio_')
 
 

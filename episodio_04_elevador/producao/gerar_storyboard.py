@@ -36,7 +36,8 @@ PI = 3.141592653589793
 P_A = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': PI / 2,
        'movs': [{'de_t': -2.2, 'ate_t': 2.0, 'recuo': 0.72, 'pontos': [[-1.9, 1.6], [-1.1, 1.55], [-0.4, 1.35], [-0.22, 0.8], [-0.22, -0.12]]}]}
 P_B = {'variante': 'mulher_terracota', 'yaw0': PI / 2,
-       'movs': [{'de_t': -2.6, 'ate_t': 2.35, 'pontos': [[-1.8, 1.95], [-0.8, 1.9], [0.2, 1.4], [0.28, 0.85], [0.28, 0.42]]}],
+       # v9: começa em −3,4 s (era −2,6; fora do quadro): cruzeiro 14 % mais lento — os pés passavam de 3 %/quadro em S01 (q19)
+       'movs': [{'de_t': -3.4, 'ate_t': 2.35, 'pontos': [[-1.8, 1.95], [-0.8, 1.9], [0.2, 1.4], [0.28, 0.85], [0.28, 0.42]]}],
        # v9: giro em 1,0 s (era 0,7 s): visto de cima em S02, braço e cabelo girando passavam de 3 %/quadro (q81)
        'giros': [{'t': 2.45, 'yaw': 0.0, 'dur': 1.0}]}
 HALL_LUZ = {'alvoLuz': [-0.3, 1.2, 1.6], 'solDir': [6, 5, 4], 'sombraTam': 4, 'sombraLonge': 30, 'sol': 1.2, 'env': 0.75, 'contra': 0.35, 'ceu': 0.35,
@@ -316,13 +317,14 @@ P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         # saída em passo normal (pico ≈ 1,3 m/s; começava em 114,75 s e chegava a ~1,5 m/s com passada longa demais)
         # prévia completa: passo calmo (pico ≈ 0,75 m/s, quem empurra carrinho carregado no fim do episódio); a 1,3 m/s as pernas perto da
         # câmera davam quadros rápidos no verificador (S43). Termina depois do fim do vídeo: sai do quadro andando.
-        'movs': [{'de_t': 113.9, 'ate_t': 120.7, 'recuo': 0.72,   # 0,3 s antes (era 114,2): fora do quadro antes do fade final (q3529 reprovava no render)
+        'movs': [{'de_t': 113.0, 'ate_t': 120.7, 'recuo': 0.72,   # 0,3 s antes (era 114,2): fora do quadro antes do fade final (q3529 reprovava no render)
                   # reto e centrado na porta (carrinho de 0,5 m numa abertura de 0,8 m) e só vira depois de sair: a curva antiga
                   # começava dentro da cabine e o carrinho/braço tocavam o painel frontal (validação v4, S43)
                   # v9: a curva de saída fica em z ≈ 2,05 (era 2,35–2,4, a ~0,4 m do plano da câmera em z 2,78): passava rente à
                   # lente a > 3 %/quadro (q3484, q3511–3515)
-                  # e o caminho termina em x −2,3 (era −3,2; fora do quadro a partir de x ≈ −0,6): mesmo tempo, cruzeiro ~25 % mais lento
-                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.07, 1.6], [-0.4, 1.95], [-1.4, 2.05], [-2.3, 2.1]]}]}
+                  # e parte em 113,0 s (era 113,9; porta já aberta): cruzeiro 12 % mais lento e ainda sai do quadro antes do fim
+                  # (encurtar o caminho o deixava parado na borda esquerda no último segundo)
+                  'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.07, 1.6], [-0.4, 1.95], [-1.4, 2.05], [-3.2, 2.1]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # sai pela esquerda, à frente do homem, na faixa junto à parede das portas (z ≈ 1,55; a câmera está em z ≈ 2,8).
         # Antes: saía pela direita rente à câmera (salto em S43). Começa ainda no CTA (a cena segue rodando), em passo normal
@@ -330,7 +332,7 @@ P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # prévia completa: pico ≈ 0,9 m/s (era 1,1 m/s; mesmas razões do homem acima)
         # v9: ate_t 119,4 (era 118,8) e caminho até x −1,9 (era −3,2; fora do quadro já em x ≈ −0,5): cruzeiro ~35 % mais lento
         # na saída da cabine, de frente para a câmera (q3440–3444 a 3,2 %/quadro)
-        'movs': [{'de_t': 112.9, 'ate_t': 119.4, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-1.9, 1.6]]}]}
+        'movs': [{'de_t': 112.3, 'ate_t': 119.4, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-1.9, 1.6]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),

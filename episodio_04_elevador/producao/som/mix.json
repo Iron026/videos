@@ -18,6 +18,34 @@
  },
  "efeitos": [
   {
+   "id": "passos_s01_mulher",
+   "arquivo": "../som/biblioteca/415301.mp3",
+   "amostras": [
+    0.65,
+    2.67,
+    3.17,
+    6.78,
+    7.42
+   ],
+   "dur_s": 0.4,
+   "fade_ms": 15,
+   "instantes": [
+    -0.032,
+    0.61,
+    1.018,
+    1.66,
+    2.223,
+    2.867,
+    3.25,
+    3.633,
+    4.017
+   ],
+   "distancia_m": 3.0,
+   "teto_abaixo_da_voz_lu": 20,
+   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "plano": "S01–S02"
+  },
+  {
    "id": "hall_tom",
    "arquivo": "../som/biblioteca/553896.mp3",
    "ini_s": 0.3,
@@ -65,33 +93,6 @@
    "teto_abaixo_da_voz_lu": 20,
    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 5 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
    "plano": "S01"
-  },
-  {
-   "id": "passos_s01_mulher",
-   "arquivo": "../som/biblioteca/415301.mp3",
-   "amostras": [
-    0.65,
-    2.67,
-    3.17,
-    6.78,
-    7.42
-   ],
-   "dur_s": 0.4,
-   "fade_ms": 15,
-   "instantes": [
-    0.397,
-    0.91,
-    1.527,
-    2.035,
-    2.867,
-    3.25,
-    3.633,
-    4.017
-   ],
-   "distancia_m": 3.0,
-   "teto_abaixo_da_voz_lu": 20,
-   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 8 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
-   "plano": "S01–S02"
   },
   {
    "id": "porta_fecha_s02",
@@ -576,31 +577,32 @@
    "dur_s": 0.4,
    "fade_ms": 15,
    "instantes": [
-    113.532,
-    113.895,
-    114.54,
-    115.182,
-    115.773,
-    116.415,
-    117.057,
-    117.698
+    112.97,
+    113.332,
+    113.974,
+    114.452,
+    115.094,
+    115.736,
+    116.365,
+    117.007,
+    117.648
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
-   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 8 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
    "plano": "S42–S43"
   },
   {
-   "id": "rodizio_s43",
+   "id": "rodizio_s42",
    "arquivo": "../som/biblioteca/877389.mp3",
    "ini_s": 0.0,
-   "dur_s": 4.1,
+   "dur_s": 5.13,
    "fade_ms": 250,
-   "instante_s": 114.03,
+   "instante_s": 113.0,
    "distancia_m": 3.5,
    "teto_abaixo_da_voz_lu": 22,
-   "plano": "S43",
-   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 114.03 a 118.13 s (movimento do storyboard: 113.9–120.7 s)"
+   "plano": "S42–S43",
+   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 113.00 a 118.13 s (movimento do storyboard: 113.0–120.7 s)"
   },
   {
    "id": "passos_s43_homem",
@@ -616,18 +618,20 @@
    "dur_s": 0.4,
    "fade_ms": 15,
    "instantes": [
-    114.165,
-    114.548,
-    114.911,
-    115.552,
-    116.148,
-    116.752,
-    117.369,
-    117.923
+    113.266,
+    113.649,
+    114.011,
+    114.652,
+    115.186,
+    115.798,
+    116.352,
+    116.911,
+    117.552,
+    117.99
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
-   "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 8 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
    "plano": "S42–S43"
   }
  ],
