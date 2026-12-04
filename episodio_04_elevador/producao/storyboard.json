@@ -434,6 +434,7 @@
    },
    "camera": {
     "fov": 62,
+    "curva": "linear",
     "chaves": [
      {
       "pos": [

@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "880efdd46fc704cb",
+ "hash_storyboard": "f8414f0328dd80e0",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -351,6 +351,7 @@
    },
    "camera": {
     "fov": 62,
+    "curva": "linear",
     "chaves": [
      {
       "pos": [

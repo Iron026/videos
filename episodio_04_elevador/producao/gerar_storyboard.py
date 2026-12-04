@@ -63,7 +63,9 @@ MAQ_LUZ = {'alvoLuz': [-0.2, 31.8, -0.1], 'solDir': [5, 6, 6], 'sombraTam': 3.2,
            'spot': {'i': 5, 'dist': 4, 'ang': 0.5, 'pos': [0.9, 33.6, 0.9], 'alvo': [-0.1, 31.8, -0.1]}}
 plano('S02', 'elevador', antes=0.08, cabine={'x': 0, 'portas': [[0.15, 1], [1.25, 0]]}, pessoas=[P_A, P_B],
       luz=CORTE_LUZ(3, luzCabine=0.9, pontuais=HALL_LUZ['pontuais']),
-      camera={'fov': 62, 'chaves': [{'pos': [3.4, 0.55, 0.55], 'alvo': [0, 2.1, 0.15]}, {'pos': [3.3, 0.5, 0.5], 'alvo': [0, 6.5, 0.1]}]})
+      # panorâmica vertical em velocidade constante (corte → corte): com a curva suave o pico era 1,5× a média e a imagem
+      # andava ~30 px/quadro (salto no verificador, q91)
+      camera={'fov': 62, 'curva': 'linear', 'chaves': [{'pos': [3.4, 0.55, 0.55], 'alvo': [0, 2.1, 0.15]}, {'pos': [3.3, 0.5, 0.5], 'alvo': [0, 6.5, 0.1]}]})
 plano('S03', 'elevador', cabine={'sequencia': [{'t_ini': 1.0, 'sentido': 1, 'base': 0}, {'t_ini': 33.0, 'sentido': -1, 'base': 27}], 't_ref': ancora_tempo('Agora', 1) - 0.12, 'escala_tempo': 20},
       avisos=['tempo acelerado ×20'], luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
       camera={'fov': 40, 'chaves': [{'pos': [41, 8, 43], 'alvo': [-1.5, 15.5, 0]}, {'pos': [39, 9, 44], 'alvo': [-1.5, 15.8, 0]}]})
