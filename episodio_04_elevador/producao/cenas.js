@@ -231,7 +231,7 @@ export function elevador(plano, U) {
   if (amb) {
     const ext = mo.predioExt || { x: [-7.0, mo.corteX ?? geo.poco.x[1]], z: [-5.0, 5.0] };
     ent = criarEntorno(THREE, mats(), { pegada: { x: [ext.x[0], Math.min(ext.x[1], mo.corteX ?? geo.poco.x[1])], z: ext.z }, vida: amb.vida });
-    s.add(ent.grupo); ceu = ent.grupo.getObjectByName('ceu');
+    s.add(ent.grupo); ceu = ent.grupo.getObjectByName('ENT:ceu');
     s.background = ent.nevoa.cor.clone();
     s.fog = new THREE.Fog(ent.nevoa.cor.clone(), amb.nevoa?.[0] ?? ent.nevoa.perto, amb.nevoa?.[1] ?? ent.nevoa.longe);
     s.add(ambientarHalls(THREE, mats(), geo, { corteX: mo.corteX ?? geo.poco.x[1] }));

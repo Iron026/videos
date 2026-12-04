@@ -70,7 +70,7 @@ def fenomeno(ctx):
     R, Rd = G['polia_motriz']['raio'], G['polia_desvio']['raio']
     cm, cd = np.array(G['polia_motriz']['centro']), np.array(G['polia_desvio']['centro'])
     e = {k: [] for k in ('cabine', 'contrapeso', 'ponta_cab', 'ponta_cp', 'topo_cab', 'topo_cp', 'ang_m', 'ang_d')}
-    Ls, colis, fora, cab_rel, sem = [], [], [], [], []
+    Ls, colis, fora, cab_rel, sem, amb_poco = [], [], [], [], [], []
     P0 = G['poco']
     for pid, t in lista:
         ms = _carregar(os.path.join(geo, f't{t:.2f}'))
@@ -94,8 +94,17 @@ def fenomeno(ctx):
             e[chave].append(abs(d))
         nomes = [nm for nm, _ in ms]; B = np.array([_aabb(P) for _, P in ms])
         mov = lambda nm: nm.startswith('CAB:') or nm.startswith('CP:')
+        # ambientes (entorno urbano ENT:, halls AMB:, usos dos andares USO:) são fundidos em malhas que cobrem muitos andares
+        # ou a cidade inteira: a caixa envolvente deles não representa a peça. Ficam fora deste teste de caixas e têm o
+        # teste próprio abaixo (nenhum vértice dentro do poço), medido triângulo a triângulo.
+        amb = lambda nm: nm.startswith('ENT:') or nm.startswith('AMB:') or nm.startswith('USO:')
+        Px, Pz = G['poco']['x'], G['poco']['z']
+        for nm, P in ms:
+            if not amb(nm): continue
+            dentro = (P[:, 0] > Px[0] + PEN) & (P[:, 0] < Px[1] - PEN) & (P[:, 2] > Pz[0] + PEN) & (P[:, 2] < Pz[1] - PEN) & (P[:, 1] > G['fundo_poco'] - 0.3) & (P[:, 1] < G['teto_poco'])
+            if dentro.any(): amb_poco.append((pid, t, nm, int(dentro.sum())))
         idx_m = [i for i, nm in enumerate(nomes) if mov(nm)]
-        idx_s = [i for i, nm in enumerate(nomes) if not mov(nm) and not nm.startswith('cabo')]
+        idx_s = [i for i, nm in enumerate(nomes) if not mov(nm) and not nm.startswith('cabo') and not amb(nm)]
         for i in idx_m:
             o = np.minimum(B[i, 3:], B[idx_s, 3:]) - np.maximum(B[i, :3], B[idx_s, :3])
             for j in np.nonzero((o > PEN).all(1))[0]: colis.append((pid, t, nomes[i], nomes[idx_s[j]], round(float(o[j].min()) * 1000, 1)))
@@ -106,7 +115,7 @@ def fenomeno(ctx):
             b = B[i]
             if b[0] < P0['x'][0] - 1e-4 or b[3] > P0['x'][1] + 1e-4 or b[2] < P0['z'][0] - 1e-4 or b[5] > P0['z'][1] + 1e-4: fora.append((pid, t, nomes[i]))
         idx_c = [i for i, nm in enumerate(nomes) if nm.startswith('cabo_lado')]
-        idx_f = [i for i, nm in enumerate(nomes) if not mov(nm) and not nm.startswith('cabo') and not nm.startswith('polia_')]
+        idx_f = [i for i, nm in enumerate(nomes) if not mov(nm) and not nm.startswith('cabo') and not nm.startswith('polia_') and not amb(nm)]
         for i in idx_c:
             o = np.minimum(B[i, 3:], B[idx_f, 3:]) - np.maximum(B[i, :3], B[idx_f, :3])
             for j in np.nonzero((o > PEN).all(1))[0]: colis.append((pid, t, nomes[i], nomes[idx_f[j]], round(float(o[j].min()) * 1000, 1)))
@@ -128,7 +137,8 @@ def fenomeno(ctx):
     item(2, 'sem interpenetração: peças móveis × estrutura, cabine × contrapeso, cabos × lajes (caixas envolventes, > 1 mm)', not colis,
          f'{len(colis)} pares', 0, '; '.join(f'{c[0]} t={c[1]} {c[2]} × {c[3]} ({c[4]} mm)' for c in colis[:4]))
     item(2, 'cabine e contrapeso dentro do poço (planta)', not fora, f'{len(fora)} peças fora', 0, str(fora[:3]))
-    rel.update(instantes=cab_rel, erros_m={k: mx(k) for k in e}, variacao_comprimento_m=dL, colisoes=colis[:50], fora_do_poco=fora[:50], sem_exportar=sem)
+    item(2, 'ambientes (entorno, halls, usos) fora do poço: vértices dentro do volume interno do poço', not amb_poco, f'{len(amb_poco)} malhas', 0, str(amb_poco[:3]))
+    rel.update(instantes=cab_rel, erros_m={k: mx(k) for k in e}, variacao_comprimento_m=dL, colisoes=colis[:50], fora_do_poco=fora[:50], ambientes_no_poco=amb_poco[:50], sem_exportar=sem)
     os.makedirs(os.path.join(proj, 'saida'), exist_ok=True)
     f = os.path.join(proj, 'saida', f'validacao_fenomeno_{perfil}.json')
     json.dump(rel, open(f + '.tmp', 'w'), ensure_ascii=False, indent=1); os.replace(f + '.tmp', f)

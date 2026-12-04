@@ -119,6 +119,25 @@ function texDiretorio(THREE, titulo, linhas, { fundo = '#23272d', cor = '#f2efe6
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
+// ---------------- instâncias estáticas → uma malha fundida ----------------
+// A exportação de geometria dos testes grava cada instância como malha própria; o entorno estático tem milhares.
+// Fundir mantém o desenho idêntico (mesmas matrizes e cores) e deixa os testes rápidos e completos.
+function congelar(THREE, im) {
+  const base = im.geometry.index ? im.geometry.toNonIndexed() : im.geometry, gs = [], m = new THREE.Matrix4(), c = new THREE.Color();
+  for (let k = 0; k < im.count; k++) {
+    im.getMatrixAt(k, m); const g = base.clone().applyMatrix4(m);
+    if (im.instanceColor) { im.getColorAt(k, c); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
+    gs.push(g);
+  }
+  let mat = im.material; if (im.instanceColor) { mat = mat.clone(); mat.vertexColors = true; }
+  const out = new THREE.Mesh(mergeGeometries(gs, false), mat); out.name = im.name; out.castShadow = im.castShadow; out.receiveShadow = im.receiveShadow;
+  out.matrixAutoUpdate = false; out.updateMatrix(); return out;
+}
+function congelarTudo(THREE, grupo, exceto = new Set()) {
+  for (const o of [...grupo.children]) if (o.isInstancedMesh && !exceto.has(o)) { const n = congelar(THREE, o); grupo.add(n); grupo.remove(o); o.geometry.dispose?.(); }
+}
+const prefixar = (grupo, p) => grupo.traverse(o => { if (o.isMesh && !o.name.startsWith(p)) o.name = p + o.name; });
+
 // ---------------- acumulador de caixas → geometria fundida (UV em metros / escala) ----------------
 function acumulador(THREE) {
   const P = [], N = [], UV = [];
@@ -204,7 +223,7 @@ export function criarEntorno(THREE, M, o = {}) {
 
   // céu e chão distante (o horizonte se funde com a névoa)
   const ceu = new THREE.Mesh(new THREE.SphereGeometry(370, 48, 24), E.ceu); ceu.name = 'ceu'; ceu.renderOrder = -10; ceu.frustumCulled = false; raiz.add(ceu);
-  { const g = new THREE.CircleGeometry(372, 48); g.rotateX(-Math.PI / 2); sem(new THREE.Mesh(g, E.chaoLonge), 'chao_longe').position.y = G - 0.03; raiz.children.at(-1).updateMatrix(); }
+  { const g = new THREE.RingGeometry(140, 372, 48, 1); g.rotateX(-Math.PI / 2); g.translate(0, G - 0.03, 0); sem(new THREE.Mesh(g, E.chaoLonge), 'chao_longe'); }   // anel: por dentro de 150 m vale o 'chao' da V2 (com o furo do poço)
 
   // pisos: asfalto (por cima do 'chao' da V2), calçadas e lotes elevados, meio-fio
   const asf = acumulador(THREE), calc = acumulador(THREE), gram = acumulador(THREE), mf = acumulador(THREE);
@@ -367,19 +386,24 @@ export function criarEntorno(THREE, M, o = {}) {
     for (const [x, z] of [[-1.38, -0.8], [-1.38, 0.8], [1.38, -0.8], [1.38, 0.8]]) { const g = new THREE.CylinderGeometry(0.32, 0.32, 0.22, 14); g.rotateX(Math.PI / 2); g.translate(x, 0.32, z); pn.push(g); }
     for (const s of [-1, 1]) { bx(fa, 2.15, 2.17, 0.70, 0.80, s * 0.55 - 0.13, s * 0.55 + 0.13); bx(la, -2.17, -2.15, 0.72, 0.82, s * 0.6 - 0.14, s * 0.6 + 0.14); }
     return [[pin, E.pinturaCarro, 'carro_pintura'], [vid, E.vidroCarro, 'carro_vidro'], [pn, E.pneu, 'carro_pneu'], [fa, E.farol, 'carro_farol'], [la, E.lanterna, 'carro_lanterna']]
-      .map(([gs, mat, nm]) => { const im = new THREE.InstancedMesh(mergeGeometries(gs, false), mat, Math.max(1, nC)); im.name = nm; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false; raiz.add(im); return im; });
+      .map(([gs, mat, nm]) => { const g = mergeGeometries(gs, false);
+        const est = new THREE.InstancedMesh(g, mat, Math.max(1, carros.length)); est.name = nm; est.castShadow = false; est.receiveShadow = true; raiz.add(est);
+        const mov = new THREE.InstancedMesh(g, mat, Math.max(1, moveis.length)); mov.name = nm + '_transito'; mov.castShadow = false; mov.receiveShadow = true; mov.frustumCulled = false; mov.visible = moveis.length > 0; raiz.add(mov);
+        return [est, mov]; });
   })();
+  const pecasEst = pecas.map(p => p[0]), pecasMov = pecas.map(p => p[1]);
   const cor = new THREE.Color(), mtx = new THREE.Matrix4(), qy = new THREE.Quaternion(), um = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0);
-  const porCarro = (k, x, z, yaw) => { mtx.compose(new THREE.Vector3(x, G, z), qy.setFromAxisAngle(Y, yaw), um); for (const im of pecas) im.setMatrixAt(k, mtx); };
-  carros.forEach((c, k) => { porCarro(k, c.x, c.z, c.yaw); pecas[0].setColorAt(k, cor.setHex(c.cor)); });
-  moveis.forEach((c, k) => pecas[0].setColorAt(carros.length + k, cor.setHex(c.cor)));
+  const porCarro = (lista, k, x, z, yaw) => { mtx.compose(new THREE.Vector3(x, G, z), qy.setFromAxisAngle(Y, yaw), um); for (const im of lista) im.setMatrixAt(k, mtx); };
+  carros.forEach((c, k) => { porCarro(pecasEst, k, c.x, c.z, c.yaw); pecasEst[0].setColorAt(k, cor.setHex(c.cor)); });
+  for (const im of pecasEst) im.computeBoundingSphere();
+  moveis.forEach((c, k) => pecasMov[0].setColorAt(k, cor.setHex(c.cor)));
   const posMovel = (c, t) => {
     const s = ((c.v * t + c.fase) % c.L + c.L) % c.L - c.L / 2, d = c.sentido * s;
     return c.rua === 0 ? [d, c.faixa, c.sentido > 0 ? 0 : Math.PI] : [c.faixa, -d, c.sentido > 0 ? Math.PI / 2 : -Math.PI / 2];
   };
   const atualizar = (t) => {
-    moveis.forEach((c, k) => { const [x, z, yaw] = posMovel(c, t); porCarro(carros.length + k, x, z, yaw); });
-    for (const im of pecas) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
+    moveis.forEach((c, k) => { const [x, z, yaw] = posMovel(c, t); porCarro(pecasMov, k, x, z, yaw); });
+    for (const im of pecasMov) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
   };
   atualizar(0);
 
@@ -407,6 +431,7 @@ export function criarEntorno(THREE, M, o = {}) {
     sem(new THREE.Mesh(jd.geometria(), E.jardineira), 'jardineiras', true); sem(new THREE.Mesh(bc.geometria(), E.banco), 'bancos', true);
   }
 
+  congelarTudo(THREE, raiz, new Set(pecasMov)); prefixar(raiz, 'ENT:');
   return {
     grupo: raiz, atualizar, carros: carros.length, moveis: moveis.length, arvores: arv.length,
     nevoa: { cor: new THREE.Color(ME.ceuCores.nevoa), perto: 42, longe: 330 },   // 60 m (prédio) ≈ 6 %; 150 m ≈ 38 %
@@ -461,6 +486,7 @@ export function ambientarHalls(THREE, M, geo, o = {}) {
     });
     vs.castShadow = vs.receiveShadow = fl.castShadow = fl.receiveShadow = true; vs.computeBoundingSphere(); fl.computeBoundingSphere(); vs.name = 'hall_vaso'; fl.name = 'hall_planta'; raiz.add(vs, fl);
   }
+  congelarTudo(THREE, raiz); prefixar(raiz, 'AMB:');
   return raiz;
 }
 
@@ -511,5 +537,6 @@ export function ambientarUsos(THREE, M, geo, o = {}) {
       for (let j = 0; j < 4; j++) { const r = 0.16 + 0.07 * R(); fl.setMatrixAt(k * 4 + j, new THREE.Matrix4().compose(new THREE.Vector3(x + (R() - 0.5) * 0.15, y + 0.55 + j * (h - 0.55) / 4, z + (R() - 0.5) * 0.15), new THREE.Quaternion(), new THREE.Vector3(r, r * 1.1, r))); } });
     vs.computeBoundingSphere(); fl.computeBoundingSphere(); vs.castShadow = fl.castShadow = vs.receiveShadow = fl.receiveShadow = true; vs.name = 'uso_vaso'; fl.name = 'uso_planta'; raiz.add(vs, fl);
   }
+  congelarTudo(THREE, raiz); prefixar(raiz, 'USO:');
   return raiz;
 }
