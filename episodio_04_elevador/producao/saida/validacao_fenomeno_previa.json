@@ -371,146 +371,6 @@
   [
    "S06",
    14.85,
-   "CAB:plataforma",
-   "ceu",
-   130.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "calcada",
-   7.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "meio_fio",
-   73.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "vizinho_concreto",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "vizinho_claro",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "vizinho_residencial",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "vizinho_tijolo",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "vizinho_vidro",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "vizinho_terreo_comercial",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "soco_granito",
-   130.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:plataforma",
-   "jardineiras",
-   57.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "ceu",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "vizinho_concreto",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "vizinho_claro",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "vizinho_residencial",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "vizinho_tijolo",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "vizinho_vidro",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "vizinho_terreo_comercial",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "soco_granito",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
-   "CAB:piso_cabine",
-   "jardineiras",
-   20.0
-  ],
-  [
-   "S06",
-   14.85,
    "CAB:piso_cabine",
    "pessoa",
    4.7
@@ -538,187 +398,328 @@
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "ceu",
-   50.0
+   15.75,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_concreto",
-   50.0
+   15.75,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_claro",
-   50.0
+   15.75,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_residencial",
-   50.0
+   15.75,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_tijolo",
-   50.0
+   16.65,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_vidro",
-   50.0
+   16.65,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_terreo_comercial",
-   50.0
+   16.65,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
    "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "soco_granito",
-   50.0
+   16.65,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "jardineiras",
-   50.0
+   "S07",
+   17.47,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "uso_andar",
-   50.0
+   "S07",
+   17.47,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "ceu",
-   50.0
+   "S07",
+   17.47,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_concreto",
-   50.0
+   "S07",
+   17.47,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_claro",
-   50.0
+   "S07",
+   18.22,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_residencial",
-   50.0
+   "S07",
+   18.22,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_tijolo",
-   50.0
+   "S07",
+   18.22,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_vidro",
-   50.0
+   "S07",
+   18.22,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_terreo_comercial",
-   50.0
+   "S07",
+   18.96,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "soco_granito",
-   50.0
+   "S07",
+   18.96,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "jardineiras",
-   50.0
+   "S07",
+   18.96,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "uso_andar",
-   50.0
+   "S07",
+   18.96,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "ceu",
-   50.0
+   "S40",
+   106.66,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_concreto",
-   50.0
+   "S40",
+   106.66,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_claro",
-   50.0
+   "S40",
+   106.66,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_residencial",
-   50.0
+   "S40",
+   106.66,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_tijolo",
-   50.0
+   "S40",
+   106.66,
+   "CAB:parede_fundo",
+   "pessoa",
+   11.0
   ],
   [
-   "S06",
-   14.85,
-   "CAB:parede_lateral",
-   "vizinho_vidro",
-   50.0
+   "S40",
+   106.66,
+   "CAB:espelho",
+   "pessoa",
+   6.0
+  ],
+  [
+   "S40",
+   106.66,
+   "CAB:corrimao",
+   "pessoa",
+   37.4
+  ],
+  [
+   "S40",
+   106.66,
+   "CAB:suporte_corrimao",
+   "pessoa",
+   18.0
+  ],
+  [
+   "S40",
+   106.66,
+   "CAB:corrimao",
+   "pessoa",
+   3.3
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:parede_fundo",
+   "pessoa",
+   11.0
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:espelho",
+   "pessoa",
+   6.0
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:corrimao",
+   "pessoa",
+   37.4
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:suporte_corrimao",
+   "pessoa",
+   18.0
+  ],
+  [
+   "S40",
+   107.9,
+   "CAB:corrimao",
+   "pessoa",
+   3.3
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.7
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:piso_cabine",
+   "pessoa",
+   4.4
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:parede_fundo",
+   "pessoa",
+   11.0
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:espelho",
+   "pessoa",
+   6.0
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:corrimao",
+   "pessoa",
+   37.4
+  ],
+  [
+   "S40",
+   109.14,
+   "CAB:suporte_corrimao",
+   "pessoa",
+   18.0
   ]
  ],
  "fora_do_poco": [],
+ "ambientes_no_poco": [],
  "sem_exportar": []
 }

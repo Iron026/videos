@@ -82,14 +82,20 @@ plano('S06', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORT
       rotulos=[{'texto': 'elevador de tração', 'ancora': 'cabine.centro', 'de_s': 0.9, 'lado': -1, 'd': [0.27, 0.9, -0.36]}],
       camera={'fov': 48, 'chaves': [{'pos': [3.3, 1.9, 2.5], 'alvo': {'ancora': 'cabine.centro', 'd': [0, -0.1, 0]}}, {'pos': [3.1, 3.0, 2.3], 'alvo': {'ancora': 'cabine.centro', 'd': [0, 0.1, 0]}}]})
 plano('S07', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORTE_LUZ(6, luzCabine=0.9),
-      rotulos=[{'texto': '5 cabos de aço', 'ancora': 'cabos.meio_cabine', 'de_s': 0.5, 'lado': 1, 'd': [-0.09, -5.5, 0.16]}],
+      rotulos=[{'texto': '5 cabos de aço', 'ancora': 'cabine.topo', 'de_s': 0.5, 'lado': 1, 'd': [0, 0.55, 0.0]}],
       # posição da câmera presa ao teto da cabine (sobe com ela desde o 1º quadro). Antes era fixa no início da curva
       # suave e o teto vinha de encontro à lente (salto no verificador, q518). Mesmos pontos inicial e final de antes:
       # teto em y = x + 3,0 com x = 1,747 → 3,958 m no plano.
       # Giro total reduzido (~150° → ~55°; curva suave: lento perto do guarda-corpo, mais rápido só diante das paredes): começa quase na horizontal sobre os terminais e molas
       # e termina olhando os cabos subirem; o giro de cima para baixo inteiro em 2,2 s saltava no verificador.
-      camera={'fov': 56, 'chaves': [{'pos': {'ancora': 'cabine.topo', 'd': [0.95, 0.5, 0.55]}, 'alvo': {'ancora': 'cabine.topo', 'd': [0, 0.45, 0]}},
-                                    {'pos': {'ancora': 'cabine.topo', 'd': [0.85, 0.55, 0.45]}, 'alvo': {'ancora': 'cabine.topo', 'd': [0, 1.6, 0]}}]})
+      # Prévia completa: o olhar passou a ser AO LONGO do movimento (de cima para o teto, câmera subindo pelos cabos). Olhando para o
+      # lado, a parede do poço a ~1–1,5 m passa a 1 m/s (velocidade real da viagem nesse trecho) = 4–7 % da largura por quadro: a
+      # falha de velocidade em tela do verificador (46 q). Olhando ao longo do poço, a parede só aparece rasante (≤ ~1,5 %/quadro).
+      # Câmera atrás dos cabos (lado do contrapeso), olhando para baixo e para a frente: o lado +x do poço é o corte aberto do
+      # modelo e não entra no quadro; cabos, guias, paredes e guarda-corpo ficam a ≥ 0,5 m da lente (regra de proximidade;
+      # do lado das portas a parede frontal ficava a 0,26 m).
+      camera={'fov': 56, 'chaves': [{'pos': {'ancora': 'cabine.topo', 'd': [-0.2, 0.75, -0.53]}, 'alvo': {'ancora': 'cabine.topo', 'd': [-0.1, -0.58, -0.05]}},
+                                    {'pos': {'ancora': 'cabine.topo', 'd': [-0.2, 1.6, -0.53]}, 'alvo': {'ancora': 'cabine.topo', 'd': [-0.1, -0.58, 0.0]}}]})
 plano('S08', 'elevador', cabine={'viagem': SUBIDA}, luz=MAQ_LUZ,
       rotulos=[{'texto': 'polia', 'ancora': 'polia_motriz', 'de_s': 0.2, 'ate_s': 1.25, 'lado': 1}, {'texto': 'motor elétrico', 'ancora': 'motor', 'de_s': 1.4, 'lado': -1}],
       camera={'fov': 42, 'chaves': [{'pos': [0.88, 32.52, 1.38], 'alvo': [-0.15, 31.94, -0.1]}, {'pos': [0.66, 32.62, 1.43], 'alvo': [-0.3, 32.04, -0.1]}, {'pos': [0.35, 32.7, 1.45], 'alvo': [-0.5, 32.15, -0.1]}]})
@@ -255,7 +261,8 @@ plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, extra='
 P_C = {'variante': 'homem_verde', 'yaw0': 1.4,
        # chega junto à parede das portas (z ≈ 1,9), longe da câmera (z ≈ 2,2–2,75): passava rente à lente (salto)
        # passo calmo (pico ≈ 1,15 m/s): começa a andar ainda fora de cena
-       'movs': [{'de_t': 95.6, 'ate_t': 98.85, 'pontos': [[-2.3, 1.95], [-0.6, 1.88], [0.47, 1.56]]}],
+       # prévia completa: começa 0,7 s antes (pico ≈ 0,95 m/s): a 1,15 m/s as pernas davam quadros rápidos no verificador
+       'movs': [{'de_t': 94.9, 'ate_t': 98.85, 'pontos': [[-2.3, 1.95], [-0.6, 1.88], [0.47, 1.56]]}],
        'giros': [{'t': 98.6, 'yaw': PI, 'dur': 0.55}],
        # mão do lado do botão (0); alvo = ponta do dedo no anel (y 1,07; o dedo chegava ~5 cm acima com o alvo no centro)
        'botao': {'t': 98.83, 'mao': 0, 'alvo': [0.61, 12 + 1.02, 1.19 + 0.04], 'segura': 0.3}}
@@ -279,12 +286,15 @@ plano('S39', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(16.
 DESC_FIM = {'sentido': -1, 'tau_em_t0': -80.6}
 P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         # saída em passo normal (pico ≈ 1,3 m/s; começava em 114,75 s e chegava a ~1,5 m/s com passada longa demais)
-        'movs': [{'de_t': 114.2, 'ate_t': 118.3, 'recuo': 0.72, 'pontos': [[-0.2, -0.36], [-0.2, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
+        # prévia completa: passo mais calmo (pico ≈ 1,0 m/s, quem empurra carrinho carregado); a 1,3 m/s as pernas perto da
+        # câmera davam quadros rápidos no verificador (S43). Termina depois do fim do vídeo: sai do quadro andando.
+        'movs': [{'de_t': 114.2, 'ate_t': 119.4, 'recuo': 0.72, 'pontos': [[-0.25, -0.31], [-0.23, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # sai pela esquerda, à frente do homem, na faixa junto à parede das portas (z ≈ 1,55; a câmera está em z ≈ 2,8).
         # Antes: saía pela direita rente à câmera (salto em S43). Começa ainda no CTA (a cena segue rodando), em passo normal
         # (pico ≈ 1,3 m/s; a 1,7 m/s numa curva fechada a passada ficava exagerada) e com a curva mais aberta.
-        'movs': [{'de_t': 112.9, 'ate_t': 117.6, 'pontos': [[0.27, 0.5], [0.25, 1.1], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
+        # prévia completa: pico ≈ 0,9 m/s (era 1,1 m/s; mesmas razões do homem acima)
+        'movs': [{'de_t': 112.9, 'ate_t': 118.8, 'pontos': [[0.21, 0.5], [0.15, 0.88], [0.08, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-3.2, 1.58]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),

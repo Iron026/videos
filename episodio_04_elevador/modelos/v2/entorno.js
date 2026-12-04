@@ -5,6 +5,7 @@
 // perto do prédio (o mapa de sombra continua o da V2). Determinístico: sementes fixas, nenhum Math.random.
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng } from './texturas.js';
+import { simularTransito } from './transito.js';
 
 const G = -0.2;          // superfície da rua (topo da laje 'chao' da V2)
 const MEIO_FIO = 0.15;   // calçadas e lotes ficam 15 cm acima da rua
@@ -368,7 +369,7 @@ export function criarEntorno(THREE, M, o = {}) {
   }
   for (let i = 0; i < 6; i++) for (const zz of [-10.6, -13.6]) if (R() < 0.75) carros.push({ x: -6 + i * 2.7, z: zz, yaw: Math.PI / 2 * (zz < -12 ? 1 : -1), cor: cores[Math.floor(R() * cores.length)] });   // pátio
   const moveis = [];
-  if (o.vida !== false) {   // trânsito: duas faixas por rua próxima, velocidades constantes por faixa (sem ultrapassagem)
+  if (o.vida !== false) {   // trânsito: duas faixas por rua próxima, velocidade de cruzeiro por faixa, semáforo no cruzamento (transito.js)
     const L = 2 * 150;
     for (const [rua, faixa, sentido, v] of [[0, 14.9, 1, 8.5], [0, 11.9, -1, 7.5], [1, 18.9, 1, 7.0], [1, 15.9, -1, 8.0]]) {   // mão à direita
       for (let k = 0; k < 6; k++) moveis.push({ rua, faixa, sentido, v, fase: k * L / 6 + R() * 14, L, cor: cores[Math.floor(R() * cores.length)] });
@@ -397,8 +398,10 @@ export function criarEntorno(THREE, M, o = {}) {
   carros.forEach((c, k) => { porCarro(pecasEst, k, c.x, c.z, c.yaw); pecasEst[0].setColorAt(k, cor.setHex(c.cor)); });
   for (const im of pecasEst) im.computeBoundingSphere();
   moveis.forEach((c, k) => pecasMov[0].setColorAt(k, cor.setHex(c.cor)));
+  // posição ao longo da faixa: simulação com semáforo e fila (transito.js), calculada uma vez aqui; cada quadro só interpola
+  const sDe = moveis.length ? simularTransito(moveis) : null;
   const posMovel = (c, t) => {
-    const s = ((c.v * t + c.fase) % c.L + c.L) % c.L - c.L / 2, d = c.sentido * s;
+    const s = sDe(c, t), d = c.sentido * s;
     return c.rua === 0 ? [d, c.faixa, c.sentido > 0 ? 0 : Math.PI] : [c.faixa, -d, c.sentido > 0 ? Math.PI / 2 : -Math.PI / 2];
   };
   const atualizar = (t) => {

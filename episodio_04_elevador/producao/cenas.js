@@ -7,6 +7,7 @@ import { criarPessoa, trajetoria, marcha } from '/episodio_04_elevador/modelos/v
 import { criarCarrinho, criarPalete, criarPaleteira, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
 import * as EXTRA from './cenas_extra.js';
 import { criarEntorno, ambientarHalls, ambientarUsos } from '/episodio_04_elevador/modelos/v2/entorno.js';
+import { afastarCoplanares } from '/episodio_04_elevador/modelos/v2/coplanares.js';
 
 let MAT = null, MCG = null;
 const mats = () => (MAT = MAT || materiais(THREE));
@@ -149,15 +150,15 @@ export function montarPessoas(plano, U, s, E, geo, yPisoFn = null) {
   const yPiso = yPisoFn || ((x, z, t) => (z < P.z[1] + 0.02 && Math.abs(x) < 0.62) ? posicaoCabine(plano, U, t) : yHall);
   for (const d of plano.pessoas || []) {
     const pe = criarPessoa(THREE, d.variante, d.extra || {});
-    s.add(pe.grupo);
+    s.add(pe.grupo); pe.grupo.userData.movel = true;
     const tr = trajetoria(THREE, d.movs || [{ de_t: -99, ate_t: -98, pontos: [d.pos, [d.pos[0] + 1e-3, d.pos[1] + 1e-3]] }], d.giros || [], d.yaw0 ?? 0);
     const t0 = plano.t0 - 1.5, t1 = plano.t0 + plano.quadros / U.FPS + 0.1;
     const mc = marcha(THREE, pe, tr, { t0, t1, y: yPiso, cadencia: d.cadencia });
     let car = null;
     if (d.carrinho?.tipo === 'paleteira') {   // paleteira de garfos longos com paletes de 400 kg em tandem
-      car = criarPaleteira(THREE, mats(), matsCarga()); car.erguer(0.03); s.add(car.grupo);
+      car = criarPaleteira(THREE, mats(), matsCarga()); car.erguer(0.03); s.add(car.grupo); car.grupo.userData.movel = true;
       for (const [k, z] of (d.carrinho.paletes || [-0.31, 0.31]).entries()) { const pl = criarPalete(THREE, mats(), matsCarga(), { semente: 11 + k }); pl.grupo.position.set(0, 0.085, z); car.garfos.add(pl.grupo); }
-    } else if (d.carrinho) { car = criarCarrinho(THREE, mats(), matsCarga()); s.add(car.grupo); }
+    } else if (d.carrinho) { car = criarCarrinho(THREE, mats(), matsCarga()); s.add(car.grupo); car.grupo.userData.movel = true; }
     lista.push({ d, pe, tr, mc, car });
   }
   return {
@@ -255,6 +256,7 @@ export function elevador(plano, U) {
     }
   }
   const extEnt = mo.predioExt || { x: [-7.0, mo.corteX ?? geo.poco.x[1]], z: [-5.0, 5.0] }, xEnt1 = Math.min(extEnt.x[1], mo.corteX ?? geo.poco.x[1]);
+  // na cabine o piso acabado está na cota da plataforma (x); a sola é mantida acima do piso em pessoas.js (posar)
   const yPisoP = (x, z, t) => (!ent || (x > extEnt.x[0] && x < xEnt1 && z > extEnt.z[0] && z < extEnt.z[1] + 0.05)) ?
     ((z < geo.poco.z[1] + 0.02 && Math.abs(x) < 0.62) ? posicaoCabine(plano, U, t) : geo.niveis[plano.andar ?? 0] + 0.012) : ent.nivelCalcada;
   const pessoas = montarPessoas(extrasPessoas.length ? Object.assign({}, plano, { pessoas: [...(plano.pessoas || []), ...extrasPessoas] }) : plano, U, s, E, geo, yPisoP);
@@ -270,6 +272,9 @@ export function elevador(plano, U) {
   const extras = [].concat(plano.extra || []).map(n => { if (!EXTRA[n]) throw new Error('extra desconhecido: ' + n); return EXTRA[n].montar(plano, U, s, E, geo); });
   const ctx = { overlay: juntarOverlays(...extras.map(x => x.overlay)), update: (...a) => extras.forEach(x => x.update?.(...a)) };
   semAnisotropia(s);
+  // faces coplanares de mesma orientação (z-fighting): recua 0,5 mm a face menor de cada par (cópia da geometria; o modelo fica intacto)
+  for (const k of ['cab', 'cp', 'maq', 'desvio', 'cabos', 'manobra']) if (E.partes[k]?.grupo) E.partes[k].grupo.userData.movel = true;
+  afastarCoplanares(THREE, s);
   const cena = {
     scene: s, camera: camFn(plano, U, 0, E), ancoras: E.ancoras, elevador: E,
     overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx.overlay),

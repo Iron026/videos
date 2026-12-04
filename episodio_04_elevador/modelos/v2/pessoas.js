@@ -109,6 +109,12 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
       pe.rotation.set(0, 0, 0); pe.rotation.order = 'YXZ'; pe.rotation.y = p.yaw; pe.rotation.x = pitch;
       // ponta do pé acompanha o giro em torno do tornozelo
       pe.position.copy(t).add(new THREE.Vector3(0, -0.045 * s, 0.055 * s).applyEuler(pe.rotation));
+      // a sola nunca entra no piso: ponto mais baixo da cápsula do sapato (eixo ±0,085·s, raio 0,048·s achatado 0,72 em y, girado
+      // pelo pitch). A ponta passa do apoio (ball) e o calcanhar passa do pivô do calcanhar: sem isto desciam até ~5 cm no passo.
+      const ax = new THREE.Vector3(0, 0, 0.085 * s).applyEuler(pe.rotation);
+      const baixo = pe.position.y - Math.abs(ax.y) - 0.048 * s * Math.hypot(0.72 * Math.cos(pitch), Math.sin(pitch));
+      const sobe = p.pos.y + 0.001 - baixo;
+      if (sobe > 0) { t.y += sobe; pe.position.y += sobe; }
       return t;
     });
     // pelve: o mais alta possível com as duas pernas alcançando os tornozelos (balanço vertical natural), + deslocamento lateral

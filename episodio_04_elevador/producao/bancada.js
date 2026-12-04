@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { criarCabine, criarContrapeso, polia, materiais } from '/episodio_04_elevador/modelos/elevador_v2.js';
 import { caixa, cilindro } from '/episodio_04_elevador/modelos/v2/base.js';
 import { criarPalete, materiaisCarga } from '/episodio_04_elevador/modelos/v2/cargas.js';
+import { afastarCoplanares } from '/episodio_04_elevador/modelos/v2/coplanares.js';
 import { palco, cameraChaves, valorChaves, montarPessoas, semAnisotropia } from './cenas.js';
 
 export const ESCALA_N = 2.0 / 17658;          // m de seta por newton
@@ -52,12 +53,13 @@ function criarSeta3D(cor, esp = 1) {
   const partes = [];
   for (const [mat, ex, ord] of [[escM, 1.45, 20], [corM, 1, 21]]) {
     const h = new THREE.Mesh(haste, mat), p = new THREE.Mesh(ponta, mat);
-    h.renderOrder = p.renderOrder = ord; g.add(h, p); partes.push({ h, p, ex });
+    h.renderOrder = p.renderOrder = ord; h.name = 'seta_haste'; p.name = 'seta_ponta'; g.add(h, p); partes.push({ h, p, ex });
   }
   return {
     grupo: g, mats: [corM, escM],
     definir(origem, dir, L, alfa) {
       g.visible = L > 0.004 && alfa > 0.01;
+      for (const { h, p } of partes) h.visible = p.visible = g.visible;   // a exportação de geometria só olha a própria malha
       if (!g.visible) return;
       const cab = Math.min(0.19 * esp, L * 0.55), rH = 0.034 * esp, rP = 0.092 * esp * Math.min(1, cab / (0.19 * esp) + 0.35);
       g.position.copy(origem); g.rotation.set(0, 0, dir > 0 ? 0 : Math.PI);
@@ -123,7 +125,7 @@ function montarBancada(U, geo, cfg, s) {
   guia(XC - (geo.cabine.ext_x + fc - 0.025), 1, yF, YS - 1.0, 'guia_cabine'); guia(XC + (geo.cabine.ext_x + fc - 0.025), -1, yF, YS - 1.0, 'guia_cabine');
   if (cfg.contrapeso) { const xk = geo.contrapeso.largura_x / 2 + fk - 0.025; guia(XK - xk, 1, 0, YS - 1.0, 'guia_cp'); guia(XK + xk, -1, 0, YS - 1.0, 'guia_cp'); }
   // polia (eixo z) + eixo + motor atrás (só nas variantes com contrapeso: no guincho a polia é livre)
-  const pol = new THREE.Group(); pol.position.set(0, YS, 0); raiz.add(pol);
+  const pol = new THREE.Group(); pol.position.set(0, YS, 0); raiz.add(pol); pol.userData.movel = true;
   const pInt = polia(THREE, M, R, 0.13, geo.cabos.quantidade, geo.cabos.passo_canal, 'polia_bancada'); pInt.rotation.y = Math.PI / 2; pol.add(pInt);
   add(cilindro(THREE, V3([0, YS, -0.86]), V3([0, YS, 0.12]), 0.06, M.aco, 'eixo_polia', 24));
   if (!cfg.guincho) {
@@ -134,7 +136,7 @@ function montarBancada(U, geo, cfg, s) {
     bx(0.36, 0.56, YS + 0.1, YS + 0.32, -0.62, -0.3, M.acoEscuro, 'caixa_ligacao', { raio: 0.01 });
   }
   // cabine real do modelo (recorte lateral +x para ver a carga) e cargas presas ao piso dela
-  const cab = criarCabine(THREE, M, geo, { corteCabine: cfg.corteCabine !== false });
+  const cab = criarCabine(THREE, M, geo, { corteCabine: cfg.corteCabine !== false }); cab.grupo.userData.movel = true;
   cab.grupo.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
   raiz.add(cab.grupo);
   const folhas = []; cab.grupo.traverse(m => { if (m.name === 'porta_cabine') folhas.push(m); });
@@ -144,12 +146,12 @@ function montarBancada(U, geo, cfg, s) {
   }
   // contrapeso real do modelo
   let cp = null;
-  if (cfg.contrapeso) { cp = criarContrapeso(THREE, M, geo); cp.grupo.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); raiz.add(cp.grupo); }
+  if (cfg.contrapeso) { cp = criarContrapeso(THREE, M, geo); cp.grupo.userData.movel = true; cp.grupo.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); raiz.add(cp.grupo); }
   // guincho de tambor (experimento simplificado): tambor à esquerda do cabo, motor atrás, visor da célula de carga
   let gu = null;
   if (cfg.guincho) {
     const rd = 0.2, xd = XK - rd - 0.006, yd = 0.62;
-    const tb = new THREE.Group(); tb.position.set(xd, yd, 0); raiz.add(tb);
+    const tb = new THREE.Group(); tb.position.set(xd, yd, 0); raiz.add(tb); tb.userData.movel = true;
     tb.add(cilindro(THREE, V3([0, 0, -0.24]), V3([0, 0, 0.24]), rd, M.acoEscuro, 'tambor', 48));
     for (const z of [-0.25, 0.25]) tb.add(cilindro(THREE, V3([0, 0, z - 0.014]), V3([0, 0, z + 0.014]), rd + 0.1, M.estrutura, 'tambor_flange', 48));
     const marca = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.008), M.amarelo); marca.position.set(0, rd + 0.05, 0.27); tb.add(marca);
@@ -240,6 +242,7 @@ export function bancada(plano, U) {
   const P = montarPessoas(plano, U, s, { ancoras: anc }, geo, () => 0.0);
   const E = { ancoras: anc };
   semAnisotropia(s);
+  afastarCoplanares(THREE, s);   // faces coplanares de mesma orientação: recua 0,5 mm a face menor de cada par (ver coplanares.js)
   const cena = {
     scene: s, camera: cameraChaves(plano, U, 0, E), ancoras: anc,
     overlay(g, lt, t, { telaDe, caixas }) {

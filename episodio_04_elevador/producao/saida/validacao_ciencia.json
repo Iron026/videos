@@ -366,7 +366,7 @@
   {
    "item": "S21 q1687: seta 13734 N na mesma escala da de 17658 N (±4 %)",
    "ok": true,
-   "detalhe": "220.7 px × esperado 217.6 px (erro 1.4 %)"
+   "detalhe": "184.4 px × esperado 182.2 px (erro 1.2 %)"
   },
   {
    "item": "S23 q1846: seta 3924 N na mesma escala da de 17658 N (±4 %)",
@@ -376,17 +376,17 @@
   {
    "item": "S25 q2049: seta 9810 N na mesma escala da de 13734 N (±4 %)",
    "ok": true,
-   "detalhe": "153.8 px × esperado 154.4 px (erro 0.4 %)"
+   "detalhe": "154.8 px × esperado 155.4 px (erro 0.4 %)"
   },
   {
    "item": "S25 q2049: seta 3924 N na mesma escala da de 13734 N (±4 %)",
    "ok": true,
-   "detalhe": "62.5 px × esperado 61.7 px (erro 1.2 %)"
+   "detalhe": "62.9 px × esperado 62.2 px (erro 1.2 %)"
   },
   {
    "item": "S29 q2347: seta 13734 N na mesma escala da de 13734 N (±4 %)",
    "ok": true,
-   "detalhe": "220.7 px × esperado 218.7 px (erro 0.9 %)"
+   "detalhe": "184.4 px × esperado 183.0 px (erro 0.8 %)"
   }
  ]
 }

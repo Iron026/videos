@@ -53,7 +53,8 @@ export function criarCarrinho(THREE, M, MC, { caixas = true } = {}) {
   }
   // caixas empilhadas (tamanhos variados, levemente desalinhadas)
   if (caixas) {
-    const cx = [[0.0, 0.17, -0.16, 0.44, 0.32, 0.4, 0.02], [0.02, 0.17, 0.21, 0.42, 0.28, 0.34, -0.03], [-0.02, 0.49, -0.12, 0.38, 0.26, 0.36, 0.05], [0.03, 0.45, 0.2, 0.34, 0.22, 0.3, -0.06]];
+    // (com o giro em y, as caixas vizinhas ficam ≥ 5 mm uma da outra: antes os cantos se cruzavam ~1–3 cm)
+    const cx = [[0.0, 0.17, -0.17, 0.44, 0.32, 0.38, 0.02], [0.02, 0.17, 0.215, 0.42, 0.28, 0.34, -0.03], [-0.02, 0.49, -0.14, 0.38, 0.26, 0.36, 0.05], [0.03, 0.45, 0.215, 0.34, 0.22, 0.3, -0.06]];
     for (const [x, y, z, w, h, d, r] of cx) { const b = caixaPapelao(THREE, w, h, d, MC.pap); b.position.set(x, y + 0.006 + h / 2, z); b.rotation.y = r; g.add(b); }
   }
   return {

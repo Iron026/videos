@@ -289,7 +289,8 @@ def camada3(item, run, sb, proj, perfil, fps, geo, rapido, pq, g, W, H):
         bloco = json.load(open(os.path.join(INFRA, 'config/perfis.json')))['verificacao']['bloco']; sus = []
         for p in sb['planos']:
             for b0 in range(p['q0'] + bloco, p['q1'], bloco):
-                dd = [np.abs(g[q] - g[q - 1]).mean() for q in range(b0 - 3, b0 + 4)]
+                # vizinhas: até 3 de cada lado; perto do fim do vídeo só as que existem (bloco curto final)
+                dd = [np.abs(g[q] - g[q - 1]).mean() for q in range(b0 - 3, min(b0 + 4, len(g)))]
                 viz = np.median(dd[:3] + dd[4:])
                 if dd[3] > 3 * viz + 0.5: sus.append((p['id'], b0, round(dd[3], 2), round(viz, 2)))
         item(3, 'emendas entre blocos de render (diferença na emenda × vizinhas)', not sus, f'{len(sus)} suspeitas', 0, str(sus[:4]))
