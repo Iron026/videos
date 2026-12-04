@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "b1c5e28fcddfbd8c",
+ "hash_storyboard": "66414fcc5559a7ae",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -5694,7 +5694,7 @@
    "cta": {
     "curta": 111.93,
     "siga": 112.77,
-    "nome": 6.38,
+    "nome": 113.13,
     "y": 0.14
    },
    "camera": {
@@ -5905,7 +5905,7 @@
    "cta": {
     "curta": 111.93,
     "siga": 112.77,
-    "nome": 6.38,
+    "nome": 113.13,
     "y": 0.14
    },
    "camera": {

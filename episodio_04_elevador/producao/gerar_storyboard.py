@@ -302,7 +302,10 @@ HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, 
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),
       camera={'fov': 66, 'chaves': [{'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}, {'pos': [1.1, 2.37, 2.78], 'alvo': [-0.18, 0.9, 0.46]}]})
-CTA = {'curta': ancora_tempo('Curta', 1), 'siga': ancora_tempo('siga', 1), 'nome': ancora_tempo('De', 2), 'y': 0.14}
+# nome do canal: o 'De' de "siga o De Olho no Invisível" (o primeiro 'De' DEPOIS de 'siga'). Antes: ancora_tempo('De', 2) = 6,38 s
+# (o 2º 'de' do episódio inteiro) → o nome aparecia junto com o cartão, antes da fala.
+CTA = {'curta': ancora_tempo('Curta', 1), 'siga': ancora_tempo('siga', 1),
+       'nome': min(w['s'] for w in pal if nrm(w['w']) == 'de' and w['s'] > ancora_tempo('siga', 1)), 'y': 0.14}
 plano('S42', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
       camera={'fov': 66, 'chaves': [{'pos': [1.1, 2.37, 2.78], 'alvo': [-0.18, 0.9, 0.46]}, {'pos': [1.02, 2.34, 2.77], 'alvo': [-0.13, 0.92, 0.43]}]})
 plano('S43', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
