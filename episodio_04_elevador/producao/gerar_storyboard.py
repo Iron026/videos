@@ -47,22 +47,44 @@ HALL_MOD = {'corteCabine': False, 'corteX': 3.6, 'predioExt': {'x': [-7.0, 3.6],
 # cada item: id, antes_s, cena + parâmetros (o resto vem da decupagem)
 T = []
 def plano(pid, cena='provisoria', antes=0.12, **kw):
-    d = DEC[pid]; a = d['ancora']
-    p = {'id': pid, 'inicio': {'palavra': a['palavra'].strip(',.?'), 'ocorrencia': ocorrencia_global(a['palavra'], d['ini']), 'antes_s': antes},
-         'cena': cena, 'objetivo': d['descricao'], 'transicao_entrada': kw.pop('transicao', 'corte')}
+    if 'ancora' in kw:   # plano acrescentado à decupagem (subdivisão): âncora explícita
+        w, oc = kw.pop('ancora'); ini = {'palavra': w, 'ocorrencia': oc, 'antes_s': antes}; obj = kw.pop('objetivo')
+    else:
+        d = DEC[pid]; a = d['ancora']; obj = kw.pop('objetivo', d['descricao'])
+        ini = {'palavra': a['palavra'].strip(',.?'), 'ocorrencia': ocorrencia_global(a['palavra'], d['ini']), 'antes_s': antes}
+    p = {'id': pid, 'inicio': ini, 'cena': cena, 'objetivo': obj, 'transicao_entrada': kw.pop('transicao', 'corte')}
     p.update(kw); T.append(p); return p
 
 plano('S01', 'elevador', antes=0.0, transicao='abertura', cabine={'x': 0, 'portas': [[0, 1]]}, pessoas=[P_A, P_B], indicador=True, luz=HALL_LUZ,
       modelo=HALL_MOD,
       camera={'fov': 64, 'chaves': [{'pos': [0.8, 1.62, 2.86], 'alvo': [-0.2, 1.0, 0.5]}, {'pos': [0.7, 1.6, 2.84], 'alvo': [-0.08, 1.02, 0.4]}]})
-plano('S02', 'provisoria', antes=0.08)
-plano('S03', 'provisoria')
-plano('S04', 'provisoria')
-plano('S05', 'provisoria')
-plano('S06', 'provisoria')
-plano('S07', 'provisoria')
-plano('S08', 'provisoria')
-
+CORTE_LUZ = lambda y, **k: dict({'alvoLuz': [0, y, -0.3], 'solDir': [6, 6, 5], 'sombraTam': 5, 'sombraLonge': 40, 'sol': 2.2, 'env': 0.85, 'contra': 0.8}, **k)
+MAQ_LUZ = {'alvoLuz': [-0.2, 31.8, -0.1], 'solDir': [5, 6, 6], 'sombraTam': 3.2, 'sombraLonge': 25, 'sol': 2.4, 'env': 0.9, 'contra': 0.8, 'luzCabine': 0,
+           'spot': {'i': 5, 'dist': 4, 'ang': 0.5, 'pos': [0.9, 33.6, 0.9], 'alvo': [-0.1, 31.8, -0.1]}}
+plano('S02', 'elevador', antes=0.08, cabine={'x': 0, 'portas': [[0.15, 1], [1.25, 0]]}, pessoas=[P_A, P_B],
+      luz=CORTE_LUZ(3, luzCabine=0.9, pontuais=HALL_LUZ['pontuais']),
+      camera={'fov': 62, 'chaves': [{'pos': [3.4, 0.55, 0.55], 'alvo': [0, 2.1, 0.15]}, {'pos': [3.3, 0.5, 0.5], 'alvo': [0, 6.5, 0.1]}]})
+plano('S03', 'elevador', cabine={'sequencia': [{'t_ini': 1.0, 'sentido': 1, 'base': 0}, {'t_ini': 33.0, 'sentido': -1, 'base': 27}], 't_ref': ancora_tempo('Agora', 1) - 0.12, 'escala_tempo': 20},
+      avisos=['tempo acelerado ×20'], luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
+      camera={'fov': 40, 'chaves': [{'pos': [41, 8, 43], 'alvo': [-1.5, 15.5, 0]}, {'pos': [39, 9, 44], 'alvo': [-1.5, 15.8, 0]}]})
+plano('S04', 'elevador', cabine={'x': 0}, freio=[[0, 0]],
+      luz={'alvoLuz': [-0.3, 32.0, -0.1], 'solDir': [-1.5, 0.35, -2.5], 'sombraTam': 3, 'sombraLonge': 25, 'sol': 1.6, 'corSol': 0xffd9a8, 'env': 0.04, 'contra': 1.1, 'corContra': 0xffe2bd, 'contraDir': [-3, 0.5, -3.5], 'ceu': 0.0, 'luzCabine': 0, 'destaque': 0, 'exposicao': 0.62},
+      camera={'fov': 40, 'chaves': [{'pos': [1.75, 32.35, 1.95], 'alvo': [-0.35, 32.0, -0.1]}, {'pos': [1.35, 32.28, 1.55], 'alvo': [-0.3, 32.0, -0.1]}]})
+HALL_CAM0 = {'pos': [0.8, 1.62, 2.86], 'alvo': [-0.2, 1.0, 0.5]}
+plano('S05', 'elevador', cabine={'x': 0, 'portas': [[0, 0]]}, pessoas=[P_A, P_B], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD,
+      camera={'fov': 50, 'chaves': [{'pos': [2.95, 1.66, 2.76], 'alvo': [-0.25, 1.2, 1.0]}, {'pos': [2.25, 1.6, 2.62], 'alvo': [-0.15, 1.15, 0.9]}]})
+plano('S05b', 'elevador', transicao='fusao_0.5', ancora=('segredo', 1), antes=0.1, cabine={'x': 0, 'portas': [[0, 0]]}, pessoas=[P_A, P_B],
+      luz=dict(HALL_LUZ, sol=1.8, pontuais=[{'pos': [-0.3, 2.45, 2.05], 'i': 0.8, 'dist': 4}, {'pos': [-1.8, 2.45, 2.05], 'i': 0.8, 'dist': 4}]), objetivo='A parede ao lado da porta "se abre": o corte revela o poço e a cabine com os passageiros.',
+      camera={'fov': 50, 'chaves': [{'pos': [2.25, 1.6, 2.62], 'alvo': [-0.15, 1.15, 0.9]}, {'pos': [3.05, 1.75, 2.25], 'alvo': [-0.05, 1.2, 0.25]}]})
+plano('S06', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORTE_LUZ(2.5, luzCabine=0.9),
+      rotulos=[{'texto': 'elevador de tração', 'ancora': 'cabine.topo', 'de_s': 0.9, 'lado': 1, 'd': [0, 0.3, 0]}],
+      camera={'fov': 48, 'chaves': [{'pos': [3.3, 1.9, 2.5], 'alvo': {'ancora': 'cabine.centro', 'd': [0, -0.1, 0]}}, {'pos': [3.1, 3.0, 2.3], 'alvo': {'ancora': 'cabine.centro', 'd': [0, 0.1, 0]}}]})
+plano('S07', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORTE_LUZ(6, luzCabine=0.9),
+      rotulos=[{'texto': '5 cabos de aço', 'ancora': 'cabos.meio_cabine', 'de_s': 0.5, 'lado': 1, 'd': [0, -5.5, 0]}],
+      camera={'fov': 56, 'chaves': [{'pos': [0.85, 5.75, 0.6], 'alvo': {'ancora': 'cabine.topo', 'd': [0, 0.05, 0]}}, {'pos': [0.8, 7.75, 0.55], 'alvo': [0, 11.8, 0.12]}]})
+plano('S08', 'elevador', cabine={'viagem': SUBIDA}, luz=MAQ_LUZ,
+      rotulos=[{'texto': 'polia', 'ancora': 'polia_motriz', 'de_s': 0.2, 'ate_s': 1.25, 'lado': 1}, {'texto': 'motor elétrico', 'ancora': 'motor', 'de_s': 1.4, 'lado': -1}],
+      camera={'fov': 42, 'chaves': [{'pos': [1.1, 32.45, 1.35], 'alvo': [0, 31.85, -0.1]}, {'pos': [0.75, 32.6, 1.45], 'alvo': [-0.25, 32.0, -0.1]}, {'pos': [0.35, 32.7, 1.45], 'alvo': [-0.5, 32.15, -0.1]}]})
 # S09–S13: planos aprovados da PoC V2, com os mesmos tempos relativos e as mesmas viagens (deslocadas para o tempo global)
 for sid, pid in [('S09', 'P1'), ('S10', 'P2'), ('S11', 'P3'), ('S12', 'P4'), ('S13', 'P5')]:
     q = copy.deepcopy(POC[pid])
@@ -81,8 +103,84 @@ for sid, pid in [('S09', 'P1'), ('S10', 'P2'), ('S11', 'P3'), ('S12', 'P4'), ('S
     if cena_poc == 'predio_inteiro': q['camera']['log'] = True
     plano(sid, 'elevador', antes=antes, cabine={'viagem': v}, luz=luz, poc_v2=pid, **q)
 
-for sid in [f'S{k:02d}' for k in range(14, 44)]:
+# ---------------- atos 2–3 (bancada de forças: planos S14–S25, S28–S30 — cena 'bancada', construída à parte) ----------------
+for sid in ['S14', 'S15', 'S16', 'S17', 'S18', 'S19', 'S20', 'S21', 'S22', 'S23', 'S24', 'S25']:
     plano(sid, 'provisoria')
+
+# cruzamentos no meio do plano (τ do cruzamento: subida 14,85 s; descida 14,20 s — os mesmos da PoC)
+meio = lambda pid: None
+def tau_cruza(sentido, t_meio): return round((14.85 if sentido > 0 else 14.20) - t_meio, 4)
+ROT_VALOR = lambda txt, anc, de, lado, **k: {kk: vv for kk, vv in dict({'texto': txt, 'ancora': anc, 'de_s': de, 'lado': lado, 'estilo': 'valor'}, **k).items() if vv is not None}
+plano('S26', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=CORTE_LUZ(15),
+      objetivo='Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.',
+      setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': 1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': -1, 'cor': 'destaque'}]},
+      rotulos=[ROT_VALOR('1.000 kg', 'cabine.centro', 0.3, None, ate_s=1.2), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.4, None, d=[0, -0.6, 0])], avisos=['cabine vazia: o contrapeso pesa mais'],
+      camera={'fov': 40, 'chaves': [{'pos': [5.25, 15.55, -0.1], 'alvo': [0.0, 15.05, -0.3]}, {'pos': [4.8, 15.3, -0.2], 'alvo': [0.0, 14.95, -0.32]}]})
+plano('S27', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=MAQ_LUZ, extra='torque', freio=[[0, 1]],
+      objetivo='O motor segura o movimento (torque contrário ao giro) e o freio fica pronto; velocidade limitada.',
+      torque={'itens': [{'de_s': 0.25, 'sentido': 1, 'cor': 'papel', 'raio': 0.95, 'a0': 1.7, 'arco': 1.3}, {'de_s': 1.0, 'sentido': -1, 'cor': 'energia', 'raio': 1.17, 'a0': 3.1, 'arco': 1.3}]},
+      rotulos=[{'texto': 'motor segura', 'ancora': 'motor', 'de_s': 1.0, 'lado': -1}, {'texto': 'freio pronto', 'ancora': 'freio', 'de_s': 1.9, 'lado': 1, 'd': [0, 0.25, 0]}],
+      avisos=['velocidade máxima: 1,0 m/s'],
+      camera={'fov': 40, 'chaves': [{'pos': [1.55, 32.3, 1.3], 'alvo': [-0.2, 31.95, -0.1]}, {'pos': [1.35, 32.35, 1.15], 'alvo': [-0.25, 32.0, -0.1]}]})
+for sid in ['S28', 'S29', 'S30']:
+    plano(sid, 'provisoria')
+plano('S31', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 83.57)}}, luz=CORTE_LUZ(14.5, solDir=[6, 8, -2], contra=0.9),
+      cargas_cabine=[{'pos': [0.1, -0.1], 'semente': 3}],
+      objetivo='Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.',
+      rotulos=[ROT_VALOR('1.400 kg', 'cabine.centro', 0.3, None, ate_s=1.5, d=[0, 0.4, 0]), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.6, None)], avisos=['cabine + 400 kg = contrapeso'],
+      camera={'fov': 40, 'chaves': [{'pos': [4.928, 18.526, -0.734], 'alvo': [0.0, 14.55, -0.42]}, {'pos': [4.536, 18.146, -0.644], 'alvo': [0.0, 14.45, -0.42]}]})
+plano('S32', 'elevador', cabine={'x': 0}, luz=dict(MAQ_LUZ, spot={'i': 4, 'dist': 4, 'ang': 0.55, 'pos': [-0.4, 33.4, -0.2], 'alvo': [-1.3, 32.2, -1.5]}),
+      modelo={'quadroAberto': True}, ancoras_extra={'inversor': [-1.3, 32.45, -1.62]},
+      rotulos=[{'texto': 'inversor', 'ancora': 'inversor', 'de_s': 0.6}], avisos=['quadro com inversor regenerativo'],
+      camera={'fov': 44, 'chaves': [{'pos': [-1.0, 32.8, 0.4], 'alvo': [-1.28, 32.3, -1.55]}, {'pos': [-1.12, 32.62, 0.02], 'alvo': [-1.3, 32.3, -1.6]}]})
+plano('S33', 'elevador', cabine={'viagem': {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}}, luz=CORTE_LUZ(14.2),
+      cargas_cabine=[{'pos': [0.0, -0.3], 'semente': 1}, {'pos': [0.0, 0.42], 'semente': 2, 'yaw': 0}],
+      objetivo='Cabine cheia descendo, contrapeso subindo: a gravidade favorece o movimento.',
+      setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': -1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': 1, 'cor': 'destaque'}]},
+      rotulos=[ROT_VALOR('1.800 kg', 'cabine.centro', 0.3, None, ate_s=1.6), ROT_VALOR('1.400 kg', 'contrapeso.centro', 1.8, None)], avisos=['cabine cheia descendo'],
+      camera={'fov': 42, 'chaves': [{'pos': [4.4, 17.2, 2.6], 'alvo': [0, 14.3, -0.3]}, {'pos': [4.0, 16.6, 2.4], 'alvo': [0, 14.0, -0.3]}]})
+DESC_33 = {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}
+plano('S34', 'elevador', cabine={'viagem': DESC_33}, luz=MAQ_LUZ, extra='energia_motor', modelo={'quadroAberto': True}, fluxo={'de_s': 0.35, 'crescer': 1.1},
+      ancoras_extra={'inversor': [-1.3, 32.45, -1.62]},
+      rotulos=[{'texto': 'motor como gerador', 'ancora': 'motor', 'de_s': 0.15, 'lado': -1}, {'texto': 'inversor', 'ancora': 'inversor', 'de_s': 1.3}],
+      camera={'fov': 50, 'chaves': [{'pos': [1.2, 33.1, 1.4], 'alvo': [-0.7, 32.2, -0.8]}, {'pos': [1.0, 33.15, 1.2], 'alvo': [-0.8, 32.25, -0.9]}]})
+plano('S35', 'elevador', cabine={'viagem': DESC_33}, extra='energia_predio', modelo={'quadroAberto': True}, fluxo={'de_s': 0.2, 'crescer': 1.8},
+      ancoras_extra={'quadro_geral': [-1.3, 1.3, -1.45]},
+      luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.3, 'env': 0.8, 'contra': 0.6},
+      rotulos=[{'texto': 'quadro geral', 'ancora': 'quadro_geral', 'de_s': 1.4}], avisos=['parte da energia volta ao prédio'],
+      camera={'fov': 34, 'chaves': [{'pos': [26, 30, 22], 'alvo': [-1.3, 25, -1]}, {'pos': [30, 15, 30], 'alvo': [-1.3, 10.5, -1]}]})
+P_C = {'variante': 'homem_verde', 'yaw0': 1.4,
+       'movs': [{'de_t': 96.4, 'ate_t': 98.85, 'pontos': [[-2.3, 2.25], [-0.6, 2.05], [0.42, 1.62]]}],
+       'giros': [{'t': 98.6, 'yaw': PI, 'dur': 0.55}],
+       'botao': {'t': 98.95, 'mao': 1, 'alvo': [0.61, 12 + 1.07, 1.19 + 0.04], 'segura': 0.3}}
+P_C2 = dict(P_C, olhar=[0, 12 + 2.48, 1.2], olhar_de=100.2)
+SUB_C = {'sentido': 1, 'tau_em_t0': -95.5}
+plano('S36', 'elevador', andar=4, cabine={'viagem': SUB_C}, pessoas=[P_C], indicador=True, botao_aceso=99.38, luz=dict(HALL_LUZ, alvoLuz=[-0.3, 13.2, 1.6], pontuais=[{'pos': [-0.3, 14.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 14.45, 2.05], 'i': 1.4, 'dist': 5}]), modelo=HALL_MOD,
+      camera={'fov': 50, 'chaves': [{'pos': [1.9, 13.6, 2.75], 'alvo': [0.2, 13.0, 1.3]}, {'pos': [1.25, 13.3, 2.15], 'alvo': [0.55, 13.08, 1.25]}, {'pos': [0.98, 13.18, 1.78], 'alvo': [0.62, 13.07, 1.2], 'fov': 40}]})
+plano('S37', 'elevador', andar=4, cabine={'viagem': SUB_C}, pessoas=[P_C2], indicador=True, botao_aceso=99.38, luz=dict(HALL_LUZ, alvoLuz=[-0.3, 13.2, 1.6], pontuais=[{'pos': [-0.3, 14.45, 2.05], 'i': 1.6, 'dist': 5}, {'pos': [-1.8, 14.45, 2.05], 'i': 1.4, 'dist': 5}]), modelo=HALL_MOD,
+      camera={'fov': 52, 'chaves': [{'pos': [1.6, 12.75, 2.8], 'alvo': [0.0, 14.2, 1.15]}, {'pos': [1.5, 12.8, 2.75], 'alvo': [0.0, 14.3, 1.15]}]})
+plano('S38', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(8.0 - 101.83, 3)}}, luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
+      setas={'de_s': 0.3, 'tam': 0.06, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 2.2], 'dir': 1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -2.2], 'dir': -1, 'cor': 'destaque'}]},
+      camera={'fov': 32, 'chaves': [{'pos': [42.5, 19.5, 32.0], 'alvo': [-2.6, 16.5, -0.4]}, {'pos': [41.0, 19.8, 34.0], 'alvo': [-2.6, 16.5, -0.4]}]})
+plano('S39', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': round(16.0 - 103.57, 3)}}, luz=MAQ_LUZ,
+      setas={'de_s': 0.3, 'tam': 0.075, 'itens': [{'ancora': 'polia_motriz', 'd': [0, -0.75, 0.28], 'dir': -1, 'cor': 'papel'}, {'ancora': 'polia_desvio', 'd': [0, -0.55, -0.05], 'dir': -1, 'cor': 'destaque'}]},
+      avisos=['a gravidade age nos dois lados'],
+      camera={'fov': 46, 'chaves': [{'pos': [1.65, 32.05, 0.95], 'alvo': [0, 31.45, -0.3]}, {'pos': [1.5, 31.95, 0.85], 'alvo': [0, 31.35, -0.32]}]})
+# volta ao hall do térreo: a cabine chega (descida termina em ~109,65 s), portas abrem, CTA, as pessoas saem
+DESC_FIM = {'sentido': -1, 'tau_em_t0': -80.6}
+P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
+        'movs': [{'de_t': 114.75, 'ate_t': 118.3, 'recuo': 0.72, 'pontos': [[-0.2, -0.36], [-0.2, 0.9], [-0.55, 1.75], [-1.6, 2.1], [-3.2, 2.15]]}]}
+P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
+        'movs': [{'de_t': 114.3, 'ate_t': 116.9, 'pontos': [[0.27, 0.5], [0.3, 1.35], [0.9, 1.95], [2.6, 2.2]]}]}
+HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
+plano('S40', 'elevador', **HALL_FIM, camera={'fov': 64, 'chaves': [HALL_CAM0, {'pos': [0.75, 1.61, 2.85], 'alvo': [-0.17, 1.0, 0.48]}]})
+plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),
+      camera={'fov': 64, 'chaves': [{'pos': [0.75, 1.61, 2.85], 'alvo': [-0.17, 1.0, 0.48]}, {'pos': [0.68, 1.6, 2.84], 'alvo': [-0.12, 1.0, 0.45]}]})
+CTA = {'curta': ancora_tempo('Curta', 1), 'siga': ancora_tempo('siga', 1), 'nome': ancora_tempo('De', 2), 'y': 0.14}
+plano('S42', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
+      camera={'fov': 64, 'chaves': [{'pos': [0.68, 1.6, 2.84], 'alvo': [-0.12, 1.0, 0.45]}, {'pos': [0.6, 1.58, 2.83], 'alvo': [-0.08, 1.0, 0.42]}]})
+plano('S43', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0, 1]]}), extra='cta', cta=CTA,
+      camera={'fov': 64, 'curva': 'linear', 'chaves': [{'pos': [0.6, 1.58, 2.83], 'alvo': [-0.08, 1.0, 0.42]}, {'pos': [0.5, 1.56, 2.82], 'alvo': [-0.05, 1.0, 0.4]}]})
 
 # ---------------- montagem do storyboard ----------------
 base = {k: v for k, v in poc.items() if k not in ('planos', 'projeto', 'nota', 'voz', 'revisao_usuario', 'identidade')}

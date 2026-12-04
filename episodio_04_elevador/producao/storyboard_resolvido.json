@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "3670d52bcacd43b1",
+ "hash_storyboard": "6b880c849a3a170a",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -209,9 +209,175 @@
     "ocorrencia": 1,
     "antes_s": 0.08
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Portas fecham; a câmera inclina pelo poço até o último andar: escala da altura.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "x": 0,
+    "portas": [
+     [
+      0.15,
+      1
+     ],
+     [
+      1.25,
+      0
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.2,
+       "ate_t": 2.0,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -3.0,
+         2.15
+        ],
+        [
+         -1.2,
+         2.1
+        ],
+        [
+         -0.3,
+         1.75
+        ],
+        [
+         -0.22,
+         1.0
+        ],
+        [
+         -0.22,
+         -0.12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.6,
+       "ate_t": 2.35,
+       "pontos": [
+        [
+         -2.6,
+         2.3
+        ],
+        [
+         -1.0,
+         2.25
+        ],
+        [
+         0.25,
+         1.6
+        ],
+        [
+         0.28,
+         0.9
+        ],
+        [
+         0.28,
+         0.42
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 2.45,
+       "yaw": 0.0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "luz": {
+    "alvoLuz": [
+     0,
+     3,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "camera": {
+    "fov": 62,
+    "chaves": [
+     {
+      "pos": [
+       3.4,
+       0.55,
+       0.55
+      ],
+      "alvo": [
+       0,
+       2.1,
+       0.15
+      ]
+     },
+     {
+      "pos": [
+       3.3,
+       0.5,
+       0.5
+      ],
+      "alvo": [
+       0,
+       6.5,
+       0.1
+      ]
+     }
+    ]
+   },
    "palavra_idx": 5,
    "t0": 2.34,
    "q0": 70,
@@ -227,9 +393,74 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Prédio em corte, vista externa: viagens sucessivas em tempo acelerado, indicado discretamente (×20).",
    "transicao_entrada": "corte",
+   "cabine": {
+    "sequencia": [
+     {
+      "t_ini": 1.0,
+      "sentido": 1,
+      "base": 0
+     },
+     {
+      "t_ini": 33.0,
+      "sentido": -1,
+      "base": 27
+     }
+    ],
+    "t_ref": 4.22,
+    "escala_tempo": 20
+   },
+   "avisos": [
+    "tempo acelerado ×20"
+   ],
+   "luz": {
+    "alvoLuz": [
+     -2,
+     15,
+     0
+    ],
+    "solDir": [
+     30,
+     45,
+     30
+    ],
+    "sombraTam": 24,
+    "sombraLonge": 120,
+    "sol": 2.5,
+    "env": 0.8,
+    "contra": 0.6
+   },
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       41,
+       8,
+       43
+      ],
+      "alvo": [
+       -1.5,
+       15.5,
+       0
+      ]
+     },
+     {
+      "pos": [
+       39,
+       9,
+       44
+      ],
+      "alvo": [
+       -1.5,
+       15.8,
+       0
+      ]
+     }
+    ]
+   },
    "palavra_idx": 12,
    "t0": 4.22,
    "q0": 127,
@@ -245,9 +476,75 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Casa de máquinas no escuro: só o contorno do motor, luz rasante — a expectativa de algo enorme.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "x": 0
+   },
+   "freio": [
+    [
+     0,
+     0
+    ]
+   ],
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     32.0,
+     -0.1
+    ],
+    "solDir": [
+     -1.5,
+     0.35,
+     -2.5
+    ],
+    "sombraTam": 3,
+    "sombraLonge": 25,
+    "sol": 1.6,
+    "corSol": 16767400,
+    "env": 0.04,
+    "contra": 1.1,
+    "corContra": 16769725,
+    "contraDir": [
+     -3,
+     0.5,
+     -3.5
+    ],
+    "ceu": 0.0,
+    "luzCabine": 0,
+    "destaque": 0,
+    "exposicao": 0.62
+   },
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       1.75,
+       32.35,
+       1.95
+      ],
+      "alvo": [
+       -0.35,
+       32.0,
+       -0.1
+      ]
+     },
+     {
+      "pos": [
+       1.35,
+       32.28,
+       1.55
+      ],
+      "alvo": [
+       -0.3,
+       32.0,
+       -0.1
+      ]
+     }
+    ]
+   },
    "palavra_idx": 21,
    "t0": 7.43,
    "q0": 223,
@@ -263,16 +560,366 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Volta ao hall; a parede ao lado da porta se abre em corte e revela o poço.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "x": 0,
+    "portas": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.2,
+       "ate_t": 2.0,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -3.0,
+         2.15
+        ],
+        [
+         -1.2,
+         2.1
+        ],
+        [
+         -0.3,
+         1.75
+        ],
+        [
+         -0.22,
+         1.0
+        ],
+        [
+         -0.22,
+         -0.12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.6,
+       "ate_t": 2.35,
+       "pontos": [
+        [
+         -2.6,
+         2.3
+        ],
+        [
+         -1.0,
+         2.25
+        ],
+        [
+         0.25,
+         1.6
+        ],
+        [
+         0.28,
+         0.9
+        ],
+        [
+         0.28,
+         0.42
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 2.45,
+       "yaw": 0.0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "indicador": true,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "camera": {
+    "fov": 50,
+    "chaves": [
+     {
+      "pos": [
+       2.95,
+       1.66,
+       2.76
+      ],
+      "alvo": [
+       -0.25,
+       1.2,
+       1.0
+      ]
+     },
+     {
+      "pos": [
+       2.25,
+       1.6,
+       2.62
+      ],
+      "alvo": [
+       -0.15,
+       1.15,
+       0.9
+      ]
+     }
+    ]
+   },
    "palavra_idx": 31,
    "t0": 10.67,
    "q0": 320,
+   "q1": 366,
+   "t1": 12.2,
+   "quadros": 46,
+   "falas": "Mas os elevadores utilizam um"
+  },
+  {
+   "id": "S05b",
+   "inicio": {
+    "palavra": "segredo",
+    "ocorrencia": 1,
+    "antes_s": 0.1
+   },
+   "cena": "elevador",
+   "objetivo": "A parede ao lado da porta \"se abre\": o corte revela o poço e a cabine com os passageiros.",
+   "transicao_entrada": "fusao_0.5",
+   "cabine": {
+    "x": 0,
+    "portas": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.2,
+       "ate_t": 2.0,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -3.0,
+         2.15
+        ],
+        [
+         -1.2,
+         2.1
+        ],
+        [
+         -0.3,
+         1.75
+        ],
+        [
+         -0.22,
+         1.0
+        ],
+        [
+         -0.22,
+         -0.12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.6,
+       "ate_t": 2.35,
+       "pontos": [
+        [
+         -2.6,
+         2.3
+        ],
+        [
+         -1.0,
+         2.25
+        ],
+        [
+         0.25,
+         1.6
+        ],
+        [
+         0.28,
+         0.9
+        ],
+        [
+         0.28,
+         0.42
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 2.45,
+       "yaw": 0.0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.8,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 0.8,
+      "dist": 4
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 0.8,
+      "dist": 4
+     }
+    ]
+   },
+   "camera": {
+    "fov": 50,
+    "chaves": [
+     {
+      "pos": [
+       2.25,
+       1.6,
+       2.62
+      ],
+      "alvo": [
+       -0.15,
+       1.15,
+       0.9
+      ]
+     },
+     {
+      "pos": [
+       3.05,
+       1.75,
+       2.25
+      ],
+      "alvo": [
+       -0.05,
+       1.2,
+       0.25
+      ]
+     }
+    ]
+   },
+   "palavra_idx": 36,
+   "t0": 12.205,
+   "q0": 366,
    "q1": 432,
    "t1": 14.4,
-   "quadros": 112,
-   "falas": "Mas os elevadores utilizam um segredo escondido atrás das paredes."
+   "quadros": 66,
+   "falas": "segredo escondido atrás das paredes."
   },
   {
    "id": "S06",
@@ -281,9 +928,159 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Cabine em corte lateral com os passageiros: \"elevador de tração\".",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "subida",
+     "sentido": 1,
+     "tau_em_t0": -14.299999999999999
+    }
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.2,
+       "ate_t": 2.0,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -3.0,
+         2.15
+        ],
+        [
+         -1.2,
+         2.1
+        ],
+        [
+         -0.3,
+         1.75
+        ],
+        [
+         -0.22,
+         1.0
+        ],
+        [
+         -0.22,
+         -0.12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.6,
+       "ate_t": 2.35,
+       "pontos": [
+        [
+         -2.6,
+         2.3
+        ],
+        [
+         -1.0,
+         2.25
+        ],
+        [
+         0.25,
+         1.6
+        ],
+        [
+         0.28,
+         0.9
+        ],
+        [
+         0.28,
+         0.42
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 2.45,
+       "yaw": 0.0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "luz": {
+    "alvoLuz": [
+     0,
+     2.5,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8,
+    "luzCabine": 0.9
+   },
+   "rotulos": [
+    {
+     "texto": "elevador de tração",
+     "ancora": "cabine.topo",
+     "de_s": 0.9,
+     "lado": 1,
+     "d": [
+      0,
+      0.3,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "chaves": [
+     {
+      "pos": [
+       3.3,
+       1.9,
+       2.5
+      ],
+      "alvo": {
+       "ancora": "cabine.centro",
+       "d": [
+        0,
+        -0.1,
+        0
+       ]
+      }
+     },
+     {
+      "pos": [
+       3.1,
+       3.0,
+       2.3
+      ],
+      "alvo": {
+       "ancora": "cabine.centro",
+       "d": [
+        0,
+        0.1,
+        0
+       ]
+      }
+     }
+    ]
+   },
    "palavra_idx": 41,
    "t0": 14.41,
    "q0": 432,
@@ -299,9 +1096,156 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Do teto da cabine, os terminais e molas; a câmera sobe pelos 5 cabos.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "subida",
+     "sentido": 1,
+     "tau_em_t0": -14.299999999999999
+    }
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.2,
+       "ate_t": 2.0,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -3.0,
+         2.15
+        ],
+        [
+         -1.2,
+         2.1
+        ],
+        [
+         -0.3,
+         1.75
+        ],
+        [
+         -0.22,
+         1.0
+        ],
+        [
+         -0.22,
+         -0.12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 1.5707963267948966,
+     "movs": [
+      {
+       "de_t": -2.6,
+       "ate_t": 2.35,
+       "pontos": [
+        [
+         -2.6,
+         2.3
+        ],
+        [
+         -1.0,
+         2.25
+        ],
+        [
+         0.25,
+         1.6
+        ],
+        [
+         0.28,
+         0.9
+        ],
+        [
+         0.28,
+         0.42
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 2.45,
+       "yaw": 0.0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "luz": {
+    "alvoLuz": [
+     0,
+     6,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8,
+    "luzCabine": 0.9
+   },
+   "rotulos": [
+    {
+     "texto": "5 cabos de aço",
+     "ancora": "cabos.meio_cabine",
+     "de_s": 0.5,
+     "lado": 1,
+     "d": [
+      0,
+      -5.5,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 56,
+    "chaves": [
+     {
+      "pos": [
+       0.85,
+       5.75,
+       0.6
+      ],
+      "alvo": {
+       "ancora": "cabine.topo",
+       "d": [
+        0,
+        0.05,
+        0
+       ]
+      }
+     },
+     {
+      "pos": [
+       0.8,
+       7.75,
+       0.55
+      ],
+      "alvo": [
+       0,
+       11.8,
+       0.12
+      ]
+     }
+    ]
+   },
    "palavra_idx": 52,
    "t0": 17.084999999999997,
    "q0": 513,
@@ -317,9 +1261,105 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Os cabos abraçam a polia motriz; a câmera corre pelo eixo até o motor sem engrenagem (freio aberto).",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "id": "subida",
+     "sentido": 1,
+     "tau_em_t0": -14.299999999999999
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "luzCabine": 0,
+    "spot": {
+     "i": 5,
+     "dist": 4,
+     "ang": 0.5,
+     "pos": [
+      0.9,
+      33.6,
+      0.9
+     ],
+     "alvo": [
+      -0.1,
+      31.8,
+      -0.1
+     ]
+    }
+   },
+   "rotulos": [
+    {
+     "texto": "polia",
+     "ancora": "polia_motriz",
+     "de_s": 0.2,
+     "ate_s": 1.25,
+     "lado": 1
+    },
+    {
+     "texto": "motor elétrico",
+     "ancora": "motor",
+     "de_s": 1.4,
+     "lado": -1
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "chaves": [
+     {
+      "pos": [
+       1.1,
+       32.45,
+       1.35
+      ],
+      "alvo": [
+       0,
+       31.85,
+       -0.1
+      ]
+     },
+     {
+      "pos": [
+       0.75,
+       32.6,
+       1.45
+      ],
+      "alvo": [
+       -0.25,
+       32.0,
+       -0.1
+      ]
+     },
+     {
+      "pos": [
+       0.35,
+       32.7,
+       1.45
+      ],
+      "alvo": [
+       -0.5,
+       32.15,
+       -0.1
+      ]
+     }
+    ]
+   },
    "palavra_idx": 61,
    "t0": 19.345,
    "q0": 580,
@@ -1091,9 +2131,110 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
-   "objetivo": "A cabine vazia tende a subir: o sistema \"quer\" andar sozinho.",
+   "cena": "elevador",
+   "objetivo": "Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -55.0
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     15,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8
+   },
+   "setas": {
+    "de_s": 0.2,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       1.25
+      ],
+      "dir": 1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -0.6
+      ],
+      "dir": -1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "1.000 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.3,
+     "estilo": "valor",
+     "ate_s": 1.2
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.4,
+     "estilo": "valor",
+     "d": [
+      0,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "avisos": [
+    "cabine vazia: o contrapeso pesa mais"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       5.25,
+       15.55,
+       -0.1
+      ],
+      "alvo": [
+       0.0,
+       15.05,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       4.8,
+       15.3,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       14.95,
+       -0.32
+      ]
+     }
+    ]
+   },
    "palavra_idx": 203,
    "t0": 68.49,
    "q0": 2055,
@@ -1109,9 +2250,126 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
-   "objetivo": "Motor segura (torque contrário) e o freio está pronto; velocidade limitada.",
+   "cena": "elevador",
+   "objetivo": "O motor segura o movimento (torque contrário ao giro) e o freio fica pronto; velocidade limitada.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -55.0
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "luzCabine": 0,
+    "spot": {
+     "i": 5,
+     "dist": 4,
+     "ang": 0.5,
+     "pos": [
+      0.9,
+      33.6,
+      0.9
+     ],
+     "alvo": [
+      -0.1,
+      31.8,
+      -0.1
+     ]
+    }
+   },
+   "extra": "torque",
+   "freio": [
+    [
+     0,
+     1
+    ]
+   ],
+   "torque": {
+    "itens": [
+     {
+      "de_s": 0.25,
+      "sentido": 1,
+      "cor": "papel",
+      "raio": 0.95,
+      "a0": 1.7,
+      "arco": 1.3
+     },
+     {
+      "de_s": 1.0,
+      "sentido": -1,
+      "cor": "energia",
+      "raio": 1.17,
+      "a0": 3.1,
+      "arco": 1.3
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "motor segura",
+     "ancora": "motor",
+     "de_s": 1.0,
+     "lado": -1
+    },
+    {
+     "texto": "freio pronto",
+     "ancora": "freio",
+     "de_s": 1.9,
+     "lado": 1,
+     "d": [
+      0,
+      0.25,
+      0
+     ]
+    }
+   ],
+   "avisos": [
+    "velocidade máxima: 1,0 m/s"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       1.55,
+       32.3,
+       1.3
+      ],
+      "alvo": [
+       -0.2,
+       31.95,
+       -0.1
+      ]
+     },
+     {
+      "pos": [
+       1.35,
+       32.35,
+       1.15
+      ],
+      "alvo": [
+       -0.25,
+       32.0,
+       -0.1
+      ]
+     }
+    ]
+   },
    "palavra_idx": 213,
    "t0": 71.19,
    "q0": 2136,
@@ -1181,9 +2439,93 @@
     "ocorrencia": 4,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
-   "objetivo": "Os dois lados lado a lado, equilibrados.",
+   "cena": "elevador",
+   "objetivo": "Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -68.72
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     14.5,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     8,
+     -2
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.9
+   },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.1,
+      -0.1
+     ],
+     "semente": 3
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.400 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.3,
+     "estilo": "valor",
+     "ate_s": 1.5,
+     "d": [
+      0,
+      0.4,
+      0
+     ]
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.6,
+     "estilo": "valor"
+    }
+   ],
+   "avisos": [
+    "cabine + 400 kg = contrapeso"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       4.928,
+       18.526,
+       -0.734
+      ],
+      "alvo": [
+       0.0,
+       14.55,
+       -0.42
+      ]
+     },
+     {
+      "pos": [
+       4.536,
+       18.146,
+       -0.644
+      ],
+      "alvo": [
+       0.0,
+       14.45,
+       -0.42
+      ]
+     }
+    ]
+   },
    "palavra_idx": 245,
    "t0": 81.945,
    "q0": 2458,
@@ -1199,9 +2541,94 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Quadro de comando com inversor regenerativo (porta aberta).",
    "transicao_entrada": "corte",
+   "cabine": {
+    "x": 0
+   },
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "luzCabine": 0,
+    "spot": {
+     "i": 4,
+     "dist": 4,
+     "ang": 0.55,
+     "pos": [
+      -0.4,
+      33.4,
+      -0.2
+     ],
+     "alvo": [
+      -1.3,
+      32.2,
+      -1.5
+     ]
+    }
+   },
+   "modelo": {
+    "quadroAberto": true
+   },
+   "ancoras_extra": {
+    "inversor": [
+     -1.3,
+     32.45,
+     -1.62
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "inversor",
+     "ancora": "inversor",
+     "de_s": 0.6
+    }
+   ],
+   "avisos": [
+    "quadro com inversor regenerativo"
+   ],
+   "camera": {
+    "fov": 44,
+    "chaves": [
+     {
+      "pos": [
+       -1.0,
+       32.8,
+       0.4
+      ],
+      "alvo": [
+       -1.28,
+       32.3,
+       -1.55
+      ]
+     },
+     {
+      "pos": [
+       -1.12,
+       32.62,
+       0.02
+      ],
+      "alvo": [
+       -1.3,
+       32.3,
+       -1.6
+      ]
+     }
+    ]
+   },
    "palavra_idx": 255,
    "t0": 85.19999999999999,
    "q0": 2556,
@@ -1217,9 +2644,122 @@
     "ocorrencia": 6,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
-   "objetivo": "Cabine cheia descendo / vazia subindo: a gravidade favorece o movimento.",
+   "cena": "elevador",
+   "objetivo": "Cabine cheia descendo, contrapeso subindo: a gravidade favorece o movimento.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -75.63
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     14.2,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8
+   },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.3
+     ],
+     "semente": 1
+    },
+    {
+     "pos": [
+      0.0,
+      0.42
+     ],
+     "semente": 2,
+     "yaw": 0
+    }
+   ],
+   "setas": {
+    "de_s": 0.2,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       1.25
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -0.6
+      ],
+      "dir": 1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "1.800 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.3,
+     "estilo": "valor",
+     "ate_s": 1.6
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.8,
+     "estilo": "valor"
+    }
+   ],
+   "avisos": [
+    "cabine cheia descendo"
+   ],
+   "camera": {
+    "fov": 42,
+    "chaves": [
+     {
+      "pos": [
+       4.4,
+       17.2,
+       2.6
+      ],
+      "alvo": [
+       0,
+       14.3,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       4.0,
+       16.6,
+       2.4
+      ],
+      "alvo": [
+       0,
+       14.0,
+       -0.3
+      ]
+     }
+    ]
+   },
    "palavra_idx": 262,
    "t0": 88.07,
    "q0": 2642,
@@ -1235,9 +2775,105 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "O motor passa a gerador: fluxo de energia discreto do motor ao quadro.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -75.63
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "luzCabine": 0,
+    "spot": {
+     "i": 5,
+     "dist": 4,
+     "ang": 0.5,
+     "pos": [
+      0.9,
+      33.6,
+      0.9
+     ],
+     "alvo": [
+      -0.1,
+      31.8,
+      -0.1
+     ]
+    }
+   },
+   "extra": "energia_motor",
+   "modelo": {
+    "quadroAberto": true
+   },
+   "fluxo": {
+    "de_s": 0.35,
+    "crescer": 1.1
+   },
+   "ancoras_extra": {
+    "inversor": [
+     -1.3,
+     32.45,
+     -1.62
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "motor como gerador",
+     "ancora": "motor",
+     "de_s": 0.15,
+     "lado": -1
+    },
+    {
+     "texto": "inversor",
+     "ancora": "inversor",
+     "de_s": 1.3
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "chaves": [
+     {
+      "pos": [
+       1.2,
+       33.1,
+       1.4
+      ],
+      "alvo": [
+       -0.7,
+       32.2,
+       -0.8
+      ]
+     },
+     {
+      "pos": [
+       1.0,
+       33.15,
+       1.2
+      ],
+      "alvo": [
+       -0.8,
+       32.25,
+       -0.9
+      ]
+     }
+    ]
+   },
    "palavra_idx": 274,
    "t0": 91.58999999999999,
    "q0": 2748,
@@ -1253,9 +2889,86 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "A energia segue pela eletrocalha até a instalação do prédio (parte dela, não toda).",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -75.63
+    }
+   },
+   "extra": "energia_predio",
+   "modelo": {
+    "quadroAberto": true
+   },
+   "fluxo": {
+    "de_s": 0.2,
+    "crescer": 1.8
+   },
+   "ancoras_extra": {
+    "quadro_geral": [
+     -1.3,
+     1.3,
+     -1.45
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     -2,
+     15,
+     0
+    ],
+    "solDir": [
+     30,
+     45,
+     30
+    ],
+    "sombraTam": 24,
+    "sombraLonge": 120,
+    "sol": 2.3,
+    "env": 0.8,
+    "contra": 0.6
+   },
+   "rotulos": [
+    {
+     "texto": "quadro geral",
+     "ancora": "quadro_geral",
+     "de_s": 1.4
+    }
+   ],
+   "avisos": [
+    "parte da energia volta ao prédio"
+   ],
+   "camera": {
+    "fov": 34,
+    "chaves": [
+     {
+      "pos": [
+       26,
+       30,
+       22
+      ],
+      "alvo": [
+       -1.3,
+       25,
+       -1
+      ]
+     },
+     {
+      "pos": [
+       30,
+       15,
+       30
+      ],
+      "alvo": [
+       -1.3,
+       10.5,
+       -1
+      ]
+     }
+    ]
+   },
    "palavra_idx": 280,
    "t0": 93.99,
    "q0": 2820,
@@ -1271,9 +2984,156 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Dedo aperta o botão da botoeira do pavimento.",
    "transicao_entrada": "corte",
+   "andar": 4,
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -95.5
+    }
+   },
+   "pessoas": [
+    {
+     "variante": "homem_verde",
+     "yaw0": 1.4,
+     "movs": [
+      {
+       "de_t": 96.4,
+       "ate_t": 98.85,
+       "pontos": [
+        [
+         -2.3,
+         2.25
+        ],
+        [
+         -0.6,
+         2.05
+        ],
+        [
+         0.42,
+         1.62
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 98.6,
+       "yaw": 3.141592653589793,
+       "dur": 0.55
+      }
+     ],
+     "botao": {
+      "t": 98.95,
+      "mao": 1,
+      "alvo": [
+       0.61,
+       13.07,
+       1.23
+      ],
+      "segura": 0.3
+     }
+    }
+   ],
+   "indicador": true,
+   "botao_aceso": 99.38,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     13.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       14.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       14.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "camera": {
+    "fov": 50,
+    "chaves": [
+     {
+      "pos": [
+       1.9,
+       13.6,
+       2.75
+      ],
+      "alvo": [
+       0.2,
+       13.0,
+       1.3
+      ]
+     },
+     {
+      "pos": [
+       1.25,
+       13.3,
+       2.15
+      ],
+      "alvo": [
+       0.55,
+       13.08,
+       1.25
+      ]
+     },
+     {
+      "pos": [
+       0.98,
+       13.18,
+       1.78
+      ],
+      "alvo": [
+       0.62,
+       13.07,
+       1.2
+      ],
+      "fov": 40
+     }
+    ]
+   },
    "palavra_idx": 288,
    "t0": 97.0,
    "q0": 2910,
@@ -1289,9 +3149,149 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Pessoa espera; indicador de andar muda.",
    "transicao_entrada": "corte",
+   "andar": 4,
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -95.5
+    }
+   },
+   "pessoas": [
+    {
+     "variante": "homem_verde",
+     "yaw0": 1.4,
+     "movs": [
+      {
+       "de_t": 96.4,
+       "ate_t": 98.85,
+       "pontos": [
+        [
+         -2.3,
+         2.25
+        ],
+        [
+         -0.6,
+         2.05
+        ],
+        [
+         0.42,
+         1.62
+        ]
+       ]
+      }
+     ],
+     "giros": [
+      {
+       "t": 98.6,
+       "yaw": 3.141592653589793,
+       "dur": 0.55
+      }
+     ],
+     "botao": {
+      "t": 98.95,
+      "mao": 1,
+      "alvo": [
+       0.61,
+       13.07,
+       1.23
+      ],
+      "segura": 0.3
+     },
+     "olhar": [
+      0,
+      14.48,
+      1.2
+     ],
+     "olhar_de": 100.2
+    }
+   ],
+   "indicador": true,
+   "botao_aceso": 99.38,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     13.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       14.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       14.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "camera": {
+    "fov": 52,
+    "chaves": [
+     {
+      "pos": [
+       1.6,
+       12.75,
+       2.8
+      ],
+      "alvo": [
+       0.0,
+       14.2,
+       1.15
+      ]
+     },
+     {
+      "pos": [
+       1.5,
+       12.8,
+       2.75
+      ],
+      "alvo": [
+       0.0,
+       14.3,
+       1.15
+      ]
+     }
+    ]
+   },
    "palavra_idx": 298,
    "t0": 100.33,
    "q0": 3010,
@@ -1307,9 +3307,87 @@
     "ocorrencia": 2,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Prédio inteiro em corte, sistema completo funcionando.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -93.83
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -2,
+     15,
+     0
+    ],
+    "solDir": [
+     30,
+     45,
+     30
+    ],
+    "sombraTam": 24,
+    "sombraLonge": 120,
+    "sol": 2.5,
+    "env": 0.8,
+    "contra": 0.6
+   },
+   "setas": {
+    "de_s": 0.3,
+    "tam": 0.06,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       2.2
+      ],
+      "dir": 1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -2.2
+      ],
+      "dir": -1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "camera": {
+    "fov": 32,
+    "chaves": [
+     {
+      "pos": [
+       42.5,
+       19.5,
+       32.0
+      ],
+      "alvo": [
+       -2.6,
+       16.5,
+       -0.4
+      ]
+     },
+     {
+      "pos": [
+       41.0,
+       19.8,
+       34.0
+      ],
+      "alvo": [
+       -2.6,
+       16.5,
+       -0.4
+      ]
+     }
+    ]
+   },
    "palavra_idx": 304,
    "t0": 101.835,
    "q0": 3055,
@@ -1325,9 +3403,106 @@
     "ocorrencia": 4,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "A polia com os dois lados pendurados: gravidade dos dois lados, não vencida.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -87.57
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "luzCabine": 0,
+    "spot": {
+     "i": 5,
+     "dist": 4,
+     "ang": 0.5,
+     "pos": [
+      0.9,
+      33.6,
+      0.9
+     ],
+     "alvo": [
+      -0.1,
+      31.8,
+      -0.1
+     ]
+    }
+   },
+   "setas": {
+    "de_s": 0.3,
+    "tam": 0.075,
+    "itens": [
+     {
+      "ancora": "polia_motriz",
+      "d": [
+       0,
+       -0.75,
+       0.28
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "polia_desvio",
+      "d": [
+       0,
+       -0.55,
+       -0.05
+      ],
+      "dir": -1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "avisos": [
+    "a gravidade age nos dois lados"
+   ],
+   "camera": {
+    "fov": 46,
+    "chaves": [
+     {
+      "pos": [
+       1.65,
+       32.05,
+       0.95
+      ],
+      "alvo": [
+       0,
+       31.45,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       1.5,
+       31.95,
+       0.85
+      ],
+      "alvo": [
+       0,
+       31.35,
+       -0.32
+      ]
+     }
+    ]
+   },
    "palavra_idx": 308,
    "t0": 103.57499999999999,
    "q0": 3107,
@@ -1343,9 +3518,179 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Volta ao enquadramento da abertura.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -80.6
+    },
+    "portas": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.75,
+       "ate_t": 118.3,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -0.2,
+         -0.36
+        ],
+        [
+         -0.2,
+         0.9
+        ],
+        [
+         -0.55,
+         1.75
+        ],
+        [
+         -1.6,
+         2.1
+        ],
+        [
+         -3.2,
+         2.15
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.3,
+       "ate_t": 116.9,
+       "pontos": [
+        [
+         0.27,
+         0.5
+        ],
+        [
+         0.3,
+         1.35
+        ],
+        [
+         0.9,
+         1.95
+        ],
+        [
+         2.6,
+         2.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "indicador": true,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "camera": {
+    "fov": 64,
+    "chaves": [
+     {
+      "pos": [
+       0.8,
+       1.62,
+       2.86
+      ],
+      "alvo": [
+       -0.2,
+       1.0,
+       0.5
+      ]
+     },
+     {
+      "pos": [
+       0.75,
+       1.61,
+       2.85
+      ],
+      "alvo": [
+       -0.17,
+       1.0,
+       0.48
+      ]
+     }
+    ]
+   },
    "palavra_idx": 317,
    "t0": 106.02499999999999,
    "q0": 3181,
@@ -1361,9 +3706,183 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Portas abrem: conclusão.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -80.6
+    },
+    "portas": [
+     [
+      0.2,
+      0
+     ],
+     [
+      1.25,
+      1
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.75,
+       "ate_t": 118.3,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -0.2,
+         -0.36
+        ],
+        [
+         -0.2,
+         0.9
+        ],
+        [
+         -0.55,
+         1.75
+        ],
+        [
+         -1.6,
+         2.1
+        ],
+        [
+         -3.2,
+         2.15
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.3,
+       "ate_t": 116.9,
+       "pontos": [
+        [
+         0.27,
+         0.5
+        ],
+        [
+         0.3,
+         1.35
+        ],
+        [
+         0.9,
+         1.95
+        ],
+        [
+         2.6,
+         2.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "indicador": true,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "camera": {
+    "fov": 64,
+    "chaves": [
+     {
+      "pos": [
+       0.75,
+       1.61,
+       2.85
+      ],
+      "alvo": [
+       -0.17,
+       1.0,
+       0.48
+      ]
+     },
+     {
+      "pos": [
+       0.68,
+       1.6,
+       2.84
+      ],
+      "alvo": [
+       -0.12,
+       1.0,
+       0.45
+      ]
+     }
+    ]
+   },
    "palavra_idx": 327,
    "t0": 109.77,
    "q0": 3293,
@@ -1379,9 +3898,186 @@
     "ocorrencia": 1,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "CTA discreto: ícone em \"Curta\"; nome do canal em \"siga\" (evento interno).",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -80.6
+    },
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.75,
+       "ate_t": 118.3,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -0.2,
+         -0.36
+        ],
+        [
+         -0.2,
+         0.9
+        ],
+        [
+         -0.55,
+         1.75
+        ],
+        [
+         -1.6,
+         2.1
+        ],
+        [
+         -3.2,
+         2.15
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.3,
+       "ate_t": 116.9,
+       "pontos": [
+        [
+         0.27,
+         0.5
+        ],
+        [
+         0.3,
+         1.35
+        ],
+        [
+         0.9,
+         1.95
+        ],
+        [
+         2.6,
+         2.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "indicador": true,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "extra": "cta",
+   "cta": {
+    "curta": 111.93,
+    "siga": 112.77,
+    "nome": 6.38,
+    "y": 0.14
+   },
+   "camera": {
+    "fov": 64,
+    "chaves": [
+     {
+      "pos": [
+       0.68,
+       1.6,
+       2.84
+      ],
+      "alvo": [
+       -0.12,
+       1.0,
+       0.45
+      ]
+     },
+     {
+      "pos": [
+       0.6,
+       1.58,
+       2.83
+      ],
+      "alvo": [
+       -0.08,
+       1.0,
+       0.42
+      ]
+     }
+    ]
+   },
    "palavra_idx": 333,
    "t0": 111.81,
    "q0": 3354,
@@ -1397,9 +4093,187 @@
     "ocorrencia": 2,
     "antes_s": 0.12
    },
-   "cena": "provisoria",
+   "cena": "elevador",
    "objetivo": "Pessoas saem da cabine; o CTA permanece discreto; o vídeo termina com a fala, sem vinheta separada.",
    "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -80.6
+    },
+    "portas": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "pessoas": [
+    {
+     "variante": "homem_camisa",
+     "carrinho": {
+      "recuo": 0.72
+     },
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.75,
+       "ate_t": 118.3,
+       "recuo": 0.72,
+       "pontos": [
+        [
+         -0.2,
+         -0.36
+        ],
+        [
+         -0.2,
+         0.9
+        ],
+        [
+         -0.55,
+         1.75
+        ],
+        [
+         -1.6,
+         2.1
+        ],
+        [
+         -3.2,
+         2.15
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "variante": "mulher_terracota",
+     "yaw0": 0.0,
+     "movs": [
+      {
+       "de_t": 114.3,
+       "ate_t": 116.9,
+       "pontos": [
+        [
+         0.27,
+         0.5
+        ],
+        [
+         0.3,
+         1.35
+        ],
+        [
+         0.9,
+         1.95
+        ],
+        [
+         2.6,
+         2.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "indicador": true,
+   "luz": {
+    "alvoLuz": [
+     -0.3,
+     1.2,
+     1.6
+    ],
+    "solDir": [
+     6,
+     5,
+     4
+    ],
+    "sombraTam": 4,
+    "sombraLonge": 30,
+    "sol": 1.2,
+    "env": 0.75,
+    "contra": 0.35,
+    "ceu": 0.35,
+    "luzCabine": 0.9,
+    "pontuais": [
+     {
+      "pos": [
+       -0.3,
+       2.45,
+       2.05
+      ],
+      "i": 1.6,
+      "dist": 5
+     },
+     {
+      "pos": [
+       -1.8,
+       2.45,
+       2.05
+      ],
+      "i": 1.4,
+      "dist": 5
+     },
+     {
+      "pos": [
+       0.0,
+       2.2,
+       0.15
+      ],
+      "i": 0.6,
+      "dist": 2.5
+     }
+    ]
+   },
+   "modelo": {
+    "corteCabine": false,
+    "corteX": 3.6,
+    "predioExt": {
+     "x": [
+      -7.0,
+      3.6
+     ],
+     "z": [
+      -5.0,
+      5.0
+     ]
+    }
+   },
+   "extra": "cta",
+   "cta": {
+    "curta": 111.93,
+    "siga": 112.77,
+    "nome": 6.38,
+    "y": 0.14
+   },
+   "camera": {
+    "fov": 64,
+    "curva": "linear",
+    "chaves": [
+     {
+      "pos": [
+       0.6,
+       1.58,
+       2.83
+      ],
+      "alvo": [
+       -0.08,
+       1.0,
+       0.42
+      ]
+     },
+     {
+      "pos": [
+       0.5,
+       1.56,
+       2.82
+      ],
+      "alvo": [
+       -0.05,
+       1.0,
+       0.4
+      ]
+     }
+    ]
+   },
    "palavra_idx": 344,
    "t0": 114.03,
    "q0": 3421,

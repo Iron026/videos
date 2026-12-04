@@ -582,6 +582,35 @@ function mobilia(THREE, M, Lt, tipo, x, y, z, R) {
   return null;
 }
 
+// ---------- quadro do inversor com a porta aberta (opção quadroAberto; usado só na produção do EP04) ----------
+// caixa sem a porta, fundo de montagem, inversor regenerativo (dissipador aletado, display), contatores, bornes e canaletas;
+// porta aberta ~105° presa na dobradiça do lado x1. Peças individuais (nomes 'quadro_*') para rótulos e destaque.
+function quadroAberto(THREE, M, S, x0, x1, yL1, hq, zR0) {
+  const zf = zR0 + 0.42, y0 = yL1 + 0.10, y1 = yL1 + hq, e = 0.015;
+  S(x0, x1, y0, y0 + e, zR0, zf, M.painel, 'quadro_caixa'); S(x0, x1, y1 - e, y1, zR0, zf, M.painel, 'quadro_caixa');
+  S(x0, x0 + e, y0, y1, zR0, zf, M.painel, 'quadro_caixa'); S(x1 - e, x1, y0, y1, zR0, zf, M.painel, 'quadro_caixa');
+  S(x0, x1, y0, y1, zR0, zR0 + e, M.painel, 'quadro_caixa');
+  const zp = zR0 + 0.03;   // placa de montagem
+  S(x0 + 0.03, x1 - 0.03, y0 + 0.04, y1 - 0.04, zR0 + e, zp, M.galvanizado, 'quadro_placa');
+  // inversor: corpo, dissipador aletado em cima, display e teclado
+  const ix0 = x0 + 0.08, ix1 = x1 - 0.08, iy0 = y0 + 0.75, iy1 = y0 + 1.35;
+  S(ix0, ix1, iy0, iy1, zp, zp + 0.2, M.acoEscuro, 'quadro_inversor', { raio: 0.008 });
+  for (let k = 0; k < 9; k++) { const xx = ix0 + 0.03 + k * (ix1 - ix0 - 0.06) / 8; S(xx - 0.004, xx + 0.004, iy1, iy1 + 0.12, zp + 0.02, zp + 0.18, M.galvanizado, 'quadro_dissipador'); }
+  S(ix0 + 0.06, ix1 - 0.06, iy0 + 0.36, iy0 + 0.47, zp + 0.2, zp + 0.206, M.sinalVerde, 'quadro_display');
+  for (let k = 0; k < 4; k++) S(ix0 + 0.07 + k * 0.06, ix0 + 0.11 + k * 0.06, iy0 + 0.25, iy0 + 0.29, zp + 0.2, zp + 0.208, M.botao, 'quadro_tecla');
+  S(ix0, ix1, iy0 + 0.05, iy0 + 0.12, zp + 0.2, zp + 0.203, M.amarelo, 'quadro_etiqueta');
+  // trilho DIN com contatores e disjuntores, régua de bornes, canaletas cinza
+  S(x0 + 0.05, x1 - 0.05, y0 + 0.5, y0 + 0.535, zp, zp + 0.008, M.galvanizado, 'quadro_trilho');
+  for (let k = 0; k < 5; k++) { const xx = x0 + 0.08 + k * 0.07; S(xx, xx + 0.055, y0 + 0.44, y0 + 0.6, zp + 0.008, zp + 0.11, k < 3 ? M.painel : M.acoEscuro, 'quadro_contator', { raio: 0.004 }); }
+  S(x0 + 0.05, x1 - 0.05, y0 + 0.18, y0 + 0.24, zp, zp + 0.05, M.acoEscuro, 'quadro_bornes');
+  for (const yy of [y0 + 0.3, y0 + 0.66, y1 - 0.12]) S(x0 + 0.04, x1 - 0.04, yy, yy + 0.05, zp, zp + 0.06, M.forro, 'quadro_canaleta');
+  // porta aberta (gira em torno da dobradiça em x1, z = zf)
+  const porta = new THREE.Group(); porta.position.set(x1, 0, zf); porta.rotation.y = -1.83;
+  porta.add(caixa(THREE, M, -(x1 - x0) + 0.02, 0, y0 + 0.03, y1 - 0.03, 0, 0.012, M.painel, null, 'quadro_porta', { raio: 0.004 }));
+  porta.add(caixa(THREE, M, -(x1 - x0) + 0.06, -0.04, y0 + 0.4, y0 + 0.9, 0.012, 0.016, M.forro, null, 'quadro_porta_esquema'));
+  S.raiz.add(porta);
+}
+
 // ---------- prédio em corte: poço, andares com hall e apartamentos, fachada, casa de máquinas, fundo do poço ----------
 function criarPredio(THREE, M, geo, o) {
   const raiz = new THREE.Group(); raiz.name = 'predio';
@@ -592,6 +621,7 @@ function criarPredio(THREE, M, geo, o) {
     const m = caixa(THREE, M, x0, xa, y0, y1, z0, z1, mat, cx, nome, op); raiz.add(m); return m;
   };
   const S = (x0, x1, y0, y1, z0, z1, mat, nome, op = {}) => { const m = caixa(THREE, M, x0, x1, y0, y1, z0, z1, mat, null, nome, op); raiz.add(m); return m; };
+  S.raiz = raiz;
   const vao = geo.cabine.porta.vao / 2, hp = geo.cabine.porta.altura, niveis = geo.niveis, n = niveis.length;
   const ext = o.predioExt || { x: [-7.0, cx], z: [-5.0, 5.0] };
   const zH0 = P.z[1] + e, zH1 = 2.9, zA0 = 3.02, zF = ext.z[1] - 0.06, zB = ext.z[0] + 0.06, zN = P.z[0] - e, xW = ext.x[0] + 0.06, xHall = -4.2, xCore = P.x[0] - e;
@@ -739,6 +769,7 @@ function criarPredio(THREE, M, geo, o) {
   // quadro de comando + inversor (RAL 7035) encostados na parede do fundo, porta voltada para +z
   for (const [x0, x1, hq] of [[-2.25, -1.60, 2.0], [-1.55, -1.05, 1.8]]) {
     am(x0, x1, yL1, yL1 + 0.10, zR0 + 0.03, zR0 + 0.40, M.base);
+    if (o.quadroAberto && x0 > -1.6) { quadroAberto(THREE, M, S, x0, x1, yL1, hq, zR0); continue; }   // EP04 produção: inversor com a porta aberta
     am(x0, x1, yL1 + 0.10, yL1 + hq, zR0, zR0 + 0.42, M.painel, { raio: 0.01 });
     am(x0 + 0.02, x1 - 0.02, yL1 + 0.13, yL1 + hq - 0.03, zR0 + 0.42, zR0 + 0.428, M.painel, { raio: 0.004 });
     am(x1 - 0.08, x1 - 0.05, yL1 + 0.95, yL1 + 1.15, zR0 + 0.428, zR0 + 0.45, M.acoEscuro, { raio: 0.004 });

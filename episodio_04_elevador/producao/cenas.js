@@ -16,6 +16,11 @@ const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
 // ---------- estado da cabine: viagem (perfil físico) ou parada num nível; portas por chaves (tempo local) ----------
 export function posicaoCabine(plano, U, t) {
   const c = plano.cabine || {};
+  if (c.sequencia) {   // várias viagens em tempo real τ = (t − t_ref) × escala (time-lapse); entre viagens a cabine fica parada
+    const tr = (t - c.t_ref) * (c.escala_tempo || 1); let x = c.x0 ?? 0;
+    for (const q of c.sequencia) { if (tr < q.t_ini) break; const P = U.CURVAS[q.perfil || 'perfil_viagem'], s = U.A.amostrar(P.x_m, P.fps, tr - q.t_ini); x = q.base + q.sentido * s; }
+    return x;
+  }
   const v = c.viagem || plano.viagem;
   if (!v) return c.x ?? 0;
   const P = U.CURVAS[v.perfil || 'perfil_viagem'];
@@ -191,16 +196,23 @@ export function elevador(plano, U) {
   s.add(E.grupo);
   E.grupo.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   for (const l of E.luzesCabine) l.intensity = o.luzCabine ?? 0.7;
+  for (const [k, v] of Object.entries(plano.ancoras_extra || {})) E.ancoras[k] = () => V3(v);
   for (const nome of mo.ocultar || []) E.grupo.traverse(m => { if (m.isMesh && m.name.startsWith(nome)) m.visible = false; });
   const pessoas = montarPessoas(plano, U, s, E, geo);
   const ind = plano.indicador ? montarIndicador(U, s, geo, plano.andar ?? 0, plano.indicador) : null;
   const bot = plano.botao_aceso ? montarBotao(U, s, geo, plano.andar ?? 0) : null;
   const camFn = camDe(plano);
-  const extra = plano.extra ? EXTRA[plano.extra] : null;
-  const ctx = extra ? extra.montar?.(plano, U, s, E, geo) : null;
+  // cargas presas ao piso da cabine (paletes de 400 kg), em coordenadas da cabine
+  for (const c of plano.cargas_cabine || []) {
+    const pl = criarPalete(THREE, mats(), matsCarga(), { semente: c.semente ?? 1 });
+    pl.grupo.position.set(c.pos[0], 0.0, geo.cabine.centro_z + c.pos[1]); pl.grupo.rotation.y = c.yaw ?? 0;
+    E.partes.cab.grupo.add(pl.grupo);
+  }
+  const extras = [].concat(plano.extra || []).map(n => { if (!EXTRA[n]) throw new Error('extra desconhecido: ' + n); return EXTRA[n].montar(plano, U, s, E, geo); });
+  const ctx = { overlay: juntarOverlays(...extras.map(x => x.overlay)), update: (...a) => extras.forEach(x => x.update?.(...a)) };
   const cena = {
     scene: s, camera: camFn(plano, U, 0, E), ancoras: E.ancoras, elevador: E,
-    overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx?.overlay),
+    overlay: juntarOverlays(overlaySetas(plano, U, E.ancoras), ctx.overlay),
     update(lt, t) {
       const dt = 1 / (2 * U.FPS), x = posicaoCabine(plano, U, t), v = (posicaoCabine(plano, U, t + dt) - posicaoCabine(plano, U, t - dt)) / (2 * dt);
       E.definir({ x, v, portas: valorChaves(plano.cabine?.portas, lt, 0), freio: valorChaves(plano.freio, lt, 1) });
@@ -215,7 +227,7 @@ export function elevador(plano, U) {
         spot.intensity = o.spot.i * k; spot.distance = o.spot.dist ?? 6; spot.angle = o.spot.ang ?? 0.4;
         spot.position.copy(o.spot.pos_rel ? alvo.clone().add(V3(o.spot.pos_rel)) : V3(o.spot.pos)); spot.target.position.copy(alvo);
       }
-      if (ctx?.update) ctx.update(lt, t, x, v);
+      ctx.update(lt, t, x, v);
       cena.camera = camFn(plano, U, lt, E);
       return { exposicao: valorChaves(o.exposicao_chaves, lt, o.exposicao ?? 1.0) };
     },
