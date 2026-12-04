@@ -92,7 +92,7 @@ plano('S07', 'elevador', cabine={'viagem': SUBIDA}, pessoas=[P_A, P_B], luz=CORT
                                     {'pos': {'ancora': 'cabine.topo', 'd': [0.85, 0.55, 0.45]}, 'alvo': {'ancora': 'cabine.topo', 'd': [0, 1.6, 0]}}]})
 plano('S08', 'elevador', cabine={'viagem': SUBIDA}, luz=MAQ_LUZ,
       rotulos=[{'texto': 'polia', 'ancora': 'polia_motriz', 'de_s': 0.2, 'ate_s': 1.25, 'lado': 1}, {'texto': 'motor elétrico', 'ancora': 'motor', 'de_s': 1.4, 'lado': -1}],
-      camera={'fov': 42, 'chaves': [{'pos': [1.1, 32.45, 1.35], 'alvo': [0, 31.85, -0.1]}, {'pos': [0.75, 32.6, 1.45], 'alvo': [-0.25, 32.0, -0.1]}, {'pos': [0.35, 32.7, 1.45], 'alvo': [-0.5, 32.15, -0.1]}]})
+      camera={'fov': 42, 'chaves': [{'pos': [0.88, 32.52, 1.38], 'alvo': [-0.15, 31.94, -0.1]}, {'pos': [0.66, 32.62, 1.43], 'alvo': [-0.3, 32.04, -0.1]}, {'pos': [0.35, 32.7, 1.45], 'alvo': [-0.5, 32.15, -0.1]}]})
 # S09–S13: planos aprovados da PoC V2, com os mesmos tempos relativos e as mesmas viagens (deslocadas para o tempo global)
 for sid, pid in [('S09', 'P1'), ('S10', 'P2'), ('S11', 'P3'), ('S12', 'P4'), ('S13', 'P5')]:
     q = copy.deepcopy(POC[pid])
