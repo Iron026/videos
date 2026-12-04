@@ -1,13 +1,25 @@
 # 5. Pendências que dependem de você
 
-_Atualizado na PoC V2 (`06_poc_v2_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
+_Atualizado na prévia completa (`08_previa_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
+
+## Prévia completa (novo)
+1. **Aprovar (ou corrigir) a prévia completa** (`producao/saida/episodio_04_elevador_producao_previa_com_legendas.mp4`).
+   - O render definitivo não começa sem isso.
+2. **10 quadros rápidos** (S02, S15, S36, S43): são passadas de pessoas perto da câmera e a única reprovação automática.
+   - Aceitar como movimento natural, ou abrir esses planos / deixar o passo ainda mais lento?
+3. **Processos no render definitivo:** 4 processos deram quadros idênticos aos de 1 (SHA-256, 275/275), com 2,67× menos tempo de parede.
+   - Estimativa: ≈ 40 min, contra ≈ 1 h 45 min com 1 processo.
+   - O padrão do Manual (1) **não** foi alterado. Decisão sua.
+4. **Blocos maiores** (`--bloco 60`): proposta para cortar ≈ 10 min de inicializações por render. Não testada nem aplicada.
+5. **`docs/poc_v2/comparacao_v1_v2_lado_a_lado.mp4`** está no repositório público e contém trecho da narração. Mantém até confirmar a licença?
+
 
 ## Decisões
-1. **Aprovar (ou corrigir) a qualidade visual da PoC V2.**
+1. ~~**Aprovar (ou corrigir) a qualidade visual da PoC V2.**~~ Aprovada como padrão; a prévia completa foi feita a partir dela.
    - A V1 foi aprovada só como validação da infraestrutura.
    - Os 5 itens da camada 5 estão em `06_poc_v2_relatorio.md`.
    - O render definitivo não começa sem isso.
-2. **Experimento C1 (sem contrapeso).**
+2. ~~**Experimento C1 (sem contrapeso).**~~ Feito na prévia como guincho de tambor simplificado, sinalizado (S16–S23), com 1.800 / 1.400 / 400 kg e 17.658 N → 3.924 N. Detalhes abaixo, mantidos como registro.
    - Na física real, sem contrapeso a polia de tração **escorrega** (T2 = 0).
    - Proposta: um guincho de tambor simplificado, sinalizado como "Experimento simplificado", com os valores 1.800 kg; 1.400 kg; 400 kg; 17.658 N → 3.924 N.
    - Sem afirmar redução proporcional de energia e sem generalizar para todos os tipos de elevador.
