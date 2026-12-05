@@ -291,9 +291,10 @@ export function marcha(THREE, pessoa, traj, opts) {
       // o pé que está mais para trás em relação ao sentido do movimento dá o passo
       const vv = vel(t).normalize(), atras = [0, 1].map(i => pes[i].pos.clone().sub(traj.estado(t).pos).dot(vv));
       const i = atras[0] < atras[1] ? 0 : 1;
-      // passo antecipado: se o corpo já passou ~0,22·altura do pé de trás (arrancada/curva), o passo sai agora — senão a perna
-      // esticava e o quadril descia (agachamento na saída da cabine, S43)
-      if (t >= tProx || -Math.min(atras[0], atras[1]) > 0.22 * s * ALT_REF) {
+      // passo antecipado: se o corpo já passou ~0,15·altura do pé de trás, o passo sai agora — senão a perna esticava e o quadril
+      // descia (agachamento). v9: era 0,22·altura; em passo calmo (≤ 0,6 m/s) o pé de trás ficava até 0,36 m atrás do corpo e a
+      // pelve descia 11–13 cm, subindo de uma vez quando o pé decolava (tranco em S42 q3407). Com 0,15: 5–8 cm, passos mais curtos.
+      if (t >= tProx || -Math.min(atras[0], atras[1]) > 0.15 * s * ALT_REF) {
         // duração do passo pela velocidade que o corpo terá logo adiante (na arrancada, a do instante subestimava e o passo ficava longo)
         const vp = Math.max(v, vel(t + 0.3).length(), vel(t + 0.6).length());
         const Tpasso = Math.min(0.64, Math.max(Tbase * 0.8, 0.52 * s / vp)), tl = t + Math.min(Tbal, Tpasso * 0.72), alvo = ideal(tl, i, 0.45 * Tpasso);   // passo ≤ 0,52·altura; o pé pousa ~meio passo à frente do corpo (o corpo passa sobre ele)
