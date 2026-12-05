@@ -29,9 +29,14 @@ producao/saida/stem_musica.flac
 producao/som/*.flac
 producao/__pycache__/
 # prévia completa: stems derivados e amostras 1080 (quadros renderizados) ficam fora do git;
-# os MP4 da prévia são versionados só depois de validados (git add -f na entrega)
+# v10: MP4 com a narração NÃO são versionados enquanto a licença comercial da narração não estiver confirmada
+# (repositório público). Nada de git add -f. Hashes em docs/11_exposicao_narracao.md.
 producao/saida/stem_*.flac
 producao/saida/amostras_1080/
 producao/saida/*.mp4
 # versões anteriores da prévia (MP4 e relatórios copiados para comparação antes/depois): fora do git
 producao/saida/versoes/
+# v10: MP4 das PoCs e comparativo com narração: retirados do rastreamento (cópias locais mantidas; continuam no histórico)
+poc/saida/*.mp4
+poc_v2/saida/*.mp4
+docs/poc_v2/*.mp4
