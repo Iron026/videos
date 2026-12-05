@@ -55,6 +55,11 @@ BOTAO = ('../som/biblioteca/331212.mp3', [0.17, 0.56], "331212 'elevator button 
 RODIZIO = {'paleteira': ('../som/biblioteca/488128.mp3', (3.0, 5.0), 4.0, 21, "488128 'PalletJack_PANNED' (mtbusler, CC0)"),
            'carrinho': ('../som/biblioteca/877389.mp3', (0.0, 2.95), 3.5, 22, "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0)")}
 GERADOS = ('passos_', 'botao_', 'rodizio_')
+# v10: margem de mascaramento maior (padrão do montar.py: 12 dB) SÓ nos efeitos que cobriam palavras da narração.
+# Critério: cada palavra cujo "resto" (música + efeitos, banda do celular 350 Hz–7 kHz) é dominado por um efeito fica
+# ≥ 10 dB abaixo da voz na duração inteira da palavra. Na v9 os passos e o rodízio do fim (S42–S43) cobriam «vídeo»,
+# «o», «escondidos», «dias» (5,6–9,8 dB). Busca da menor margem que resolve: docs/09 (relatório de mixagem).
+MARGEM = {'passos_s43_homem': 16.0, 'passos_s43_mulher': 17.5, 'rodizio_s42': 15.5}
 
 
 def eventos(sb):
@@ -114,7 +119,10 @@ def entradas():
                     'fonte': f'{desc} — {len(uniq)} passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)',
                     'plano': plano})
     sb = json.load(open(os.path.join(AQUI, '..', 'storyboard_resolvido.json'), encoding='utf-8'))
-    return out + eventos(sb)
+    out = out + eventos(sb)
+    for e in out:
+        if e['id'] in MARGEM: e['margem_mascara_db'] = MARGEM[e['id']]
+    return out
 
 
 def main():

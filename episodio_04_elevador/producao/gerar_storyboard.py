@@ -196,6 +196,11 @@ plano('S21', 'bancada', bancada={'contrapeso': True, 'cargas': DUAS}, luz=BAN_LU
 # v9: "sem contrapeso" aponta para o topo da cabine de cima (antes: para cima e à esquerda da polia de cima). Na polia o
 # texto cobria metade dela e encostava no aviso do topo (folga 0 px no 1080); no S23 a polia fica sob o aviso.
 SC_A, SC_D, SC_SUBIR = 'cabine2.centro', [0.3, 0.55, 0], 2.2    # texto acima do ponto (sem espaço ao lado, deslizava sobre ele)
+# v10: "com contrapeso" no vão entre a polia de baixo e o topo da cabine de baixo (como o "sem contrapeso" na bancada de
+# cima), apontando para o cabo do lado do contrapeso, à esquerda do texto. Antes ficava logo abaixo da ponta da seta de
+# 17.658 N, que encostava nele no 1080 com o enquadramento mais aberto; no 1080 o texto ocupa ~48 % da largura e não cabe
+# ao lado da seta.
+CC_D = [-0.75, -1.5, 0]
 # comparação: duas bancadas empilhadas (formato vertical). Em cima: sem contrapeso (guincho); embaixo: com contrapeso.
 EMP = {'contrapeso': True, 'cargas': DUAS, 'compacta': True, 'empilhar': [{'dy': 7.6, 'guincho': True, 'compacta': True, 'cargas': DUAS, 'massa_cabine': M_CAB + M_CARGA}]}
 SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1, 'resultante', de_cima, papel='resultante sem contrapeso'),
@@ -203,15 +208,19 @@ SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1,
 CAM_EMP = lambda z0, z1, dy=0.0: {'fov': 40, 'chaves': [{'pos': [0.45, 6.9 + dy, z0], 'alvo': [0.45, 6.8 + dy, 0]}, {'pos': [0.45, 6.9 + dy, z1], 'alvo': [0.45, 6.8 + dy, 0]}]}
 plano('S22', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['força que o motor precisa vencer'],
       setas3d=SET_EMP(0.35, 99), setas_espessura=1.7,
-      rotulos=[ROT('sem contrapeso', SC_A, 0.2, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', 0.2, 1, d=[-0.9, 0.9, 0], fixo=True),
+      rotulos=[ROT('sem contrapeso', SC_A, 0.2, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', 0.2, 1, d=CC_D, fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', 1.75, 1)],
-      camera=CAM_EMP(23.6, 22.6))
+      # v10: enquadramento ~12 % mais aberto e 0,44 m mais alto (S22 e S23): a viga do pórtico de cima (topo y 14,2) e a polia
+      # de cima (topo 13,6) ficavam sob o aviso do topo (faixa 8–12,5 % da altura). Agora viga ≥ 14,6 % e polia ≥ 16 % da
+      # altura; no S23 a ponta da seta de 3.924 N fica acima de 86 % (área segura). O fim do S22 = início do S23 (antes o
+      # corte também saltava 0,75 m na altura da câmera); o S23 abre devagar em vez de fechar.
+      camera=CAM_EMP(26.6, 26.0, dy=0.44))
 plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['mesma escala de força'],
       setas3d=SET_EMP(-1, 0.45), setas_espessura=1.7,
-      rotulos=[ROT('sem contrapeso', SC_A, -1, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=[-0.9, 0.9, 0], fixo=True),
+      rotulos=[ROT('sem contrapeso', SC_A, -1, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=CC_D, fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', -1, 1), ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0.ponta', 1.2, -1),
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
-      camera=CAM_EMP(22.6, 21.9, dy=-0.75))
+      camera=CAM_EMP(26.0, 26.4, dy=0.44))
 plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0], [2.7, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.75, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [1.6, 1.75, 5.4], 'alvo': [0.8, 1.35, 0]}, {'pos': [1.4, 1.7, 4.7], 'alvo': [0.8, 1.32, 0]}]})

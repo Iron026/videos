@@ -3,8 +3,8 @@
  "perfil": "previa",
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "quando": "2026-12-05T02:49:11",
- "nulo_soma_stems_dbfs": -180.6,
+ "quando": "2026-12-05T12:37:06",
+ "nulo_soma_stems_dbfs": -192.6,
  "loudness": [
   {
    "passo": 0,
@@ -19,9 +19,9 @@
    "id": "hall_tom",
    "instante_s": 0.0,
    "fala_ativa_lufs": -17.6,
-   "efeito_lufs_final": -43.88,
+   "efeito_lufs_final": -45.38,
    "folga_min_mascaramento_antes_db": 11.7,
-   "corte_mascaramento_db": 0.3,
+   "corte_mascaramento_db": 1.8,
    "alvo_regra_perspectiva": -43.56,
    "teto": -39.6
   },
@@ -37,21 +37,21 @@
   },
   {
    "id": "passos_s01_mulher",
-   "instante_s": 0.231,
+   "instante_s": 0.01,
    "fala_ativa_lufs": -17.7,
-   "efeito_lufs_final": -41.71,
-   "folga_min_mascaramento_antes_db": 8.0,
-   "corte_mascaramento_db": 4.0,
+   "efeito_lufs_final": -40.26,
+   "folga_min_mascaramento_antes_db": 9.4,
+   "corte_mascaramento_db": 2.6,
    "alvo_regra_perspectiva": -37.64,
    "teto": -37.7
   },
   {
    "id": "passos_s01_homem",
-   "instante_s": 0.243,
+   "instante_s": 0.027,
    "fala_ativa_lufs": -17.2,
-   "efeito_lufs_final": -41.65,
-   "folga_min_mascaramento_antes_db": 7.6,
-   "corte_mascaramento_db": 4.4,
+   "efeito_lufs_final": -37.2,
+   "folga_min_mascaramento_antes_db": 14.1,
+   "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -37.14,
    "teto": -37.2
   },
@@ -59,9 +59,9 @@
    "id": "porta_fecha_s02",
    "instante_s": 2.49,
    "fala_ativa_lufs": -17.8,
-   "efeito_lufs_final": -37.74,
+   "efeito_lufs_final": -39.73,
    "folga_min_mascaramento_antes_db": 13.0,
-   "corte_mascaramento_db": 0.0,
+   "corte_mascaramento_db": 2.0,
    "alvo_regra_perspectiva": -37.74,
    "teto": -34.8
   },
@@ -129,9 +129,9 @@
    "id": "casa_de_maquinas",
    "instante_s": 21.45,
    "fala_ativa_lufs": -18.8,
-   "efeito_lufs_final": -39.8,
+   "efeito_lufs_final": -40.07,
    "folga_min_mascaramento_antes_db": 13.2,
-   "corte_mascaramento_db": 0.0,
+   "corte_mascaramento_db": 0.3,
    "alvo_regra_perspectiva": -38.74,
    "teto": -39.8
   },
@@ -167,10 +167,10 @@
   },
   {
    "id": "passos_s14_paleteira",
-   "instante_s": 36.215,
+   "instante_s": 36.282,
    "fala_ativa_lufs": -18.3,
    "efeito_lufs_final": -40.74,
-   "folga_min_mascaramento_antes_db": 13.1,
+   "folga_min_mascaramento_antes_db": 13.9,
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -40.74,
    "teto": -39.3
@@ -219,9 +219,9 @@
    "id": "porta_abre_s24",
    "instante_s": 63.26,
    "fala_ativa_lufs": -19.3,
-   "efeito_lufs_final": -38.32,
+   "efeito_lufs_final": -41.82,
    "folga_min_mascaramento_antes_db": 11.0,
-   "corte_mascaramento_db": 1.0,
+   "corte_mascaramento_db": 4.5,
    "alvo_regra_perspectiva": -37.3,
    "teto": -36.3
   },
@@ -247,10 +247,10 @@
   },
   {
    "id": "passos_s28_paleteira",
-   "instante_s": 74.447,
+   "instante_s": 74.522,
    "fala_ativa_lufs": -18.8,
    "efeito_lufs_final": -41.24,
-   "folga_min_mascaramento_antes_db": 14.8,
+   "folga_min_mascaramento_antes_db": 18.3,
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -41.24,
    "teto": -39.8
@@ -269,9 +269,9 @@
    "id": "bancada_motor_leve",
    "instante_s": 78.65,
    "fala_ativa_lufs": -18.3,
-   "efeito_lufs_final": -41.21,
+   "efeito_lufs_final": -45.21,
    "folga_min_mascaramento_antes_db": 9.1,
-   "corte_mascaramento_db": 2.9,
+   "corte_mascaramento_db": 6.9,
    "alvo_regra_perspectiva": -36.3,
    "teto": -38.3
   },
@@ -317,13 +317,13 @@
   },
   {
    "id": "passos_s36",
-   "instante_s": 97.289,
-   "fala_ativa_lufs": -18.0,
-   "efeito_lufs_final": -37.0,
-   "folga_min_mascaramento_antes_db": 13.7,
+   "instante_s": 97.027,
+   "fala_ativa_lufs": -18.1,
+   "efeito_lufs_final": -37.1,
+   "folga_min_mascaramento_antes_db": 14.6,
    "corte_mascaramento_db": 0.0,
-   "alvo_regra_perspectiva": -36.0,
-   "teto": -37.0
+   "alvo_regra_perspectiva": -36.1,
+   "teto": -37.1
   },
   {
    "id": "botao_s36",
@@ -369,9 +369,9 @@
    "id": "hall_tom_fim1",
    "instante_s": 106.02,
    "fala_ativa_lufs": -17.4,
-   "efeito_lufs_final": -43.36,
+   "efeito_lufs_final": -45.44,
    "folga_min_mascaramento_antes_db": 13.4,
-   "corte_mascaramento_db": 0.0,
+   "corte_mascaramento_db": 2.1,
    "alvo_regra_perspectiva": -43.36,
    "teto": -39.4
   },
@@ -389,21 +389,11 @@
    "id": "chegada_sinal_e_porta",
    "instante_s": 108.97,
    "fala_ativa_lufs": -16.6,
-   "efeito_lufs_final": -37.21,
+   "efeito_lufs_final": -44.21,
    "folga_min_mascaramento_antes_db": 11.3,
-   "corte_mascaramento_db": 0.7,
+   "corte_mascaramento_db": 7.7,
    "alvo_regra_perspectiva": -36.54,
    "teto": -32.6
-  },
-  {
-   "id": "passos_s43_mulher",
-   "instante_s": 111.962,
-   "fala_ativa_lufs": -17.7,
-   "efeito_lufs_final": -39.67,
-   "folga_min_mascaramento_antes_db": 10.0,
-   "corte_mascaramento_db": 2.0,
-   "alvo_regra_perspectiva": -37.64,
-   "teto": -37.7
   },
   {
    "id": "hall_tom_fim2",
@@ -416,12 +406,22 @@
    "teto": -39.7
   },
   {
+   "id": "passos_s43_mulher",
+   "instante_s": 112.062,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -44.92,
+   "folga_min_mascaramento_antes_db": 10.3,
+   "corte_mascaramento_db": 7.2,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
+  },
+  {
    "id": "rodizio_s42",
    "instante_s": 112.2,
    "fala_ativa_lufs": -17.7,
-   "efeito_lufs_final": -46.35,
+   "efeito_lufs_final": -49.85,
    "folga_min_mascaramento_antes_db": 5.4,
-   "corte_mascaramento_db": 6.6,
+   "corte_mascaramento_db": 10.1,
    "alvo_regra_perspectiva": -38.98,
    "teto": -39.7
   },
@@ -429,9 +429,9 @@
    "id": "passos_s43_homem",
    "instante_s": 112.466,
    "fala_ativa_lufs": -17.7,
-   "efeito_lufs_final": -37.7,
-   "folga_min_mascaramento_antes_db": 12.8,
-   "corte_mascaramento_db": 0.0,
+   "efeito_lufs_final": -43.39,
+   "folga_min_mascaramento_antes_db": 10.3,
+   "corte_mascaramento_db": 5.7,
    "alvo_regra_perspectiva": -37.64,
    "teto": -37.7
   }
@@ -1087,8 +1087,8 @@
   }
  ],
  "arquivos": {
-  "episodio_04_elevador_producao_previa_master_sem_legendas.mp4": "c2f33f6d00b4b834238976da6ebff5e0e313c0656da25331dde5d1ceb2edcadf",
-  "episodio_04_elevador_producao_previa_com_legendas.mp4": "a86eb46b03920b2583f50ddb3c8d8b332a63df2feb371d208d65b173a6af8aa6",
+  "episodio_04_elevador_producao_previa_master_sem_legendas.mp4": "667203ce42dd1f414e81b1cd5d04244bf4fdbc01ab237f1855337f96aa8ca850",
+  "episodio_04_elevador_producao_previa_com_legendas.mp4": "3c72fafb483c0e5ed5b793d6f337b89a3efc2b703411eab48415db6a778c782a",
   "legendas_previa.ass": "706fef6b8ded0b6d0527b83ad5552301a768510e5333dfcf9802790137dfc85e"
  },
  "mix": {
@@ -1120,7 +1120,9 @@
     "distancia_m": 6.0,
     "teto_abaixo_da_voz_lu": 22,
     "fonte": "553896 'elevator machine room hallway' (CC0) — tom de corredor, distante",
-    "plano": "S01–S02"
+    "plano": "S01–S02",
+    "margem_mascara_db": 13.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
    },
    {
     "id": "rodizio_s01",
@@ -1147,15 +1149,15 @@
     "dur_s": 0.4,
     "fade_ms": 15,
     "instantes": [
-     0.231,
-     0.731,
-     1.285,
-     1.743,
-     2.223,
-     2.863,
-     3.246,
-     3.629,
-     4.013
+     0.01,
+     0.531,
+     0.997,
+     1.639,
+     2.277,
+     2.867,
+     3.25,
+     3.633,
+     4.017
     ],
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 20,
@@ -1176,14 +1178,15 @@
     "dur_s": 0.4,
     "fade_ms": 15,
     "instantes": [
-     0.243,
-     0.772,
-     1.339,
-     1.822
+     0.027,
+     0.535,
+     1.031,
+     1.672,
+     2.052
     ],
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 20,
-    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 4 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 5 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
     "plano": "S01"
    },
    {
@@ -1196,7 +1199,9 @@
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 17,
     "fonte": "322127 'elevator closing' (CC0) — fechamento real; o encontro das folhas (4,4 s do arquivo) cai em 3,59 s, fim do fechamento animado",
-    "plano": "S02"
+    "plano": "S02",
+    "margem_mascara_db": 15.0,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
    },
    {
     "id": "exterior",
@@ -1280,7 +1285,9 @@
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 21,
     "fonte": "553896 (CC0) — tom da sala (igual à PoC V2)",
-    "plano": "S09"
+    "plano": "S09",
+    "margem_mascara_db": 13.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
    },
    {
     "id": "poco_viagem",
@@ -1332,21 +1339,20 @@
     "dur_s": 0.4,
     "fade_ms": 15,
     "instantes": [
-     36.215,
-     36.578,
-     37.098,
-     37.461,
-     37.99,
-     38.353,
-     38.878,
-     39.301,
-     39.755,
-     40.243,
-     40.676
+     36.282,
+     36.711,
+     37.232,
+     37.661,
+     38.19,
+     38.619,
+     39.148,
+     39.505,
+     39.951,
+     40.534
     ],
     "distancia_m": 4.0,
     "teto_abaixo_da_voz_lu": 21,
-    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
     "plano": "S14–S15"
    },
    {
@@ -1407,7 +1413,9 @@
     "distancia_m": 2.4,
     "teto_abaixo_da_voz_lu": 17,
     "fonte": "322132 'elevator opening' (CC0) — abertura real",
-    "plano": "S24"
+    "plano": "S24",
+    "margem_mascara_db": 15.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
    },
    {
     "id": "poco_vazia_sobe",
@@ -1447,16 +1455,15 @@
     "dur_s": 0.4,
     "fade_ms": 15,
     "instantes": [
-     74.447,
-     74.78,
-     75.142,
-     75.513,
-     75.867,
-     76.251
+     74.522,
+     74.884,
+     75.238,
+     75.647,
+     76.117
     ],
     "distancia_m": 4.0,
     "teto_abaixo_da_voz_lu": 21,
-    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 6 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 5 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
     "plano": "S28"
    },
    {
@@ -1481,7 +1488,9 @@
     "distancia_m": 2.4,
     "teto_abaixo_da_voz_lu": 20,
     "fonte": "77791 (CC0) — motor com pouco esforço (só inércia e perdas)",
-    "plano": "S30"
+    "plano": "S30",
+    "margem_mascara_db": 16.0,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
    },
    {
     "id": "poco_equilibrada",
@@ -1545,12 +1554,12 @@
     "dur_s": 0.4,
     "fade_ms": 15,
     "instantes": [
-     97.289,
-     97.881,
-     98.352,
-     98.952,
-     99.335,
-     99.718
+     97.027,
+     97.552,
+     98.16,
+     98.802,
+     99.185,
+     99.568
     ],
     "distancia_m": 2.4,
     "teto_abaixo_da_voz_lu": 19,
@@ -1621,7 +1630,9 @@
     "distancia_m": 6.0,
     "teto_abaixo_da_voz_lu": 22,
     "fonte": "553896 (CC0) — hall (fechamento)",
-    "plano": "S40–S42"
+    "plano": "S40–S42",
+    "margem_mascara_db": 15.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
    },
    {
     "id": "poco_chegando",
@@ -1645,7 +1656,21 @@
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 16,
     "fonte": "322128 'elevator closing and opening' (CC0) — sinal eletrônico real de chegada (≈1,2 kHz, 0,9 s) seguido da abertura; abertura do arquivo (4,6 s) alinhada a 109,97 s",
-    "plano": "S41"
+    "plano": "S41",
+    "margem_mascara_db": 19.0,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "hall_tom_fim2",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 2.0,
+    "dur_s": 6.13,
+    "fade_ms": 600,
+    "instante_s": 112.0,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "553896 (CC0) — hall até o fim",
+    "plano": "S42–S43"
    },
    {
     "id": "passos_s43_mulher",
@@ -1660,34 +1685,22 @@
     "dur_s": 0.4,
     "fade_ms": 15,
     "instantes": [
-     111.962,
-     112.603,
-     113.032,
-     113.649,
-     114.511,
-     114.911,
-     115.552,
-     115.998,
-     116.64,
-     117.086,
-     117.727
+     112.062,
+     112.703,
+     113.237,
+     113.837,
+     114.694,
+     115.211,
+     115.852,
+     116.357,
+     116.998,
+     117.544
     ],
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 20,
-    "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
-    "plano": "S42–S43"
-   },
-   {
-    "id": "hall_tom_fim2",
-    "arquivo": "../som/biblioteca/553896.mp3",
-    "ini_s": 2.0,
-    "dur_s": 6.13,
-    "fade_ms": 600,
-    "instante_s": 112.0,
-    "distancia_m": 6.0,
-    "teto_abaixo_da_voz_lu": 22,
-    "fonte": "553896 (CC0) — hall até o fim",
-    "plano": "S42–S43"
+    "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S42–S43",
+    "margem_mascara_db": 17.5
    },
    {
     "id": "rodizio_s42",
@@ -1705,7 +1718,8 @@
      112.2,
      114.093,
      115.986
-    ]
+    ],
+    "margem_mascara_db": 15.5
    },
    {
     "id": "passos_s43_homem",
@@ -1723,20 +1737,20 @@
     "instantes": [
      112.466,
      112.849,
-     113.262,
-     113.903,
-     114.419,
-     114.982,
-     115.569,
-     116.111,
-     116.694,
-     117.136,
-     117.777
+     113.362,
+     114.002,
+     114.602,
+     115.182,
+     115.823,
+     116.419,
+     117.061,
+     117.523
     ],
     "distancia_m": 3.0,
     "teto_abaixo_da_voz_lu": 20,
-    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
-    "plano": "S42–S43"
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S42–S43",
+    "margem_mascara_db": 16.0
    }
   ],
   "fora_de_proposito": "sem whoosh, sem impacto, sem bipe artificial (o único sinal é o de chegada gravado num elevador real); fluxo de energia sem som próprio",

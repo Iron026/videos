@@ -149,6 +149,8 @@ export function criarPessoa(THREE, variante = 'homem_camisa', extra = {}) {
       const yMax = tornozelos[i].y + Math.sqrt(Math.max(0.01, D.pernaMax * D.pernaMax - dh * dh)) - 0.004;
       yP = Math.min(yP, yMax);
     }
+    if (e.medirPelve) return yP;                              // só a altura máxima que as pernas permitem (marcha.pose suaviza)
+    if (e.yPelve != null) yP = Math.min(yP, e.yPelve);       // altura suavizada, nunca acima do alcance das pernas neste instante
     const yawP = e.yaw + (e.giroPelve || 0);
     const fP = new THREE.Vector3(Math.sin(yawP), 0, Math.cos(yawP)), lP = new THREE.Vector3(fP.z, 0, -fP.x);
     const pelve = raiz.clone(); pelve.y = yP;
@@ -272,7 +274,10 @@ export function trajetoria(THREE, movs, giros = [], yaw0 = 0) {
 // opts: { t0, t1, cadencia (passos/s), largura (m), y(x,z,t) }
 export function marcha(THREE, pessoa, traj, opts) {
   const { t0, t1 } = opts, dt = 1 / 240, D = pessoa.D, s = pessoa.s;
-  const Tbase = 1 / (opts.cadencia ?? 1.85), Tbal = 0.36, larg = (opts.largura ?? 0.1) * s;
+  // v10: balanço (pé no ar) de até 0,46 s e 78 % do passo. Era 0,36 s / 72 %: ≈ 28 % do ciclo da marcha calma, contra
+  // ≈ 38–40 % na marcha real — o pé (e o braço, que acompanha o pé) disparava à frente; perto da câmera passava de 3 %/quadro
+  // (S01 q15, S43 q3428). A cadência, o comprimento do passo e o instante em que cada pé sai do chão não mudam.
+  const Tbase = 1 / (opts.cadencia ?? 1.85), Tbal = 0.46, fBal = 0.78, larg = (opts.largura ?? 0.1) * s;
   const yPiso = opts.y || (() => 0);
   const vel = t => { const a = traj.estado(t - 0.02).pos, b = traj.estado(t + 0.02).pos; return b.sub(a).divideScalar(0.04); };
   const ideal = (t, i, lead = 0) => {
@@ -297,7 +302,7 @@ export function marcha(THREE, pessoa, traj, opts) {
       if (t >= tProx || -Math.min(atras[0], atras[1]) > 0.15 * s * ALT_REF) {
         // duração do passo pela velocidade que o corpo terá logo adiante (na arrancada, a do instante subestimava e o passo ficava longo)
         const vp = Math.max(v, vel(t + 0.3).length(), vel(t + 0.6).length());
-        const Tpasso = Math.min(0.64, Math.max(Tbase * 0.8, 0.52 * s / vp)), tl = t + Math.min(Tbal, Tpasso * 0.72), alvo = ideal(tl, i, 0.45 * Tpasso);   // passo ≤ 0,52·altura; o pé pousa ~meio passo à frente do corpo (o corpo passa sobre ele)
+        const Tpasso = Math.min(0.64, Math.max(Tbase * 0.8, 0.52 * s / vp)), tl = t + Math.min(Tbal, Tpasso * fBal), alvo = ideal(tl, i, 0.45 * Tpasso);   // passo ≤ 0,52·altura; o pé pousa ~meio passo à frente do corpo (o corpo passa sobre ele)
         pes[i].passos.push(emBal = { i, t0: t, t1: tl, de: pes[i].pos.clone(), para: alvo.p, yawDe: pes[i].yaw, yawPara: alvo.y, alto: 0.075 * s });
         tProx = t + Tpasso;
       }
@@ -330,7 +335,7 @@ export function marcha(THREE, pessoa, traj, opts) {
         alto = b.alto * Math.sin(Math.PI * Math.min(1, u * 1.15));
         ergue = b.alto > 0.06 ? 0.45 * Math.max(0, 1 - u / 0.3) : 0;            // sai na ponta do pé
         bico = b.alto > 0.06 ? 0.3 * sm(Math.max(0, (u - 0.7) / 0.3)) * (1 - sm(Math.max(0, (u - 0.97) / 0.03))) : 0;   // chega no calcanhar
-        return { pos, yaw, ergue, bico, alto, emBalanco: true };
+        return { pos, yaw, ergue, bico, alto, emBalanco: true, u };
       }
       prox = b; break;
     }
@@ -341,7 +346,24 @@ export function marcha(THREE, pessoa, traj, opts) {
   return {
     pe,
     // estado completo de pose em t (mãos/olhar podem ser sobrescritos por quem chama)
+    // v10: a pelve não salta. A altura "o mais alta que as pernas alcançam" afundava devagar no apoio e subia 2–4 cm em
+    // 1–2 quadros quando o calcanhar de trás saía do chão (um pulinho a cada passo, S43 q3502 e q3516). Agora: mínimo móvel
+    // (±0,08 s) seguido de média (±0,08 s) dessa altura, medida em relação ao piso. Cada janela do mínimo contém t, então o
+    // resultado nunca passa do alcance das pernas em t (pé plantado, perna sem esticar além do comprimento). Sem estado entre
+    // quadros: tudo é recalculado em função de t.
     pose(t, extra = {}) {
+      const e = bruta(t, extra);
+      if (!pessoa.posar) return e;
+      const h = 1 / 60, K = 5, rel = [];
+      for (let i = -2 * K; i <= 2 * K; i++) { const b = bruta(t + i * h, extra); b.medirPelve = true; rel.push(pessoa.posar(b) - b.raiz.y); }
+      let soma = 0;
+      for (let j = 0; j <= 2 * K; j++) { let m = Infinity; for (let i = j; i <= j + 2 * K; i++) m = Math.min(m, rel[i]); soma += m; }
+      e.yPelve = e.raiz.y + soma / (2 * K + 1);
+      return e;
+    },
+  };
+  function bruta(t, extra = {}) {
+    {
       const e = traj.estado(t), y = traj.yaw(t), v = vel(t).length();
       const p = [pe(0, t), pe(1, t)];
       for (const q of p) q.pos.y = yPiso(q.pos.x, q.pos.z, t);
@@ -355,8 +377,10 @@ export function marcha(THREE, pessoa, traj, opts) {
         balancoBracos: [0.55 * frente[1] * k, 0.55 * frente[0] * k],
         giroPelve: 0.35 * (frente[0] - frente[1]) * k, torcao: -0.2 * (frente[0] - frente[1]) * k,
         inclina: 0.06 * k + 0.012 * Math.sin(t * 1.6) * (1 - k),
-        lateral: (p[0].emBalanco ? -1 : p[1].emBalanco ? 1 : 0) * 0.012 * s,
+        // v10: o corpo passa sobre o pé de apoio de forma contínua (seno do avanço do balanço). Antes saltava 1,2 cm num quadro
+        // quando um pé saía ou pousava.
+        lateral: (p[0].emBalanco ? -Math.sin(Math.PI * p[0].u) : p[1].emBalanco ? Math.sin(Math.PI * p[1].u) : 0) * 0.012 * s,
       }, extra);
-    },
-  };
+    }
+  }
 }
