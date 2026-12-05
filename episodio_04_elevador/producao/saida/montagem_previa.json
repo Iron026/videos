@@ -3,8 +3,8 @@
  "perfil": "previa",
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "quando": "2026-12-04T21:15:35",
- "nulo_soma_stems_dbfs": -198.6,
+ "quando": "2026-12-05T00:47:07",
+ "nulo_soma_stems_dbfs": -180.6,
  "loudness": [
   {
    "passo": 0,
@@ -24,6 +24,36 @@
    "corte_mascaramento_db": 0.3,
    "alvo_regra_perspectiva": -43.56,
    "teto": -39.6
+  },
+  {
+   "id": "rodizio_s01",
+   "instante_s": 0.0,
+   "fala_ativa_lufs": -17.3,
+   "efeito_lufs_final": -48.04,
+   "folga_min_mascaramento_antes_db": 3.3,
+   "corte_mascaramento_db": 8.7,
+   "alvo_regra_perspectiva": -38.58,
+   "teto": -39.3
+  },
+  {
+   "id": "passos_s01_mulher",
+   "instante_s": 0.231,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -41.71,
+   "folga_min_mascaramento_antes_db": 8.0,
+   "corte_mascaramento_db": 4.0,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
+  },
+  {
+   "id": "passos_s01_homem",
+   "instante_s": 0.243,
+   "fala_ativa_lufs": -17.2,
+   "efeito_lufs_final": -41.65,
+   "folga_min_mascaramento_antes_db": 7.6,
+   "corte_mascaramento_db": 4.4,
+   "alvo_regra_perspectiva": -37.14,
+   "teto": -37.2
   },
   {
    "id": "porta_fecha_s02",
@@ -126,6 +156,26 @@
    "teto": -41.2
   },
   {
+   "id": "rodizio_s14",
+   "instante_s": 35.93,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -40.74,
+   "folga_min_mascaramento_antes_db": 15.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -40.74,
+   "teto": -39.3
+  },
+  {
+   "id": "passos_s14_paleteira",
+   "instante_s": 36.215,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -40.74,
+   "folga_min_mascaramento_antes_db": 13.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -40.74,
+   "teto": -39.3
+  },
+  {
    "id": "porta_fecha_s16",
    "instante_s": 40.9,
    "fala_ativa_lufs": -19.0,
@@ -184,6 +234,26 @@
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -37.84,
    "teto": -37.9
+  },
+  {
+   "id": "rodizio_s28",
+   "instante_s": 74.27,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -41.24,
+   "folga_min_mascaramento_antes_db": 24.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -41.24,
+   "teto": -39.8
+  },
+  {
+   "id": "passos_s28_paleteira",
+   "instante_s": 74.447,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -41.24,
+   "folga_min_mascaramento_antes_db": 14.8,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -41.24,
+   "teto": -39.8
   },
   {
    "id": "porta_fecha_s29",
@@ -246,6 +316,26 @@
    "teto": -40.0
   },
   {
+   "id": "passos_s36",
+   "instante_s": 97.289,
+   "fala_ativa_lufs": -18.0,
+   "efeito_lufs_final": -37.0,
+   "folga_min_mascaramento_antes_db": 13.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -36.0,
+   "teto": -37.0
+  },
+  {
+   "id": "botao_s36",
+   "instante_s": 99.34,
+   "fala_ativa_lufs": -18.0,
+   "efeito_lufs_final": -36.0,
+   "folga_min_mascaramento_antes_db": 21.3,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -33.5,
+   "teto": -36.0
+  },
+  {
    "id": "exterior_s38",
    "instante_s": 101.83,
    "fala_ativa_lufs": -17.6,
@@ -306,6 +396,16 @@
    "teto": -32.6
   },
   {
+   "id": "passos_s43_mulher",
+   "instante_s": 111.962,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -39.67,
+   "folga_min_mascaramento_antes_db": 10.0,
+   "corte_mascaramento_db": 2.0,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
+  },
+  {
    "id": "hall_tom_fim2",
    "instante_s": 112.0,
    "fala_ativa_lufs": -17.7,
@@ -314,6 +414,26 @@
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -43.66,
    "teto": -39.7
+  },
+  {
+   "id": "rodizio_s42",
+   "instante_s": 112.2,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -46.35,
+   "folga_min_mascaramento_antes_db": 5.4,
+   "corte_mascaramento_db": 6.6,
+   "alvo_regra_perspectiva": -38.98,
+   "teto": -39.7
+  },
+  {
+   "id": "passos_s43_homem",
+   "instante_s": 112.466,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -37.7,
+   "folga_min_mascaramento_antes_db": 12.8,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
   }
  ],
  "legendas": [
@@ -967,8 +1087,8 @@
   }
  ],
  "arquivos": {
-  "episodio_04_elevador_producao_previa_master_sem_legendas.mp4": "36c30ca4eaad61591bd8543944be6deeec78904d103982418f5c2e66c9831077",
-  "episodio_04_elevador_producao_previa_com_legendas.mp4": "1eab91cecaf7993c99376bdbaa252a0fb960358db363fcf634677fc27030dd03",
+  "episodio_04_elevador_producao_previa_master_sem_legendas.mp4": "3410317b3fbcb4e0d06cc1349422e619f82a92ed8824405df4c42af3600d6e67",
+  "episodio_04_elevador_producao_previa_com_legendas.mp4": "cf7d4435968a3b30e837ed24dc5fc343ac0d6cff90c8ba170d3cacc5de8891be",
   "legendas_previa.ass": "706fef6b8ded0b6d0527b83ad5552301a768510e5333dfcf9802790137dfc85e"
  },
  "mix": {
@@ -1001,6 +1121,70 @@
     "teto_abaixo_da_voz_lu": 22,
     "fonte": "553896 'elevator machine room hallway' (CC0) — tom de corredor, distante",
     "plano": "S01–S02"
+   },
+   {
+    "id": "rodizio_s01",
+    "arquivo": "../som/biblioteca/877389.mp3",
+    "fade_ms": 250,
+    "distancia_m": 3.5,
+    "teto_abaixo_da_voz_lu": 22,
+    "plano": "S01",
+    "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 0.00 a 2.00 s (movimento do storyboard: -2.2–2.0 s)",
+    "ini_s": 0.0,
+    "dur_s": 2.0,
+    "instante_s": 0.0
+   },
+   {
+    "id": "passos_s01_mulher",
+    "arquivo": "../som/biblioteca/415301.mp3",
+    "amostras": [
+     0.65,
+     2.67,
+     3.17,
+     6.78,
+     7.42
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     0.231,
+     0.731,
+     1.285,
+     1.743,
+     2.223,
+     2.863,
+     3.246,
+     3.629,
+     4.013
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S01–S02"
+   },
+   {
+    "id": "passos_s01_homem",
+    "arquivo": "../som/biblioteca/613723.mp3",
+    "amostras": [
+     2.9,
+     4.65,
+     7.48,
+     8.44,
+     10.35,
+     11.32
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     0.243,
+     0.772,
+     1.339,
+     1.822
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 4 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S01"
    },
    {
     "id": "porta_fecha_s02",
@@ -1123,6 +1307,49 @@
     "plano": "S13"
    },
    {
+    "id": "rodizio_s14",
+    "arquivo": "../som/biblioteca/488128.mp3",
+    "fade_ms": 250,
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "plano": "S14–S15",
+    "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 35.93 a 40.75 s (movimento do storyboard: 35.0–40.75 s)",
+    "ini_s": 3.0,
+    "dur_s": 4.82,
+    "instante_s": 35.93
+   },
+   {
+    "id": "passos_s14_paleteira",
+    "arquivo": "../som/biblioteca/459964.mp3",
+    "amostras": [
+     0.29,
+     1.22,
+     5.93,
+     8.7,
+     12.66,
+     16.03
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     36.215,
+     36.578,
+     37.098,
+     37.461,
+     37.99,
+     38.353,
+     38.878,
+     39.301,
+     39.755,
+     40.243,
+     40.676
+    ],
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S14–S15"
+   },
+   {
     "id": "porta_fecha_s16",
     "arquivo": "../som/biblioteca/322127.mp3",
     "ini_s": 3.3,
@@ -1193,6 +1420,44 @@
     "teto_abaixo_da_voz_lu": 20,
     "fonte": "498688 (CC0) — cabine vazia subindo",
     "plano": "S26–S27"
+   },
+   {
+    "id": "rodizio_s28",
+    "arquivo": "../som/biblioteca/488128.mp3",
+    "fade_ms": 250,
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "plano": "S28",
+    "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 74.27 a 76.20 s (movimento do storyboard: 72.0–76.2 s)",
+    "ini_s": 3.0,
+    "dur_s": 1.93,
+    "instante_s": 74.27
+   },
+   {
+    "id": "passos_s28_paleteira",
+    "arquivo": "../som/biblioteca/459964.mp3",
+    "amostras": [
+     0.29,
+     1.22,
+     5.93,
+     8.7,
+     12.66,
+     16.03
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     74.447,
+     74.78,
+     75.142,
+     75.513,
+     75.867,
+     76.251
+    ],
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 6 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S28"
    },
    {
     "id": "porta_fecha_s29",
@@ -1267,6 +1532,50 @@
     "plano": "S36–S37"
    },
    {
+    "id": "passos_s36",
+    "arquivo": "../som/biblioteca/613723.mp3",
+    "amostras": [
+     2.9,
+     4.65,
+     7.48,
+     8.44,
+     10.35,
+     11.32
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     97.289,
+     97.881,
+     98.352,
+     98.952,
+     99.335,
+     99.718
+    ],
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 19,
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 6 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S36"
+   },
+   {
+    "id": "botao_s36",
+    "arquivo": "../som/biblioteca/331212.mp3",
+    "amostras": [
+     0.17,
+     0.56
+    ],
+    "dur_s": 0.3,
+    "fade_ms": 8,
+    "instantes": [
+     99.34,
+     99.64
+    ],
+    "distancia_m": 1.8,
+    "teto_abaixo_da_voz_lu": 18,
+    "fonte": "331212 'elevator button 3a' (Yoyodaman234, CC0) — apertar no toque do dedo (99.38 s = botão aceso) e soltar (99.68 s)",
+    "plano": "S36"
+   },
+   {
     "id": "exterior_s38",
     "arquivo": "../som/biblioteca/846019.mp3",
     "ini_s": 40.0,
@@ -1339,6 +1648,36 @@
     "plano": "S41"
    },
    {
+    "id": "passos_s43_mulher",
+    "arquivo": "../som/biblioteca/415301.mp3",
+    "amostras": [
+     0.65,
+     2.67,
+     3.17,
+     6.78,
+     7.42
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     111.962,
+     112.603,
+     113.032,
+     113.649,
+     114.511,
+     114.911,
+     115.552,
+     115.998,
+     116.64,
+     117.086,
+     117.727
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S42–S43"
+   },
+   {
     "id": "hall_tom_fim2",
     "arquivo": "../som/biblioteca/553896.mp3",
     "ini_s": 2.0,
@@ -1349,9 +1688,58 @@
     "teto_abaixo_da_voz_lu": 22,
     "fonte": "553896 (CC0) — hall até o fim",
     "plano": "S42–S43"
+   },
+   {
+    "id": "rodizio_s42",
+    "arquivo": "../som/biblioteca/877389.mp3",
+    "fade_ms": 250,
+    "distancia_m": 3.5,
+    "teto_abaixo_da_voz_lu": 22,
+    "plano": "S42–S43",
+    "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 112.20 a 118.13 s (movimento do storyboard: 112.2–122.2 s)",
+    "amostras": [
+     0.0
+    ],
+    "dur_s": 2.143,
+    "instantes": [
+     112.2,
+     114.093,
+     115.986
+    ]
+   },
+   {
+    "id": "passos_s43_homem",
+    "arquivo": "../som/biblioteca/613723.mp3",
+    "amostras": [
+     2.9,
+     4.65,
+     7.48,
+     8.44,
+     10.35,
+     11.32
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     112.466,
+     112.849,
+     113.262,
+     113.903,
+     114.419,
+     114.982,
+     115.569,
+     116.111,
+     116.694,
+     117.136,
+     117.777
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S42–S43"
    }
   ],
   "fora_de_proposito": "sem whoosh, sem impacto, sem bipe artificial (o único sinal é o de chegada gravado num elevador real); fluxo de energia sem som próprio",
-  "pendente": "passos, rodízio da paleteira e clique do botão (S36): não há gravação CC0 adequada na biblioteca e a busca no Freesound falhou nesta sessão — esses momentos ficam só com o ambiente"
+  "pendente": "nenhum efeito diegético pendente na v9: passos (51, no pouso de cada pé), rodízio do carrinho/paleteira e clique do botão (S36) gerados por producao/som/sincronia.py a partir da própria animação e conferidos na camada 2"
  }
 }
