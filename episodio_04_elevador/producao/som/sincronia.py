@@ -75,7 +75,7 @@ def eventos(sb):
             if p.get('botao_aceso') is not None and abs(p['botao_aceso'] - toque) > 1 / 30:
                 raise SystemExit(f"{p['id']}: dedo toca em {toque:.3f} s, mas o botão acende em {p['botao_aceso']} s")
             arq, am, desc = BOTAO
-            out.append({'id': f"botao_{p['id'].lower()}", 'arquivo': arq, 'amostras': am, 'dur_s': 0.3, 'fade_ms': 8,
+            out.append({'id': f"botao_{p['id'].lower()}", 'arquivo': arq, 'amostras': am, 'dur_s': 0.3, 'fade_ms': 8, 'fade_in_ms': 3, 'fade_out_ms': 80,
                         'instantes': [round(toque - ANTES, 3), round(solta - ANTES, 3)], 'distancia_m': 1.8, 'teto_abaixo_da_voz_lu': 18,
                         'fonte': f'{desc} — apertar no toque do dedo ({toque:.2f} s = botão aceso) e soltar ({solta:.2f} s)', 'plano': p['id']})
     # rodízio: une planos consecutivos com o mesmo carrinho em movimento
@@ -92,7 +92,7 @@ def eventos(sb):
     for (tipo, m0, m1), (a, z, ids) in sorted(seg.items(), key=lambda kv: kv[1][0]):
         arq, (ini, dmax), dist, teto, desc = RODIZIO[tipo]
         dur = round(z - a, 3)
-        base = {'id': f"rodizio_{ids[0].lower()}", 'arquivo': arq, 'fade_ms': 250, 'distancia_m': dist, 'teto_abaixo_da_voz_lu': teto,
+        base = {'id': f"rodizio_{ids[0].lower()}", 'arquivo': arq, 'fade_ms': 250, 'fade_in_ms': 300, 'fade_out_ms': 500, 'distancia_m': dist, 'teto_abaixo_da_voz_lu': teto,
                 'plano': '–'.join(dict.fromkeys([ids[0], ids[-1]])),
                 'fonte': f'{desc} — {tipo} em movimento de {a:.2f} a {z:.2f} s (movimento do storyboard: {m0}–{m1} s)'}
         if dur <= dmax:
@@ -114,7 +114,7 @@ def entradas():
         for t in ts:
             if not uniq or t - uniq[-1] > DEDUP: uniq.append(t)
         if not uniq: raise SystemExit(f'{gid}: nenhum pouso nos planos {membros}')
-        out.append({'id': gid, 'arquivo': arq, 'amostras': amostras, 'dur_s': DUR, 'fade_ms': 15,
+        out.append({'id': gid, 'arquivo': arq, 'amostras': amostras, 'dur_s': DUR, 'fade_ms': 15, 'fade_in_ms': 5, 'fade_out_ms': 160,
                     'instantes': [round(t - ANTES, 3) for t in uniq], 'distancia_m': dist, 'teto_abaixo_da_voz_lu': teto,
                     'fonte': f'{desc} — {len(uniq)} passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)',
                     'plano': plano})

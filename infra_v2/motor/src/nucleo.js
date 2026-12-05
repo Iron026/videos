@@ -139,10 +139,14 @@ const fonte = (peso, px) => `${peso} ${Math.round(px * P.escala)}px Montserrat`;
 // Rótulos: tamanho, afastamento e fundo vêm de SB.formato.rotulos (por projeto). Sem esse bloco o desenho é o mesmo
 // de sempre (PoC V2 bit a bit igual). Cada caixa registra a âncora (validadores: rótulo × objeto na tela).
 const RF = SB.formato.rotulos || {};
+// Fusão com formato.fusao_textos_saem: um texto presente nos DOIS planos (mesmo rótulo/aviso) não pisca na troca —
+// o plano que sai não o desenha (pular) e o que entra o desenha sem o fator da fusão (inteiro).
+const FUS = { pular: null, inteiro: null };
 function desenharRotulos(g, c, p, lt, alfa, caixas) {
   const ER = RF.escala ?? 1, EV = RF.escala_valor ?? ER, AF = RF.afastar ?? 1;
   for (const r of (p.rotulos || [])) {
-    const a = A.range(lt, r.de_s, r.de_s + 0.35) * (r.ate_s !== undefined ? 1 - A.range(lt, r.ate_s, r.ate_s + 0.3) : 1) * alfa;   // ate_s: some em 0,3 s
+    if (FUS.pular && FUS.pular.has(r.texto)) continue;
+    const a = A.range(lt, r.de_s, r.de_s + 0.35) * (r.ate_s !== undefined ? 1 - A.range(lt, r.ate_s, r.ate_s + 0.3) : 1) * (FUS.inteiro && FUS.inteiro.has(r.texto) ? 1 : alfa);   // ate_s: some em 0,3 s
     if (a <= 0) continue;
     const anc = c.ancoras[r.ancora];
     if (!anc) throw new Error(`âncora ${r.ancora} não existe na cena ${p.cena}`);
@@ -194,14 +198,16 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
 function desenharAvisos(g, p, lt, alfa, caixas) {
   const av = p.avisos || []; if (!av.length) return;
   const EA = SB.formato.avisos?.escala ?? 1;
-  g.save(); g.globalAlpha = alfa * A.range(lt, 0.2, 0.5); g.font = fonte(600, 34 * EA);
+  g.save(); g.globalAlpha = A.range(lt, 0.2, 0.5); g.font = fonte(600, 34 * EA);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   // cada aviso: texto, ou {texto, de_s} (entra em 0,3 s a partir de de_s; a linha fica reservada desde o início)
   const a0 = g.globalAlpha;
   av.forEach((item, k) => {
     const s = typeof item === 'string' ? item : item.texto, ka = typeof item === 'string' ? 1 : A.range(lt, item.de_s, item.de_s + 0.3);
-    if (ka <= 0) return;
-    g.globalAlpha = a0 * ka;
+    if (ka <= 0 || (FUS.pular && FUS.pular.has(s))) return;
+    // texto compartilhado com o plano anterior numa fusão: já estava na tela, continua inteiro (sem a entrada de 0,2–0,5 s)
+    const cont = FUS.inteiro && FUS.inteiro.has(s);
+    g.globalAlpha = (cont ? 1 : a0 * alfa) * ka;
     const y = H * 0.115 + k * 46 * P.escala * EA;
     U.pilula(g, s, W / 2, y, 34 * EA);
     g.fillStyle = 'rgba(246,244,236,0.9)'; g.fillText(s, W / 2, y);
@@ -210,12 +216,15 @@ function desenharAvisos(g, p, lt, alfa, caixas) {
   g.restore();
 }
 
-function compor(i, t, alfa, caixas, alvo) {
+// alfaTexto (opcional): opacidade de rótulos, avisos e overlay, separada da imagem 3D. Padrão = alfa (comportamento anterior).
+function compor(i, t, alfa, caixas, alvo, alfaTexto = alfa) {
   const { c, p, lt } = render3D(i, t);
   alvo.globalAlpha = alfa; alvo.drawImage(renderer.domElement, 0, 0); alvo.globalAlpha = 1;
-  if (c.overlay) { alvo.save(); alvo.globalAlpha = alfa; c.overlay(alvo, lt, t, { telaDe: v => telaDe(c, v), fonte, caixas }); alvo.restore(); }
-  desenharRotulos(alvo, c, p, lt, alfa, caixas);
-  desenharAvisos(alvo, p, lt, alfa, caixas);
+  if (alfaTexto > 0) {
+    if (c.overlay) { alvo.save(); alvo.globalAlpha = alfaTexto; c.overlay(alvo, lt, t, { telaDe: v => telaDe(c, v), fonte, caixas }); alvo.restore(); }
+    desenharRotulos(alvo, c, p, lt, alfaTexto, caixas);
+    desenharAvisos(alvo, p, lt, alfaTexto, caixas);
+  }
 }
 
 // vinheta suave (determinística, sem grão aleatório: grão muda a cada quadro e engorda o arquivo)
@@ -232,8 +241,19 @@ window.renderAt = (t) => {
   const f = fusao(p), lt = t - t0(p);
   ctx.clearRect(0, 0, W, H);
   if (f > 0 && i > 0 && lt < f) {
-    compor(i - 1, t, 1, [], ctx);
-    compor(i, t, A.smooth(lt / f), caixas, ctx);
+    const k = A.smooth(lt / f);
+    // formato.fusao_textos_saem (opcional, por projeto): na fusão, os textos do plano que sai somem junto com ele (1 − k) em vez
+    // de ficarem inteiros até o fim da fusão e sumirem de uma vez; as caixas deles entram nas conferências de sobreposição.
+    if (SB.formato.fusao_textos_saem) {
+      const pa = planos[i - 1], txt = q => new Set([...(q.rotulos || []).map(r => r.texto), ...(q.avisos || []).map(a => typeof a === 'string' ? a : a.texto)]);
+      const ta = txt(pa), tb = txt(p), comum = new Set([...ta].filter(x => tb.has(x)));
+      // os textos que saem somem na primeira metade da fusão; os que entram seguem k (e a própria entrada de cada um)
+      FUS.pular = comum; compor(i - 1, t, 1, caixas, ctx, 1 - A.smooth(Math.min(1, lt / (0.5 * f))));
+      FUS.pular = null; FUS.inteiro = comum; compor(i, t, k, caixas, ctx); FUS.inteiro = null;
+    } else {
+      compor(i - 1, t, 1, [], ctx);
+      compor(i, t, k, caixas, ctx);
+    }
   } else compor(i, t, 1, caixas, ctx);
   if (p.transicao_entrada === 'abertura' && lt < 0.5) { ctx.fillStyle = `rgba(0,0,0,${1 - A.smooth(lt / 0.5)})`; ctx.fillRect(0, 0, W, H); }
   const fim = window.DURACAO;

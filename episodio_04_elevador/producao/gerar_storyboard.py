@@ -428,5 +428,14 @@ sb = {
 # v9 (legibilidade em celular): números e rótulos um pouco maiores, pílula escura translúcida atrás do texto (contraste sobre
 # metal, concreto ou céu) e linha-guia um pouco mais grossa. O motor só usa estes blocos quando presentes (PoC V2 intacta).
 sb['formato'] = dict(sb['formato'], rotulos={'escala': 1.14, 'escala_valor': 1.12, 'fundo': 'rgba(14,18,34,0.52)', 'linha': 1.25, 'conter': True}, avisos={'escala': 1.16})
+# v11b (pedido do usuário: "troca de cenas mais suave, com transição mais fluida"): todo corte seco vira fusão curta de 0,4 s
+# (12 quadros), inclusive a abertura em preto do S09. O S05b mantém a fusão de 0,5 s que já tinha; o S01 abre o episódio.
+# As trocas continuam nos mesmos quadros (mesmo ritmo, mesma sincronia com a narração): a fusão começa no primeiro quadro do
+# plano novo e o plano anterior continua a própria animação por baixo. Os textos do plano que sai somem na primeira metade da
+# fusão; texto presente nos dois planos não pisca (formato.fusao_textos_saem, só deste projeto).
+FUSAO = 'fusao_0.4'
+for k, pl in enumerate(T):
+    if k > 0 and pl['transicao_entrada'] in ('corte', 'abertura'): pl['transicao_entrada'] = FUSAO
+sb['formato'] = dict(sb['formato'], fusao_textos_saem=True)
 json.dump(sb, open(f'{AQUI}/storyboard.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(T), 'planos')

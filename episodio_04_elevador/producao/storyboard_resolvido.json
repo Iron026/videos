@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "b168af4398a61387",
+ "hash_storyboard": "0093d8719c9a308e",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -211,7 +211,7 @@
    },
    "cena": "elevador",
    "objetivo": "Portas fecham; a câmera inclina pelo poço até o último andar: escala da altura.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "x": 0,
     "portas": [
@@ -396,7 +396,7 @@
    },
    "cena": "elevador",
    "objetivo": "Prédio em corte, vista externa: viagens sucessivas em tempo acelerado, indicado discretamente (×20).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "sequencia": [
      {
@@ -482,7 +482,7 @@
    },
    "cena": "elevador",
    "objetivo": "Casa de máquinas com luz quente rasante e foco suave de teto: motor, polia e cabos legíveis — a expectativa de algo enorme.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "x": 0
    },
@@ -581,7 +581,7 @@
    },
    "cena": "elevador",
    "objetivo": "Volta ao hall; a parede ao lado da porta se abre em corte e revela o poço.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "x": 0,
     "portas": [
@@ -949,7 +949,7 @@
    },
    "cena": "elevador",
    "objetivo": "Cabine em corte lateral com os passageiros: \"elevador de tração\".",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "subida",
@@ -1117,7 +1117,7 @@
    },
    "cena": "elevador",
    "objetivo": "Do teto da cabine, os terminais e molas; a câmera sobe pelos 5 cabos.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "subida",
@@ -1291,7 +1291,7 @@
    },
    "cena": "elevador",
    "objetivo": "Os cabos abraçam a polia motriz; a câmera corre pelo eixo até o motor sem engrenagem (freio aberto).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "subida",
@@ -1405,7 +1405,7 @@
    },
    "cena": "elevador",
    "objetivo": "PoC P1: o olhar segue os cabos para a outra extremidade.",
-   "transicao_entrada": "abertura",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "subida",
@@ -1512,7 +1512,7 @@
    },
    "cena": "elevador",
    "objetivo": "PoC P2: descida junto aos cabos; revelação NA palavra \"contrapeso\" (26,62 s).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "subida",
@@ -1626,7 +1626,7 @@
    },
    "cena": "elevador",
    "objetivo": "PoC P3: cabine sobe, contrapeso desce; cruzamento.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "subida",
@@ -1769,7 +1769,7 @@
    },
    "cena": "elevador",
    "objetivo": "PoC P4: viagem de descida, o contrapeso sobe atrás da cabine.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "descida",
@@ -1874,7 +1874,7 @@
    },
    "cena": "elevador",
    "objetivo": "PoC P5: afastamento até o prédio inteiro em corte.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "id": "descida",
@@ -1978,7 +1978,7 @@
    },
    "cena": "bancada",
    "objetivo": "Cabine isolada sobre fundo da identidade, vazia: rótulo \"1 000 kg\".",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "portas": [
      [
@@ -2111,7 +2111,7 @@
    },
    "cena": "bancada",
    "objetivo": "Carga entra (caixas em palete): \"+ 800 kg\".",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "portas": [
      [
@@ -2241,7 +2241,7 @@
    },
    "cena": "bancada",
    "objetivo": "Cabine cheia: um único vetor peso, \"1 800 kg\".",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "portas": [
      [
@@ -2350,7 +2350,7 @@
    },
    "cena": "bancada",
    "objetivo": "Experimento C1 SEM contrapeso: guincho de tambor (tração por atrito não funciona sem contrapeso). Força 17 658 N.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "guincho": true,
     "cargas": [
@@ -2457,7 +2457,7 @@
    },
    "cena": "bancada",
    "objetivo": "Close do motor/tambor: indicador de força alto; subida lenta.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "guincho": true,
     "cargas": [
@@ -2545,7 +2545,7 @@
    },
    "cena": "bancada",
    "objetivo": "O contrapeso entra pelo outro lado da polia.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": {
      "entra_t": 49.0,
@@ -2639,7 +2639,7 @@
    },
    "cena": "bancada",
    "objetivo": "Rótulo \"1 400 kg\" no contrapeso; os cabos ficam tensos dos dois lados.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": {
      "entra_t": 49.0,
@@ -2734,7 +2734,7 @@
    },
    "cena": "bancada",
    "objetivo": "Dois vetores opostos: 1 800 kg × 1 400 kg.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "cargas": [
@@ -2859,7 +2859,7 @@
    },
    "cena": "bancada",
    "objetivo": "Lado a lado: 1 800 kg sem contrapeso × 400 kg com contrapeso.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "cargas": [
@@ -3021,7 +3021,7 @@
    },
    "cena": "bancada",
    "objetivo": "17 658 N × 3 924 N (mesma escala).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "cargas": [
@@ -3202,7 +3202,7 @@
    },
    "cena": "bancada",
    "objetivo": "Portas abrem: cabine vazia.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "portas": [
@@ -3296,7 +3296,7 @@
    },
    "cena": "bancada",
    "objetivo": "Vetores invertem: o contrapeso é o lado mais pesado (−3 924 N).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "portas": [
@@ -3427,7 +3427,7 @@
    },
    "cena": "elevador",
    "objetivo": "Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": 1,
@@ -3560,7 +3560,7 @@
    },
    "cena": "elevador",
    "objetivo": "O motor segura o movimento (torque contrário ao giro) e o freio fica pronto; velocidade limitada.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": 1,
@@ -3695,7 +3695,7 @@
    },
    "cena": "bancada",
    "objetivo": "Entram 400 kg de carga.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "portas": [
@@ -3828,7 +3828,7 @@
    },
    "cena": "bancada",
    "objetivo": "Os dois lados equilibrados (≈ 0 N de desbalanço).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "cargas": [
@@ -3956,7 +3956,7 @@
    },
    "cena": "bancada",
    "objetivo": "O sistema acelera: só inércia e perdas mecânicas (força pequena, não nula).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "bancada": {
     "contrapeso": true,
     "cargas": [
@@ -4068,7 +4068,7 @@
    },
    "cena": "elevador",
    "objetivo": "Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": 1,
@@ -4184,7 +4184,7 @@
    },
    "cena": "elevador",
    "objetivo": "Quadro de comando com inversor regenerativo (porta aberta).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "x": 0
    },
@@ -4287,7 +4287,7 @@
    },
    "cena": "elevador",
    "objetivo": "Cabine cheia (1.000 kg + 800 kg = 1.800 kg) descendo, contrapeso (1.400 kg) subindo: a diferença de 400 kg (3.924 N) favorece o movimento.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -4440,7 +4440,7 @@
    },
    "cena": "elevador",
    "objetivo": "O motor passa a gerador: fluxo de energia discreto do motor ao quadro.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -4577,7 +4577,7 @@
    },
    "cena": "elevador",
    "objetivo": "A energia segue pela eletrocalha até a instalação do prédio (parte dela, não toda).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -4698,7 +4698,7 @@
    },
    "cena": "elevador",
    "objetivo": "Dedo aperta o botão da botoeira do pavimento.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "andar": 4,
    "cabine": {
     "viagem": {
@@ -4865,7 +4865,7 @@
    },
    "cena": "elevador",
    "objetivo": "Pessoa espera; indicador de andar muda.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "andar": 4,
    "cabine": {
     "viagem": {
@@ -5023,7 +5023,7 @@
    },
    "cena": "elevador",
    "objetivo": "Prédio inteiro em corte, sistema completo funcionando.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": 1,
@@ -5128,7 +5128,7 @@
    },
    "cena": "elevador",
    "objetivo": "A polia com os dois lados pendurados: gravidade dos dois lados, não vencida.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": 1,
@@ -5249,7 +5249,7 @@
    },
    "cena": "elevador",
    "objetivo": "Volta ao enquadramento da abertura.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -5457,7 +5457,7 @@
    },
    "cena": "elevador",
    "objetivo": "Portas abrem: conclusão.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -5669,7 +5669,7 @@
    },
    "cena": "elevador",
    "objetivo": "CTA discreto: ícone em \"Curta\"; nome do canal em \"siga\" (evento interno).",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -5884,7 +5884,7 @@
    },
    "cena": "elevador",
    "objetivo": "Pessoas saem da cabine; o CTA permanece discreto; o vídeo termina com a fala, sem vinheta separada.",
-   "transicao_entrada": "corte",
+   "transicao_entrada": "fusao_0.4",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -6129,7 +6129,8 @@
   },
   "avisos": {
    "escala": 1.16
-  }
+  },
+  "fusao_textos_saem": true
  },
  "identidade": {
   "fundo": "#202B57",

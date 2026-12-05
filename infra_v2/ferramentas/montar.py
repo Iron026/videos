@@ -26,11 +26,14 @@ def dec(f, ini=None, dur=None, canais=1):
     return a.reshape(-1, canais) if canais > 1 else a
 
 
-def rampa(a, ms_in, ms_out):
+def rampa(a, ms_in, ms_out, curva='linear'):
+    # curva 'cosseno' (opcional, por projeto: mix.json "curva_fade"): rampa de potência constante sen(π/2·x) — entrada e saída
+    # sem quina audível, e duas camadas que se cruzam mantêm o nível somado. 'linear' = comportamento anterior.
     n_in, n_out = int(SR * ms_in / 1000), int(SR * ms_out / 1000)
     a = a.copy()
-    if n_in: a[:n_in] *= np.linspace(0, 1, n_in)[:, None] if a.ndim > 1 else np.linspace(0, 1, n_in)
-    if n_out: a[-n_out:] *= np.linspace(1, 0, n_out)[:, None] if a.ndim > 1 else np.linspace(1, 0, n_out)
+    f = (lambda r: np.sin(0.5 * np.pi * r)) if curva == 'cosseno' else (lambda r: r)
+    if n_in: a[:n_in] *= f(np.linspace(0, 1, n_in))[:, None] if a.ndim > 1 else f(np.linspace(0, 1, n_in))
+    if n_out: a[-n_out:] *= f(np.linspace(1, 0, n_out))[:, None] if a.ndim > 1 else f(np.linspace(1, 0, n_out))
     return a
 
 
@@ -187,7 +190,10 @@ def main():
     mus = rampa(mus, M['fade_in_ms'], M['fade_out_ms'])
 
     efx = np.zeros(n, np.float32); reg_efx = []
+    curva = mix.get('curva_fade', 'linear')
     for e in mix['efeitos']:
+        # fade_in_ms / fade_out_ms (opcionais) separam entrada e saída; sem eles vale fade_ms dos dois lados (como antes)
+        fi, fo = e.get('fade_in_ms', e['fade_ms']), e.get('fade_out_ms', e['fade_ms'])
         if 'instantes' in e:
             # efeito pontual repetido (passos, batidas): cada ocorrência é um trecho curto de `amostras` (início no arquivo,
             # em rodízio) colocado no instante exato do evento visual (ex.: pouso do pé calculado pela marcha). O grupo inteiro
@@ -195,11 +201,11 @@ def main():
             # personagem não variam de nível entre si.
             ts = e['instantes']; x = np.zeros(int(round((ts[-1] - ts[0] + e['dur_s']) * SR)) + 1, np.float32)
             for k, ti in enumerate(ts):
-                c = rampa(dec(os.path.join(proj, e['arquivo']), e['amostras'][k % len(e['amostras'])], e['dur_s']), e['fade_ms'], e['fade_ms'])
+                c = rampa(dec(os.path.join(proj, e['arquivo']), e['amostras'][k % len(e['amostras'])], e['dur_s']), fi, fo, curva)
                 j = int(round((ti - ts[0]) * SR)); x[j:j + len(c)] += c[:len(x) - j]
             e = dict(e, instante_s=ts[0], dur_s=len(x) / SR)
         else:
-            x = dec(os.path.join(proj, e['arquivo']), e['ini_s'], e['dur_s']); x = rampa(x, e['fade_ms'], e['fade_ms'])
+            x = dec(os.path.join(proj, e['arquivo']), e['ini_s'], e['dur_s']); x = rampa(x, fi, fo, curva)
         # perspectiva: voz −18 LU a 2,4 m, menos 20·log10(d/2,4); referência: loudness da fala ativa em ±0,8 s
         t0 = e['instante_s']; j0, j1 = int((t0 - 0.8) * SR), int((t0 + e['dur_s'] + 0.8) * SR)
         Iv, _ = lufs(voz[max(0, j0):j1]); Ix, _ = lufs(x)
