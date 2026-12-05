@@ -10,7 +10,7 @@
 #
 # Escolha das gravações (conferidas nesta sessão): sem saturação (amostras > 0,98 = 0 %) e fundo ≥ 45 dB abaixo do passo.
 # Recusadas: 138071 e 138060 (3,7 % e 1,8 % das amostras saturadas: passo "rachado") e 138088 (fundo de sala a −20…−36 dB).
-import json, os, subprocess, sys
+import json, math, os, subprocess, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MIX = os.path.join(AQUI, 'mix.json')
@@ -50,10 +50,10 @@ BOTAO = ('../som/biblioteca/331212.mp3', [0.17, 0.56], "331212 'elevator button 
 # Rodízio: trechos contínuos (sem batidas fortes isoladas) de rodas pequenas rolando, durante o movimento do carrinho
 # dentro do plano. Paleteira (2 paletes, 800 kg): 488128 'PalletJack_PANNED' (mtbusler, CC0), trecho de rolagem estável
 # 3–8 s. Carrinho de mão: 877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0), mais leve e mais distante.
-# (início no arquivo, duração máxima utilizável). 877389: rolagem estável com duas batidas leves de junta de piso em 3,0 e
-# 3,75 s (coerente com rodas pequenas passando pelo rejunte do porcelanato do hall); a próxima, mais forte, é em 5,75 s.
+# (início no arquivo, duração do trecho limpo). Movimento mais longo que o trecho: trechos encadeados com 0,25 s de
+# sobreposição (rampas de entrada e saída de 250 ms se cruzam). 877389: rolagem estável até a 1ª batida de junta (3,0 s).
 RODIZIO = {'paleteira': ('../som/biblioteca/488128.mp3', (3.0, 5.0), 4.0, 21, "488128 'PalletJack_PANNED' (mtbusler, CC0)"),
-           'carrinho': ('../som/biblioteca/877389.mp3', (0.0, 5.5), 3.5, 22, "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0)")}
+           'carrinho': ('../som/biblioteca/877389.mp3', (0.0, 2.95), 3.5, 22, "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0)")}
 GERADOS = ('passos_', 'botao_', 'rodizio_')
 
 
@@ -87,10 +87,14 @@ def eventos(sb):
     for (tipo, m0, m1), (a, z, ids) in sorted(seg.items(), key=lambda kv: kv[1][0]):
         arq, (ini, dmax), dist, teto, desc = RODIZIO[tipo]
         dur = round(z - a, 3)
-        if dur > dmax: raise SystemExit(f'rodízio {ids}: {dur} s não cabe no trecho utilizável da gravação ({dmax} s)')
-        out.append({'id': f"rodizio_{ids[0].lower()}", 'arquivo': arq, 'ini_s': ini, 'dur_s': dur, 'fade_ms': 250, 'instante_s': round(a, 3),
-                    'distancia_m': dist, 'teto_abaixo_da_voz_lu': teto, 'plano': '–'.join(dict.fromkeys([ids[0], ids[-1]])),
-                    'fonte': f'{desc} — {tipo} em movimento de {a:.2f} a {z:.2f} s (movimento do storyboard: {m0}–{m1} s)'})
+        base = {'id': f"rodizio_{ids[0].lower()}", 'arquivo': arq, 'fade_ms': 250, 'distancia_m': dist, 'teto_abaixo_da_voz_lu': teto,
+                'plano': '–'.join(dict.fromkeys([ids[0], ids[-1]])),
+                'fonte': f'{desc} — {tipo} em movimento de {a:.2f} a {z:.2f} s (movimento do storyboard: {m0}–{m1} s)'}
+        if dur <= dmax:
+            out.append(dict(base, ini_s=ini, dur_s=dur, instante_s=round(a, 3)))
+        else:
+            passo = dmax - 0.25; n = math.ceil((dur - 0.25) / passo); L = round((dur - 0.25) / n + 0.25, 3)   # n trechos iguais ≤ dmax
+            out.append(dict(base, amostras=[ini], dur_s=L, instantes=[round(a + k * (L - 0.25), 3) for k in range(n)]))
     return out
 
 

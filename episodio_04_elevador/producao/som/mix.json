@@ -60,14 +60,14 @@
   {
    "id": "rodizio_s01",
    "arquivo": "../som/biblioteca/877389.mp3",
-   "ini_s": 0.0,
-   "dur_s": 2.0,
    "fade_ms": 250,
-   "instante_s": 0.0,
    "distancia_m": 3.5,
    "teto_abaixo_da_voz_lu": 22,
    "plano": "S01",
-   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 0.00 a 2.00 s (movimento do storyboard: -2.2–2.0 s)"
+   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 0.00 a 2.00 s (movimento do storyboard: -2.2–2.0 s)",
+   "ini_s": 0.0,
+   "dur_s": 2.0,
+   "instante_s": 0.0
   },
   {
    "id": "passos_s01_homem",
@@ -217,14 +217,14 @@
   {
    "id": "rodizio_s14",
    "arquivo": "../som/biblioteca/488128.mp3",
-   "ini_s": 3.0,
-   "dur_s": 4.82,
    "fade_ms": 250,
-   "instante_s": 35.93,
    "distancia_m": 4.0,
    "teto_abaixo_da_voz_lu": 21,
    "plano": "S14–S15",
-   "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 35.93 a 40.75 s (movimento do storyboard: 35.0–40.75 s)"
+   "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 35.93 a 40.75 s (movimento do storyboard: 35.0–40.75 s)",
+   "ini_s": 3.0,
+   "dur_s": 4.82,
+   "instante_s": 35.93
   },
   {
    "id": "passos_s14_paleteira",
@@ -330,14 +330,14 @@
   {
    "id": "rodizio_s28",
    "arquivo": "../som/biblioteca/488128.mp3",
-   "ini_s": 3.0,
-   "dur_s": 1.93,
    "fade_ms": 250,
-   "instante_s": 74.27,
    "distancia_m": 4.0,
    "teto_abaixo_da_voz_lu": 21,
    "plano": "S28",
-   "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 74.27 a 76.20 s (movimento do storyboard: 72.0–76.2 s)"
+   "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 74.27 a 76.20 s (movimento do storyboard: 72.0–76.2 s)",
+   "ini_s": 3.0,
+   "dur_s": 1.93,
+   "instante_s": 74.27
   },
   {
    "id": "passos_s28_paleteira",
@@ -553,18 +553,6 @@
    "plano": "S41"
   },
   {
-   "id": "hall_tom_fim2",
-   "arquivo": "../som/biblioteca/553896.mp3",
-   "ini_s": 2.0,
-   "dur_s": 6.13,
-   "fade_ms": 600,
-   "instante_s": 112.0,
-   "distancia_m": 6.0,
-   "teto_abaixo_da_voz_lu": 22,
-   "fonte": "553896 (CC0) — hall até o fim",
-   "plano": "S42–S43"
-  },
-  {
    "id": "passos_s43_mulher",
    "arquivo": "../som/biblioteca/415301.mp3",
    "amostras": [
@@ -577,32 +565,52 @@
    "dur_s": 0.4,
    "fade_ms": 15,
    "instantes": [
-    112.97,
-    113.332,
-    113.974,
-    114.452,
-    115.094,
-    115.736,
-    116.365,
-    117.007,
-    117.648
+    111.962,
+    112.603,
+    113.245,
+    113.837,
+    114.094,
+    114.736,
+    115.377,
+    116.019,
+    116.661,
+    117.302,
+    117.944
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
-   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "plano": "S42–S43"
+  },
+  {
+   "id": "hall_tom_fim2",
+   "arquivo": "../som/biblioteca/553896.mp3",
+   "ini_s": 2.0,
+   "dur_s": 6.13,
+   "fade_ms": 600,
+   "instante_s": 112.0,
+   "distancia_m": 6.0,
+   "teto_abaixo_da_voz_lu": 22,
+   "fonte": "553896 (CC0) — hall até o fim",
    "plano": "S42–S43"
   },
   {
    "id": "rodizio_s42",
    "arquivo": "../som/biblioteca/877389.mp3",
-   "ini_s": 0.0,
-   "dur_s": 5.13,
    "fade_ms": 250,
-   "instante_s": 113.0,
    "distancia_m": 3.5,
    "teto_abaixo_da_voz_lu": 22,
    "plano": "S42–S43",
-   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 113.00 a 118.13 s (movimento do storyboard: 113.0–120.7 s)"
+   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 112.20 a 118.13 s (movimento do storyboard: 112.2–121.8 s)",
+   "amostras": [
+    0.0
+   ],
+   "dur_s": 2.143,
+   "instantes": [
+    112.2,
+    114.093,
+    115.986
+   ]
   },
   {
    "id": "passos_s43_homem",
@@ -618,16 +626,16 @@
    "dur_s": 0.4,
    "fade_ms": 15,
    "instantes": [
-    113.266,
-    113.649,
-    114.011,
-    114.652,
-    115.186,
-    115.798,
-    116.352,
-    116.911,
-    117.552,
-    117.99
+    112.466,
+    112.849,
+    113.22,
+    113.862,
+    114.502,
+    115.127,
+    115.769,
+    116.411,
+    117.052,
+    117.49
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
