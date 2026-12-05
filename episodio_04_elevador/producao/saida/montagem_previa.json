@@ -3,7 +3,7 @@
  "perfil": "previa",
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "quando": "2026-12-05T00:47:07",
+ "quando": "2026-12-05T01:59:06",
  "nulo_soma_stems_dbfs": -180.6,
  "loudness": [
   {
@@ -1087,8 +1087,8 @@
   }
  ],
  "arquivos": {
-  "episodio_04_elevador_producao_previa_master_sem_legendas.mp4": "3410317b3fbcb4e0d06cc1349422e619f82a92ed8824405df4c42af3600d6e67",
-  "episodio_04_elevador_producao_previa_com_legendas.mp4": "cf7d4435968a3b30e837ed24dc5fc343ac0d6cff90c8ba170d3cacc5de8891be",
+  "episodio_04_elevador_producao_previa_master_sem_legendas.mp4": "61f45a18ef684ca60f7dd17b96a0bbeaa21ef012592961e033774576f78f3c2d",
+  "episodio_04_elevador_producao_previa_com_legendas.mp4": "540ca9518d331b74a5f469907b98d552fb19b18b4689250627db48b3e8cb200b",
   "legendas_previa.ass": "706fef6b8ded0b6d0527b83ad5552301a768510e5333dfcf9802790137dfc85e"
  },
  "mix": {
