@@ -246,8 +246,10 @@ def main():
                         '-af', f'aresample=192000,alimiter=limit={10 ** (teto / 20):.5f}:attack=3:release=60:level=false:asc=true:latency=true,aresample={SR}',
                         '-c:a', 'pcm_f32le', tmp_wav], input=x.astype(np.float32).tobytes(), check=True)
         master = os.path.join(saida, f'{sb["projeto"].replace("/", "_")}_{perfil}_master_sem_legendas.mp4')
+        # AAC 256 kb/s (v11 do EP04): com o codificador aac do ffmpeg, 192 kb/s dava SNR de codificação 32,6 dB no episódio
+        # e 19,8 dB num transiente (clique do botão); 256 kb/s dá 44,1 dB (pior janela de 1 s 38,1 dB). Medido contra o WAV limitado.
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video_mudo, '-i', tmp_wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                        '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR), '-t', f'{DUR:.6f}', '-movflags', '+faststart', master], check=True)
+                        '-c:a', 'aac', '-b:a', '256k', '-ar', str(SR), '-t', f'{DUR:.6f}', '-movflags', '+faststart', master], check=True)
         I, TP, LRA = medir_mp4(master); hist.append(dict(passo=it, ganho_db=round(ganho, 2), teto_limitador_db=teto, aac_lufs=I, aac_dbtp=TP))
         if abs(I + 14) <= 0.3 and TP <= -1.5: break
         ganho += -14 - I

@@ -417,7 +417,7 @@ sb = {
         'S26, S31, S33–S35: massas, setas, estado do motor e fluxo de energia batem com a narração (equilíbrio não regenera; cabine cheia descendo regenera)?',
         'Rótulos, valores e avisos legíveis no celular (1080×1920), dentro da área segura e sem cobrir a peça que explicam?',
         'Passos, rodas, botão e portas soam no instante da ação, discretos para a distância, sem mascarar palavras?',
-        'Música presente sem custar inteligibilidade; nenhum som que o canal detesta (whoosh, impacto, grave sintético, chiado constante)?',
+        'Sem música de fundo (removida na v11): voz e efeitos limpos, sem chiado constante, clique ou ruído de codificação; nenhum som que o canal detesta (whoosh, impacto, grave sintético)?',
         'Ritmo dos cortes e fusões; encerramento na conclusão científica, sem vinheta após a narração?',
     ],
     'planos': T,
