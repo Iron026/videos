@@ -1,4 +1,6 @@
-# 10. Adendo ao Manual de Produção — lições da prévia v9 do EP04 — **NÃO APLICADO**
+# 10. Adendo ao Manual de Produção — lições da prévia v9 do EP04 — **Parte 1 INCORPORADA no Manual 2.0 (05/12/2026)**
+
+> Parte 1 incorporada com autorização do usuário (`manual/MANUAL_DE_PRODUCAO.md`, seções A1, A2, A4, A5, A10, A11; histórico em `manual/HISTORICO_ALTERACOES.md`). A parte 2 continua no projeto do EP04. O texto abaixo é o registro original.
 
 O `MANUAL_DE_PRODUCAO.md` **continua valendo** como está; este adendo complementa a proposta de `08_proposta_atualizacao_manual.md` e só entra no Manual com a sua aprovação.
 

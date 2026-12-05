@@ -308,11 +308,31 @@ def camada45(item, sb, proj, LRA, R):
         ev = np.sqrt(np.mean(sv[k:k + jan] ** 2)); eo = np.sqrt(np.mean(so[k:k + jan] ** 2)) + 1e-9
         if ev > 10 ** (-40 / 20): dif.append(20 * math.log10(ev / eo))
     item(4, 'voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala', None, f'p5 {np.percentile(dif, 5):.1f} dB · mediana {np.median(dif):.1f} dB', 'Manual: p5 ≥ 10 dB')
+    # Manual v2 (A5): a mesma medida palavra a palavra (duração inteira de cada palavra ≥ 80 ms). A janela de 400 ms
+    # mistura palavras com pausas; a palavra é o que o ouvinte perde quando um passo ou uma porta cai em cima dela.
+    vz = sb.get('voz') or {}
+    fp = os.path.join(proj, vz.get('palavras', ''))
+    if vz.get('palavras') and os.path.exists(fp):
+        pal = json.load(open(fp, encoding='utf-8')); at = vz.get('atraso_s', 0.0)
+        pal = pal.get('palavras', pal) if isinstance(pal, dict) else pal
+        snr = []
+        for w in pal:
+            a0, a1 = int((w['s'] + at) * SR), int((w['e'] + at) * SR)
+            if a1 - a0 < int(0.08 * SR) or a1 > len(sv): continue
+            snr.append((20 * math.log10(np.sqrt(np.mean(sv[a0:a1] ** 2)) / (np.sqrt(np.mean(so[a0:a1] ** 2)) + 1e-9)), w['w'], w['s'] + at))
+        if snr:
+            v = np.array([x[0] for x in snr]); baixas = sorted([x for x in snr if x[0] < 10])
+            item(4, 'voz − resto por palavra (celular simulado)', None, f'mín {v.min():.1f} dB · p5 {np.percentile(v, 5):.1f} dB · mediana {np.median(v):.1f} dB · {len(baixas)} de {len(v)} palavras < 10 dB',
+                 'Manual v2: nenhuma palavra < 10 dB', ' '.join(f"«{p}» {t:.2f} s {d:.1f} dB" for d, p, t in baixas[:8]))
     item(4, 'LRA', None, f'{LRA} LU')
 
     # ================= 5. REVISÃO DO USUÁRIO =================
-    for x in sb.get('revisao_usuario') or ['timbre e naturalidade da voz provisória (Kokoro)', 'presença e caráter da música', 'o som da porca (gravação real) combina com a imagem',
-              'ritmo dos cortes e fusões', 'legibilidade das legendas no celular', 'a vista explodida comunica a montagem']:
+    # Manual v2 (A9): o checklist é do episódio, declarado no storyboard. Não há lista padrão herdada:
+    # até a v9 uma lista vazia caía nos itens da PoC (Kokoro, porca, vista explodida), que não valiam para o EP04.
+    lista = sb.get('revisao_usuario') or []
+    item(2, 'checklist de revisão humana específico do episódio (storyboard.revisao_usuario)', len(lista) > 0,
+         f'{len(lista)} itens' if lista else 'ausente ou vazio', '≥ 1 item declarado', 'a revisão humana continua obrigatória e não é substituída pelos testes')
+    for x in lista:
         item(5, x, None, 'pendente — avaliação humana')
 
 

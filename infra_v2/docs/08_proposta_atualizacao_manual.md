@@ -1,4 +1,6 @@
-# 8. Proposta de atualização do MANUAL_DE_PRODUCAO — **NÃO APLICADA**
+# 8. Proposta de atualização do MANUAL_DE_PRODUCAO — **INCORPORADA no Manual 2.0 (05/12/2026)**
+
+> Incorporada com autorização do usuário, sem remover itens da 1.0. Ver `manual/MANUAL_DE_PRODUCAO.md` e `manual/HISTORICO_ALTERACOES.md`. O texto abaixo é o registro original da proposta.
 
 O Manual atual (`MANUAL_DE_PRODUCAO.md`, ramo do Ep. 02) **continua valendo** até sua aprovação. Abaixo, só as mudanças propostas, item a item. A parte B (preferências criativas) não muda.
 

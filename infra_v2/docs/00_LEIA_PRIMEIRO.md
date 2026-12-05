@@ -40,7 +40,8 @@ Detalhes em `07_plano_migracao_e_pendencias.md` §7.4.
 | 14 | Proposta de fluxo de trabalho | `04_arquitetura_e_fluxo.md` |
 | 15 | Pendências reais | §7.3 |
 | 16 | Recomendação sobre a adoção | §7.4 |
-| — | Proposta de atualização do Manual (**não aplicada**) | `08_proposta_atualizacao_manual.md` |
+| — | Proposta de atualização do Manual (incorporada na 2.0 em 05/12/2026) | `08_proposta_atualizacao_manual.md` |
+| — | **Manual de Produção 2.0** (versão vigente), 1.0 preservada e histórico de alterações | `manual/MANUAL_DE_PRODUCAO.md`, `manual/historico/`, `manual/HISTORICO_ALTERACOES.md` |
 | — | Instruções de recuperação | `09_recuperacao.md` |
 | — | Componentes reutilizados e descartados | `03_sistema_anterior_e_matriz.md`, `ferramentas/herdadas/PROCEDENCIA.md`, `kit_original/PROCEDENCIA.md` |
 
@@ -48,6 +49,6 @@ Detalhes em `07_plano_migracao_e_pendencias.md` §7.4.
 
 - O Ep. 04 não foi iniciado.
 - Os episódios anteriores não foram alterados.
-- O Manual não foi substituído.
+- O Manual não foi substituído. *(Atualização de 05/12/2026: o Manual 2.0 foi incorporado com autorização do usuário; a 1.0 está preservada em `manual/historico/`.)*
 - Não houve push, merge nem publicação.
 - Nenhum crédito foi consumido e nenhum serviço foi contratado (a ElevenLabs não foi chamada).

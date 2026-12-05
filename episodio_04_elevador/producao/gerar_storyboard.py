@@ -401,7 +401,19 @@ sb = {
                        amostras_fundo=[], nota_amostras='definidas depois da revisão dos quadros'),
     **base,
     'modulos': ['../modelos/elevador_v2.js', '../modelos/v2/base.js', '../modelos/v2/texturas.js', '../modelos/v2/pessoas.js', '../modelos/v2/cargas.js', 'cenas_extra.js', 'bancada.js', '../modelos/v2/entorno.js', '../modelos/v2/estilo.js', '../modelos/v2/texturas_estilo.js', '../modelos/v2/coplanares.js', '../modelos/v2/transito.js', '../../infra_v2/motor/src/acionamento.js'],
-    'revisao_usuario': [],
+    # v10: checklist da camada 5 específico do EP04 (antes: lista vazia → validar.py caía nos itens da PoC).
+    'revisao_usuario': [
+        'Narração intacta: legendas, cortes e ações batem com a fala em todo o episódio (nada adiantado nem atrasado)?',
+        'Direção de arte: texturas limpas e simples, materiais acetinados, paleta coerente entre planos, iluminação agradável (sem sujeira nem ultrarrealismo)?',
+        'Personagens simples e reconhecíveis; caminhada natural, pés sem deslizar, sem pulos de quadril (S01, S02, S36, S42, S43)?',
+        'Ambientes contextualizados: rua e fachada, hall dos andares, interior da cabine, casa de máquinas — cada um reconhecível sem narração?',
+        'S22/S23: a comparação "sem contrapeso" × "com contrapeso" é entendida no celular, com os rótulos longe das polias e das setas?',
+        'S26, S31, S33–S35: massas, setas, estado do motor e fluxo de energia batem com a narração (equilíbrio não regenera; cabine cheia descendo regenera)?',
+        'Rótulos, valores e avisos legíveis no celular (1080×1920), dentro da área segura e sem cobrir a peça que explicam?',
+        'Passos, rodas, botão e portas soam no instante da ação, discretos para a distância, sem mascarar palavras?',
+        'Música presente sem custar inteligibilidade; nenhum som que o canal detesta (whoosh, impacto, grave sintético, chiado constante)?',
+        'Ritmo dos cortes e fusões; encerramento na conclusão científica, sem vinheta após a narração?',
+    ],
     'planos': T,
 }
 # v9 (legibilidade em celular): números e rótulos um pouco maiores, pílula escura translúcida atrás do texto (contraste sobre
