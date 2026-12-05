@@ -1,6 +1,6 @@
 {
  "ok": true,
- "total": 193,
+ "total": 197,
  "falhas": [],
  "itens": [
   {
@@ -949,22 +949,42 @@
    "detalhe": "184.4 px × esperado 183.0 px (erro 0.8 %)"
   },
   {
-   "item": "tela: quadros de rótulo × objeto renderizados",
+   "item": "tela (previa): quadros de rótulo × objeto renderizados",
    "ok": true,
    "detalhe": "21/21 quadros de ['S26', 'S31', 'S33']"
   },
   {
-   "item": "tela: rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
+   "item": "tela (previa): rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
    "ok": true,
    "detalhe": ""
   },
   {
-   "item": "tela: texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
+   "item": "tela (previa): texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
    "ok": true,
    "detalhe": ""
   },
   {
-   "item": "tela: rótulo do contrapeso nunca sozinho (total da cabine junto)",
+   "item": "tela (previa): rótulo do contrapeso nunca sozinho (total da cabine junto)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "tela (final): quadros de rótulo × objeto renderizados",
+   "ok": true,
+   "detalhe": "21/21 quadros de ['S26', 'S31', 'S33']"
+  },
+  {
+   "item": "tela (final): rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "tela (final): texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "item": "tela (final): rótulo do contrapeso nunca sozinho (total da cabine junto)",
    "ok": true,
    "detalhe": ""
   }

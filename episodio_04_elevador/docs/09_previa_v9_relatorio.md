@@ -22,4 +22,121 @@
 
 Os MP4 **não** vão para o git (repositório público; licença comercial da narração ainda não confirmada). A prévia v8 está guardada em `producao/saida/versoes/v8/` para comparação.
 
-§CORPO§
+## Resumo
+
+| Pedido | Situação na v9 |
+|---|---|
+| **A. Direção de arte** (materiais, texturas, personagens) | Feito. Camada de estilo única só na produção: materiais limpos, sem textura suja ou esticada; personagens redesenhados. Folha antes/depois com 12 quadros. |
+| **B. Ciência da regeneração (01:29–01:32)** | Corrigido. 1.000 + 800 = 1.800 kg × 1.400 kg, diferença 400 kg → 3.924 N, cabine cheia descendo, contrapeso subindo, motor como gerador, energia pelo inversor até o prédio. Massas, carga, setas, avisos e energia coerentes do S31 ao S35. |
+| **C. Testes científicos** | Feito e permanente: física do acionamento (19 testes), dinâmica quadro a quadro, 13 controles negativos (inclui o S33 congelado da v8) e checagem na tela **nos dois perfis**. §CIENCIA§ |
+| **D. Legibilidade** | Rótulos e valores maiores, fundo escuro semitransparente, contenção na área segura, verificador prévia × 1080. §ROTULOS§ |
+| **E. Cenários e luz** | Halls, apartamentos, escritórios e entorno urbano com a mesma paleta limpa; semáforos com lâmpadas. |
+| **F. Pendências anteriores** | Verificadas uma a uma nesta versão (tabela abaixo). **Restam §RAPIDOS§ quadros rápidos.** |
+| **G. Preservação** | Narração, estrutura, ritmo, duração (118,13 s), mecanismos, CTA e identidade do canal mantidos. |
+
+## O que mudou desde a v8
+
+### A. Direção de arte
+- **Camada de estilo** (`modelos/v2/estilo.js` + `texturas_estilo.js`), aplicada por cima dos materiais base **só na produção**. A PoC V2 aprovada continua bit a bit igual (7/7).
+  - Sem mapas de ruído, manchas, poros, escovado em listras ou relevo: no celular isso virava sujeira e textura esticada.
+  - Textura só onde conta o material e dá escala: concreto em painéis grandes de fôrma, ladrilhos, tábuas, revestimento em placas. Variação de tom de 1,5 a 4 %.
+  - Metais acetinados claros (portas, cabine, trilhos); máquina no azul do canal; amarelo de segurança; âmbar reservado ao contrapeso (cor de papel científico, não usada em mais nada).
+- **Revisados:** cabine (interior em painéis claros, chapa externa lisa), portas, corredores e halls, paredes, pisos, fachada, casa de máquinas, polia, contrapeso, motor, painéis, caixas, carrinho e paleteira.
+- **Personagens** (`pessoas.js`):
+  - cabeça um pouco maior, olhos com brilho, sobrancelhas, sorriso e bochechas, cabelo mais cheio;
+  - membros com 18–20 segmentos e pontas arredondadas centradas nas juntas (cotovelo e joelho sem degrau);
+  - barra da camisa fechada com vivo e folga sobre a calça (antes: borda aberta serrilhada no S36);
+  - marcha sem agachamento: a pelve descia 11–13 cm e subia de uma vez (S42 q3407); agora 5–8 cm, contínua.
+- **Folha:** `docs/folhas_previa/antes_depois_arte_v9.jpg` (12 quadros de 12 planos, v8 × v9).
+
+### B. Ciência da regeneração (S31 → S33 → S34 → S35)
+
+**O erro da v8:** no S33 o rótulo "1.400 kg" do contrapeso aparecia sozinho e, pela projeção, sobre a cabine cheia. A tela parecia dizer que a cabine tinha 1.400 kg (equilibrada), e nesse caso não há regeneração em velocidade constante.
+
+**Agora**, com o mesmo enquadramento lateral nos três planos de massas (cabine à esquerda, contrapeso à direita):
+
+| Plano | Carga visível | Massas na tela | Movimento | Estado do acionamento (modelo, v = 1 m/s) |
+|---|---|---|---|---|
+| S26 | vazia | 1.000 kg × 1.400 kg | cabine sobe, contrapeso desce | gravidade favorece |
+| S31 | 1 palete | 1.000 + 400 kg = contrapeso; 1.400 kg × 1.400 kg | equilíbrio | motor só vence o atrito (+400 W): **não regenera** |
+| S33 | 2 paletes | 1.000 + 800 kg; **1.800 kg × 1.400 kg**; diferença 400 kg → 3.924 N | **cabine cheia desce, contrapeso sobe** | F = 3.524 N, torque 881 N·m, P = −3.524 W: **gerador** |
+| S34 | mesma viagem | "motor como gerador", "inversor" | mesma descida | ≈ 2.995 W devolvidos (η = 0,85) |
+| S35 | mesma viagem | "parte da energia volta ao prédio", "quadro geral" | mesma descida | fluxo ciano: motor → inversor → quadro geral |
+
+- O total da cabine fica na tela o plano inteiro, sempre junto do rótulo do contrapeso.
+- S34 e S35 **recusam renderizar** se o bloco físico não for de gerador.
+- **Folha antes/depois:** `docs/folhas_previa/regeneracao_v8_v9.jpg`; vídeo lado a lado com áudio: `producao/saida/comparacao_regeneracao_v8_v9.mp4`.
+
+### D. Legibilidade
+- Rótulos ×1,14, valores ×1,12, avisos ×1,16; fundo `rgba(14,18,34,0,52)`; linha-guia mais grossa.
+- O texto nunca sai da área segura: desliza para dentro e a linha continua no objeto.
+- **Novo nesta rodada:** a escolha do lado do rótulo mede o texto na escala do definitivo, e os rótulos de massa ficam presos ao seu lado (detalhe na seção seguinte).
+
+### Sons (pendência da v8)
+- **Passos, rodas e clique** derivados **da própria animação** (`producao/som/sincronia.py`): 12 efeitos, 58 passos, cada passo no pouso de cada pé.
+  - Passos: 613723 (sola de borracha), 415301 (interno), 459964 (concreto).
+  - Rodas: 488128 (paleteira), 877389 (carrinho).
+  - Botão: 331212.
+  - Todos CC0, com autor, URL e SHA-256 em `som/registro_sfx.json`.
+  - Recusados com motivo: 138071 e 138060 (saturados), 138088 (fundo alto).
+- Nivelados em grupo (perspectiva, teto abaixo da voz, mascaramento), conferidos na camada 2: se a animação mudar e a mixagem não acompanhar, a validação reprova.
+
+## Por que os testes não pegaram os erros
+
+### 1. O erro científico da v8
+Os testes conferiam **dados do storyboard** ("cabine > contrapeso" e "sentido de descida" no S33), e esses dados estavam certos. Nada ligava o que a **tela** afirma (rótulos de massa, setas, texto de gerador e energia) à dinâmica da viagem. O rótulo "1.400 kg", sozinho e projetado sobre a cabine, passou porque nenhum teste olhava a imagem.
+
+**O que entrou na infraestrutura permanente:**
+- `infra_v2/ciencia/acionamento.py` (física geral, qualquer episódio): massa × sentido × v × a → força, torque, potência mecânica e elétrica, modo (motor, gerador, neutro, parado) e regeneração sustentada × só na frenagem. **19 testes**, entre eles os controles negativos:
+  - equilibrado (1.400 × 1.400) a velocidade constante, descendo ou subindo: **não** regenera;
+  - equilibrado sem atrito: potência nula;
+  - cheia subindo e vazia descendo: motor consome;
+  - Δm = 40 kg (392 N) < atrito (400 N): **não** há regeneração sustentada;
+  - equilibrado freando: gerador só na frenagem, não sustentado;
+  - balanço de energia ∫P dt = ΔEp + atrito·d em quatro viagens.
+- `producao/validacao_ciencia.py`:
+  - todo plano com massa, seta ou energia na tela declara um bloco `fisica`;
+  - dinâmica calculada **em cada quadro** do plano;
+  - rótulos × massas × paletes desenhadas, setas × sentido real, texto de energia só onde há regeneração;
+  - continuidade S31 → S33 → S34/S35 (mesma viagem, mesma carga).
+- **13 controles negativos sobre o storyboard**, que **têm** de reprovar: massas trocadas, seta invertida, total da cabine sumindo antes do contrapeso, viagem equilibrada afirmando regeneração, S35 sem bloco físico, e o **S33 da v8 congelado** em `ciencia/controles/viagens_previa_v8.json`. O controle conta só falhas **novas** em relação à linha de base.
+
+### 2. Um segundo ponto cego, achado nesta rodada (prévia × definitivo)
+As amostras 1080×1920 do primeiro render da v9 mostraram o "1.400 kg" do contrapeso **de novo sobre a cabine** no S26, no S31 e no S33, **só no perfil final**.
+- **Causa:** a fonte é arredondada em pixels (`Math.round(tamanho × escala)`). No 1080 o texto fica proporcionalmente mais largo que no 540. Na prévia, o rótulo cabia à direita do contrapeso com **2 px** de folga; no final não cabia e o motor o trocava de lado, para cima da cabine.
+- **Por que os testes não viram:** toda conferência de texto (validação científica de tela e `validar.py`) rodava **só no perfil de prévia**.
+- **Correções:**
+  - motor: a escolha do lado mede o texto na escala do definitivo, então a prévia decide igual ao 1080. Só vale com `formato.rotulos`; PoC V2 7/7 idêntica;
+  - storyboard: rótulos de massa do S26/S31/S33 e nomes do S22/S23 presos ao seu lado (`fixo`): sem espaço, deslizam para dentro em vez de trocar de lado;
+  - S11 (1ª aparição): "contrapeso" aponta para a parte do contrapeso acima do teto da cabine, e o par sai 0,1 s antes.
+- **Novo verificador permanente** `infra_v2/ferramentas/rotulos_perfis.py`, também na camada 2 do `validar.py`. Renderiza todos os planos com texto nos dois perfis e confere:
+  - mesmo lado e mesma posição;
+  - área segura, faixa de legenda e sobreposição no 1080;
+  - rótulo × outro objeto no 1080.
+- A checagem científica de tela agora roda nos **dois** perfis.
+- As caixas da cabine e do contrapeso passaram a registrar a caixa projetada **de cada peça**. A caixa única incluía o vazio entre cabos e tirantes e, em close, ocupava ~70 % da tela. O limite de cobertura (15 %) **não mudou**.
+- **Controle:** recriei o estado exato do primeiro render v9 (motor e storyboard antigos) e rodei o verificador novo.
+  - O perfil final **reprova**: S26 100 %, S26 84 %, S31 48 %, S31 100 % do texto sobre a cabine.
+  - A prévia passa, exatamente como antes.
+- **Resultado atual:** §RP§
+
+## Resultados dos testes científicos
+§CIENCIA_DET§
+
+## Pendências anteriores, verificadas nesta versão
+§PENDENCIAS§
+
+## Validação automática (`validar.py`, executada nesta versão)
+§VALIDACAO§
+
+## Revisão visual
+§REVISAO§
+
+## Desempenho
+§DESEMPENHO§
+
+## Problemas restantes
+§RESTANTES§
+
+## O que precisa da sua revisão
+§REVISAR§
