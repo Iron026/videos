@@ -317,13 +317,13 @@ P_A2 = {'variante': 'homem_camisa', 'carrinho': {'recuo': 0.72}, 'yaw0': 0.0,
         # saída em passo normal (pico ≈ 1,3 m/s; começava em 114,75 s e chegava a ~1,5 m/s com passada longa demais)
         # prévia completa: passo calmo (pico ≈ 0,75 m/s, quem empurra carrinho carregado no fim do episódio); a 1,3 m/s as pernas perto da
         # câmera davam quadros rápidos no verificador (S43). Termina depois do fim do vídeo: sai do quadro andando.
-        'movs': [{'de_t': 112.2, 'ate_t': 121.8, 'recuo': 0.72,   # 0,3 s antes (era 114,2): fora do quadro antes do fade final (q3529 reprovava no render)
+        'movs': [{'de_t': 112.2, 'ate_t': 122.2, 'recuo': 0.72,   # 0,3 s antes (era 114,2): fora do quadro antes do fade final (q3529 reprovava no render)
                   # reto e centrado na porta (carrinho de 0,5 m numa abertura de 0,8 m) e só vira depois de sair: a curva antiga
                   # começava dentro da cabine e o carrinho/braço tocavam o painel frontal (validação v4, S43)
                   # v9: saída junto à parede das portas (z ≈ 1,8; era 2,35–2,4, a ~0,4 m do plano da câmera em z 2,78) e
                   # movimento de 112,2 a 121,8 s (era 113,9–120,7): passava rente à lente a > 3 %/quadro (q3484–3515). Tempos
-                  # escolhidos por busca numérica (trajetórias de pessoas.js): sai do quadro em ≈ 117,15 s (antes do fim),
-                  # velocidade angular máx. 0,37 rad/s (era 0,63) e o carrinho nunca a menos de 0,68 m da mulher em movimento
+                  # escolhidos por busca numérica (trajetórias de pessoas.js): sai do quadro em ≈ 117,35 s (antes do escurecimento
+                  # final, 117,63 s), velocidade angular máx. 0,36 rad/s (era 0,63) e o carrinho nunca a menos de 0,68 m da mulher em movimento
                   # (na v8/v9 inicial chegava a 0,14–0,28 m: as caixas atravessavam as pernas dela na porta, q3448–3462)
                   'pontos': [[-0.25, -0.31], [-0.08, 0.3], [-0.05, 1.0], [-0.07, 1.6], [-0.35, 1.73], [-1.4, 1.8], [-3.2, 1.85]]}]}
 P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
@@ -332,8 +332,9 @@ P_B2 = {'variante': 'mulher_terracota', 'yaw0': 0.0,
         # (pico ≈ 1,3 m/s; a 1,7 m/s numa curva fechada a passada ficava exagerada) e com a curva mais aberta.
         # prévia completa: pico ≈ 0,9 m/s (era 1,1 m/s; mesmas razões do homem acima)
         # v9: anda de 110,9 s (a porta termina de abrir em 111,0 s) a 119,0 s, até x −2,6 (fora do quadro já em x ≈ −0,5):
-        # sai da cabine bem antes do carrinho (folga ≥ 0,68 m) e mais devagar de frente para a câmera (q3440–3444 a 3,2 %/quadro)
-        'movs': [{'de_t': 110.9, 'ate_t': 119.0, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.06, 1.15], [-0.1, 1.45], [-0.8, 1.58], [-2.6, 1.6]]}]}
+        # sai da cabine bem antes do carrinho (folga ≥ 0,68 m) e mais devagar de frente para a câmera (q3440–3444 a 3,2 %/quadro);
+        # curva mais aberta ao virar na porta (o giro da cabeça passava de 4 %/quadro em q3407)
+        'movs': [{'de_t': 110.9, 'ate_t': 119.0, 'pontos': [[0.19, 0.5], [0.12, 0.88], [0.04, 1.2], [-0.12, 1.47], [-0.5, 1.62], [-1.0, 1.66], [-2.6, 1.66]]}]}
 HALL_FIM = dict(cabine={'viagem': DESC_FIM, 'portas': [[0, 0]]}, pessoas=[P_A2, P_B2], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD)
 plano('S40', 'elevador', **HALL_FIM, camera={'fov': 66, 'chaves': [HALL_CAM0, {'pos': [1.18, 2.4, 2.79], 'alvo': [-0.24, 0.87, 0.5]}]})
 plano('S41', 'elevador', **dict(HALL_FIM, cabine={'viagem': DESC_FIM, 'portas': [[0.2, 0], [1.25, 1]]}),

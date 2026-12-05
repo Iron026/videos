@@ -569,17 +569,16 @@
     112.603,
     113.245,
     113.837,
-    114.094,
-    114.736,
-    115.377,
-    116.019,
-    116.661,
-    117.302,
-    117.944
+    114.707,
+    115.319,
+    115.961,
+    116.602,
+    117.244,
+    117.886
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
-   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 11 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+   "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
    "plano": "S42–S43"
   },
   {
@@ -601,7 +600,7 @@
    "distancia_m": 3.5,
    "teto_abaixo_da_voz_lu": 22,
    "plano": "S42–S43",
-   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 112.20 a 118.13 s (movimento do storyboard: 112.2–121.8 s)",
+   "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 112.20 a 118.13 s (movimento do storyboard: 112.2–122.2 s)",
    "amostras": [
     0.0
    ],
@@ -628,14 +627,14 @@
    "instantes": [
     112.466,
     112.849,
-    113.22,
-    113.862,
-    114.502,
-    115.127,
-    115.769,
-    116.411,
-    117.052,
-    117.49
+    113.262,
+    113.903,
+    114.544,
+    115.186,
+    115.827,
+    116.469,
+    117.111,
+    117.594
    ],
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 20,
