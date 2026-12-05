@@ -1,8 +1,28 @@
 # 5. Pendências que dependem de você
 
-_Atualizado na prévia v9 (`09_previa_v9_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
+_Atualizado na prévia v10 (`10_previa_v10_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._## Prévia v10 — revisão final (novo)
+1. **Aprovação visual da prévia v10** (`producao/saida/episodio_04_elevador_producao_previa_com_legendas.mp4`).
+   - Checklist do EP04 (10 itens): em `10_previa_v10_relatorio.md` §5.
+   - O render definitivo só começa depois disso.
+2. **Configuração do render definitivo** (processos e tamanho de bloco): resultado do benchmark e recomendação em `10_previa_v10_relatorio.md` §6.
+3. **Exposição da narração** (`11_exposicao_narracao.md`):
+   - escolher entre A (repositório privado), B (reescrever o histórico do ramo), C (recriar o ramo) e D (manter);
+   - decidir se o MP3 original e os dois `stem_voz.flac` das PoCs também saem do rastreamento.
+4. **Licença comercial da narração ElevenLabs:** precisa ser confirmada antes de qualquer publicação.
+5. **Manual 2.0 fora deste ramo:** levar a versão para a raiz ou para o ramo principal depende de um merge autorizado por você.
 
-## Prévia v9 (novo)
+## Prévia v9 (resolvidos na v10)
+- ~~Aprovar a prévia v9~~: você aprovou ciência, validadores e infraestrutura e pediu as correções pontuais da v10.
+- ~~3 quadros rápidos~~ → **0**, corrigidos no movimento: balanço do pé mais natural e pelve sem pulos. O limite não mudou.
+- ~~Adendo ao Manual~~ → **incorporado no Manual 2.0**, com a 1.0 preservada.
+- ~~4 processos~~ / ~~bloco 60~~ → medidos no perfil final (ver item 2 acima).
+- ~~Comparativo com narração no repositório~~ → retirado do rastreamento, com os outros 4 MP4. O histórico continua (item 3 acima).
+- ~~Checklist da camada 5 herdado~~ → agora é declarado pelo episódio; checklist ausente reprova.
+- ~~Aviso sobre a polia de cima (S22/S23)~~ → enquadramento corrigido.
+
+
+
+## Prévia v9 (registro)
 1. **Aprovar (ou corrigir) a prévia v9** (`producao/saida/episodio_04_elevador_producao_previa_com_legendas.mp4`).
    - O render definitivo não começa sem isso.
    - A v8 não foi aprovada (arte e ciência da regeneração); as duas foram refeitas.

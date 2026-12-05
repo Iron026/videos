@@ -1,11 +1,9 @@
 {
  "projeto": "episodio_04_elevador/producao",
  "perfil": "previa",
- "passou": false,
- "obrigatorios": 43,
- "falhas": [
-  "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)"
- ],
+ "passou": true,
+ "obrigatorios": 44,
+ "falhas": [],
  "itens": [
   {
    "camada": 1,
@@ -85,7 +83,7 @@
    "ok": true,
    "valor": 0,
    "limite": 0,
-   "nota": "3544 quadros; pares quase idênticos: 202"
+   "nota": "3544 quadros; pares quase idênticos: 231"
   },
   {
    "camada": 1,
@@ -123,7 +121,7 @@
    "camada": 1,
    "nome": "silêncio no fim (últimos 50 ms)",
    "ok": true,
-   "valor": "-50.5 dBFS",
+   "valor": "-69.4 dBFS",
    "limite": "< −50",
    "nota": ""
   },
@@ -233,7 +231,7 @@
   },
   {
    "camada": 2,
-   "nome": "sons sincronizados com a animação (sincronia.py: 12 efeitos, 58 passos)",
+   "nome": "sons sincronizados com a animação (sincronia.py: 12 efeitos, 55 passos)",
    "ok": true,
    "valor": "mix.json = pousos/toques/movimentos atuais",
    "limite": "",
@@ -341,7 +339,7 @@
    "ok": true,
    "valor": "mín 0.55 m (S07 t=17.15 cabo_lado_cabine)",
    "limite": "≥ 0.5 m",
-   "nota": "S01: 1.58 m revestimento · S02: 2.35 m parede_frontal · S03: 8.20 m chao · S04: 1.81 m laje_casa_maquinas · S05: 1.14 m laje_andar · S05b: 1.82 m chao · S06: 2.10 m laje_andar · S07: 0.55 m cabo_lado_cabine · S08: 1.39 m porca_freio · S09: 1.69 m laje_casa_maquinas · S10: 4.83 m acabamento_poco · S11: 3.97 m acabamento_poco · S12: 3.62 m acabamento_poco · S13: 7.17 m laje_andar · S14: 1.95 m laje · S15: 3.80 m laje · S16: 1.70 m laje · S17: 1.34 m laje · S18: 2.26 m visor_caixa · S19: 3.45 m laje · S20: 4.00 m laje · S21: 1.87 m laje · S22: 21.10 m laje · S23: 20.43 m laje · S24: 1.70 m laje · S25: 2.25 m laje · S26: 7.90 m parede_fundo · S27: 1.69 m polia_motriz_aro · S28: 3.80 m laje · S29: 1.87 m laje · S30: 2.90 m laje · S31: 7.90 m parede_fundo · S32: 1.45 m quadro_caixa · S33: 7.90 m parede_fundo · S34: 1.74 m manopla_liberacao · S35: 30.28 m vidro · S36: 0.84 m pessoa · S37: 1.38 m pessoa · S38: 43.51 m ENT:poste_luminaria · S39: 1.07 m laje_casa_maquinas · S40: 1.59 m revestimento · S41: 1.58 m revestimento · S42: 1.57 m revestimento · S43: 1.56 m revestimento"
+   "nota": "S01: 1.58 m revestimento · S02: 2.35 m parede_frontal · S03: 8.20 m chao · S04: 1.81 m laje_casa_maquinas · S05: 1.14 m laje_andar · S05b: 1.82 m chao · S06: 2.10 m laje_andar · S07: 0.55 m cabo_lado_cabine · S08: 1.39 m porca_freio · S09: 1.69 m laje_casa_maquinas · S10: 4.83 m acabamento_poco · S11: 3.97 m acabamento_poco · S12: 3.62 m acabamento_poco · S13: 7.17 m laje_andar · S14: 1.95 m laje · S15: 3.80 m laje · S16: 1.70 m laje · S17: 1.34 m laje · S18: 2.26 m visor_caixa · S19: 3.45 m laje · S20: 4.00 m laje · S21: 1.87 m laje · S22: 24.50 m laje · S23: 24.50 m laje · S24: 1.70 m laje · S25: 2.25 m laje · S26: 7.90 m parede_fundo · S27: 1.69 m polia_motriz_aro · S28: 3.80 m laje · S29: 1.87 m laje · S30: 2.90 m laje · S31: 7.90 m parede_fundo · S32: 1.45 m quadro_caixa · S33: 7.90 m parede_fundo · S34: 1.74 m manopla_liberacao · S35: 30.28 m vidro · S36: 0.84 m pessoa · S37: 1.38 m pessoa · S38: 43.51 m ENT:poste_luminaria · S39: 1.07 m laje_casa_maquinas · S40: 1.59 m revestimento · S41: 1.58 m revestimento · S42: 1.57 m revestimento · S43: 1.56 m revestimento"
   },
   {
    "camada": 3,
@@ -355,17 +353,17 @@
    "camada": 3,
    "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
    "ok": null,
-   "valor": "S01: pior 25 blocos, 30 quadros · S02: pior 78 blocos, 55 quadros · S03: pior 3 blocos, 76 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 3 blocos, 10 quadros · S05b: pior 17 blocos, 15 quadros · S06: pior 14 blocos, 30 quadros · S07: pior 31 blocos, 34 quadros · S08: pior 97 blocos, 57 quadros · S09: pior 35 blocos, 57 quadros · S10: pior 23 blocos, 74 quadros · S11: pior 68 blocos, 68 quadros · S12: pior 40 blocos, 54 quadros · S13: pior 40 blocos, 88 quadros · S14: pior 91 blocos, 52 quadros · S15: pior 68 blocos, 25 quadros · S16: pior 2 blocos, 4 quadros · S17: pior 1 blocos, 1 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 28 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 3 quadros · S22: pior 2 blocos, 5 quadros · S23: pior 2 blocos, 2 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 2 blocos, 3 quadros · S26: pior 11 blocos, 79 quadros · S27: pior 8 blocos, 67 quadros · S28: pior 54 blocos, 48 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 20 quadros · S31: pior 13 blocos, 90 quadros · S32: pior 0 blocos, 0 quadros · S33: pior 15 blocos, 90 quadros · S34: pior 19 blocos, 70 quadros · S35: pior 14 blocos, 65 quadros · S36: pior 25 blocos, 77 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 11 blocos, 72 quadros · S40: pior 0 blocos, 0 quadros · S41: pior 31 blocos, 20 quadros · S42: pior 24 blocos, 41 quadros · S43: pior 46 blocos, 94 quadros",
+   "valor": "S01: pior 38 blocos, 32 quadros · S02: pior 78 blocos, 55 quadros · S03: pior 3 blocos, 76 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 3 blocos, 10 quadros · S05b: pior 17 blocos, 15 quadros · S06: pior 14 blocos, 30 quadros · S07: pior 31 blocos, 34 quadros · S08: pior 97 blocos, 57 quadros · S09: pior 35 blocos, 57 quadros · S10: pior 23 blocos, 74 quadros · S11: pior 68 blocos, 68 quadros · S12: pior 40 blocos, 54 quadros · S13: pior 40 blocos, 88 quadros · S14: pior 91 blocos, 52 quadros · S15: pior 64 blocos, 25 quadros · S16: pior 2 blocos, 4 quadros · S17: pior 1 blocos, 1 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 28 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 3 quadros · S22: pior 1 blocos, 5 quadros · S23: pior 1 blocos, 2 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 2 blocos, 3 quadros · S26: pior 11 blocos, 79 quadros · S27: pior 8 blocos, 67 quadros · S28: pior 51 blocos, 50 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 20 quadros · S31: pior 13 blocos, 90 quadros · S32: pior 0 blocos, 0 quadros · S33: pior 15 blocos, 90 quadros · S34: pior 19 blocos, 70 quadros · S35: pior 14 blocos, 65 quadros · S36: pior 19 blocos, 70 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 11 blocos, 72 quadros · S40: pior 0 blocos, 0 quadros · S41: pior 31 blocos, 20 quadros · S42: pior 10 blocos, 37 quadros · S43: pior 49 blocos, 92 quadros",
    "limite": "",
    "nota": "folha: ../episodio_04_elevador/producao/saida/cintilacao_previa.png"
   },
   {
    "camada": 3,
    "nome": "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)",
-   "ok": false,
-   "valor": "3 quadros rápidos",
+   "ok": true,
+   "valor": "0 quadros rápidos",
    "limite": 0,
-   "nota": "S01: p95 1.8 %, máx 7.8 %, 1 q (anterior 1 q) · S02: p95 2.6 %, máx 10.2 %, 0 q (anterior 2 q) · S03: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S04: p95 0.4 %, máx 8.9 %, 0 q (anterior 0 q) · S05: p95 0.8 %, máx 5.2 %, 0 q (anterior 4 q) · S05b: p95 1.5 %, máx 8.2 %, 0 q (anterior 6 q) · S06: p95 1.9 %, máx 7.0 %, 0 q (anterior 5 q) · S07: p95 0.8 %, máx 3.5 %, 0 q (anterior 0 q) · S08: p95 1.6 %, máx 4.4 %, 0 q (anterior 1 q) · S09: p95 1.3 %, máx 3.4 %, 0 q (anterior 0 q) · S10: p95 1.5 %, máx 2.6 %, 0 q (anterior 0 q) · S11: p95 2.2 %, máx 8.2 %, 0 q (anterior 1 q) · S12: p95 1.5 %, máx 3.3 %, 0 q (anterior 1 q) · S13: p95 1.9 %, máx 8.2 %, 0 q (anterior 0 q) · S14: p95 1.9 %, máx 7.8 %, 0 q (anterior 3 q) · S15: p95 1.2 %, máx 8.0 %, 0 q (anterior 0 q) · S16: p95 0.0 %, máx 5.6 %, 0 q (anterior 0 q) · S17: p95 0.0 %, máx 2.2 %, 0 q (anterior 2 q) · S18: p95 0.3 %, máx 0.5 %, 0 q (anterior 0 q) · S19: p95 0.0 %, máx 2.6 %, 0 q (anterior 1 q) · S20: p95 0.0 %, máx 4.5 %, 0 q (anterior 0 q) · S21: p95 0.0 %, máx 4.4 %, 0 q (anterior 0 q) · S22: p95 0.0 %, máx 2.6 %, 0 q (anterior 0 q) · S23: p95 0.0 %, máx 5.6 %, 0 q (anterior 0 q) · S24: p95 0.4 %, máx 7.1 %, 0 q (anterior 9 q) · S25: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S26: p95 0.7 %, máx 1.9 %, 0 q (anterior 0 q) · S27: p95 0.4 %, máx 6.1 %, 0 q (anterior 0 q) · S28: p95 1.9 %, máx 9.5 %, 0 q (anterior 1 q) · S29: p95 0.1 %, máx 3.3 %, 0 q (anterior 1 q) · S30: p95 0.4 %, máx 5.2 %, 0 q (anterior 1 q) · S31: p95 0.7 %, máx 4.5 %, 0 q (anterior 0 q) · S32: p95 0.4 %, máx 6.6 %, 0 q (anterior 27 q) · S33: p95 0.7 %, máx 1.1 %, 0 q (anterior 0 q) · S34: p95 0.4 %, máx 4.5 %, 0 q (anterior 0 q) · S35: p95 1.1 %, máx 3.3 %, 0 q (anterior 0 q) · S36: p95 1.8 %, máx 9.8 %, 0 q (anterior 5 q) · S37: p95 0.4 %, máx 2.6 %, 0 q (anterior 0 q) · S38: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S39: p95 0.5 %, máx 3.4 %, 0 q (anterior 0 q) · S40: p95 0.1 %, máx 0.4 %, 0 q (anterior 0 q) · S41: p95 0.4 %, máx 5.3 %, 0 q (anterior 0 q) · S42: p95 1.5 %, máx 4.8 %, 0 q (anterior 0 q) · S43: p95 1.5 %, máx 9.3 %, 2 q (anterior 2 q) · detector anterior (só comparação, sem veredito): 73 q"
+   "nota": "S01: p95 1.5 %, máx 5.5 %, 0 q (anterior 0 q) · S02: p95 2.6 %, máx 10.2 %, 0 q (anterior 2 q) · S03: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S04: p95 0.4 %, máx 8.9 %, 0 q (anterior 0 q) · S05: p95 0.8 %, máx 5.2 %, 0 q (anterior 4 q) · S05b: p95 1.5 %, máx 8.2 %, 0 q (anterior 6 q) · S06: p95 1.9 %, máx 7.0 %, 0 q (anterior 5 q) · S07: p95 0.8 %, máx 3.5 %, 0 q (anterior 0 q) · S08: p95 1.6 %, máx 4.4 %, 0 q (anterior 1 q) · S09: p95 1.3 %, máx 3.4 %, 0 q (anterior 0 q) · S10: p95 1.5 %, máx 2.6 %, 0 q (anterior 0 q) · S11: p95 2.2 %, máx 8.2 %, 0 q (anterior 1 q) · S12: p95 1.5 %, máx 3.3 %, 0 q (anterior 1 q) · S13: p95 1.9 %, máx 8.2 %, 0 q (anterior 0 q) · S14: p95 1.9 %, máx 7.8 %, 0 q (anterior 3 q) · S15: p95 1.2 %, máx 6.8 %, 0 q (anterior 0 q) · S16: p95 0.0 %, máx 5.6 %, 0 q (anterior 0 q) · S17: p95 0.0 %, máx 2.2 %, 0 q (anterior 2 q) · S18: p95 0.3 %, máx 0.5 %, 0 q (anterior 0 q) · S19: p95 0.0 %, máx 2.6 %, 0 q (anterior 1 q) · S20: p95 0.0 %, máx 4.5 %, 0 q (anterior 0 q) · S21: p95 0.0 %, máx 4.4 %, 0 q (anterior 0 q) · S22: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S23: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S24: p95 0.4 %, máx 7.1 %, 0 q (anterior 9 q) · S25: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S26: p95 0.7 %, máx 1.9 %, 0 q (anterior 0 q) · S27: p95 0.4 %, máx 6.1 %, 0 q (anterior 0 q) · S28: p95 1.9 %, máx 6.1 %, 0 q (anterior 1 q) · S29: p95 0.1 %, máx 3.3 %, 0 q (anterior 1 q) · S30: p95 0.4 %, máx 5.2 %, 0 q (anterior 1 q) · S31: p95 0.7 %, máx 4.5 %, 0 q (anterior 0 q) · S32: p95 0.4 %, máx 6.6 %, 0 q (anterior 27 q) · S33: p95 0.7 %, máx 1.1 %, 0 q (anterior 0 q) · S34: p95 0.4 %, máx 4.5 %, 0 q (anterior 0 q) · S35: p95 1.1 %, máx 3.3 %, 0 q (anterior 0 q) · S36: p95 1.7 %, máx 9.8 %, 0 q (anterior 4 q) · S37: p95 0.4 %, máx 2.6 %, 0 q (anterior 0 q) · S38: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S39: p95 0.5 %, máx 3.4 %, 0 q (anterior 0 q) · S40: p95 0.1 %, máx 0.4 %, 0 q (anterior 0 q) · S41: p95 0.4 %, máx 5.3 %, 0 q (anterior 0 q) · S42: p95 1.5 %, máx 5.6 %, 0 q (anterior 0 q) · S43: p95 1.5 %, máx 7.7 %, 0 q (anterior 0 q) · detector anterior (só comparação, sem veredito): 69 q"
   },
   {
    "camada": 3,
@@ -379,8 +377,16 @@
    "camada": 4,
    "nome": "voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala",
    "ok": null,
-   "valor": "p5 11.4 dB · mediana 20.3 dB",
+   "valor": "p5 11.8 dB · mediana 20.6 dB",
    "limite": "Manual: p5 ≥ 10 dB",
+   "nota": ""
+  },
+  {
+   "camada": 4,
+   "nome": "voz − resto por palavra (celular simulado)",
+   "ok": null,
+   "valor": "mín 10.0 dB · p5 12.2 dB · mediana 20.9 dB · 0 de 355 palavras < 10 dB",
+   "limite": "Manual v2: nenhuma palavra < 10 dB",
    "nota": ""
   },
   {
@@ -392,8 +398,16 @@
    "nota": ""
   },
   {
+   "camada": 2,
+   "nome": "checklist de revisão humana específico do episódio (storyboard.revisao_usuario)",
+   "ok": true,
+   "valor": "10 itens",
+   "limite": "≥ 1 item declarado",
+   "nota": "a revisão humana continua obrigatória e não é substituída pelos testes"
+  },
+  {
    "camada": 5,
-   "nome": "timbre e naturalidade da voz provisória (Kokoro)",
+   "nome": "Narração intacta: legendas, cortes e ações batem com a fala em todo o episódio (nada adiantado nem atrasado)?",
    "ok": null,
    "valor": "pendente — avaliação humana",
    "limite": "",
@@ -401,7 +415,7 @@
   },
   {
    "camada": 5,
-   "nome": "presença e caráter da música",
+   "nome": "Direção de arte: texturas limpas e simples, materiais acetinados, paleta coerente entre planos, iluminação agradável (sem sujeira nem ultrarrealismo)?",
    "ok": null,
    "valor": "pendente — avaliação humana",
    "limite": "",
@@ -409,7 +423,7 @@
   },
   {
    "camada": 5,
-   "nome": "o som da porca (gravação real) combina com a imagem",
+   "nome": "Personagens simples e reconhecíveis; caminhada natural, pés sem deslizar, sem pulos de quadril (S01, S02, S36, S42, S43)?",
    "ok": null,
    "valor": "pendente — avaliação humana",
    "limite": "",
@@ -417,7 +431,7 @@
   },
   {
    "camada": 5,
-   "nome": "ritmo dos cortes e fusões",
+   "nome": "Ambientes contextualizados: rua e fachada, hall dos andares, interior da cabine, casa de máquinas — cada um reconhecível sem narração?",
    "ok": null,
    "valor": "pendente — avaliação humana",
    "limite": "",
@@ -425,7 +439,7 @@
   },
   {
    "camada": 5,
-   "nome": "legibilidade das legendas no celular",
+   "nome": "S22/S23: a comparação \"sem contrapeso\" × \"com contrapeso\" é entendida no celular, com os rótulos longe das polias e das setas?",
    "ok": null,
    "valor": "pendente — avaliação humana",
    "limite": "",
@@ -433,7 +447,39 @@
   },
   {
    "camada": 5,
-   "nome": "a vista explodida comunica a montagem",
+   "nome": "S26, S31, S33–S35: massas, setas, estado do motor e fluxo de energia batem com a narração (equilíbrio não regenera; cabine cheia descendo regenera)?",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "Rótulos, valores e avisos legíveis no celular (1080×1920), dentro da área segura e sem cobrir a peça que explicam?",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "Passos, rodas, botão e portas soam no instante da ação, discretos para a distância, sem mascarar palavras?",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "Música presente sem custar inteligibilidade; nenhum som que o canal detesta (whoosh, impacto, grave sintético, chiado constante)?",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "Ritmo dos cortes e fusões; encerramento na conclusão científica, sem vinheta após a narração?",
    "ok": null,
    "valor": "pendente — avaliação humana",
    "limite": "",
