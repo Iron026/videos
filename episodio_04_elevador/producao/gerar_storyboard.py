@@ -71,8 +71,14 @@ plano('S02', 'elevador', antes=0.08, cabine={'x': 0, 'portas': [[0.15, 1], [1.25
 plano('S03', 'elevador', cabine={'sequencia': [{'t_ini': 1.0, 'sentido': 1, 'base': 0}, {'t_ini': 33.0, 'sentido': -1, 'base': 27}], 't_ref': ancora_tempo('Agora', 1) - 0.12, 'escala_tempo': 20},
       avisos=['tempo acelerado ×20'], luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
       camera={'fov': 40, 'chaves': [{'pos': [41, 8, 43], 'alvo': [-1.5, 15.5, 0]}, {'pos': [39, 9, 44], 'alvo': [-1.5, 15.8, 0]}]})
+LUZ_S04 = {'alvoLuz': [-0.3, 32.0, -0.1], 'solDir': [-1.5, 0.35, -2.5], 'sombraTam': 3, 'sombraLonge': 25, 'sol': 2.2, 'corSol': 0xffd9a8, 'env': 0.5,
+           'contra': 1.1, 'corContra': 0xffe2bd, 'contraDir': [-3, 0.5, -3.5], 'ceu': 0.0, 'luzCabine': 0, 'destaque': 0, 'exposicao': 0.95,
+           'spot': {'i': 4, 'dist': 4.5, 'ang': 0.55, 'pos': [0.6, 33.7, 0.7], 'alvo': [-0.3, 31.9, -0.1]}}
 plano('S04', 'elevador', cabine={'x': 0}, freio=[[0, 0]],
-      luz={'alvoLuz': [-0.3, 32.0, -0.1], 'solDir': [-1.5, 0.35, -2.5], 'sombraTam': 3, 'sombraLonge': 25, 'sol': 1.6, 'corSol': 0xffd9a8, 'env': 0.04, 'contra': 1.1, 'corContra': 0xffe2bd, 'contraDir': [-3, 0.5, -3.5], 'ceu': 0.0, 'luzCabine': 0, 'destaque': 0, 'exposicao': 0.62},
+      # v11 (pedido do usuário: "cena muito escura em 00:07"): a casa de máquinas continua com a luz quente rasante e o contraluz
+      # (mesma direção e cor), mas com ambiente, exposição e um foco suave de teto sobre motor/polia/cabos — só neste plano.
+      # Antes: env 0,04, exposição 0,62, sol 1,6, sem foco (motor quase em silhueta).
+      luz=LUZ_S04, objetivo='Casa de máquinas com luz quente rasante e foco suave de teto: motor, polia e cabos legíveis — a expectativa de algo enorme.',
       camera={'fov': 40, 'chaves': [{'pos': [1.75, 32.35, 1.95], 'alvo': [-0.35, 32.0, -0.1]}, {'pos': [1.35, 32.28, 1.55], 'alvo': [-0.3, 32.0, -0.1]}]})
 HALL_CAM0 = {'pos': [1.25, 2.42, 2.8], 'alvo': [-0.3, 0.85, 0.55]}
 plano('S05', 'elevador', cabine={'x': 0, 'portas': [[0, 0]]}, pessoas=[P_A, P_B], indicador=True, luz=HALL_LUZ, modelo=HALL_MOD,

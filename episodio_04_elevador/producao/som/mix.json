@@ -5,16 +5,20 @@
   "funcao": "narração original completa (ElevenLabs, 1,15×), sem processamento — licença comercial A CONFIRMAR pelo usuário"
  },
  "musica": {
-  "arquivo": "som/musica_664150_laco.flac",
-  "inicio_s": 0.0,
-  "db": -1.5,
-  "abaixa_banda_voz_db": 6.0,
-  "fade_in_ms": 900,
-  "fade_out_ms": 700,
-  "segura_pausa_s": 0.9,
-  "licenca": "CC0 1.0 — 'Ambient Cinematic Texture [90bpm] [F Sharp Minor]', deadrobotmusic, https://freesound.org/people/deadrobotmusic/sounds/664150/",
-  "preparo": "som/preparar_musica.py: a faixa de 53,3 s estendida por laço (emendas em cruz de 2 s na grade de compasso; ver musica_664150_laco.json)",
-  "funcao": "textura discreta e contínua sob a voz; termina com o último quadro (sem vinheta após a narração)"
+  "arquivo": null,
+  "funcao": "v11: música de fundo REMOVIDA do episódio inteiro a pedido do usuário (prévia aprovada com 2 ajustes finais). Stem de música vazio; voz e efeitos mantidos com a mesma regra de nível relativa à voz.",
+  "removida_v11": {
+   "arquivo": "som/musica_664150_laco.flac",
+   "inicio_s": 0.0,
+   "db": -1.5,
+   "abaixa_banda_voz_db": 6.0,
+   "fade_in_ms": 900,
+   "fade_out_ms": 700,
+   "segura_pausa_s": 0.9,
+   "licenca": "CC0 1.0 — 'Ambient Cinematic Texture [90bpm] [F Sharp Minor]', deadrobotmusic, https://freesound.org/people/deadrobotmusic/sounds/664150/",
+   "preparo": "som/preparar_musica.py: a faixa de 53,3 s estendida por laço (emendas em cruz de 2 s na grade de compasso; ver musica_664150_laco.json)",
+   "funcao": "textura discreta e contínua sob a voz; termina com o último quadro (sem vinheta após a narração)"
+  }
  },
  "efeitos": [
   {

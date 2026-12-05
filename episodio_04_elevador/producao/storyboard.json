@@ -577,7 +577,7 @@
     "antes_s": 0.12
    },
    "cena": "elevador",
-   "objetivo": "Casa de máquinas no escuro: só o contorno do motor, luz rasante — a expectativa de algo enorme.",
+   "objetivo": "Casa de máquinas com luz quente rasante e foco suave de teto: motor, polia e cabos legíveis — a expectativa de algo enorme.",
    "transicao_entrada": "corte",
    "cabine": {
     "x": 0
@@ -601,9 +601,9 @@
     ],
     "sombraTam": 3,
     "sombraLonge": 25,
-    "sol": 1.6,
+    "sol": 2.2,
     "corSol": 16767400,
-    "env": 0.04,
+    "env": 0.5,
     "contra": 1.1,
     "corContra": 16769725,
     "contraDir": [
@@ -614,7 +614,22 @@
     "ceu": 0.0,
     "luzCabine": 0,
     "destaque": 0,
-    "exposicao": 0.62
+    "exposicao": 0.95,
+    "spot": {
+     "i": 4,
+     "dist": 4.5,
+     "ang": 0.55,
+     "pos": [
+      0.6,
+      33.7,
+      0.7
+     ],
+     "alvo": [
+      -0.3,
+      31.9,
+      -0.1
+     ]
+    }
    },
    "camera": {
     "fov": 40,
