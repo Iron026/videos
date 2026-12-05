@@ -1,9 +1,10 @@
-# De Olho no Invisível — manual de produção (padrões e checklists) — **versão 2.0**
+# De Olho no Invisível — manual de produção (padrões e checklists) — **versão 2.1**
 
 > **Versão 2.0 (05/12/2026)**, aprovada para incorporação pelo usuário na rodada v10 do EP04 ("Autorizo a incorporação das melhorias gerais do adendo v9 ao Manual de Produção, sem remover requisitos anteriores nem reduzir critérios").
 > - **Versão anterior preservada, byte a byte:** `historico/MANUAL_DE_PRODUCAO_v1.0_ep02.md`
 >   - origem: `MANUAL_DE_PRODUCAO.md` do commit `e7bd3d9` (ramo do Ep. 02);
 >   - SHA-256 `1277cd0a…121912`.
+> - **Versão 2.1 (05/12/2026), definitivo do EP04:** lições técnicas acrescentadas em A0, A3 e A5, marcadas **[v2.1]** (limpeza dos dumps de validação; serrilhado e câmera quase parada; taxa do AAC e revalidação sem música). Nada removido nem afrouxado. Cópia da 2.0: `historico/MANUAL_DE_PRODUCAO_v2.0_ep04_v10.md`.
 > - **Todas as alterações, item a item:** `HISTORICO_ALTERACOES.md`.
 > - **Regra desta revisão:** nenhum item da v1.0 foi removido nem afrouxado. Itens novos estão marcados **[v2]**. Onde a `infra_v2` cumpre um item da v1.0 por outro caminho, isso está anotado em *Na infra_v2*, com o item original mantido.
 > - **Particularidades de episódio não entram aqui.** As do EP04 (massas, regeneração, rótulos por plano, gravações) ficam em `episodio_04_elevador/docs/`.
@@ -43,6 +44,7 @@ As ferramentas genéricas de verificação estão em `ferramentas_producao/`:
 - [ ] Objeto, personagem ou cenário que aparece em mais de um episódio vai para `motor/src/objetos/`, com âncoras.
 - [ ] Ferramenta nova só se nenhuma existente fizer aquilo. Correção pontual = edição de dados, não script por rodada.
 - [ ] Ordem: `validar.py` aprovado nas camadas 1–3 → só então a prévia vai ao usuário → camada 5 (revisão humana, A9).
+- [ ] **[v2.1]** Depois de cada `validar.py`, apagar os dumps de geometria em `/tmp/tmpXXXXXXXX` (≈ 9 GB cada). No definitivo do EP04, dumps acumulados encheram o disco no meio da validação; a rodada foi invalidada e repetida inteira.
 
 ### A1. Ciência
 - [ ] A física determina a animação. Nunca adaptar a física à cena.
@@ -124,6 +126,11 @@ As ferramentas genéricas de verificação estão em `ferramentas_producao/`:
 - [ ] Variação natural medida antes de afirmar diferença (render por software não é determinístico).
   - *Na infra_v2 [v2]:* o render é **determinístico**, inclusive o AO com semente. Diferença entre versões = SHA-256 dos quadros. Variação entre duas execuções iguais é defeito e deve ser investigada.
 - [ ] Opção nova no motor: provar equivalência e registrar `motor_equivalente`.
+- [ ] **[v2.1] Serrilhado se julga no 1080, não na prévia.** A prévia (540×960) exagera cabos, janelas e bordas finas.
+  - Para medir, comparar com uma referência supersampled 2× (`escala=2` na captura, reduzida por média de caixa), parada e em movimento.
+  - MSAA acima de 4× não tem efeito neste motor (8× e 16× saíram idênticos ao 4×).
+- [ ] **[v2.1] Câmera quase parada é defeito de movimento.** Deriva que parte do repouso logo após um corte (< ~0,3 px por quadro no 1080) faz bordas de alto contraste avançarem em degraus. Usar deriva em velocidade constante.
+  - Panorâmica perto de 3 % da largura por quadro: conferir no 1080 antes do definitivo, porque a medida muda com a resolução.
 
 ### A4. Montagem e tempo
 - [ ] Toda conversão tempo → índice usa **um só arredondamento: meio para cima** (`floor(x + 0,5 + 1e−6)`). Nunca `round()` do Python.
@@ -165,6 +172,8 @@ As ferramentas genéricas de verificação estão em `ferramentas_producao/`:
 - [ ] Por evento: voz − resto ≥ 6 dB sobre a fala; AAC × WAV com correlação ≥ 0,98 e atraso 0.
 - [ ] Variantes com sufixo próprio: nunca sobrescrever stems nem registros aprovados; validadores com `SUF_VALIDACAO`.
 - [ ] **[v2]** Sincronia MP4 × stem de voz = 0 (correlação); `alimiter` com `latency=true`.
+- [ ] **[v2.1]** AAC a **256 kb/s** com o codificador `aac` do ffmpeg. A 192 kb/s, o ruído de codificação era audível em transientes: SNR 19,8 dB no clique do botão do EP04, contra 42,4 dB a 256 kb/s. Conferir também o resíduo L−R quando voz e efeitos são centrais.
+- [ ] **[v2.1]** Ao remover ou trocar a música, refazer todas as metas no AAC: loudness, pico, inteligibilidade por janela e por palavra, cliques e chiado nas pausas. Sem música, o fundo das gravações fica exposto.
 - [ ] **[v2]** Sons gerados em código, *whooshes*, *chimes*, bipes, cliques e graves sintéticos contínuos: **proibidos**. Objeto físico = gravação real (CC0 ou licença conferida), com registro por som.
 - [ ] **[v2] Efeitos sincronizados a eventos reais da animação.**
   - Passos, cliques, rodas e portas são derivados **da própria animação** (pouso de cada pé, toque do dedo, intervalo de movimento), nunca digitados à mão.

@@ -148,3 +148,12 @@ Consequência: a regra do Manual A3 ("render por software não é determinístic
 - **Estimativa para o definitivo**, a partir deste subconjunto (os planos não são uma média exata do episódio):
   - 3544 × 0,563 s ≈ **33 min** com 4 processos;
   - 3544 × 1,676 s ≈ **1 h 39 min** com 1 processo.
+
+### 5.8 Render definitivo do EP04 (v11) — confirmação em produção
+- **Configuração:** perfil final 1080×1920, `--processos 4 --bloco 30`, a recomendada em §5.7.
+- **Resultado:** 3544 quadros em **28 min 49 s**, 0 erros, 0 descartes. A estimativa de §5.7 era ≈ 33 min.
+- **Validação:** `validar.py` 44/44, com 0 emendas suspeitas entre blocos.
+- **Re-render parcial (S02 e S23):** 123 quadros em ≈ 1 min no final.
+- **Serrilhado** (medido na v11; detalhes em `episodio_04_elevador/docs/12_definitivo_relatorio.md` §3):
+  - supersampling 2× (`escala=2`) custou 2,4× o tempo por quadro, para diferença média de 0,9–2,3 níveis contra o MSAA 4×;
+  - MSAA 8×/16× saiu idêntico ao 4×.

@@ -1,6 +1,22 @@
 # 5. Pendências que dependem de você
 
-_Atualizado na prévia v10 (`10_previa_v10_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._## Prévia v10 — revisão final (novo)
+_Atualizado no definitivo v11 (`12_definitivo_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
+
+## Definitivo v11 (novo)
+1. **Revisão humana do definitivo** (`producao/saida/episodio_04_elevador_producao_final_com_legendas.mp4`): checklist de 10 itens em `12_definitivo_relatorio.md` §7.
+2. **Licença comercial da narração ElevenLabs:** precisa ser confirmada antes de qualquer publicação.
+3. **Exposição da narração** no histórico do repositório público: opções A–D em `11_exposicao_narracao.md`.
+4. **Publicação e merge:** não feitos; dependem de autorização sua.
+
+## Prévia v10 (resolvidos na v11)
+- ~~Aprovação visual da prévia v10~~: aprovada com 2 ajustes:
+  - S04 mais clara → iluminada só no próprio plano;
+  - música removida → stem vazio, voz e efeitos iguais aos da v10, revalidado.
+- ~~Configuração do render definitivo~~: 4 processos, bloco 30 (28 min 49 s, sem erro).
+- ~~Ruído e serrilhado~~: AAC 256 kb/s; S02 e S23 corrigidos no movimento; no 1080 o MSAA 4× fica no nível de um supersampling 2× (`12_definitivo_relatorio.md` §3).
+- Itens 3–5 da v10 (exposição, licença, Manual fora do ramo) continuam abertos.
+
+## Prévia v10 — registro
 1. **Aprovação visual da prévia v10** (`producao/saida/episodio_04_elevador_producao_previa_com_legendas.mp4`).
    - Checklist do EP04 (10 itens): em `10_previa_v10_relatorio.md` §5.
    - O render definitivo só começa depois disso.

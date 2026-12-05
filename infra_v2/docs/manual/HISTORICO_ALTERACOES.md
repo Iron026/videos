@@ -5,7 +5,8 @@
 | Versão | Data | Arquivo | Origem |
 |---|---|---|---|
 | 1.0 | 26/11/2026 | `historico/MANUAL_DE_PRODUCAO_v1.0_ep02.md` | `MANUAL_DE_PRODUCAO.md` do commit `e7bd3d9` (ramo `ccr-3e676310-v0rijq`, encerramento do Ep. 02). Cópia byte a byte: blob git `8e01dd2f`, SHA-256 `1277cd0a2b4c2e25c1de92eb1921420f85773e076de163a7acde089892121912`. |
-| 2.0 | 05/12/2026 | `MANUAL_DE_PRODUCAO.md` | Incorporação autorizada pelo usuário na rodada v10 do EP04: melhorias gerais do adendo v9 (`../10_adendo_manual_v9.md`), proposta da infra_v2 (`../08_proposta_atualizacao_manual.md`, cuja evolução de infraestrutura o usuário aprovou na v10) e os itens permanentes pedidos na v10. |
+| 2.0 | 05/12/2026 | `historico/MANUAL_DE_PRODUCAO_v2.0_ep04_v10.md` (cópia; SHA-256 `0bf0afb1…604046`, igual ao blob do commit `4f37778`) | Incorporação autorizada pelo usuário na rodada v10 do EP04: melhorias gerais do adendo v9 (`../10_adendo_manual_v9.md`), proposta da infra_v2 (`../08_proposta_atualizacao_manual.md`, cuja evolução de infraestrutura o usuário aprovou na v10) e os itens permanentes pedidos na v10. |
+| 2.1 | 05/12/2026 | `MANUAL_DE_PRODUCAO.md` | Definitivo do EP04 (v11): lições técnicas em A0, A3 e A5, sem remover nem afrouxar nada (ver abaixo). |
 
 **Sobre o arquivo do ramo do Ep. 02.** Este ramo de trabalho só tem permissão de push para `ccr-131e05e2-fr7w0e`. Por isso, o `MANUAL_DE_PRODUCAO.md` do ramo do Ep. 02 **não foi tocado**. A v2.0 vive aqui; levá-la para a raiz do repositório, ou para o ramo principal, depende de um merge que só você autoriza.
 
@@ -65,3 +66,16 @@
 - `../08_proposta_atualizacao_manual.md`: **incorporada na 2.0**.
 - `../10_adendo_manual_v9.md`, parte 1: **incorporada na 2.0**.
 - `../10_adendo_manual_v9.md`, parte 2 (EP04): continua no projeto do episódio.
+
+## 2.0 → 2.1 (definitivo do EP04, v11)
+
+| Seção | Alteração | Origem |
+|---|---|---|
+| Cabeçalho | Versão 2.1 e cópia da 2.0 | v11 |
+| A0 | Apagar os dumps de geometria do `validar.py` depois de cada rodada (o disco encheu no definitivo) | v11 |
+| A3 | Serrilhado julgado no 1080, com referência supersampled 2×; MSAA > 4× sem efeito neste motor | v11 (pedido "conserte ruídos e antisserilhamentos") |
+| A3 | Câmera que parte do repouso após o corte avança em degraus: deriva em velocidade constante; panorâmica perto de 3 %/quadro conferida no 1080 | v11 (S02 e S23 do EP04) |
+| A5 | AAC a 256 kb/s (SNR de codificação 32,6 → 44,1 dB no EP04) | v11 |
+| A5 | Remover ou trocar a música obriga a refazer todas as metas no AAC | v11 (música removida no EP04) |
+
+**Mudança de ferramenta que acompanha a 2.1:** `infra_v2/ferramentas/montar.py`, AAC 192 → 256 kb/s. Os limites do `validar.py` não mudaram. A PoC V2 continua 7/7 bit a bit idêntica (a mudança não afeta quadros).
