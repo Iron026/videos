@@ -10,7 +10,8 @@ Regras, em quadros amostrados de todo plano com texto, renderizados nos DOIS per
   2. a posição do texto, em fração da tela, difere no máximo TOL_POS entre os perfis;
   3. no perfil FINAL: texto dentro da área segura, fora da faixa de legenda, sem sobreposição entre rótulos;
   4. no perfil FINAL: rótulo com âncora num objeto registrado ('obj:<nome>') não cobre outro objeto registrado
-     (> 15 % da área do texto) nem aponta para dentro dele.
+     (> 15 % da área do texto) nem aponta para dentro dele. Quando o objeto registra 'partes' (caixa projetada de cada
+     peça), a cobertura é medida sobre as partes: uma caixa única inclui o vazio entre peças finas (cabos) em close.
 
 Uso (na pasta infra_v2):
   python3 ferramentas/rotulos_perfis.py <projeto> [--n 8] [--planos S31,S33] [--json saida.json]
@@ -29,6 +30,21 @@ def capturar(proj_rel, perfil, qs):
         out = subprocess.run(['node', 'ferramentas/captura.mjs', 'quadros', f'projeto=/{proj_rel}/&perfil={perfil}', td, ','.join(map(str, qs)), '-', 'png'],
                              cwd=INFRA, capture_output=True, text=True, timeout=7200).stdout
     return [json.loads(l) for l in out.splitlines() if l.startswith('{"q"')]
+
+
+def dentro_obj(pt, o):
+    """Ponto dentro do objeto: em alguma das partes registradas (ou na caixa geral, se o objeto não tiver partes)."""
+    rs = o.get('partes') or [[o['x0'], o['x1'], o['y0'], o['y1']]]
+    return any(r[0] <= pt[0] <= r[1] and r[2] <= pt[1] <= r[3] for r in rs)
+
+
+def cobertura(c, o, nx=32, ny=8):
+    """Fração da área do texto c que fica sobre o objeto o (amostragem em grade sobre as partes registradas)."""
+    if not o.get('partes'):
+        ix = max(0, min(c['x1'], o['x1']) - max(c['x0'], o['x0'])); iy = max(0, min(c['y1'], o['y1']) - max(c['y0'], o['y0']))
+        return ix * iy / max(1e-6, (c['x1'] - c['x0']) * (c['y1'] - c['y0']))
+    pts = [(c['x0'] + (i + 0.5) * (c['x1'] - c['x0']) / nx, c['y0'] + (j + 0.5) * (c['y1'] - c['y0']) / ny) for i in range(nx) for j in range(ny)]
+    return sum(dentro_obj(p, o) for p in pts) / len(pts)
 
 
 def chave(c):
@@ -65,17 +81,16 @@ def avaliar(sbr, lin_p, lin_f, qs):
         for c in cf:
             if not c.get('ancora') or c['alfa'] < 0.5: continue
             meu = c['ancora'].split('.')[0]
-            dentro = lambda b: b['x0'] <= c['ponto'][0] <= b['x1'] and b['y0'] <= c['ponto'][1] <= b['y1']
+            dentro = lambda b: dentro_obj(c['ponto'], b)
             for nome, o in obj.items():
                 if nome == meu: continue
                 # ponto dentro do OUTRO objeto: só é aceito quando também cai no próprio objeto e este é a cabine
                 # (que fica na frente do contrapeso nos enquadramentos do poço) — mesma regra da validação científica
                 if dentro(o) and not (meu == 'cabine' and meu in obj and dentro(obj[meu])):
                     falhas['objeto'].append(f"{tag} '{c['texto']}' aponta para dentro de '{nome}'")
-                ix = max(0, min(c['x1'], o['x1']) - max(c['x0'], o['x0'])); iy = max(0, min(c['y1'], o['y1']) - max(c['y0'], o['y0']))
-                ar = max(1e-6, (c['x1'] - c['x0']) * (c['y1'] - c['y0']))
-                if ix * iy / ar > COBRE_MAX:
-                    falhas['objeto'].append(f"{tag} '{c['texto']}' cobre {100 * ix * iy / ar:.0f} % de '{nome}'")
+                cob = cobertura(c, o)
+                if cob > COBRE_MAX:
+                    falhas['objeto'].append(f"{tag} '{c['texto']}' cobre {100 * cob:.0f} % de '{nome}'")
         # 1–2. mesmo lado e mesma posição relativa nos dois perfis
         if not lp: continue
         rp = {}

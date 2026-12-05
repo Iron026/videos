@@ -334,36 +334,41 @@ if '--sem-render' not in sys.argv:
 #   a) o ponto apontado por um rótulo do contrapeso não cai dentro da cabine (contrapeso escondido atrás dela) e vice-versa;
 #   b) o texto de um rótulo de massa não fica por cima do OUTRO objeto (≤ 15 % da área do texto);
 #   c) rótulo do contrapeso inteiro na tela ⇒ total da cabine também inteiro (quando a cabine aparece).
+#   Roda nos DOIS perfis (prévia e definitivo): na v9 o "1.400 kg" do contrapeso só caía sobre a cabine no 1080 — a
+#   fonte arredondada em pixels fazia o rótulo trocar de lado só lá, e esta camada, que rodava só na prévia, não viu.
 if '--sem-render' not in sys.argv:
     Q = {p['id']: p for p in sbr['planos']}
     alvos2 = [p['id'] for p in sb['planos'] if p.get('fisica') and any(eh_rotulo_massa(r) for r in p.get('rotulos') or [])]
     qs2 = sorted({Q[i]['q0'] + min(Q[i]['quadros'] - 1, int(f * Q[i]['quadros'])) for i in alvos2 for f in (0.12, 0.3, 0.45, 0.6, 0.75, 0.9, 0.99)})
-    with tempfile.TemporaryDirectory() as td:
-        out = subprocess.run(['node', 'ferramentas/captura.mjs', 'quadros', 'projeto=/episodio_04_elevador/producao/&perfil=previa', td, ','.join(map(str, qs2)), '-', 'png'],
-                             cwd=INFRA, capture_output=True, text=True, timeout=1800).stdout
-    linhas = [json.loads(l) for l in out.splitlines() if l.startswith('{"q"')]
-    item('tela: quadros de rótulo × objeto renderizados', len(linhas) == len(qs2), f'{len(linhas)}/{len(qs2)} quadros de {alvos2}')
-    ruins = {k: [] for k in 'abc'}; n_rot = 0
-    dentro = lambda pt, b, m=0: b['x0'] - m <= pt[0] <= b['x1'] + m and b['y0'] - m <= pt[1] <= b['y1'] + m
-    for ln in linhas:
-        cx = ln.get('caixas', []); obj = {c['texto'][4:]: c for c in cx if c.get('objeto')}
-        rots = [c for c in cx if c.get('ancora') and raiz(c['ancora']) in ('cabine', 'contrapeso') and c['alfa'] >= 0.5
-                and (kg_de(c['texto']) is not None or RE_SOMA.fullmatch(c['texto'].strip()))]
-        for c in rots:
-            n_rot += 1; meu = raiz(c['ancora']); outro = 'contrapeso' if meu == 'cabine' else 'cabine'; o = obj.get(outro)
-            tag = f"{ln['plano']} q{ln['q']} '{c['texto']}'"
-            if o and dentro(c['ponto'], o) and not (obj.get(meu) and dentro(c['ponto'], obj[meu]) and meu == 'cabine'):
-                ruins['a'].append(tag)
-            if o:
-                ix = max(0, min(c['x1'], o['x1']) - max(c['x0'], o['x0'])); iy = max(0, min(c['y1'], o['y1']) - max(c['y0'], o['y0']))
-                area = max(1e-6, (c['x1'] - c['x0']) * (c['y1'] - c['y0']))
-                if ix * iy / area > 0.15: ruins['b'].append(f'{tag} {100 * ix * iy / area:.0f} %')
-        cp_inteiro = any(raiz(c['ancora']) == 'contrapeso' and c['alfa'] >= 0.99 for c in rots)
-        cab_total = any(raiz(c['ancora']) == 'cabine' and c['alfa'] >= 0.99 and kg_de(c['texto']) is not None for c in rots)
-        if cp_inteiro and 'cabine' in obj and not cab_total: ruins['c'].append(f"{ln['plano']} q{ln['q']}")
-    item(f'tela: rótulo de massa não aponta para um objeto escondido atrás do outro ({n_rot} rótulos)', not ruins['a'], '; '.join(ruins['a'][:4]))
-    item(f'tela: texto de massa não cobre o OUTRO objeto (≤ 15 %) ({n_rot} rótulos)', not ruins['b'], '; '.join(ruins['b'][:4]))
-    item('tela: rótulo do contrapeso nunca sozinho (total da cabine junto)', not ruins['c'], '; '.join(ruins['c'][:6]))
+    # objetos registram 'partes' (caixa projetada de cada peça): ponto e cobertura são medidos sobre as partes — a caixa
+    # única do objeto inclui o vazio entre peças finas em close (mesmas funções de ferramentas/rotulos_perfis.py)
+    sys.path.insert(0, os.path.join(INFRA, 'ferramentas')); from rotulos_perfis import dentro_obj, cobertura
+    dentro = lambda pt, b: dentro_obj(pt, b)
+    for perfil in ('previa', 'final'):
+        with tempfile.TemporaryDirectory() as td:
+            out = subprocess.run(['node', 'ferramentas/captura.mjs', 'quadros', f'projeto=/episodio_04_elevador/producao/&perfil={perfil}', td, ','.join(map(str, qs2)), '-', 'png'],
+                                 cwd=INFRA, capture_output=True, text=True, timeout=3600).stdout
+        linhas = [json.loads(l) for l in out.splitlines() if l.startswith('{"q"')]
+        item(f'tela ({perfil}): quadros de rótulo × objeto renderizados', len(linhas) == len(qs2), f'{len(linhas)}/{len(qs2)} quadros de {alvos2}')
+        ruins = {k: [] for k in 'abc'}; n_rot = 0
+        for ln in linhas:
+            cx = ln.get('caixas', []); obj = {c['texto'][4:]: c for c in cx if c.get('objeto')}
+            rots = [c for c in cx if c.get('ancora') and raiz(c['ancora']) in ('cabine', 'contrapeso') and c['alfa'] >= 0.5
+                    and (kg_de(c['texto']) is not None or RE_SOMA.fullmatch(c['texto'].strip()))]
+            for c in rots:
+                n_rot += 1; meu = raiz(c['ancora']); outro = 'contrapeso' if meu == 'cabine' else 'cabine'; o = obj.get(outro)
+                tag = f"{ln['plano']} q{ln['q']} '{c['texto']}'"
+                if o and dentro(c['ponto'], o) and not (obj.get(meu) and dentro(c['ponto'], obj[meu]) and meu == 'cabine'):
+                    ruins['a'].append(tag)
+                if o:
+                    cob = cobertura(c, o)
+                    if cob > 0.15: ruins['b'].append(f'{tag} {100 * cob:.0f} %')
+            cp_inteiro = any(raiz(c['ancora']) == 'contrapeso' and c['alfa'] >= 0.99 for c in rots)
+            cab_total = any(raiz(c['ancora']) == 'cabine' and c['alfa'] >= 0.99 and kg_de(c['texto']) is not None for c in rots)
+            if cp_inteiro and 'cabine' in obj and not cab_total: ruins['c'].append(f"{ln['plano']} q{ln['q']}")
+        item(f'tela ({perfil}): rótulo de massa não aponta para um objeto escondido atrás do outro ({n_rot} rótulos)', not ruins['a'], '; '.join(ruins['a'][:4]))
+        item(f'tela ({perfil}): texto de massa não cobre o OUTRO objeto (≤ 15 %) ({n_rot} rótulos)', not ruins['b'], '; '.join(ruins['b'][:4]))
+        item(f'tela ({perfil}): rótulo do contrapeso nunca sozinho (total da cabine junto)', not ruins['c'], '; '.join(ruins['c'][:6]))
 
 ok = all(i['ok'] for i in itens)
 os.makedirs(f'{AQUI}/saida', exist_ok=True)

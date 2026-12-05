@@ -1701,17 +1701,17 @@
      "ancora": "cabine.centro",
      "de_s": 0.25,
      "lado": -1,
-     "ate_s": 0.72
+     "ate_s": 0.62
     },
     {
      "texto": "contrapeso",
      "ancora": "contrapeso.centro",
      "de_s": 0.25,
      "lado": 1,
-     "ate_s": 0.72,
+     "ate_s": 0.62,
      "d": [
       0,
-      -0.9,
+      0.75,
       0
      ]
     },
@@ -2884,23 +2884,25 @@
      "texto": "sem contrapeso",
      "ancora": "polia2",
      "de_s": 0.2,
-     "lado": -1,
+     "lado": 1,
      "d": [
       -0.9,
       0.9,
       0
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "com contrapeso",
      "ancora": "polia",
      "de_s": 0.2,
-     "lado": -1,
+     "lado": 1,
      "d": [
       -0.9,
       0.9,
       0
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "1.800 kg",
@@ -3036,23 +3038,25 @@
      "texto": "sem contrapeso",
      "ancora": "polia2",
      "de_s": -1,
-     "lado": -1,
+     "lado": 1,
      "d": [
       -0.9,
       0.9,
       0
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "com contrapeso",
      "ancora": "polia",
      "de_s": -1,
-     "lado": -1,
+     "lado": 1,
      "d": [
       -0.9,
       0.9,
       0
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "1.800 kg",
@@ -3396,7 +3400,8 @@
       0,
       0.4,
       -0.7
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "1.400 kg",
@@ -3408,7 +3413,8 @@
       0,
       -0.6,
       0
-     ]
+     ],
+     "fixo": true
     }
    ],
    "avisos": [
@@ -3983,7 +3989,8 @@
       0,
       0.4,
       -0.7
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "1.400 kg",
@@ -3995,7 +4002,8 @@
       0,
       0.7,
       0
-     ]
+     ],
+     "fixo": true
     }
    ],
    "avisos": [
@@ -4219,7 +4227,8 @@
       0,
       0.4,
       -0.7
-     ]
+     ],
+     "fixo": true
     },
     {
      "texto": "1.400 kg",
@@ -4231,7 +4240,8 @@
       0,
       -0.7,
       0
-     ]
+     ],
+     "fixo": true
     }
    ],
    "avisos": [

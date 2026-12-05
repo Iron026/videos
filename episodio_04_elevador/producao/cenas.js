@@ -143,7 +143,11 @@ export function overlaySetas(plano, U, anc) {
 }
 // Projeção na tela da cabine e do contrapeso (caixas INVISÍVEIS, alfa 0, objeto: true): o validador científico confere
 // que um rótulo de massa fica associado ao objeto certo — p.ex. o "1.400 kg" do contrapeso não pode cair sobre a cabine.
-const _bx = new THREE.Box3(), _cn = new THREE.Vector3();
+// v9: além da caixa geral, cada objeto registra 'partes' — a caixa PROJETADA de cada peça (8 quinas da caixa local de
+// cada malha, na matriz da malha). Em close, uma caixa única (do grupo, ou a união das peças) inclui o vazio entre peças
+// finas (cabos, tirantes) e "cobria" até ~70 % da tela (S11). Os validadores medem a cobertura sobre as partes.
+// Só muda o registro das caixas (nenhum pixel).
+const _cn = new THREE.Vector3(), _mi = new THREE.Matrix4(), _mw = new THREE.Matrix4();
 export function overlayObjetos(plano, E) {
   const alvos = [['cabine', E.partes.cab?.grupo], ['contrapeso', E.partes.cp?.grupo]].filter(([, gr]) => gr);
   if (!alvos.length) return null;
@@ -151,16 +155,29 @@ export function overlayObjetos(plano, E) {
     const W = g.canvas.width, H = g.canvas.height;
     for (const [nome, gr] of alvos) {
       if (!gr.visible) continue;
-      gr.updateMatrixWorld(true); _bx.setFromObject(gr);
-      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0;
-      for (let k = 0; k < 8; k++) {
-        _cn.set(k & 1 ? _bx.max.x : _bx.min.x, k & 2 ? _bx.max.y : _bx.min.y, k & 4 ? _bx.max.z : _bx.min.z);
-        const [x, y, z] = telaDe(_cn); if (z > 1) continue; n++;
-        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-      }
+      gr.updateMatrixWorld(true);
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0; const partes = [];
+      gr.traverseVisible(o => {
+        if (!o.isMesh || !o.geometry?.attributes?.position) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const bb = o.geometry.boundingBox, nInst = o.isInstancedMesh ? o.count : 1;
+        for (let q = 0; q < nInst; q++) {
+          if (o.isInstancedMesh) { o.getMatrixAt(q, _mi); _mw.multiplyMatrices(o.matrixWorld, _mi); } else _mw.copy(o.matrixWorld);
+          let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9, m = 0;
+          for (let k = 0; k < 8; k++) {
+            _cn.set(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(_mw);
+            const [x, y, z] = telaDe(_cn); if (z > 1) continue; n++; m++;
+            a0 = Math.min(a0, x); a1 = Math.max(a1, x); b0 = Math.min(b0, y); b1 = Math.max(b1, y);
+          }
+          if (!m) continue;
+          x0 = Math.min(x0, a0); x1 = Math.max(x1, a1); y0 = Math.min(y0, b0); y1 = Math.max(y1, b1);
+          a0 = Math.max(0, a0); b0 = Math.max(0, b0); a1 = Math.min(W, a1); b1 = Math.min(H, b1);
+          if (a1 > a0 && b1 > b0) partes.push([Math.floor(a0), Math.ceil(a1), Math.floor(b0), Math.ceil(b1)]);
+        }
+      });
       if (!n) continue;
       x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
-      if (x1 > x0 && y1 > y0) caixas.push({ plano: plano.id, texto: 'obj:' + nome, x0, x1, y0, y1, alfa: 0, objeto: true });
+      if (x1 > x0 && y1 > y0) caixas.push({ plano: plano.id, texto: 'obj:' + nome, x0, x1, y0, y1, alfa: 0, objeto: true, partes });
     }
   };
 }

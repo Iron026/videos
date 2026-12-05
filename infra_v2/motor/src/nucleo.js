@@ -151,9 +151,15 @@ function desenharRotulos(g, c, p, lt, alfa, caixas) {
     const ek = r.estilo === 'valor' ? EV : ER;
     g.font = fonte(800, r.estilo === 'valor' ? 58 * EV : 50 * ER);
     const wt = g.measureText(r.texto).width, folga = RF.fundo ? 18 * P.escala : 0;
+    // Largura usada só na DECISÃO de lado: com formato.rotulos, medida na escala de referência (1 = definitivo) e
+    // convertida para este perfil. A fonte arredondada em pixels deixava o texto relativamente mais largo no definitivo,
+    // e um rótulo no limite trocava de lado só lá (EP04 v9: "1.400 kg" do contrapeso caía sobre a cabine no 1080).
+    // Assim a prévia decide igual ao definitivo. Sem formato.rotulos: desenho de sempre (PoC V2 bit a bit igual).
+    let wd = wt;
+    if (SB.formato.rotulos) { const f0 = g.font; g.font = `800 ${r.estilo === 'valor' ? 58 * EV : 50 * ER}px Montserrat`; wd = g.measureText(r.texto).width * P.escala; g.font = f0; }
     let lado = r.lado ?? (x < W / 2 ? -1 : 1);
     const AFr = AF * (r.afastar ?? 1);    // afastar por rótulo (padrão 1: desenho original)
-    const cabe = l => { const tx = x + l * 120 * AFr * P.escala; return l < 0 ? tx - wt - folga >= AS.x[0] * W : tx + wt + folga <= AS.x[1] * W; };
+    const cabe = l => { const tx = x + l * 120 * AFr * P.escala; return l < 0 ? tx - wd - folga >= AS.x[0] * W : tx + wd + folga <= AS.x[1] * W; };
     if (!r.fixo && !cabe(lado) && cabe(-lado)) lado = -lado;     // fixo: nunca troca de lado (com conter, desliza)
     const dx = lado * 120 * AFr * P.escala, h = 58 * P.escala * ek;
     // o texto nunca entra na faixa de legenda nem sai da área segura: sobe (ou desce) e a linha-guia continua presa ao objeto

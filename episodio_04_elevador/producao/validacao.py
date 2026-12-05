@@ -43,6 +43,17 @@ def fenomeno(ctx):
     except Exception as e:
         item(2, 'sons sincronizados com a animação (sincronia.py)', False, f'não executou: {e}; {r.stderr[-300:]}')
 
+    # ---- 2c. rótulos na prévia × no definitivo (a prévia tem de prever o 1080: mesmo lado, mesma posição; área segura,
+    #          sobreposição e rótulo × outro objeto conferidos também no perfil final) ----
+    saida_rp = os.path.join(proj, 'saida', 'rotulos_perfis.json')
+    r = subprocess.run([sys.executable, os.path.join(INFRA, 'ferramentas', 'rotulos_perfis.py'), proj, '--json', saida_rp], capture_output=True, text=True, cwd=INFRA)
+    try:
+        rp = json.load(open(saida_rp, encoding='utf-8'))
+        item(2, f"rótulos prévia × definitivo ({rp['quadros']} quadros, {rp['rotulos_comparados']} rótulos; {rp['caixas_final']} caixas no 1080)",
+             rp['ok'] and r.returncode == 0, 'mesmo lado e posição; área segura, sobreposição e objetos OK no 1080' if rp['ok'] else str(rp['falhas'])[:300])
+    except Exception as e:
+        item(2, 'rótulos prévia × definitivo (rotulos_perfis.py)', False, f'não executou: {e}; {r.stderr[-300:]}')
+
     # ---- 3. geometria medida nos planos do prédio com viagem ----
     mod = json.load(open(os.path.normpath(os.path.join(proj, sb['ciencia'])), encoding='utf-8'))
     G, PV = mod['geometria'], mod['perfil_viagem']

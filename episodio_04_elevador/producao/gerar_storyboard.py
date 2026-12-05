@@ -119,6 +119,15 @@ for sid, pid in [('S09', 'P1'), ('S10', 'P2'), ('S11', 'P3'), ('S12', 'P4'), ('S
            'tres_quartos': {'alvoLuz': [0, 14.5, -0.5], 'solDir': [6, 8, -2], 'sombraTam': 5, 'sombraLonge': 40, 'sol': 2.2, 'env': 0.85, 'contra': 0.9},
            'predio_inteiro': {'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6}}[cena_poc]
     if cena_poc == 'predio_inteiro': q['camera']['log'] = True
+    if sid == 'S11':
+        # v9: na 1ª aparição (0,25–0,72 s) o texto "contrapeso" ficava sobre a parede da cabine (verificador de rótulos
+        # no definitivo, cobertura 94 %). Aponta para a parte do contrapeso ACIMA do teto da cabine; o texto fica no
+        # vão sobre a cabine. A 2ª aparição (abaixo da cabine) não muda.
+        # A cabine sobe e alcança esse vão no fim do fade: o 1º par ("cabine" e "contrapeso") sai 0,1 s antes (ate_s
+        # 0,72 → 0,62), juntos como antes.
+        r0, r1 = q['rotulos'][0], q['rotulos'][1]
+        assert r0['texto'] == 'cabine' and r1['texto'] == 'contrapeso' and r0['ate_s'] == r1['ate_s'] == 0.72
+        r1['d'] = [0, 0.75, 0]; r0['ate_s'] = r1['ate_s'] = 0.62
     plano(sid, 'elevador', antes=antes, cabine={'viagem': v}, luz=luz, poc_v2=pid, **q)
 
 # ---------------- atos 2–3 (bancada de forças: planos S14–S25, S28–S30 — cena 'bancada', construída à parte) ----------------
@@ -191,12 +200,12 @@ SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1,
 CAM_EMP = lambda z0, z1, dy=0.0: {'fov': 40, 'chaves': [{'pos': [0.45, 6.9 + dy, z0], 'alvo': [0.45, 6.8 + dy, 0]}, {'pos': [0.45, 6.9 + dy, z1], 'alvo': [0.45, 6.8 + dy, 0]}]}
 plano('S22', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['força que o motor precisa vencer'],
       setas3d=SET_EMP(0.35, 99), setas_espessura=1.7,
-      rotulos=[ROT('sem contrapeso', 'polia2', 0.2, -1, d=[-0.9, 0.9, 0]), ROT('com contrapeso', 'polia', 0.2, -1, d=[-0.9, 0.9, 0]),
+      rotulos=[ROT('sem contrapeso', 'polia2', 0.2, 1, d=[-0.9, 0.9, 0], fixo=True), ROT('com contrapeso', 'polia', 0.2, 1, d=[-0.9, 0.9, 0], fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', 1.75, 1)],
       camera=CAM_EMP(23.6, 22.6))
 plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['mesma escala de força'],
       setas3d=SET_EMP(-1, 0.45), setas_espessura=1.7,
-      rotulos=[ROT('sem contrapeso', 'polia2', -1, -1, d=[-0.9, 0.9, 0]), ROT('com contrapeso', 'polia', -1, -1, d=[-0.9, 0.9, 0]),
+      rotulos=[ROT('sem contrapeso', 'polia2', -1, 1, d=[-0.9, 0.9, 0], fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=[-0.9, 0.9, 0], fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', -1, 1), ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0.ponta', 1.2, -1),
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
       camera=CAM_EMP(22.6, 21.9, dy=-0.75))
@@ -221,11 +230,13 @@ def FIS(cargas, afirma):
 # enquadramento lateral comum às demonstrações de massa (S26, S31, S33): cabine à esquerda, contrapeso à direita, os dois
 # inteiros no cruzamento; o total da cabine aponta para dentro dela (à esquerda) e o contrapeso para fora (à direita).
 # A soma (1.000 + carga) vai no aviso do topo: dois rótulos lado a lado não cabiam sem cobrir o outro objeto.
+# v9 (amostras 1080): os rótulos de massa são 'fixo' — nunca trocam de lado; sem espaço, deslizam para dentro da área
+# segura. No definitivo o "1.400 kg" do contrapeso não cabia à direita, trocava de lado e caía sobre a cabine.
 CAM_MASSAS = lambda y: {'fov': 44, 'chaves': [{'pos': [9.4, y + 1.9, -1.37], 'alvo': [0.0, y, -0.72]}, {'pos': [8.9, y + 1.65, -1.32], 'alvo': [0.0, y - 0.05, -0.72]}]}
 plano('S26', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza(1, 69.85)}}, luz=CORTE_LUZ(15), fisica=FIS([], 'gravidade_favorece'),
       objetivo='Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.',
       setas={'de_s': 0.2, 'tam': 0.085, 'itens': [{'ancora': 'cabine.centro', 'd': [0, 0, 1.25], 'dir': 1, 'cor': 'papel'}, {'ancora': 'contrapeso.centro', 'd': [0, 0, -0.6], 'dir': -1, 'cor': 'destaque'}]},
-      rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 0.3, -1, d=[0, 0.4, -0.7]), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.2, 1, d=[0, -0.6, 0])],
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 0.3, -1, d=[0, 0.4, -0.7], fixo=True), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.2, 1, d=[0, -0.6, 0], fixo=True)],
       avisos=['cabine vazia: o contrapeso pesa mais'],
       # v9: enquadramento lateral das demonstrações de massa (S26, S31, S33): cabine à esquerda, contrapeso à direita. Na v8
       # o close deixava o rótulo do contrapeso sem espaço, ele virava para a esquerda e cobria a cabine (validação de tela)
@@ -254,7 +265,7 @@ plano('S31', 'elevador', cabine={'viagem': {'sentido': 1, 'tau_em_t0': tau_cruza
       cargas_cabine=UMA, fisica=FIS(UMA, 'equilibrio'),
       objetivo='Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.',
       # v9: o total da cabine fica na tela o plano inteiro (antes sumia em 1,5 s e o rótulo do contrapeso ficava sozinho)
-      rotulos=[ROT_VALOR(fmt_kg(M_CAB + PALETE_KG), 'cabine.centro', 0.3, -1, d=[0, 0.4, -0.7]), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.2, 1, d=[0, 0.7, 0])],
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB + PALETE_KG), 'cabine.centro', 0.3, -1, d=[0, 0.4, -0.7], fixo=True), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.2, 1, d=[0, 0.7, 0], fixo=True)],
       avisos=[f'cabine: {fmt_kg(M_CAB)[:-3]} + {fmt_kg(PALETE_KG)} = contrapeso'],
       # v9: mesmo enquadramento lateral da regeneração (S33) — cabine à esquerda, contrapeso à direita, rótulos sem cruzar
       # (na v8 o rótulo do contrapeso, sem espaço à direita, virava para a esquerda e caía em cima da cabine)
@@ -271,7 +282,7 @@ plano('S33', 'elevador', cabine={'viagem': {'sentido': -1, 'tau_em_t0': tau_cruz
       # v9 (correção científica): na v8 o rótulo da cabine sumia em 1,6 s e o "1.400 kg" do contrapeso, projetado por cima
       # da cabine num close, parecia ser a massa da cabine. Agora: enquadramento lateral com os dois lados inteiros (o
       # mesmo da demonstração de equilíbrio, S31), o total da cabine o plano todo, a soma no aviso e a diferença em newtons.
-      rotulos=[ROT_VALOR(fmt_kg(M_CAB + 2 * PALETE_KG), 'cabine.centro', 0.2, -1, d=[0, 0.4, -0.7]), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.0, 1, d=[0, -0.7, 0])],
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB + 2 * PALETE_KG), 'cabine.centro', 0.2, -1, d=[0, 0.4, -0.7], fixo=True), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.0, 1, d=[0, -0.7, 0], fixo=True)],
       avisos=[f'cabine cheia: {fmt_kg(M_CAB)[:-3]} + {fmt_kg(2 * PALETE_KG)}', {'texto': f'diferença: {fmt_kg(2 * PALETE_KG + M_CAB - M_CP)} → {fmt_N(N(2 * PALETE_KG + M_CAB - M_CP))}', 'de_s': 1.6}],
       camera=CAM_MASSAS(14.3))
 DESC_33 = {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}
