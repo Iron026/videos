@@ -104,3 +104,47 @@ Consequência: a regra do Manual A3 ("render por software não é determinístic
 | Scripts por rodada | 158 | 0 |
 
 **Ressalva:** os escopos são muito diferentes (25 s × 90 s; sem personagem × com personagem). A redução real de esforço só será conhecida no Ep. 04. Ver "como verificar" em `07_plano_migracao_e_pendencias.md`.
+
+## 5.7 EP04 no perfil final (1080×1920): processos e tamanho de bloco (05/12/2026, rodada v10)
+
+**Condições do teste**
+- Planos S01, S22, S34 e S43 da produção do EP04: 357 quadros, com pessoas, bancada com rótulos e casa de máquinas.
+- Perfil `final`, com o `render_quadros.py` real e saída em pasta temporária. **Não** é o render definitivo.
+- Máquina de 4 CPUs e 15,7 GiB, sem outra carga.
+- Memória: soma da PSS da árvore de processos (orquestrador, Node, Chromium), amostrada a cada 1 s.
+- Interrupção: `SIGKILL` no **grupo inteiro** de processos (simula queda do contêiner), seguido do mesmo comando para retomar.
+- Cada configuração rodou **uma vez**. A variação entre execuções iguais não foi medida nesta rodada.
+
+| Execução | Parede total | Quadros/s | Pico de memória | SHA-256 × 1 processo | Manifestos |
+|---|---|---|---|---|---|
+| 1 processo, bloco 30 (referência) | 598,4 s | 0,60 | 1,19 GiB | — | 357 OK |
+| **4 processos, bloco 30** | **201,2 s (2,97×)** | 1,77 | **4,05 GiB** | **357/357 idênticos** | 357 OK |
+| 4 processos, bloco 30, morto aos 50 s + retomada | 50,0 + 156,3 = 206,3 s | — | 4,05 GiB | **357/357** | 357 OK |
+| 1 processo, **bloco 60** | 549,2 s (−8,2 %) | 0,65 | 1,17 GiB | **357/357** | 357 OK |
+| 1 processo, bloco 30, morto aos 200 s + retomada | 200,8 + 401,3 = 602,1 s | — | 1,17 GiB | **357/357** | 357 OK |
+| 1 processo, bloco 60, morto aos 200 s + retomada | 200,2 + 380,3 = 580,5 s | — | 1,17 GiB | **357/357** | 357 OK |
+
+**Retomada depois da queda**
+- **4 processos:** 102 quadros válidos ficaram no manifesto. Os 4 restos de captura (`_tmp_*`), um por processo, foram removidos na retomada, que renderizou só os 255 que faltavam. Custo da queda: +5,1 s.
+- **1 processo, bloco 30:** 151 quadros válidos e 1 resto de captura. Custo: +3,7 s.
+- **1 processo, bloco 60:** 155 quadros válidos e 2 restos de captura. Custo: +31,3 s em relação ao bloco 60 sem queda.
+  - Um quadro (S22 q1777) já tinha sido gravado, mas a queda veio antes do registro no manifesto. Na retomada ele foi tratado como **órfão**: movido para `_descartados/` (nunca apagado) e renderizado de novo, com o mesmo SHA-256 final.
+  - Sem repetição, não dá para separar quanto desses 31 s é custo do bloco maior e quanto é variação entre execuções.
+- Em todos os casos:
+  - 0 inconsistências entre manifesto e arquivo;
+  - 0 quadros a mais ou a menos;
+  - as emendas entre blocos foram conferidas ao fim de cada execução (rc 0).
+
+**Equivalência com o que foi mostrado ao usuário.** As 12 amostras 1080 da v10 que caem nesses planos (capturadas por `captura.mjs`) são **idênticas bit a bit** aos quadros do `render_quadros.py` no perfil final.
+
+**Validadores.** Os quadros são idênticos byte a byte, então qualquer validador que leia os quadros dá o mesmo resultado com 1 ou 4 processos. Manifestos e emendas foram conferidos por execução (tabela acima). A validação completa do vídeo definitivo continua obrigatória depois do render.
+
+**Decisão (v10)**
+- **Recomendado para o definitivo: 4 processos, bloco 30.**
+  - Provado nesta máquina no perfil final: equivalência, manifestos, duas execuções completas, queda e retomada.
+  - Pico de 4,05 GiB de 15,7 GiB.
+- **Bloco 60 provado sozinho, mas não adotado.** Ganha 8 % com 1 processo, mas não foi testado junto com 4 processos. Com menos blocos, o fim do render fica pior distribuído entre os processos. A regra do usuário é "não combinar otimizações ainda não validadas".
+- **Modo de segurança: 1 processo, bloco 30.** Bit a bit igual ao de 4 processos.
+- **Estimativa para o definitivo**, a partir deste subconjunto (os planos não são uma média exata do episódio):
+  - 3544 × 0,563 s ≈ **33 min** com 4 processos;
+  - 3544 × 1,676 s ≈ **1 h 39 min** com 1 processo.
