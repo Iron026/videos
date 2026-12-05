@@ -954,12 +954,12 @@
    "detalhe": "21/21 quadros de ['S26', 'S31', 'S33']"
   },
   {
-   "item": "tela (previa): rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
+   "item": "tela (previa): rótulo de massa não aponta para um objeto escondido atrás do outro (32 rótulos)",
    "ok": true,
    "detalhe": ""
   },
   {
-   "item": "tela (previa): texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
+   "item": "tela (previa): texto de massa não cobre o OUTRO objeto (≤ 15 %) (32 rótulos)",
    "ok": true,
    "detalhe": ""
   },
@@ -974,12 +974,12 @@
    "detalhe": "21/21 quadros de ['S26', 'S31', 'S33']"
   },
   {
-   "item": "tela (final): rótulo de massa não aponta para um objeto escondido atrás do outro (33 rótulos)",
+   "item": "tela (final): rótulo de massa não aponta para um objeto escondido atrás do outro (32 rótulos)",
    "ok": true,
    "detalhe": ""
   },
   {
-   "item": "tela (final): texto de massa não cobre o OUTRO objeto (≤ 15 %) (33 rótulos)",
+   "item": "tela (final): texto de massa não cobre o OUTRO objeto (≤ 15 %) (32 rótulos)",
    "ok": true,
    "detalhe": ""
   },

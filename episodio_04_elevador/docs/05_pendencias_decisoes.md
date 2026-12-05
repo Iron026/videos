@@ -20,7 +20,7 @@ _Atualizado na prévia v9 (`09_previa_v9_relatorio.md`). Itens resolvidos ficam 
 - ~~10 quadros rápidos~~ → 3 (ver acima).
 - ~~SFX que faltavam~~ → passos, rodas e clique derivados da animação (12 efeitos, 58 passos), todos CC0 conferidos.
 - ~~Barra da camisa (S36), braço (S41), vaso (S40), tranco no S07~~ → corrigidos e conferidos nos quadros.
-- ~~Rótulos do S23 e do S34~~ → S23: "sem contrapeso" aponta para a cabine de cima, com folga do aviso; S34: "motor como gerador" sem tocar a seta.
+- ~~Rótulos do S23 e do S34~~ → S23: "sem contrapeso" aponta para a cabine de cima, com folga do aviso; S34: "motor como gerador" acima do motor, sem cobrir o próprio ponto nem a alavanca (conferido no 1080).
 - ~~Semáforos sem lâmpadas~~ → lâmpadas no mesmo ciclo do trânsito.
 
 ## Decisões

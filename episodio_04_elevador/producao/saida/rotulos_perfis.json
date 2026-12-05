@@ -1,0 +1,11 @@
+{
+ "ok": false,
+ "quadros": 261,
+ "rotulos_comparados": 5,
+ "caixas_final": 14,
+ "falhas": {
+  "captura": [
+   "prévia 126, final 18 de 261 quadros"
+  ]
+ }
+}

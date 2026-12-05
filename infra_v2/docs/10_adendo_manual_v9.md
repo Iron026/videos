@@ -55,6 +55,7 @@ O erro da v8 (01:29–01:32) passou porque os testes conferiam os dados do story
 - [ ] As conferências de texto rodam nos **dois** perfis (`ferramentas/rotulos_perfis.py`, camada 2): mesmo lado e posição; área segura, sobreposição, rótulo × outro objeto e rótulo × aviso no definitivo.
 - [ ] Rótulo de massa ou de comparação é `fixo` (nunca troca de lado; sem espaço, desliza para dentro).
 - [ ] Rótulo e aviso que se cruzam na horizontal têm folga vertical ≥ 1 % da altura: as pílulas passam da caixa do texto.
+- [ ] Texto que desliza para dentro da área segura nunca passa por cima do **próprio ponto**: se cruzar o ponto na horizontal, fica a ≥ 2 % da altura dele. Na v9 o "motor como gerador" (S34) cobria o ponto e a alavanca vermelha.
 - [ ] Objetos registram a caixa projetada **de cada peça**; a caixa única em close inclui o vazio entre peças finas e gera falso alarme. Mudança de medida nunca mexe no limite; o caso real que falhou continua reprovando (controle).
 
 ### G4. Sons sincronizados com a animação
@@ -94,7 +95,8 @@ O erro da v8 (01:29–01:32) passou porque os testes conferiam os dados do story
 - Formato do episódio: rótulos ×1,14, valores ×1,12, avisos ×1,16, fundo `rgba(14,18,34,0,52)`, contenção ligada.
 - S25: "1.400 kg" com `afastar 0,4`.
 - S26/S31/S33: rótulos de massa `fixo` (cabine à esquerda, contrapeso à direita). S33: total da cabine entra em 0,45 s.
-- S22/S23: "sem contrapeso" aponta para o topo da cabine de cima; "com contrapeso" à direita da polia de baixo.
+- S22/S23: "sem contrapeso" aponta para o centro da cabine de cima e sobe acima do topo dela (`subir` 2,2); "com contrapeso" à direita da polia de baixo.
+- S34: "motor como gerador" acima do motor (`subir` 5), longe do ponto e da alavanca.
 - S11 (1ª aparição): "contrapeso" aponta para a parte acima do teto da cabine; o par sai em 0,62 s.
 - Controle do ponto cego prévia × 1080: o estado do 1º render v9 reprova no perfil final (S26/S31 até 100 % do texto sobre a cabine) e passa na prévia.
 

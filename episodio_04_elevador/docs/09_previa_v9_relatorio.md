@@ -3,7 +3,7 @@
 **Situação:** prévia v9 pronta para a sua avaliação.
 - **Render definitivo NÃO iniciado:** depende da aprovação desta prévia.
 - Nada foi publicado e não houve merge. Push só no ramo `ccr-131e05e2-fr7w0e`.
-- Narração intacta: não foi regerada, cortada nem acelerada. Estrutura, ritmo e duração preservados (§DURACAO§).
+- Narração intacta: não foi regerada, cortada nem acelerada. Estrutura, ritmo e duração preservados (118,13 s, 3544 quadros, medidos no MP4 final).
 
 ## Entregas
 
@@ -28,10 +28,10 @@ Os MP4 **não** vão para o git (repositório público; licença comercial da na
 |---|---|
 | **A. Direção de arte** (materiais, texturas, personagens) | Feito. Camada de estilo única só na produção: materiais limpos, sem textura suja ou esticada; personagens redesenhados. Folha antes/depois com 12 quadros. |
 | **B. Ciência da regeneração (01:29–01:32)** | Corrigido. 1.000 + 800 = 1.800 kg × 1.400 kg, diferença 400 kg → 3.924 N, cabine cheia descendo, contrapeso subindo, motor como gerador, energia pelo inversor até o prédio. Massas, carga, setas, avisos e energia coerentes do S31 ao S35. |
-| **C. Testes científicos** | Feito e permanente: física do acionamento (19 testes), dinâmica quadro a quadro, 13 controles negativos (inclui o S33 congelado da v8) e checagem na tela **nos dois perfis**. §CIENCIA§ |
-| **D. Legibilidade** | Rótulos e valores maiores, fundo escuro semitransparente, contenção na área segura, verificador prévia × 1080. §ROTULOS§ |
+| **C. Testes científicos** | Feito e permanente: física do acionamento (19 testes), dinâmica quadro a quadro, 13 controles negativos (inclui o S33 congelado da v8) e checagem na tela **nos dois perfis**. **197 de 197** verificações passaram, e os 13 controles negativos reprovam como devem. |
+| **D. Legibilidade** | Rótulos e valores maiores, fundo escuro semitransparente, contenção na área segura, verificador prévia × 1080. Novas regras: rótulo × aviso com folga ≥ 1 % e texto nunca por cima do próprio ponto. |
 | **E. Cenários e luz** | Halls, apartamentos, escritórios e entorno urbano com a mesma paleta limpa; semáforos com lâmpadas. |
-| **F. Pendências anteriores** | Verificadas uma a uma nesta versão (tabela abaixo). **Restam §RAPIDOS§ quadros rápidos.** |
+| **F. Pendências anteriores** | Verificadas uma a uma nesta versão (tabela abaixo). **Restam 3 quadros rápidos.** |
 | **G. Preservação** | Narração, estrutura, ritmo, duração (118,13 s), mecanismos, CTA e identidade do canal mantidos. |
 
 ## O que mudou desde a v8
@@ -118,25 +118,78 @@ As amostras 1080×1920 do primeiro render da v9 mostraram o "1.400 kg" do contra
 - **Controle:** recriei o estado exato do primeiro render v9 (motor e storyboard antigos) e rodei o verificador novo.
   - O perfil final **reprova**: S26 100 %, S26 84 %, S31 48 %, S31 100 % do texto sobre a cabine.
   - A prévia passa, exatamente como antes.
+- **Mais duas regras no mesmo verificador**, após revisar os quadros 1080 um a um:
+  - **rótulo × aviso:** folga mínima de 1 % da altura. O "sem contrapeso" do S22/S23 encostava no aviso de cima (0 px) e cobria a polia; o "1.800 kg" do S33 ficava a 5 px do aviso enquanto surgia;
+  - **texto sobre o próprio ponto:** quando o texto desliza para dentro da área segura e passa na horizontal por cima do ponto que indica, ele tem de ficar a ≥ 2 % da altura do ponto. O "motor como gerador" do S34 deslizava sobre o próprio ponto e a alavanca vermelha; o "sem contrapeso" do S22/S23 passava a 7 px do seu.
+  - Controle: as capturas salvas **antes** das correções reprovam nas duas regras (S22, S23, S33, S34); depois, passam.
+- **Correções de storyboard desta etapa:**
+  - S22/S23: "sem contrapeso" aponta para o centro da cabine de cima e sobe acima do topo dela (`subir` 2,2);
+  - S33: o total da cabine "1.800 kg" entra em 0,45 s (antes 0,4 s), já afastado do aviso;
+  - S34: "motor como gerador" fica acima do motor (`subir` 5), longe da alavanca.
 - **Resultado atual:** §RP§
 
 ## Resultados dos testes científicos
-§CIENCIA_DET§
+Executados nesta versão (`producao/saida/validacao_ciencia.json`, com render dos quadros nos dois perfis):
+
+| Grupo | Verificações | Resultado |
+|---|---|---|
+| Física do acionamento (`acionamento.py`): massa, sentido, velocidade, aceleração, força, torque, potência mecânica e elétrica, modo do motor, regeneração sustentada × só na frenagem, balanço de energia | 19 | 19 OK |
+| Controles negativos sobre o storyboard (têm de reprovar; inclui o S33 congelado da v8) | 13 | 13 reprovados, como esperado |
+| Viagens S26, S31, S33, S34, S35 (carga, massas, sentido, estado do acionamento, quadro a quadro) e continuidade S31 → S33 → S34/S35 | 49 | 49 OK |
+| Setas e guincho medidos nos quadros × força do modelo (S16–S30) e rótulos × setas | 75 | 75 OK |
+| Demais planos: bloco físico e dinâmica (S09–S13, S38, S39), rótulos de massa e de paletes, equilíbrio do S30, continuidade das paletes, escala e cores das setas | 33 | 33 OK |
+| Tela, prévia e 1080: rótulo de massa não aponta para objeto escondido, texto não cobre o outro objeto (≤ 15 %), contrapeso nunca sozinho | 8 | 8 OK |
+| **Total** | **197** | **197 OK** |
+
+Números do S33 conferidos pelo modelo (descida a 1 m/s, η = 0,85):
+- 1.000 + 800 = 1.800 kg × 1.400 kg; diferença 400 kg → 3.924 N;
+- com atrito de 400 N: F = 3.524 N, torque 881 N·m, potência mecânica −3.524 W, elétrica −2.995 W: **gerador, regeneração sustentada**.
+
+Controle negativo principal: S31 equilibrado (1.400 × 1.400) a velocidade constante dá +400 W (motor), **sem** regeneração; o S26 (cabine vazia subindo) dá gerador, porque o contrapeso mais pesado desce.
 
 ## Pendências anteriores, verificadas nesta versão
-§PENDENCIAS§
+| Pendência da v8 | Situação na v9 | Como foi conferido |
+|---|---|---|
+| Quadros rápidos (10) | **3** (S01 q15; S43 q3428 e q3506) | detector de velocidade, sem mudar o limite |
+| SFX: passos, paleteira, botão | Feitos: 12 efeitos, 58 passos, todos CC0 | `sincronia.py --conferir` na camada 2 |
+| Colisões | 0 interpenetrações; carrinho × mulher com folga ≥ 0,68 m | geometria exportada + caixas |
+| Rótulos sobrepostos | 0 de 5.943 caixas fora da área, 0 pares sobrepostos; prévia × 1080 conferido | `validar.py` + `rotulos_perfis.py` |
+| Tranco do S07 | 0 quadros rápidos, proximidade mínima 0,55 m | detector + quadros |
+| Barra da camisa (S36) | Fechada com vivo e folga; cotovelo sem degrau | quadros 1080 |
+| Braço (S41) | Correto | quadros |
+| Vaso de planta (S40) | Reposicionado, sem atravessar nada | quadros + geometria |
+| Lâmpadas dos semáforos | Acesas no ciclo do trânsito | quadros |
+| Rótulos do S23 e do S34 | Corrigidos (ver acima), conferidos no 1080 | `rotulos_perfis.py` + amostras |
 
 ## Validação automática (`validar.py`, executada nesta versão)
 §VALIDACAO§
 
 ## Revisão visual
-§REVISAO§
+Revisei as 6 folhas de contato (3 quadros por plano), as 26 amostras 1080 e os 6 instantes da regeneração em 1080.
+- **Arte:** a mesma paleta limpa em todos os cenários; sem textura esticada ou suja. Personagens com rosto, mãos e articulações sem degrau.
+- **Regeneração:** do S31 ao S35 a carga, os rótulos, as setas e o fluxo de energia contam a mesma viagem.
+- **Rótulos no 1080:** S22/S23 com "sem contrapeso" acima da cabine de cima; S34 com "motor como gerador" acima do motor, longe da alavanca; massas do S26/S31/S33 do lado certo.
+- **Observação:** no S22/S23, o aviso "força que o motor precisa vencer" passa por cima da borda da polia de cima durante o fade. É geometria da câmera; o texto continua legível.
+- Os testes automáticos **não** substituem a sua revisão: assista à prévia no celular.
 
 ## Desempenho
-§DESEMPENHO§
+- Render completo da prévia (1 processo, padrão do Manual): 32 min 36 s no primeiro; 36 min 14 s no segundo (CPU compartilhada).
+- Re-render dos planos alterados: S22, S23 e S34 em 1 min 48 s.
+- Montagem: ≈ 1 min 50 s. Validação completa: §TEMPO_VALIDAR§.
+- O teste de 4 processos (quadros idênticos, 2,67× mais rápido) **não** foi adotado: aguarda sua decisão.
 
 ## Problemas restantes
-§RESTANTES§
+1. **3 quadros rápidos** (S01 q15; S43 q3428 e q3506): pernas e cabeça perto da lente, na borda do quadro. O detector não foi afrouxado.
+2. **S22/S23:** o aviso de cima passa sobre a borda da polia superior (geometria da câmera).
+3. **Licença comercial da narração ElevenLabs:** não confirmada. Por isso os MP4 ficam fora do git.
+4. **`docs/poc_v2/comparacao_v1_v2_lado_a_lado.mp4`** continua no repositório público, com trecho da narração.
+5. **Checklist da camada 5 do `validar.py`** é herdado de outro episódio (Kokoro, porca, vista explodida). É só texto do verificador; o EP04 não é afetado.
 
 ## O que precisa da sua revisão
-§REVISAR§
+1. **Aprovar ou pedir correções na prévia v9.** O render definitivo só começa com a sua aprovação.
+2. **Os 3 quadros rápidos:** aceitar como movimento natural, ou refazer as entradas/saídas mais longe da lente?
+3. **Adendo ao Manual** (`infra_v2/docs/10_adendo_manual_v9.md`): aplicar as regras gerais ao Manual?
+4. **4 processos no render definitivo** (≈ 40 min em vez de ≈ 1 h 45 min, quadros idênticos)?
+5. **Blocos de 60 quadros** (`--bloco 60`): testar?
+
+Lista completa em `docs/05_pendencias_decisoes.md`.
