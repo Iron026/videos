@@ -8,7 +8,8 @@ contrapeso sobre a cabine no S31/S33 — a mesma classe do erro científico da v
 Regras, em quadros amostrados de todo plano com texto, renderizados nos DOIS perfis:
   1. cada rótulo fica do MESMO lado do ponto que aponta nos dois perfis;
   2. a posição do texto, em fração da tela, difere no máximo TOL_POS entre os perfis;
-  3. no perfil FINAL: texto dentro da área segura, fora da faixa de legenda, sem sobreposição entre rótulos;
+  3. no perfil FINAL: texto dentro da área segura, fora da faixa de legenda, sem sobreposição entre rótulos, e rótulo
+     com folga vertical ≥ 1 % da altura em relação a um aviso que ele cruza na horizontal;
   4. no perfil FINAL: rótulo com âncora num objeto registrado ('obj:<nome>') não cobre outro objeto registrado
      (> 15 % da área do texto) nem aponta para dentro dele. Quando o objeto registra 'partes' (caixa projetada de cada
      peça), a cobertura é medida sobre as partes: uma caixa única inclui o vazio entre peças finas (cabos) em close.
@@ -23,6 +24,7 @@ import json, os, subprocess, sys, tempfile
 INFRA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOL_POS = 0.02          # fração da largura/altura da tela
 COBRE_MAX = 0.15
+FOLGA_AVISO = 0.01      # folga vertical mínima rótulo × aviso (fração da altura): as pílulas de fundo passam da caixa do texto
 
 
 def capturar(proj_rel, perfil, qs):
@@ -55,7 +57,7 @@ def avaliar(sbr, lin_p, lin_f, qs):
     F = sbr['formato']; AS, ZL = F['area_segura'], F['zona_legenda']
     Wp, Hp = F['previa'] if 'previa' in F else (F['largura'] / 2, F['altura'] / 2)
     Wf, Hf = F['largura'], F['altura']
-    falhas = {k: [] for k in ('lado', 'posicao', 'area', 'sobre', 'objeto', 'captura')}
+    falhas = {k: [] for k in ('lado', 'posicao', 'area', 'sobre', 'aviso', 'objeto', 'captura')}
     if len(lin_p) != len(qs) or len(lin_f) != len(qs):
         falhas['captura'].append(f'prévia {len(lin_p)}, final {len(lin_f)} de {len(qs)} quadros')
     P = {l['q']: l for l in lin_p}; n_rot = n_cx = 0
@@ -77,6 +79,15 @@ def avaliar(sbr, lin_p, lin_f, qs):
                 A_, B_ = cs[a], cs[b]
                 if min(A_['x1'], B_['x1']) - max(A_['x0'], B_['x0']) > 0 and min(A_['y1'], B_['y1']) - max(A_['y0'], B_['y0']) > 0:
                     falhas['sobre'].append(f"{tag} '{A_['texto']}' × '{B_['texto']}'")
+        # 3b. rótulo × aviso no FINAL: a caixa registrada do aviso cobre só o texto, e a regra de sobreposição do validar.py
+        #     deixa os avisos de fora — no S22/S23 a pílula do rótulo encostava na do aviso com folga 0 px
+        avs = [c for c in cf if c.get('aviso') and c['alfa'] >= 0.3]
+        for c in (c for c in cf if c.get('ancora') and c['alfa'] >= 0.3):
+            for a_ in avs:
+                if min(c['x1'], a_['x1']) - max(c['x0'], a_['x0']) <= 0: continue
+                folga = max(a_['y0'] - c['y1'], c['y0'] - a_['y1'])
+                if folga < FOLGA_AVISO * Hf:
+                    falhas['aviso'].append(f"{tag} '{c['texto']}' × aviso '{a_['texto']}': folga {folga:.0f} px")
         # 4. rótulo × outro objeto registrado, no FINAL
         for c in cf:
             if not c.get('ancora') or c['alfa'] < 0.5: continue

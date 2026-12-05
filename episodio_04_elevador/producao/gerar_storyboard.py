@@ -193,6 +193,9 @@ plano('S21', 'bancada', bancada={'contrapeso': True, 'cargas': DUAS}, luz=BAN_LU
       rotulos=[ROT(fmt_kg(M_CAB + M_CARGA), 'seta0.ponta', 0.5, 1, d=[0, 0.2, 0]), ROT_VALOR(fmt_kg(M_CP), 'seta1', 0.7, -1, d=[0, 0.5, 0])],
       avisos=['o contrapeso compensa o peso'],
       camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35, k=1.2, dy=-0.9))
+# v9: "sem contrapeso" aponta para o topo da cabine de cima (antes: para cima e à esquerda da polia de cima). Na polia o
+# texto cobria metade dela e encostava no aviso do topo (folga 0 px no 1080); no S23 a polia fica sob o aviso.
+SC_A, SC_D, SC_SUBIR = 'cabine2.centro', [0.3, 0.55, 0], 1
 # comparação: duas bancadas empilhadas (formato vertical). Em cima: sem contrapeso (guincho); embaixo: com contrapeso.
 EMP = {'contrapeso': True, 'cargas': DUAS, 'compacta': True, 'empilhar': [{'dy': 7.6, 'guincho': True, 'compacta': True, 'cargas': DUAS, 'massa_cabine': M_CAB + M_CARGA}]}
 SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1, 'resultante', de_cima, papel='resultante sem contrapeso'),
@@ -200,12 +203,12 @@ SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1,
 CAM_EMP = lambda z0, z1, dy=0.0: {'fov': 40, 'chaves': [{'pos': [0.45, 6.9 + dy, z0], 'alvo': [0.45, 6.8 + dy, 0]}, {'pos': [0.45, 6.9 + dy, z1], 'alvo': [0.45, 6.8 + dy, 0]}]}
 plano('S22', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['força que o motor precisa vencer'],
       setas3d=SET_EMP(0.35, 99), setas_espessura=1.7,
-      rotulos=[ROT('sem contrapeso', 'polia2', 0.2, 1, d=[-0.9, 0.9, 0], fixo=True), ROT('com contrapeso', 'polia', 0.2, 1, d=[-0.9, 0.9, 0], fixo=True),
+      rotulos=[ROT('sem contrapeso', SC_A, 0.2, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', 0.2, 1, d=[-0.9, 0.9, 0], fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', 1.75, 1)],
       camera=CAM_EMP(23.6, 22.6))
 plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['mesma escala de força'],
       setas3d=SET_EMP(-1, 0.45), setas_espessura=1.7,
-      rotulos=[ROT('sem contrapeso', 'polia2', -1, 1, d=[-0.9, 0.9, 0], fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=[-0.9, 0.9, 0], fixo=True),
+      rotulos=[ROT('sem contrapeso', SC_A, -1, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=[-0.9, 0.9, 0], fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', -1, 1), ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0.ponta', 1.2, -1),
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
       camera=CAM_EMP(22.6, 21.9, dy=-0.75))
@@ -282,7 +285,8 @@ plano('S33', 'elevador', cabine={'viagem': {'sentido': -1, 'tau_em_t0': tau_cruz
       # v9 (correção científica): na v8 o rótulo da cabine sumia em 1,6 s e o "1.400 kg" do contrapeso, projetado por cima
       # da cabine num close, parecia ser a massa da cabine. Agora: enquadramento lateral com os dois lados inteiros (o
       # mesmo da demonstração de equilíbrio, S31), o total da cabine o plano todo, a soma no aviso e a diferença em newtons.
-      rotulos=[ROT_VALOR(fmt_kg(M_CAB + 2 * PALETE_KG), 'cabine.centro', 0.2, -1, d=[0, 0.4, -0.7], fixo=True), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.0, 1, d=[0, -0.7, 0], fixo=True)],
+      # v9: total da cabine entra em 0,45 s (era 0,2): no fade-in ele ficava a 5 px do aviso do topo (cabine ainda no alto)
+      rotulos=[ROT_VALOR(fmt_kg(M_CAB + 2 * PALETE_KG), 'cabine.centro', 0.45, -1, d=[0, 0.4, -0.7], fixo=True), ROT_VALOR(fmt_kg(M_CP), 'contrapeso.centro', 1.0, 1, d=[0, -0.7, 0], fixo=True)],
       avisos=[f'cabine cheia: {fmt_kg(M_CAB)[:-3]} + {fmt_kg(2 * PALETE_KG)}', {'texto': f'diferença: {fmt_kg(2 * PALETE_KG + M_CAB - M_CP)} → {fmt_N(N(2 * PALETE_KG + M_CAB - M_CP))}', 'de_s': 1.6}],
       camera=CAM_MASSAS(14.3))
 DESC_33 = {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}

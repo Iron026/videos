@@ -2882,14 +2882,15 @@
    "rotulos": [
     {
      "texto": "sem contrapeso",
-     "ancora": "polia2",
+     "ancora": "cabine2.centro",
      "de_s": 0.2,
      "lado": 1,
      "d": [
-      -0.9,
-      0.9,
+      0.3,
+      0.55,
       0
      ],
+     "subir": 1,
      "fixo": true
     },
     {
@@ -3036,14 +3037,15 @@
    "rotulos": [
     {
      "texto": "sem contrapeso",
-     "ancora": "polia2",
+     "ancora": "cabine2.centro",
      "de_s": -1,
      "lado": 1,
      "d": [
-      -0.9,
-      0.9,
+      0.3,
+      0.55,
       0
      ],
+     "subir": 1,
      "fixo": true
     },
     {
@@ -4220,7 +4222,7 @@
     {
      "texto": "1.800 kg",
      "ancora": "cabine.centro",
-     "de_s": 0.2,
+     "de_s": 0.45,
      "lado": -1,
      "estilo": "valor",
      "d": [
