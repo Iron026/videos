@@ -2890,7 +2890,7 @@
       0.55,
       0
      ],
-     "subir": 1,
+     "subir": 2.2,
      "fixo": true
     },
     {
@@ -3045,7 +3045,7 @@
       0.55,
       0
      ],
-     "subir": 1,
+     "subir": 2.2,
      "fixo": true
     },
     {
@@ -4374,7 +4374,8 @@
      "texto": "motor como gerador",
      "ancora": "motor",
      "de_s": 0.15,
-     "lado": -1
+     "lado": -1,
+     "subir": 5
     },
     {
      "texto": "inversor",

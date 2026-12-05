@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "22712379bf23bf77",
+ "hash_storyboard": "fa766aaaa03dfe92",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -2938,7 +2938,7 @@
       0.55,
       0
      ],
-     "subir": 1,
+     "subir": 2.2,
      "fixo": true
     },
     {
@@ -3100,7 +3100,7 @@
       0.55,
       0
      ],
-     "subir": 1,
+     "subir": 2.2,
      "fixo": true
     },
     {
@@ -4506,7 +4506,8 @@
      "texto": "motor como gerador",
      "ancora": "motor",
      "de_s": 0.15,
-     "lado": -1
+     "lado": -1,
+     "subir": 5
     },
     {
      "texto": "inversor",

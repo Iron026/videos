@@ -9,7 +9,8 @@ Regras, em quadros amostrados de todo plano com texto, renderizados nos DOIS per
   1. cada rótulo fica do MESMO lado do ponto que aponta nos dois perfis;
   2. a posição do texto, em fração da tela, difere no máximo TOL_POS entre os perfis;
   3. no perfil FINAL: texto dentro da área segura, fora da faixa de legenda, sem sobreposição entre rótulos, e rótulo
-     com folga vertical ≥ 1 % da altura em relação a um aviso que ele cruza na horizontal;
+     com folga vertical ≥ 1 % da altura em relação a um aviso que ele cruza na horizontal; texto que não cobre o
+     próprio ponto que aponta;
   4. no perfil FINAL: rótulo com âncora num objeto registrado ('obj:<nome>') não cobre outro objeto registrado
      (> 15 % da área do texto) nem aponta para dentro dele. Quando o objeto registra 'partes' (caixa projetada de cada
      peça), a cobertura é medida sobre as partes: uma caixa única inclui o vazio entre peças finas (cabos) em close.
@@ -25,6 +26,7 @@ INFRA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOL_POS = 0.02          # fração da largura/altura da tela
 COBRE_MAX = 0.15
 FOLGA_AVISO = 0.01      # folga vertical mínima rótulo × aviso (fração da altura): as pílulas de fundo passam da caixa do texto
+FOLGA_PONTO = 0.02      # texto que passa por cima do próprio ponto (na horizontal) fica a ≥ 2 % da altura dele
 
 
 def capturar(proj_rel, perfil, qs):
@@ -57,7 +59,7 @@ def avaliar(sbr, lin_p, lin_f, qs):
     F = sbr['formato']; AS, ZL = F['area_segura'], F['zona_legenda']
     Wp, Hp = F['previa'] if 'previa' in F else (F['largura'] / 2, F['altura'] / 2)
     Wf, Hf = F['largura'], F['altura']
-    falhas = {k: [] for k in ('lado', 'posicao', 'area', 'sobre', 'aviso', 'objeto', 'captura')}
+    falhas = {k: [] for k in ('lado', 'posicao', 'area', 'sobre', 'aviso', 'ponto', 'objeto', 'captura')}
     if len(lin_p) != len(qs) or len(lin_f) != len(qs):
         falhas['captura'].append(f'prévia {len(lin_p)}, final {len(lin_f)} de {len(qs)} quadros')
     P = {l['q']: l for l in lin_p}; n_rot = n_cx = 0
@@ -88,6 +90,12 @@ def avaliar(sbr, lin_p, lin_f, qs):
                 folga = max(a_['y0'] - c['y1'], c['y0'] - a_['y1'])
                 if folga < FOLGA_AVISO * Hf:
                     falhas['aviso'].append(f"{tag} '{c['texto']}' × aviso '{a_['texto']}': folga {folga:.0f} px")
+        # 3c. o texto não cobre o próprio ponto que aponta (sem espaço dos dois lados, o texto deslizava por cima dele: S34)
+        for c in (c for c in cf if c.get('ancora') and c.get('ponto') and c['alfa'] >= 0.3):
+            if c['x0'] <= c['ponto'][0] <= c['x1']:
+                dist = max(c['y0'] - c['ponto'][1], c['ponto'][1] - c['y1'], 0)
+                if dist < FOLGA_PONTO * Hf:
+                    falhas['ponto'].append(f"{tag} '{c['texto']}' sobre o próprio ponto (distância {dist:.0f} px)")
         # 4. rótulo × outro objeto registrado, no FINAL
         for c in cf:
             if not c.get('ancora') or c['alfa'] < 0.5: continue

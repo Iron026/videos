@@ -195,7 +195,7 @@ plano('S21', 'bancada', bancada={'contrapeso': True, 'cargas': DUAS}, luz=BAN_LU
       camera=CAM_FRENTE(10.6, 10.0, y=2.6, ay=1.5, x=-0.2, ax=-0.35, k=1.2, dy=-0.9))
 # v9: "sem contrapeso" aponta para o topo da cabine de cima (antes: para cima e à esquerda da polia de cima). Na polia o
 # texto cobria metade dela e encostava no aviso do topo (folga 0 px no 1080); no S23 a polia fica sob o aviso.
-SC_A, SC_D, SC_SUBIR = 'cabine2.centro', [0.3, 0.55, 0], 1
+SC_A, SC_D, SC_SUBIR = 'cabine2.centro', [0.3, 0.55, 0], 2.2    # texto acima do ponto (sem espaço ao lado, deslizava sobre ele)
 # comparação: duas bancadas empilhadas (formato vertical). Em cima: sem contrapeso (guincho); embaixo: com contrapeso.
 EMP = {'contrapeso': True, 'cargas': DUAS, 'compacta': True, 'empilhar': [{'dy': 7.6, 'guincho': True, 'compacta': True, 'cargas': DUAS, 'massa_cabine': M_CAB + M_CARGA}]}
 SET_EMP = lambda de_cima, de_baixo: [SETA('cabine2.centro', M_CAB + M_CARGA, -1, 'resultante', de_cima, papel='resultante sem contrapeso'),
@@ -292,7 +292,9 @@ plano('S33', 'elevador', cabine={'viagem': {'sentido': -1, 'tau_em_t0': tau_cruz
 DESC_33 = {'sentido': -1, 'tau_em_t0': tau_cruza(-1, 89.83)}
 plano('S34', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, fisica=FIS(DUAS, 'regeneracao'), luz=MAQ_LUZ, extra='energia_motor', modelo={'quadroAberto': True}, fluxo={'de_s': 0.35, 'crescer': 1.1},
       ancoras_extra={'inversor': [-1.3, 32.45, -1.62]},
-      rotulos=[{'texto': 'motor como gerador', 'ancora': 'motor', 'de_s': 0.15, 'lado': -1}, {'texto': 'inversor', 'ancora': 'inversor', 'de_s': 1.3}],
+      # v9: o texto não cabe de nenhum lado do motor e deslizava por cima do próprio ponto e da alavanca vermelha (1080):
+      # sobe acima do motor, e a linha-guia desce até ele
+      rotulos=[{'texto': 'motor como gerador', 'ancora': 'motor', 'de_s': 0.15, 'lado': -1, 'subir': 5}, {'texto': 'inversor', 'ancora': 'inversor', 'de_s': 1.3}],
       camera={'fov': 50, 'chaves': [{'pos': [1.2, 33.1, 1.4], 'alvo': [-0.7, 32.2, -0.8]}, {'pos': [1.0, 33.15, 1.2], 'alvo': [-0.8, 32.25, -0.9]}]})
 plano('S35', 'elevador', cabine={'viagem': DESC_33}, cargas_cabine=DUAS, fisica=FIS(DUAS, 'regeneracao'), extra='energia_predio', modelo={'quadroAberto': True}, fluxo={'de_s': 0.2, 'crescer': 1.8},
       ancoras_extra={'quadro_geral': [-1.3, 1.3, -1.45]},

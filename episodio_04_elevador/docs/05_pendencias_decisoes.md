@@ -1,18 +1,27 @@
 # 5. Pendências que dependem de você
 
-_Atualizado na prévia completa (`08_previa_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
+_Atualizado na prévia v9 (`09_previa_v9_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
 
-## Prévia completa (novo)
-1. **Aprovar (ou corrigir) a prévia completa** (`producao/saida/episodio_04_elevador_producao_previa_com_legendas.mp4`).
+## Prévia v9 (novo)
+1. **Aprovar (ou corrigir) a prévia v9** (`producao/saida/episodio_04_elevador_producao_previa_com_legendas.mp4`).
    - O render definitivo não começa sem isso.
-2. **10 quadros rápidos** (S02, S15, S36, S43): são passadas de pessoas perto da câmera e a única reprovação automática.
-   - Aceitar como movimento natural, ou abrir esses planos / deixar o passo ainda mais lento?
-3. **Processos no render definitivo:** 4 processos deram quadros idênticos aos de 1 (SHA-256, 275/275), com 2,67× menos tempo de parede.
+   - A v8 não foi aprovada (arte e ciência da regeneração); as duas foram refeitas.
+2. **3 quadros rápidos** (S01 q15; S43 q3428 e q3506), contra 10 na v8: pernas e cabeça de pessoas na borda do quadro, perto da lente.
+   - Aceitar como movimento natural, ou refazer as entradas/saídas (mais longe da lente ou por outro lado)?
+3. **Adendo ao Manual** (`infra_v2/docs/10_adendo_manual_v9.md`): regras gerais G1–G5 propostas, **não aplicadas**. Aplica ao Manual?
+4. **Processos no render definitivo:** 4 processos deram quadros idênticos aos de 1 (SHA-256, 275/275), com 2,67× menos tempo de parede.
    - Estimativa: ≈ 40 min, contra ≈ 1 h 45 min com 1 processo.
    - O padrão do Manual (1) **não** foi alterado. Decisão sua.
-4. **Blocos maiores** (`--bloco 60`): proposta para cortar ≈ 10 min de inicializações por render. Não testada nem aplicada.
-5. **`docs/poc_v2/comparacao_v1_v2_lado_a_lado.mp4`** está no repositório público e contém trecho da narração. Mantém até confirmar a licença?
+5. **Blocos maiores** (`--bloco 60`): proposta para cortar ≈ 10 min de inicializações por render. Não testada nem aplicada.
+6. **`docs/poc_v2/comparacao_v1_v2_lado_a_lado.mp4`** está no repositório público e contém trecho da narração. Mantém até confirmar a licença?
+7. **Checklist da camada 5 do `validar.py`** é herdado de outro episódio ("voz Kokoro", "som da porca", "vista explodida") e não corresponde ao EP04. Corrijo o texto do verificador?
 
+## Prévia v8 (resolvidos na v9)
+- ~~10 quadros rápidos~~ → 3 (ver acima).
+- ~~SFX que faltavam~~ → passos, rodas e clique derivados da animação (12 efeitos, 58 passos), todos CC0 conferidos.
+- ~~Barra da camisa (S36), braço (S41), vaso (S40), tranco no S07~~ → corrigidos e conferidos nos quadros.
+- ~~Rótulos do S23 e do S34~~ → S23: "sem contrapeso" aponta para a cabine de cima, com folga do aviso; S34: "motor como gerador" sem tocar a seta.
+- ~~Semáforos sem lâmpadas~~ → lâmpadas no mesmo ciclo do trânsito.
 
 ## Decisões
 1. ~~**Aprovar (ou corrigir) a qualidade visual da PoC V2.**~~ Aprovada como padrão; a prévia completa foi feita a partir dela.

@@ -51,6 +51,11 @@ O erro da v8 (01:29–01:32) passou porque os testes conferiam os dados do story
 - [ ] Rótulo nunca sai da área segura: o texto desliza para dentro e a linha guia continua apontando para o objeto.
 - [ ] Rótulo que encosta em seta ou peça é afastado **só naquele rótulo**, sem mudar o padrão.
 - [ ] Todo quadro com texto é conferido: caixas fora da área segura, sobreposição entre rótulos e faixa de legenda.
+- [ ] **A prévia tem de prever o definitivo.** Decisões de layout (lado do rótulo) são tomadas na escala do definitivo, nunca em pixels arredondados do perfil de prévia. Na v9 um rótulo que cabia com 2 px de folga na prévia trocava de lado no 1080 e caía sobre outro objeto.
+- [ ] As conferências de texto rodam nos **dois** perfis (`ferramentas/rotulos_perfis.py`, camada 2): mesmo lado e posição; área segura, sobreposição, rótulo × outro objeto e rótulo × aviso no definitivo.
+- [ ] Rótulo de massa ou de comparação é `fixo` (nunca troca de lado; sem espaço, desliza para dentro).
+- [ ] Rótulo e aviso que se cruzam na horizontal têm folga vertical ≥ 1 % da altura: as pílulas passam da caixa do texto.
+- [ ] Objetos registram a caixa projetada **de cada peça**; a caixa única em close inclui o vazio entre peças finas e gera falso alarme. Mudança de medida nunca mexe no limite; o caso real que falhou continua reprovando (controle).
 
 ### G4. Sons sincronizados com a animação
 - [ ] Passos, cliques e rodas são derivados **da própria animação** (pouso de cada pé, toque do dedo, intervalo de movimento), nunca digitados à mão.
@@ -88,6 +93,10 @@ O erro da v8 (01:29–01:32) passou porque os testes conferiam os dados do story
 ### Rótulos
 - Formato do episódio: rótulos ×1,14, valores ×1,12, avisos ×1,16, fundo `rgba(14,18,34,0,52)`, contenção ligada.
 - S25: "1.400 kg" com `afastar 0,4`.
+- S26/S31/S33: rótulos de massa `fixo` (cabine à esquerda, contrapeso à direita). S33: total da cabine entra em 0,45 s.
+- S22/S23: "sem contrapeso" aponta para o topo da cabine de cima; "com contrapeso" à direita da polia de baixo.
+- S11 (1ª aparição): "contrapeso" aponta para a parte acima do teto da cabine; o par sai em 0,62 s.
+- Controle do ponto cego prévia × 1080: o estado do 1º render v9 reprova no perfil final (S26/S31 até 100 % do texto sobre a cabine) e passa na prévia.
 
 ### Ambiente
 - Semáforos: ciclo de 26 s (`transito.js`); verde 0–11 s (rua 0) e 13–24 s (rua 1); amarelo nos 2 s finais de cada verde.
