@@ -126,7 +126,7 @@ As amostras 1080×1920 do primeiro render da v9 mostraram o "1.400 kg" do contra
   - S22/S23: "sem contrapeso" aponta para o centro da cabine de cima e sobe acima do topo dela (`subir` 2,2);
   - S33: o total da cabine "1.800 kg" entra em 0,45 s (antes 0,4 s), já afastado do aviso;
   - S34: "motor como gerador" fica acima do motor (`subir` 5), longe da alavanca.
-- **Resultado atual:** §RP§
+- **Resultado atual:** na validação completa desta versão, **261 quadros, 238 rótulos e 565 caixas no 1080: tudo OK** (mesmo lado e posição nos dois perfis; área segura, sobreposição, objetos, avisos e próprio ponto no 1080).
 
 ## Resultados dos testes científicos
 Executados nesta versão (`producao/saida/validacao_ciencia.json`, com render dos quadros nos dois perfis):
@@ -153,7 +153,7 @@ Controle negativo principal: S31 equilibrado (1.400 × 1.400) a velocidade const
 | Quadros rápidos (10) | **3** (S01 q15; S43 q3428 e q3506) | detector de velocidade, sem mudar o limite |
 | SFX: passos, paleteira, botão | Feitos: 12 efeitos, 58 passos, todos CC0 | `sincronia.py --conferir` na camada 2 |
 | Colisões | 0 interpenetrações; carrinho × mulher com folga ≥ 0,68 m | geometria exportada + caixas |
-| Rótulos sobrepostos | 0 de 5.943 caixas fora da área, 0 pares sobrepostos; prévia × 1080 conferido | `validar.py` + `rotulos_perfis.py` |
+| Rótulos sobrepostos | 0 de 5.936 caixas fora da área, 0 pares sobrepostos; prévia × 1080 conferido | `validar.py` + `rotulos_perfis.py` |
 | Tranco do S07 | 0 quadros rápidos, proximidade mínima 0,55 m | detector + quadros |
 | Barra da camisa (S36) | Fechada com vivo e folga; cotovelo sem degrau | quadros 1080 |
 | Braço (S41) | Correto | quadros |
@@ -162,7 +162,30 @@ Controle negativo principal: S31 equilibrado (1.400 × 1.400) a velocidade const
 | Rótulos do S23 e do S34 | Corrigidos (ver acima), conferidos no 1080 | `rotulos_perfis.py` + amostras |
 
 ## Validação automática (`validar.py`, executada nesta versão)
-§VALIDACAO§
+Executada nesta versão final (depois do último re-render do S22, S23 e S34). **Resultado: 42 de 43 verificações obrigatórias passaram.** Detalhe em `producao/saida/validacao_previa.json`.
+
+| Verificação | v8 | **v9 (atual)** |
+|---|---|---|
+| Verificações obrigatórias aprovadas | 40 de 41 | **42 de 43** (2 novas: rótulos prévia × definitivo e sincronia dos sons) |
+| Duração, quadros, resolução (com e sem legendas) | 118,13 s, 3544 | **118,13 s, 3544, 540×960 @ 30** |
+| Velocidade em tela (quadros rápidos; limite 0) | 10 — FALHA | **3 — FALHA** (S01 1, S43 2) |
+| Ciência: storyboard × modelo, setas medidas, tela | 77 verificações | **197 de 197**, com tela nos dois perfis |
+| Modelo físico e geometria | 50 testes | **50 testes OK** |
+| Rótulos prévia × definitivo | — | **OK:** 261 quadros, 238 rótulos, 565 caixas no 1080 |
+| Sons sincronizados com a animação | — | **OK:** 12 efeitos, 58 passos |
+| Cabine no perfil físico, cabo 1:1, polias sem escorregar | 0,001 mm / 0,0003° | **0,001 mm / 0,0002–0,0003°** |
+| Interpenetração / faces coplanares / peças fora do poço | 0 / 0 / 0 | **0 / 0 / 0** |
+| Proximidade da câmera (≥ 0,5 m) | 0,55 m (S07) | **0,55 m** (S07) |
+| Loudness / pico verdadeiro / perda em mono | −14,2 LUFS / −2,1 dBTP | **−14,2 LUFS / −2,1 dBTP / 3,00 LU** |
+| Legendas: palavras cobertas, início na palavra | 356/356 | **356/356, 0,0 ms** |
+| Textos na área segura e fora da faixa de legenda | 0 de 5702 caixas | **0 de 5936 caixas**; 0 pares sobrepostos |
+| Master = quadros renderizados | PSNR Y mín 41,3 dB | **PSNR Y mín 42,1 dB, índice 5/5** |
+| Emendas entre blocos de render | 0 | **0** |
+| Voz − resto no celular simulado (Manual: p5 ≥ 10 dB) | p5 13,0 dB | **p5 11,4 dB, mediana 20,3 dB** |
+
+- O p5 voz − resto caiu de 13,0 para 11,4 dB. A mixagem ganhou passos, rodas e clique, mas não medi a contribuição de cada um. Continua acima do mínimo do Manual (10 dB).
+- **A falha restante: 3 quadros rápidos.** São pernas e cabeça de pessoas entrando ou saindo pela borda do quadro, perto da lente: S01 q15, S43 q3428 e q3506. O detector e o limite **não** foram alterados.
+- Itens INFO (não obrigatórios): a triagem de cintilação, a confirmar na folha; e o checklist da camada 5, herdado de outro episódio e pendente da sua avaliação humana.
 
 ## Revisão visual
 Revisei as 6 folhas de contato (3 quadros por plano), as 26 amostras 1080 e os 6 instantes da regeneração em 1080.
@@ -175,7 +198,7 @@ Revisei as 6 folhas de contato (3 quadros por plano), as 26 amostras 1080 e os 6
 ## Desempenho
 - Render completo da prévia (1 processo, padrão do Manual): 32 min 36 s no primeiro; 36 min 14 s no segundo (CPU compartilhada).
 - Re-render dos planos alterados: S22, S23 e S34 em 1 min 48 s.
-- Montagem: ≈ 1 min 50 s. Validação completa: §TEMPO_VALIDAR§.
+- Montagem: ≈ 1 min 50 s. Validação completa: 20 min 15 s.
 - O teste de 4 processos (quadros idênticos, 2,67× mais rápido) **não** foi adotado: aguarda sua decisão.
 
 ## Problemas restantes
