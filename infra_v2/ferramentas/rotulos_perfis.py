@@ -1,0 +1,127 @@
+"""Rótulos na PRÉVIA × no DEFINITIVO: a prévia tem de prever o que o render final vai mostrar.
+
+Por que existe (EP04, prévia v9): todas as conferências de texto rodavam só no perfil de prévia (540×960). No perfil
+final (1080×1920) a fonte arredondada em pixels deixa o texto proporcionalmente mais largo; um rótulo que cabia à
+direita com 2 px de folga na prévia trocava de lado no final e caía em cima de outro objeto (o "1.400 kg" do
+contrapeso sobre a cabine no S31/S33 — a mesma classe do erro científico da v8). Nenhum teste via isso.
+
+Regras, em quadros amostrados de todo plano com texto, renderizados nos DOIS perfis:
+  1. cada rótulo fica do MESMO lado do ponto que aponta nos dois perfis;
+  2. a posição do texto, em fração da tela, difere no máximo TOL_POS entre os perfis;
+  3. no perfil FINAL: texto dentro da área segura, fora da faixa de legenda, sem sobreposição entre rótulos;
+  4. no perfil FINAL: rótulo com âncora num objeto registrado ('obj:<nome>') não cobre outro objeto registrado
+     (> 15 % da área do texto) nem aponta para dentro dele.
+
+Uso (na pasta infra_v2):
+  python3 ferramentas/rotulos_perfis.py <projeto> [--n 8] [--planos S31,S33] [--json saida.json]
+  python3 ferramentas/rotulos_perfis.py --linhas previa.jsonl final.jsonl <projeto>   (reavaliar capturas já feitas)
+Código de saída 1 se alguma regra falhar.
+"""
+import json, os, subprocess, sys, tempfile
+
+INFRA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOL_POS = 0.02          # fração da largura/altura da tela
+COBRE_MAX = 0.15
+
+
+def capturar(proj_rel, perfil, qs):
+    with tempfile.TemporaryDirectory() as td:
+        out = subprocess.run(['node', 'ferramentas/captura.mjs', 'quadros', f'projeto=/{proj_rel}/&perfil={perfil}', td, ','.join(map(str, qs)), '-', 'png'],
+                             cwd=INFRA, capture_output=True, text=True, timeout=7200).stdout
+    return [json.loads(l) for l in out.splitlines() if l.startswith('{"q"')]
+
+
+def chave(c):
+    return (c.get('ancora') or '', c['texto'])
+
+
+def avaliar(sbr, lin_p, lin_f, qs):
+    F = sbr['formato']; AS, ZL = F['area_segura'], F['zona_legenda']
+    Wp, Hp = F['previa'] if 'previa' in F else (F['largura'] / 2, F['altura'] / 2)
+    Wf, Hf = F['largura'], F['altura']
+    falhas = {k: [] for k in ('lado', 'posicao', 'area', 'sobre', 'objeto', 'captura')}
+    if len(lin_p) != len(qs) or len(lin_f) != len(qs):
+        falhas['captura'].append(f'prévia {len(lin_p)}, final {len(lin_f)} de {len(qs)} quadros')
+    P = {l['q']: l for l in lin_p}; n_rot = n_cx = 0
+    for lf in lin_f:
+        lp = P.get(lf['q'])
+        cf = [c for c in lf.get('caixas', []) if not c.get('objeto')]
+        obj = {c['texto'][4:]: c for c in lf.get('caixas', []) if c.get('objeto')}
+        tag = f"{lf['plano']} q{lf['q']}"
+        # 3. área segura, faixa de legenda e sobreposição no FINAL (mesmas regras do validar.py, que roda na prévia)
+        for c in cf:
+            if c['alfa'] < 0.99: continue
+            n_cx += 1
+            if (c['x0'] < AS['x'][0] * Wf - 2 or c['x1'] > AS['x'][1] * Wf + 2 or c['y0'] < AS['y'][0] * Hf - 2 or c['y1'] > AS['y'][1] * Hf + 2
+                    or (c['y1'] > ZL[0] * Hf and c['y0'] < ZL[1] * Hf)):
+                falhas['area'].append(f"{tag} '{c['texto']}'")
+        cs = [c for c in cf if c['alfa'] >= 0.3 and not c.get('aviso')]
+        for a in range(len(cs)):
+            for b in range(a + 1, len(cs)):
+                A_, B_ = cs[a], cs[b]
+                if min(A_['x1'], B_['x1']) - max(A_['x0'], B_['x0']) > 0 and min(A_['y1'], B_['y1']) - max(A_['y0'], B_['y0']) > 0:
+                    falhas['sobre'].append(f"{tag} '{A_['texto']}' × '{B_['texto']}'")
+        # 4. rótulo × outro objeto registrado, no FINAL
+        for c in cf:
+            if not c.get('ancora') or c['alfa'] < 0.5: continue
+            meu = c['ancora'].split('.')[0]
+            dentro = lambda b: b['x0'] <= c['ponto'][0] <= b['x1'] and b['y0'] <= c['ponto'][1] <= b['y1']
+            for nome, o in obj.items():
+                if nome == meu: continue
+                # ponto dentro do OUTRO objeto: só é aceito quando também cai no próprio objeto e este é a cabine
+                # (que fica na frente do contrapeso nos enquadramentos do poço) — mesma regra da validação científica
+                if dentro(o) and not (meu == 'cabine' and meu in obj and dentro(obj[meu])):
+                    falhas['objeto'].append(f"{tag} '{c['texto']}' aponta para dentro de '{nome}'")
+                ix = max(0, min(c['x1'], o['x1']) - max(c['x0'], o['x0'])); iy = max(0, min(c['y1'], o['y1']) - max(c['y0'], o['y0']))
+                ar = max(1e-6, (c['x1'] - c['x0']) * (c['y1'] - c['y0']))
+                if ix * iy / ar > COBRE_MAX:
+                    falhas['objeto'].append(f"{tag} '{c['texto']}' cobre {100 * ix * iy / ar:.0f} % de '{nome}'")
+        # 1–2. mesmo lado e mesma posição relativa nos dois perfis
+        if not lp: continue
+        rp = {}
+        for c in lp.get('caixas', []):
+            if c.get('ancora') and not c.get('objeto'): rp.setdefault(chave(c), []).append(c)
+        for c in cf:
+            if not c.get('ancora') or c['alfa'] < 0.3: continue
+            par = rp.get(chave(c))
+            if not par: continue
+            n_rot += 1; d = par.pop(0)
+            lado_f = 1 if (c['x0'] + c['x1']) / 2 >= c['ponto'][0] else -1
+            lado_p = 1 if (d['x0'] + d['x1']) / 2 >= d['ponto'][0] else -1
+            if lado_f != lado_p:
+                falhas['lado'].append(f"{tag} '{c['texto']}': prévia {'direita' if lado_p > 0 else 'esquerda'}, final {'direita' if lado_f > 0 else 'esquerda'}")
+                continue
+            dx = abs((c['x0'] + c['x1']) / 2 / Wf - (d['x0'] + d['x1']) / 2 / Wp); dy = abs((c['y0'] + c['y1']) / 2 / Hf - (d['y0'] + d['y1']) / 2 / Hp)
+            if max(dx, dy) > TOL_POS:
+                falhas['posicao'].append(f"{tag} '{c['texto']}': deslocado {100 * max(dx, dy):.1f} % da tela")
+    return falhas, n_rot, n_cx
+
+
+def main(argv):
+    n, planos, saida, linhas = 8, None, None, None
+    args = list(argv)
+    if '--n' in args: i = args.index('--n'); n = int(args[i + 1]); del args[i:i + 2]
+    if '--planos' in args: i = args.index('--planos'); planos = args[i + 1].split(','); del args[i:i + 2]
+    if '--json' in args: i = args.index('--json'); saida = args[i + 1]; del args[i:i + 2]
+    if '--linhas' in args: i = args.index('--linhas'); linhas = args[i + 1:i + 3]; del args[i:i + 3]
+    proj = os.path.abspath(args[0])
+    proj_rel = os.path.relpath(proj, os.path.dirname(INFRA))
+    sbr = json.load(open(os.path.join(proj, 'storyboard_resolvido.json'), encoding='utf-8'))
+    qs = sorted({p['q0'] + int(k / n * (p['quadros'] - 1)) for p in sbr['planos']
+                 if (p.get('rotulos') or p.get('avisos')) and (not planos or p['id'] in planos) for k in range(n + 1)})
+    if linhas:
+        lin_p = [json.loads(l) for l in open(linhas[0])]; lin_f = [json.loads(l) for l in open(linhas[1])]
+    else:
+        lin_p = capturar(proj_rel, 'previa', qs); lin_f = capturar(proj_rel, 'final', qs)
+    falhas, n_rot, n_cx = avaliar(sbr, lin_p, lin_f, qs)
+    ok = not any(falhas.values())
+    res = {'ok': ok, 'quadros': len(qs), 'rotulos_comparados': n_rot, 'caixas_final': n_cx,
+           'falhas': {k: v for k, v in falhas.items() if v}}
+    if saida:
+        json.dump(dict(res, linhas_previa=lin_p, linhas_final=lin_f) if '--guardar' in argv else res, open(saida, 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps({k: (v if k != 'falhas' else {kk: [len(vv)] + vv[:6] for kk, vv in v.items()}) for k, v in res.items()}, ensure_ascii=False, indent=1))
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
