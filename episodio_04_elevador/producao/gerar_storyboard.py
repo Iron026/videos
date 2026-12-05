@@ -66,8 +66,9 @@ MAQ_LUZ = {'alvoLuz': [-0.2, 31.8, -0.1], 'solDir': [5, 6, 6], 'sombraTam': 3.2,
 plano('S02', 'elevador', antes=0.08, cabine={'x': 0, 'portas': [[0.15, 1], [1.25, 0]]}, pessoas=[P_A, P_B],
       luz=CORTE_LUZ(3, luzCabine=0.9, pontuais=HALL_LUZ['pontuais']),
       # panorâmica vertical em velocidade constante (corte → corte): com a curva suave o pico era 1,5× a média e a imagem
-      # andava ~30 px/quadro (salto no verificador, q91)
-      camera={'fov': 62, 'curva': 'linear', 'chaves': [{'pos': [3.4, 0.55, 0.55], 'alvo': [0, 2.1, 0.15]}, {'pos': [3.3, 0.5, 0.5], 'alvo': [0, 6.5, 0.1]}]})
+      # andava ~30 px/quadro (salto no verificador, q91). v11: inclinação final 6,5 → 6,28 (−5 %): no 1080 a panorâmica
+      # ficava no limite de estroboscopia (3 blocos a 3,05–3,3 % da largura por quadro; 1 quadro rápido).
+      camera={'fov': 62, 'curva': 'linear', 'chaves': [{'pos': [3.4, 0.55, 0.55], 'alvo': [0, 2.1, 0.15]}, {'pos': [3.3, 0.5, 0.5], 'alvo': [0, 6.28, 0.1]}]})
 plano('S03', 'elevador', cabine={'sequencia': [{'t_ini': 1.0, 'sentido': 1, 'base': 0}, {'t_ini': 33.0, 'sentido': -1, 'base': 27}], 't_ref': ancora_tempo('Agora', 1) - 0.12, 'escala_tempo': 20},
       avisos=['tempo acelerado ×20'], luz={'alvoLuz': [-2, 15, 0], 'solDir': [30, 45, 30], 'sombraTam': 24, 'sombraLonge': 120, 'sol': 2.5, 'env': 0.8, 'contra': 0.6},
       camera={'fov': 40, 'chaves': [{'pos': [41, 8, 43], 'alvo': [-1.5, 15.5, 0]}, {'pos': [39, 9, 44], 'alvo': [-1.5, 15.8, 0]}]})
@@ -226,7 +227,9 @@ plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], somb
       rotulos=[ROT('sem contrapeso', SC_A, -1, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=CC_D, fixo=True),
                ROT(fmt_kg(M_CAB + M_CARGA), 'seta0', -1, 1), ROT(fmt_N(N(M_CAB + M_CARGA)), 'seta0.ponta', 1.2, -1),
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
-      camera=CAM_EMP(26.0, 26.4, dy=0.44))
+      # v11: deriva em velocidade constante (curva linear), como no S02. Com a curva suave a câmera partia do repouso logo
+      # após o corte (≈ 0,2 px/quadro no 1080) e a borda clara da viga avançava em degraus (padrão alternado no definitivo).
+      camera=dict(CAM_EMP(26.0, 26.4, dy=0.44), curva='linear'))
 plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0], [2.7, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.75, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [1.6, 1.75, 5.4], 'alvo': [0.8, 1.35, 0]}, {'pos': [1.4, 1.7, 4.7], 'alvo': [0.8, 1.32, 0]}]})

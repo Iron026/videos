@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "9826ad3dbbfee6b3",
+ "hash_storyboard": "b168af4398a61387",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -373,7 +373,7 @@
       ],
       "alvo": [
        0,
-       6.5,
+       6.28,
        0.1
       ]
      }
@@ -3182,7 +3182,8 @@
        0
       ]
      }
-    ]
+    ],
+    "curva": "linear"
    },
    "palavra_idx": 176,
    "t0": 59.475,
