@@ -1,0 +1,1763 @@
+{
+ "projeto": "episodio_04_elevador/producao",
+ "perfil": "final",
+ "quadros": 3544,
+ "duracao_s": 118.13333333333334,
+ "quando": "2026-12-05T16:44:01",
+ "nulo_soma_stems_dbfs": -198.6,
+ "loudness": [
+  {
+   "passo": 0,
+   "ganho_db": 4.3,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.2,
+   "aac_dbtp": -2.2
+  }
+ ],
+ "efeitos": [
+  {
+   "id": "hall_tom",
+   "instante_s": 0.0,
+   "fala_ativa_lufs": -17.6,
+   "efeito_lufs_final": -45.38,
+   "folga_min_mascaramento_antes_db": 11.7,
+   "corte_mascaramento_db": 1.8,
+   "alvo_regra_perspectiva": -43.56,
+   "teto": -39.6
+  },
+  {
+   "id": "rodizio_s01",
+   "instante_s": 0.0,
+   "fala_ativa_lufs": -17.3,
+   "efeito_lufs_final": -48.04,
+   "folga_min_mascaramento_antes_db": 3.3,
+   "corte_mascaramento_db": 8.7,
+   "alvo_regra_perspectiva": -38.58,
+   "teto": -39.3
+  },
+  {
+   "id": "passos_s01_mulher",
+   "instante_s": 0.01,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -40.26,
+   "folga_min_mascaramento_antes_db": 9.4,
+   "corte_mascaramento_db": 2.6,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
+  },
+  {
+   "id": "passos_s01_homem",
+   "instante_s": 0.027,
+   "fala_ativa_lufs": -17.2,
+   "efeito_lufs_final": -37.2,
+   "folga_min_mascaramento_antes_db": 14.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -37.14,
+   "teto": -37.2
+  },
+  {
+   "id": "porta_fecha_s02",
+   "instante_s": 2.49,
+   "fala_ativa_lufs": -17.8,
+   "efeito_lufs_final": -39.73,
+   "folga_min_mascaramento_antes_db": 13.0,
+   "corte_mascaramento_db": 2.0,
+   "alvo_regra_perspectiva": -37.74,
+   "teto": -34.8
+  },
+  {
+   "id": "exterior",
+   "instante_s": 4.22,
+   "fala_ativa_lufs": -19.1,
+   "efeito_lufs_final": -45.06,
+   "folga_min_mascaramento_antes_db": 18.4,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -45.06,
+   "teto": -41.1
+  },
+  {
+   "id": "poco_distante_s03",
+   "instante_s": 4.22,
+   "fala_ativa_lufs": -19.1,
+   "efeito_lufs_final": -48.58,
+   "folga_min_mascaramento_antes_db": 24.4,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -48.58,
+   "teto": -42.1
+  },
+  {
+   "id": "casa_maquinas_s04",
+   "instante_s": 7.43,
+   "fala_ativa_lufs": -19.1,
+   "efeito_lufs_final": -40.1,
+   "folga_min_mascaramento_antes_db": 13.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -39.04,
+   "teto": -40.1
+  },
+  {
+   "id": "hall_tom_s05",
+   "instante_s": 10.67,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -44.76,
+   "folga_min_mascaramento_antes_db": 16.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -44.76,
+   "teto": -40.8
+  },
+  {
+   "id": "poco_subida_s06",
+   "instante_s": 14.41,
+   "fala_ativa_lufs": -19.0,
+   "efeito_lufs_final": -40.48,
+   "folga_min_mascaramento_antes_db": 9.5,
+   "corte_mascaramento_db": 2.5,
+   "alvo_regra_perspectiva": -37.35,
+   "teto": -38.0
+  },
+  {
+   "id": "motor_maquina",
+   "instante_s": 21.45,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -35.8,
+   "folga_min_mascaramento_antes_db": 26.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -33.28,
+   "teto": -35.8
+  },
+  {
+   "id": "casa_de_maquinas",
+   "instante_s": 21.45,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -40.07,
+   "folga_min_mascaramento_antes_db": 13.2,
+   "corte_mascaramento_db": 0.3,
+   "alvo_regra_perspectiva": -38.74,
+   "teto": -39.8
+  },
+  {
+   "id": "poco_viagem",
+   "instante_s": 23.55,
+   "fala_ativa_lufs": -18.9,
+   "efeito_lufs_final": -47.2,
+   "folga_min_mascaramento_antes_db": 2.7,
+   "corte_mascaramento_db": 9.3,
+   "alvo_regra_perspectiva": -37.25,
+   "teto": -37.9
+  },
+  {
+   "id": "poco_afastando",
+   "instante_s": 31.85,
+   "fala_ativa_lufs": -18.2,
+   "efeito_lufs_final": -46.66,
+   "folga_min_mascaramento_antes_db": 16.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -46.66,
+   "teto": -41.2
+  },
+  {
+   "id": "rodizio_s14",
+   "instante_s": 35.93,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -40.74,
+   "folga_min_mascaramento_antes_db": 15.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -40.74,
+   "teto": -39.3
+  },
+  {
+   "id": "passos_s14_paleteira",
+   "instante_s": 36.282,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -40.74,
+   "folga_min_mascaramento_antes_db": 13.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -40.74,
+   "teto": -39.3
+  },
+  {
+   "id": "porta_fecha_s16",
+   "instante_s": 40.9,
+   "fala_ativa_lufs": -19.0,
+   "efeito_lufs_final": -37.0,
+   "folga_min_mascaramento_antes_db": 18.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -37.0,
+   "teto": -36.0
+  },
+  {
+   "id": "guincho_esforco",
+   "instante_s": 44.6,
+   "fala_ativa_lufs": -18.0,
+   "efeito_lufs_final": -36.61,
+   "folga_min_mascaramento_antes_db": 10.4,
+   "corte_mascaramento_db": 1.6,
+   "alvo_regra_perspectiva": -31.92,
+   "teto": -35.0
+  },
+  {
+   "id": "guincho_motor",
+   "instante_s": 44.71,
+   "fala_ativa_lufs": -18.0,
+   "efeito_lufs_final": -35.0,
+   "folga_min_mascaramento_antes_db": 23.0,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -29.98,
+   "teto": -35.0
+  },
+  {
+   "id": "contrapeso_cabos",
+   "instante_s": 49.6,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -41.72,
+   "folga_min_mascaramento_antes_db": 6.6,
+   "corte_mascaramento_db": 5.4,
+   "alvo_regra_perspectiva": -36.3,
+   "teto": -36.3
+  },
+  {
+   "id": "porta_abre_s24",
+   "instante_s": 63.26,
+   "fala_ativa_lufs": -19.3,
+   "efeito_lufs_final": -41.82,
+   "folga_min_mascaramento_antes_db": 11.0,
+   "corte_mascaramento_db": 4.5,
+   "alvo_regra_perspectiva": -37.3,
+   "teto": -36.3
+  },
+  {
+   "id": "poco_vazia_sobe",
+   "instante_s": 68.49,
+   "fala_ativa_lufs": -17.9,
+   "efeito_lufs_final": -37.9,
+   "folga_min_mascaramento_antes_db": 12.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -37.84,
+   "teto": -37.9
+  },
+  {
+   "id": "rodizio_s28",
+   "instante_s": 74.27,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -41.24,
+   "folga_min_mascaramento_antes_db": 24.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -41.24,
+   "teto": -39.8
+  },
+  {
+   "id": "passos_s28_paleteira",
+   "instante_s": 74.522,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -41.24,
+   "folga_min_mascaramento_antes_db": 18.3,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -41.24,
+   "teto": -39.8
+  },
+  {
+   "id": "porta_fecha_s29",
+   "instante_s": 76.7,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -36.8,
+   "folga_min_mascaramento_antes_db": 14.0,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -36.8,
+   "teto": -35.8
+  },
+  {
+   "id": "bancada_motor_leve",
+   "instante_s": 78.65,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -45.21,
+   "folga_min_mascaramento_antes_db": 9.1,
+   "corte_mascaramento_db": 6.9,
+   "alvo_regra_perspectiva": -36.3,
+   "teto": -38.3
+  },
+  {
+   "id": "poco_equilibrada",
+   "instante_s": 81.94,
+   "fala_ativa_lufs": -18.7,
+   "efeito_lufs_final": -40.87,
+   "folga_min_mascaramento_antes_db": 9.8,
+   "corte_mascaramento_db": 2.2,
+   "alvo_regra_perspectiva": -38.64,
+   "teto": -38.7
+  },
+  {
+   "id": "quadro_inversor",
+   "instante_s": 85.2,
+   "fala_ativa_lufs": -18.1,
+   "efeito_lufs_final": -38.62,
+   "folga_min_mascaramento_antes_db": 11.5,
+   "corte_mascaramento_db": 0.5,
+   "alvo_regra_perspectiva": -32.02,
+   "teto": -38.1
+  },
+  {
+   "id": "poco_cheia_desce",
+   "instante_s": 88.07,
+   "fala_ativa_lufs": -18.4,
+   "efeito_lufs_final": -37.4,
+   "folga_min_mascaramento_antes_db": 13.4,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -36.75,
+   "teto": -37.4
+  },
+  {
+   "id": "hall_tom_s36",
+   "instante_s": 97.0,
+   "fala_ativa_lufs": -18.0,
+   "efeito_lufs_final": -43.96,
+   "folga_min_mascaramento_antes_db": 15.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -43.96,
+   "teto": -40.0
+  },
+  {
+   "id": "passos_s36",
+   "instante_s": 97.027,
+   "fala_ativa_lufs": -18.1,
+   "efeito_lufs_final": -37.1,
+   "folga_min_mascaramento_antes_db": 14.6,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -36.1,
+   "teto": -37.1
+  },
+  {
+   "id": "botao_s36",
+   "instante_s": 99.34,
+   "fala_ativa_lufs": -18.0,
+   "efeito_lufs_final": -36.0,
+   "folga_min_mascaramento_antes_db": 21.3,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -33.5,
+   "teto": -36.0
+  },
+  {
+   "id": "exterior_s38",
+   "instante_s": 101.83,
+   "fala_ativa_lufs": -17.6,
+   "efeito_lufs_final": -43.56,
+   "folga_min_mascaramento_antes_db": 24.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -43.56,
+   "teto": -39.6
+  },
+  {
+   "id": "poco_distante_s38",
+   "instante_s": 101.83,
+   "fala_ativa_lufs": -17.6,
+   "efeito_lufs_final": -47.08,
+   "folga_min_mascaramento_antes_db": 25.8,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -47.08,
+   "teto": -40.6
+  },
+  {
+   "id": "polia_motor",
+   "instante_s": 103.57,
+   "fala_ativa_lufs": -18.2,
+   "efeito_lufs_final": -36.2,
+   "folga_min_mascaramento_antes_db": 14.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -32.68,
+   "teto": -36.2
+  },
+  {
+   "id": "hall_tom_fim1",
+   "instante_s": 106.02,
+   "fala_ativa_lufs": -17.4,
+   "efeito_lufs_final": -45.44,
+   "folga_min_mascaramento_antes_db": 13.4,
+   "corte_mascaramento_db": 2.1,
+   "alvo_regra_perspectiva": -43.36,
+   "teto": -39.4
+  },
+  {
+   "id": "poco_chegando",
+   "instante_s": 106.02,
+   "fala_ativa_lufs": -18.7,
+   "efeito_lufs_final": -43.08,
+   "folga_min_mascaramento_antes_db": 19.0,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -43.08,
+   "teto": -39.7
+  },
+  {
+   "id": "chegada_sinal_e_porta",
+   "instante_s": 108.97,
+   "fala_ativa_lufs": -16.6,
+   "efeito_lufs_final": -44.21,
+   "folga_min_mascaramento_antes_db": 11.3,
+   "corte_mascaramento_db": 7.7,
+   "alvo_regra_perspectiva": -36.54,
+   "teto": -32.6
+  },
+  {
+   "id": "hall_tom_fim2",
+   "instante_s": 112.0,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -43.66,
+   "folga_min_mascaramento_antes_db": 13.8,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -43.66,
+   "teto": -39.7
+  },
+  {
+   "id": "passos_s43_mulher",
+   "instante_s": 112.062,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -44.92,
+   "folga_min_mascaramento_antes_db": 10.3,
+   "corte_mascaramento_db": 7.2,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
+  },
+  {
+   "id": "rodizio_s42",
+   "instante_s": 112.2,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -49.85,
+   "folga_min_mascaramento_antes_db": 5.4,
+   "corte_mascaramento_db": 10.1,
+   "alvo_regra_perspectiva": -38.98,
+   "teto": -39.7
+  },
+  {
+   "id": "passos_s43_homem",
+   "instante_s": 112.466,
+   "fala_ativa_lufs": -17.7,
+   "efeito_lufs_final": -43.39,
+   "folga_min_mascaramento_antes_db": 10.3,
+   "corte_mascaramento_db": 5.7,
+   "alvo_regra_perspectiva": -37.64,
+   "teto": -37.7
+  }
+ ],
+ "legendas": [
+  {
+   "inicio": 0.0,
+   "fim": 1.42,
+   "texto": "Imagine levantar quase",
+   "palavras": 3
+  },
+  {
+   "inicio": 1.42,
+   "fim": 2.92,
+   "texto": "duas toneladas até o",
+   "palavras": 4
+  },
+  {
+   "inicio": 2.92,
+   "fim": 4.34,
+   "texto": "último andar de um prédio.",
+   "palavras": 5
+  },
+  {
+   "inicio": 4.34,
+   "fim": 5.68,
+   "texto": "Agora imagine fazer isso",
+   "palavras": 4
+  },
+  {
+   "inicio": 5.68,
+   "fim": 7.55,
+   "texto": "dezenas de vezes por dia.",
+   "palavras": 5
+  },
+  {
+   "inicio": 7.55,
+   "fim": 8.16,
+   "texto": "Parece que seria",
+   "palavras": 3
+  },
+  {
+   "inicio": 8.16,
+   "fim": 9.04,
+   "texto": "necessário um motor",
+   "palavras": 3
+  },
+  {
+   "inicio": 9.04,
+   "fim": 10.24,
+   "texto": "extremamente potente,",
+   "palavras": 2
+  },
+  {
+   "inicio": 10.24,
+   "fim": 10.79,
+   "texto": "não é?",
+   "palavras": 2
+  },
+  {
+   "inicio": 10.79,
+   "fim": 11.585,
+   "texto": "Mas os elevadores",
+   "palavras": 3
+  },
+  {
+   "inicio": 11.585,
+   "fim": 12.625,
+   "texto": "utilizam um segredo",
+   "palavras": 3
+  },
+  {
+   "inicio": 12.625,
+   "fim": 14.53,
+   "texto": "escondido atrás das paredes.",
+   "palavras": 4
+  },
+  {
+   "inicio": 14.53,
+   "fim": 15.345,
+   "texto": "Quando você entra em",
+   "palavras": 4
+  },
+  {
+   "inicio": 15.345,
+   "fim": 16.605,
+   "texto": "um elevador de tração,",
+   "palavras": 4
+  },
+  {
+   "inicio": 16.605,
+   "fim": 17.645,
+   "texto": "sua cabine está suspensa",
+   "palavras": 4
+  },
+  {
+   "inicio": 17.645,
+   "fim": 18.645,
+   "texto": "por cabos de aço",
+   "palavras": 4
+  },
+  {
+   "inicio": 18.645,
+   "fim": 19.465,
+   "texto": "que passam por uma",
+   "palavras": 4
+  },
+  {
+   "inicio": 19.465,
+   "fim": 20.805,
+   "texto": "polia movimentada por um",
+   "palavras": 4
+  },
+  {
+   "inicio": 20.805,
+   "fim": 21.7,
+   "texto": "motor elétrico.",
+   "palavras": 2
+  },
+  {
+   "inicio": 21.7,
+   "fim": 22.985,
+   "texto": "Mas, na outra extremidade",
+   "palavras": 4
+  },
+  {
+   "inicio": 22.985,
+   "fim": 23.76,
+   "texto": "desses cabos,",
+   "palavras": 2
+  },
+  {
+   "inicio": 23.76,
+   "fim": 24.965,
+   "texto": "existe algo que você",
+   "palavras": 4
+  },
+  {
+   "inicio": 24.965,
+   "fim": 26.62,
+   "texto": "provavelmente nunca viu.",
+   "palavras": 3
+  },
+  {
+   "inicio": 26.62,
+   "fim": 27.99,
+   "texto": "Um contrapeso.",
+   "palavras": 2
+  },
+  {
+   "inicio": 27.99,
+   "fim": 29.115,
+   "texto": "Quando a cabine sobe,",
+   "palavras": 4
+  },
+  {
+   "inicio": 29.115,
+   "fim": 30.275,
+   "texto": "o contrapeso desce.",
+   "palavras": 3
+  },
+  {
+   "inicio": 30.275,
+   "fim": 31.375,
+   "texto": "Quando a cabine desce,",
+   "palavras": 4
+  },
+  {
+   "inicio": 31.375,
+   "fim": 32.07,
+   "texto": "ele sobe.",
+   "palavras": 2
+  },
+  {
+   "inicio": 32.07,
+   "fim": 33.19,
+   "texto": "E é justamente esse",
+   "palavras": 4
+  },
+  {
+   "inicio": 33.19,
+   "fim": 34.53,
+   "texto": "equilíbrio de forças que",
+   "palavras": 4
+  },
+  {
+   "inicio": 34.53,
+   "fim": 36.05,
+   "texto": "reduz o esforço necessário.",
+   "palavras": 4
+  },
+  {
+   "inicio": 36.05,
+   "fim": 37.0,
+   "texto": "Para entender,",
+   "palavras": 2
+  },
+  {
+   "inicio": 37.0,
+   "fim": 37.86,
+   "texto": "imagine uma cabine que",
+   "palavras": 4
+  },
+  {
+   "inicio": 37.86,
+   "fim": 39.08,
+   "texto": "pesa mil quilos e",
+   "palavras": 4
+  },
+  {
+   "inicio": 39.08,
+   "fim": 39.9,
+   "texto": "consegue transportar",
+   "palavras": 2
+  },
+  {
+   "inicio": 39.9,
+   "fim": 41.02,
+   "texto": "mais oitocentos.",
+   "palavras": 2
+  },
+  {
+   "inicio": 41.02,
+   "fim": 41.58,
+   "texto": "Com a cabine",
+   "palavras": 3
+  },
+  {
+   "inicio": 41.58,
+   "fim": 43.16,
+   "texto": "completamente carregada,",
+   "palavras": 2
+  },
+  {
+   "inicio": 43.16,
+   "fim": 44.83,
+   "texto": "temos 1.800 kg.",
+   "palavras": 2
+  },
+  {
+   "inicio": 44.83,
+   "fim": 46.03,
+   "texto": "Sem um contrapeso,",
+   "palavras": 3
+  },
+  {
+   "inicio": 46.03,
+   "fim": 46.71,
+   "texto": "o motor teria que",
+   "palavras": 4
+  },
+  {
+   "inicio": 46.71,
+   "fim": 47.95,
+   "texto": "vencer todo esse peso",
+   "palavras": 4
+  },
+  {
+   "inicio": 47.95,
+   "fim": 48.91,
+   "texto": "para levantá-la.",
+   "palavras": 2
+  },
+  {
+   "inicio": 48.91,
+   "fim": 49.52,
+   "texto": "Agora,",
+   "palavras": 1
+  },
+  {
+   "inicio": 49.52,
+   "fim": 51.32,
+   "texto": "vamos colocar 1.400 kg",
+   "palavras": 3
+  },
+  {
+   "inicio": 51.32,
+   "fim": 52.31,
+   "texto": "do outro lado.",
+   "palavras": 3
+  },
+  {
+   "inicio": 52.31,
+   "fim": 53.465,
+   "texto": "O peso do contrapeso",
+   "palavras": 4
+  },
+  {
+   "inicio": 53.465,
+   "fim": 54.925,
+   "texto": "compensa grande parte do",
+   "palavras": 4
+  },
+  {
+   "inicio": 54.925,
+   "fim": 56.28,
+   "texto": "peso da cabine carregada.",
+   "palavras": 4
+  },
+  {
+   "inicio": 56.28,
+   "fim": 57.095,
+   "texto": "A diferença,",
+   "palavras": 2
+  },
+  {
+   "inicio": 57.095,
+   "fim": 58.295,
+   "texto": "que antes correspondia a",
+   "palavras": 4
+  },
+  {
+   "inicio": 58.295,
+   "fim": 59.595,
+   "texto": "1.800 kg,",
+   "palavras": 1
+  },
+  {
+   "inicio": 59.595,
+   "fim": 60.455,
+   "texto": "agora corresponde a",
+   "palavras": 3
+  },
+  {
+   "inicio": 60.455,
+   "fim": 61.78,
+   "texto": "apenas quatrocentos.",
+   "palavras": 2
+  },
+  {
+   "inicio": 61.78,
+   "fim": 62.84,
+   "texto": "Mas existe um detalhe",
+   "palavras": 4
+  },
+  {
+   "inicio": 62.84,
+   "fim": 63.64,
+   "texto": "interessante.",
+   "palavras": 1
+  },
+  {
+   "inicio": 63.64,
+   "fim": 65.03,
+   "texto": "Quando a cabine está vazia,",
+   "palavras": 5
+  },
+  {
+   "inicio": 65.03,
+   "fim": 66.31,
+   "texto": "o contrapeso fica mais",
+   "palavras": 4
+  },
+  {
+   "inicio": 66.31,
+   "fim": 67.44,
+   "texto": "pesado do que ela.",
+   "palavras": 4
+  },
+  {
+   "inicio": 67.44,
+   "fim": 68.24,
+   "texto": "Nesse caso,",
+   "palavras": 2
+  },
+  {
+   "inicio": 68.24,
+   "fim": 69.17,
+   "texto": "a própria gravidade",
+   "palavras": 3
+  },
+  {
+   "inicio": 69.17,
+   "fim": 70.44,
+   "texto": "ajuda a cabine a subir.",
+   "palavras": 5
+  },
+  {
+   "inicio": 70.44,
+   "fim": 71.31,
+   "texto": "E o motor precisa",
+   "palavras": 4
+  },
+  {
+   "inicio": 71.31,
+   "fim": 72.65,
+   "texto": "controlar esse movimento",
+   "palavras": 3
+  },
+  {
+   "inicio": 72.65,
+   "fim": 73.39,
+   "texto": "para que ela não",
+   "palavras": 4
+  },
+  {
+   "inicio": 73.39,
+   "fim": 74.39,
+   "texto": "acelere demais.",
+   "palavras": 2
+  },
+  {
+   "inicio": 74.39,
+   "fim": 74.96,
+   "texto": "Quando a cabine",
+   "palavras": 3
+  },
+  {
+   "inicio": 74.96,
+   "fim": 76.68,
+   "texto": "transporta 400 kg,",
+   "palavras": 2
+  },
+  {
+   "inicio": 76.68,
+   "fim": 77.64,
+   "texto": "os dois lados ficam",
+   "palavras": 4
+  },
+  {
+   "inicio": 77.64,
+   "fim": 78.45,
+   "texto": "equilibrados.",
+   "palavras": 1
+  },
+  {
+   "inicio": 78.45,
+   "fim": 79.465,
+   "texto": "O motor ainda precisa",
+   "palavras": 4
+  },
+  {
+   "inicio": 79.465,
+   "fim": 80.565,
+   "texto": "acelerar o sistema e",
+   "palavras": 4
+  },
+  {
+   "inicio": 80.565,
+   "fim": 82.065,
+   "texto": "vencer as perdas mecânicas,",
+   "palavras": 4
+  },
+  {
+   "inicio": 82.065,
+   "fim": 83.285,
+   "texto": "mas praticamente não",
+   "palavras": 3
+  },
+  {
+   "inicio": 83.285,
+   "fim": 84.405,
+   "texto": "existe diferença de peso",
+   "palavras": 4
+  },
+  {
+   "inicio": 84.405,
+   "fim": 85.32,
+   "texto": "entre os lados.",
+   "palavras": 3
+  },
+  {
+   "inicio": 85.32,
+   "fim": 86.24,
+   "texto": "Alguns elevadores",
+   "palavras": 2
+  },
+  {
+   "inicio": 86.24,
+   "fim": 87.6,
+   "texto": "conseguem ir ainda mais",
+   "palavras": 4
+  },
+  {
+   "inicio": 87.6,
+   "fim": 88.19,
+   "texto": "longe.",
+   "palavras": 1
+  },
+  {
+   "inicio": 88.19,
+   "fim": 88.93,
+   "texto": "Quando a gravidade",
+   "palavras": 3
+  },
+  {
+   "inicio": 88.93,
+   "fim": 90.27,
+   "texto": "favorece o movimento,",
+   "palavras": 3
+  },
+  {
+   "inicio": 90.27,
+   "fim": 91.29,
+   "texto": "o motor pode funcionar",
+   "palavras": 4
+  },
+  {
+   "inicio": 91.29,
+   "fim": 92.51,
+   "texto": "como um gerador,",
+   "palavras": 3
+  },
+  {
+   "inicio": 92.51,
+   "fim": 93.25,
+   "texto": "transformando parte",
+   "palavras": 2
+  },
+  {
+   "inicio": 93.25,
+   "fim": 94.11,
+   "texto": "dessa energia em",
+   "palavras": 3
+  },
+  {
+   "inicio": 94.11,
+   "fim": 95.59,
+   "texto": "eletricidade que retorna",
+   "palavras": 3
+  },
+  {
+   "inicio": 95.59,
+   "fim": 96.63,
+   "texto": "à instalação elétrica do",
+   "palavras": 4
+  },
+  {
+   "inicio": 96.63,
+   "fim": 97.12,
+   "texto": "prédio.",
+   "palavras": 1
+  },
+  {
+   "inicio": 97.12,
+   "fim": 98.07,
+   "texto": "Tudo isso acontece",
+   "palavras": 3
+  },
+  {
+   "inicio": 98.07,
+   "fim": 98.73,
+   "texto": "enquanto você",
+   "palavras": 2
+  },
+  {
+   "inicio": 98.73,
+   "fim": 99.87,
+   "texto": "simplesmente aperta um",
+   "palavras": 3
+  },
+  {
+   "inicio": 99.87,
+   "fim": 101.01,
+   "texto": "botão e espera chegar",
+   "palavras": 4
+  },
+  {
+   "inicio": 101.01,
+   "fim": 101.74,
+   "texto": "ao seu andar.",
+   "palavras": 3
+  },
+  {
+   "inicio": 101.74,
+   "fim": 103.075,
+   "texto": "O segredo para levantar",
+   "palavras": 4
+  },
+  {
+   "inicio": 103.075,
+   "fim": 104.475,
+   "texto": "toneladas não é vencer",
+   "palavras": 4
+  },
+  {
+   "inicio": 104.475,
+   "fim": 105.99,
+   "texto": "toda a força da gravidade.",
+   "palavras": 5
+  },
+  {
+   "inicio": 105.99,
+   "fim": 107.225,
+   "texto": "É utilizar a própria",
+   "palavras": 4
+  },
+  {
+   "inicio": 107.225,
+   "fim": 108.625,
+   "texto": "gravidade para ajudar a",
+   "palavras": 4
+  },
+  {
+   "inicio": 108.625,
+   "fim": 109.89,
+   "texto": "movimentar o elevador.",
+   "palavras": 3
+  },
+  {
+   "inicio": 109.89,
+   "fim": 111.05,
+   "texto": "Gostou de descobrir como",
+   "palavras": 4
+  },
+  {
+   "inicio": 111.05,
+   "fim": 111.93,
+   "texto": "isso funciona?",
+   "palavras": 2
+  },
+  {
+   "inicio": 111.93,
+   "fim": 112.77,
+   "texto": "Curta o vídeo e",
+   "palavras": 4
+  },
+  {
+   "inicio": 112.77,
+   "fim": 113.37,
+   "texto": "siga o De Olho",
+   "palavras": 4
+  },
+  {
+   "inicio": 113.37,
+   "fim": 114.15,
+   "texto": "no Invisível para",
+   "palavras": 3
+  },
+  {
+   "inicio": 114.15,
+   "fim": 115.19,
+   "texto": "descobrir os segredos",
+   "palavras": 3
+  },
+  {
+   "inicio": 115.19,
+   "fim": 116.33,
+   "texto": "escondidos nas coisas",
+   "palavras": 3
+  },
+  {
+   "inicio": 116.33,
+   "fim": 117.47,
+   "texto": "que você usa todos",
+   "palavras": 4
+  },
+  {
+   "inicio": 117.47,
+   "fim": 118.29,
+   "texto": "os dias.",
+   "palavras": 2
+  }
+ ],
+ "arquivos": {
+  "episodio_04_elevador_producao_final_master_sem_legendas.mp4": "ab5883e0a2e6dcc5d5d9f86752ec8a831f4f329c83278fb777662cbd6b49cc19",
+  "episodio_04_elevador_producao_final_com_legendas.mp4": "645ba8b117ea1b9835559b6454a2dd265d4a6d4fe6174ae049cd79422afe8dcf",
+  "legendas_final.ass": "52624765032605d27c715ca5cc99a8d38ecd812af86a4ff176b90dd2491ac960"
+ },
+ "mix": {
+  "_nota": "EP04 completo (prévia): mesmo padrão da PoC V2 aprovada — voz intacta (prioridade), música CC0 em camada independente (−2 dB da V2 mantido), efeitos diegéticos reais (gravações CC0 do Freesound, licença conferida; registro com autor, URL e SHA-256 em ../som/registro_sfx.json). Nada sintetizado. Regras de nível: perspectiva (voz −18 LU a 2,4 m) com teto abaixo da voz e margem de mascaramento de 12 dB (montar.py).",
+  "voz": {
+   "db": 0.0,
+   "funcao": "narração original completa (ElevenLabs, 1,15×), sem processamento — licença comercial A CONFIRMAR pelo usuário"
+  },
+  "musica": {
+   "arquivo": null,
+   "funcao": "v11: música de fundo REMOVIDA do episódio inteiro a pedido do usuário (prévia aprovada com 2 ajustes finais). Stem de música vazio; voz e efeitos mantidos com a mesma regra de nível relativa à voz.",
+   "removida_v11": {
+    "arquivo": "som/musica_664150_laco.flac",
+    "inicio_s": 0.0,
+    "db": -1.5,
+    "abaixa_banda_voz_db": 6.0,
+    "fade_in_ms": 900,
+    "fade_out_ms": 700,
+    "segura_pausa_s": 0.9,
+    "licenca": "CC0 1.0 — 'Ambient Cinematic Texture [90bpm] [F Sharp Minor]', deadrobotmusic, https://freesound.org/people/deadrobotmusic/sounds/664150/",
+    "preparo": "som/preparar_musica.py: a faixa de 53,3 s estendida por laço (emendas em cruz de 2 s na grade de compasso; ver musica_664150_laco.json)",
+    "funcao": "textura discreta e contínua sob a voz; termina com o último quadro (sem vinheta após a narração)"
+   }
+  },
+  "efeitos": [
+   {
+    "id": "hall_tom",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 0.3,
+    "dur_s": 4.2,
+    "fade_ms": 400,
+    "instante_s": 0.0,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "553896 'elevator machine room hallway' (CC0) — tom de corredor, distante",
+    "plano": "S01–S02",
+    "margem_mascara_db": 13.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "rodizio_s01",
+    "arquivo": "../som/biblioteca/877389.mp3",
+    "fade_ms": 250,
+    "distancia_m": 3.5,
+    "teto_abaixo_da_voz_lu": 22,
+    "plano": "S01",
+    "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 0.00 a 2.00 s (movimento do storyboard: -2.2–2.0 s)",
+    "ini_s": 0.0,
+    "dur_s": 2.0,
+    "instante_s": 0.0
+   },
+   {
+    "id": "passos_s01_mulher",
+    "arquivo": "../som/biblioteca/415301.mp3",
+    "amostras": [
+     0.65,
+     2.67,
+     3.17,
+     6.78,
+     7.42
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     0.01,
+     0.531,
+     0.997,
+     1.639,
+     2.277,
+     2.867,
+     3.25,
+     3.633,
+     4.017
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 9 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S01–S02"
+   },
+   {
+    "id": "passos_s01_homem",
+    "arquivo": "../som/biblioteca/613723.mp3",
+    "amostras": [
+     2.9,
+     4.65,
+     7.48,
+     8.44,
+     10.35,
+     11.32
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     0.027,
+     0.535,
+     1.031,
+     1.672,
+     2.052
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 5 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S01"
+   },
+   {
+    "id": "porta_fecha_s02",
+    "arquivo": "../som/biblioteca/322127.mp3",
+    "ini_s": 3.3,
+    "dur_s": 1.8,
+    "fade_ms": 300,
+    "instante_s": 2.49,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "322127 'elevator closing' (CC0) — fechamento real; o encontro das folhas (4,4 s do arquivo) cai em 3,59 s, fim do fechamento animado",
+    "plano": "S02",
+    "margem_mascara_db": 15.0,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "exterior",
+    "arquivo": "../som/biblioteca/846019.mp3",
+    "ini_s": 10.0,
+    "dur_s": 3.2,
+    "fade_ms": 400,
+    "instante_s": 4.22,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "846019 (CC0) — vento e trânsito distante: o prédio visto de fora",
+    "plano": "S03"
+   },
+   {
+    "id": "poco_distante_s03",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 4.0,
+    "dur_s": 3.2,
+    "fade_ms": 400,
+    "instante_s": 4.22,
+    "distancia_m": 9.0,
+    "teto_abaixo_da_voz_lu": 23,
+    "fonte": "498688 'KONE MonoSpace … shaft sounds 2' (CC0) — máquina gearless real, bem distante (viagens em tempo acelerado)",
+    "plano": "S03"
+   },
+   {
+    "id": "casa_maquinas_s04",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 4.0,
+    "dur_s": 3.2,
+    "fade_ms": 400,
+    "instante_s": 7.43,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "553896 (CC0) — tom da casa de máquinas",
+    "plano": "S04"
+   },
+   {
+    "id": "hall_tom_s05",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 4.5,
+    "dur_s": 3.7,
+    "fade_ms": 400,
+    "instante_s": 10.67,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "553896 (CC0) — volta ao hall",
+    "plano": "S05–S05b"
+   },
+   {
+    "id": "poco_subida_s06",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 15.0,
+    "dur_s": 7.0,
+    "fade_ms": 500,
+    "instante_s": 14.41,
+    "distancia_m": 2.5,
+    "teto_abaixo_da_voz_lu": 19,
+    "fonte": "498688 (CC0) — viagem real ouvida do poço (trecho estável 15–22 s)",
+    "plano": "S06–S08"
+   },
+   {
+    "id": "motor_maquina",
+    "arquivo": "../som/biblioteca/77791.mp3",
+    "ini_s": 7.0,
+    "dur_s": 2.6,
+    "fade_ms": 250,
+    "instante_s": 21.45,
+    "distancia_m": 1.6,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "77791 'elevator sounds_mixdown' (CC0) — zumbido do motor (igual à PoC V2)",
+    "plano": "S09"
+   },
+   {
+    "id": "casa_de_maquinas",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 0.5,
+    "dur_s": 2.6,
+    "fade_ms": 300,
+    "instante_s": 21.45,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "553896 (CC0) — tom da sala (igual à PoC V2)",
+    "plano": "S09",
+    "margem_mascara_db": 13.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "poco_viagem",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 15.0,
+    "dur_s": 8.5,
+    "fade_ms": 500,
+    "instante_s": 23.55,
+    "distancia_m": 2.5,
+    "teto_abaixo_da_voz_lu": 19,
+    "fonte": "498688 (CC0) — trecho sem o tranco de 13,5 s (igual à PoC V2)",
+    "plano": "S10–S12"
+   },
+   {
+    "id": "poco_afastando",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 23.5,
+    "dur_s": 2.6,
+    "fade_ms": 900,
+    "instante_s": 31.85,
+    "distancia_m": 8.0,
+    "teto_abaixo_da_voz_lu": 23,
+    "fonte": "498688 (CC0) — mais distante: a câmera sai do prédio (igual à PoC V2)",
+    "plano": "S13"
+   },
+   {
+    "id": "rodizio_s14",
+    "arquivo": "../som/biblioteca/488128.mp3",
+    "fade_ms": 250,
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "plano": "S14–S15",
+    "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 35.93 a 40.75 s (movimento do storyboard: 35.0–40.75 s)",
+    "ini_s": 3.0,
+    "dur_s": 4.82,
+    "instante_s": 35.93
+   },
+   {
+    "id": "passos_s14_paleteira",
+    "arquivo": "../som/biblioteca/459964.mp3",
+    "amostras": [
+     0.29,
+     1.22,
+     5.93,
+     8.7,
+     12.66,
+     16.03
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     36.282,
+     36.711,
+     37.232,
+     37.661,
+     38.19,
+     38.619,
+     39.148,
+     39.505,
+     39.951,
+     40.534
+    ],
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S14–S15"
+   },
+   {
+    "id": "porta_fecha_s16",
+    "arquivo": "../som/biblioteca/322127.mp3",
+    "ini_s": 3.3,
+    "dur_s": 1.8,
+    "fade_ms": 300,
+    "instante_s": 40.9,
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "322127 (CC0) — fechamento; encontro das folhas em 42,0 s",
+    "plano": "S16"
+   },
+   {
+    "id": "guincho_esforco",
+    "arquivo": "../som/biblioteca/439435.mp3",
+    "ini_s": 0.4,
+    "dur_s": 1.4,
+    "fade_ms": 150,
+    "instante_s": 44.6,
+    "distancia_m": 1.5,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "439435 'Elevator Stalling 2' (CC0) — motor sob carga ao arrancar o guincho com 1 800 kg",
+    "plano": "S17"
+   },
+   {
+    "id": "guincho_motor",
+    "arquivo": "../som/biblioteca/77791.mp3",
+    "ini_s": 8.0,
+    "dur_s": 4.1,
+    "fade_ms": 300,
+    "instante_s": 44.71,
+    "distancia_m": 1.2,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "77791 (CC0) — motor do guincho em esforço contínuo (subida lenta)",
+    "plano": "S17–S18"
+   },
+   {
+    "id": "contrapeso_cabos",
+    "arquivo": "../som/biblioteca/861827.mp3",
+    "ini_s": 0.3,
+    "dur_s": 2.2,
+    "fade_ms": 200,
+    "instante_s": 49.6,
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 18,
+    "fonte": "861827 'Creaking Metal Wire…' (CC0) — cabos de aço tensionando quando o contrapeso assume a carga",
+    "plano": "S19–S20"
+   },
+   {
+    "id": "porta_abre_s24",
+    "arquivo": "../som/biblioteca/322132.mp3",
+    "ini_s": 0.2,
+    "dur_s": 2.4,
+    "fade_ms": 300,
+    "instante_s": 63.26,
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "322132 'elevator opening' (CC0) — abertura real",
+    "plano": "S24",
+    "margem_mascara_db": 15.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "poco_vazia_sobe",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 4.0,
+    "dur_s": 5.8,
+    "fade_ms": 500,
+    "instante_s": 68.49,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "498688 (CC0) — cabine vazia subindo",
+    "plano": "S26–S27"
+   },
+   {
+    "id": "rodizio_s28",
+    "arquivo": "../som/biblioteca/488128.mp3",
+    "fade_ms": 250,
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "plano": "S28",
+    "fonte": "488128 'PalletJack_PANNED' (mtbusler, CC0) — paleteira em movimento de 74.27 a 76.20 s (movimento do storyboard: 72.0–76.2 s)",
+    "ini_s": 3.0,
+    "dur_s": 1.93,
+    "instante_s": 74.27
+   },
+   {
+    "id": "passos_s28_paleteira",
+    "arquivo": "../som/biblioteca/459964.mp3",
+    "amostras": [
+     0.29,
+     1.22,
+     5.93,
+     8.7,
+     12.66,
+     16.03
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     74.522,
+     74.884,
+     75.238,
+     75.647,
+     76.117
+    ],
+    "distancia_m": 4.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "459964 'Footsteps on concrete' (florianreichelt, CC0) — 5 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S28"
+   },
+   {
+    "id": "porta_fecha_s29",
+    "arquivo": "../som/biblioteca/322127.mp3",
+    "ini_s": 3.5,
+    "dur_s": 1.6,
+    "fade_ms": 300,
+    "instante_s": 76.7,
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 17,
+    "fonte": "322127 (CC0) — fechamento; encontro das folhas em 77,6 s",
+    "plano": "S29"
+   },
+   {
+    "id": "bancada_motor_leve",
+    "arquivo": "../som/biblioteca/77791.mp3",
+    "ini_s": 16.0,
+    "dur_s": 3.3,
+    "fade_ms": 400,
+    "instante_s": 78.65,
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "77791 (CC0) — motor com pouco esforço (só inércia e perdas)",
+    "plano": "S30",
+    "margem_mascara_db": 16.0,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "poco_equilibrada",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 31.5,
+    "dur_s": 3.3,
+    "fade_ms": 400,
+    "instante_s": 81.94,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "498688 (CC0) — viagem equilibrada",
+    "plano": "S31"
+   },
+   {
+    "id": "quadro_inversor",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 2.0,
+    "dur_s": 2.9,
+    "fade_ms": 400,
+    "instante_s": 85.2,
+    "distancia_m": 1.5,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "553896 (CC0) — zumbido elétrico da casa de máquinas junto ao quadro",
+    "plano": "S32"
+   },
+   {
+    "id": "poco_cheia_desce",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 17.0,
+    "dur_s": 8.9,
+    "fade_ms": 500,
+    "instante_s": 88.07,
+    "distancia_m": 2.5,
+    "teto_abaixo_da_voz_lu": 19,
+    "fonte": "498688 (CC0) — cabine cheia descendo (motor como gerador)",
+    "plano": "S33–S35"
+   },
+   {
+    "id": "hall_tom_s36",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 3.5,
+    "dur_s": 4.8,
+    "fade_ms": 400,
+    "instante_s": 97.0,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "553896 (CC0) — hall, chamada do elevador",
+    "plano": "S36–S37"
+   },
+   {
+    "id": "passos_s36",
+    "arquivo": "../som/biblioteca/613723.mp3",
+    "amostras": [
+     2.9,
+     4.65,
+     7.48,
+     8.44,
+     10.35,
+     11.32
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     97.027,
+     97.552,
+     98.16,
+     98.802,
+     99.185,
+     99.568
+    ],
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 19,
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 6 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S36"
+   },
+   {
+    "id": "botao_s36",
+    "arquivo": "../som/biblioteca/331212.mp3",
+    "amostras": [
+     0.17,
+     0.56
+    ],
+    "dur_s": 0.3,
+    "fade_ms": 8,
+    "instantes": [
+     99.34,
+     99.64
+    ],
+    "distancia_m": 1.8,
+    "teto_abaixo_da_voz_lu": 18,
+    "fonte": "331212 'elevator button 3a' (Yoyodaman234, CC0) — apertar no toque do dedo (99.38 s = botão aceso) e soltar (99.68 s)",
+    "plano": "S36"
+   },
+   {
+    "id": "exterior_s38",
+    "arquivo": "../som/biblioteca/846019.mp3",
+    "ini_s": 40.0,
+    "dur_s": 1.8,
+    "fade_ms": 300,
+    "instante_s": 101.83,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "846019 (CC0) — prédio inteiro visto de fora",
+    "plano": "S38"
+   },
+   {
+    "id": "poco_distante_s38",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 32.0,
+    "dur_s": 1.8,
+    "fade_ms": 300,
+    "instante_s": 101.83,
+    "distancia_m": 9.0,
+    "teto_abaixo_da_voz_lu": 23,
+    "fonte": "498688 (CC0) — sistema em funcionamento, distante",
+    "plano": "S38"
+   },
+   {
+    "id": "polia_motor",
+    "arquivo": "../som/biblioteca/77791.mp3",
+    "ini_s": 14.0,
+    "dur_s": 2.5,
+    "fade_ms": 300,
+    "instante_s": 103.57,
+    "distancia_m": 1.6,
+    "teto_abaixo_da_voz_lu": 18,
+    "fonte": "77791 (CC0) — máquina de tração junto à polia",
+    "plano": "S39"
+   },
+   {
+    "id": "hall_tom_fim1",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 0.3,
+    "dur_s": 6.2,
+    "fade_ms": 600,
+    "instante_s": 106.02,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "553896 (CC0) — hall (fechamento)",
+    "plano": "S40–S42",
+    "margem_mascara_db": 15.5,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "poco_chegando",
+    "arquivo": "../som/biblioteca/498688.mp3",
+    "ini_s": 8.0,
+    "dur_s": 3.0,
+    "fade_ms": 600,
+    "instante_s": 106.02,
+    "distancia_m": 5.0,
+    "teto_abaixo_da_voz_lu": 21,
+    "fonte": "498688 (CC0) — cabine chegando ao térreo, atrás da porta",
+    "plano": "S40–S41"
+   },
+   {
+    "id": "chegada_sinal_e_porta",
+    "arquivo": "../som/biblioteca/322128.mp3",
+    "ini_s": 3.6,
+    "dur_s": 2.9,
+    "fade_ms": 150,
+    "instante_s": 108.97,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 16,
+    "fonte": "322128 'elevator closing and opening' (CC0) — sinal eletrônico real de chegada (≈1,2 kHz, 0,9 s) seguido da abertura; abertura do arquivo (4,6 s) alinhada a 109,97 s",
+    "plano": "S41",
+    "margem_mascara_db": 19.0,
+    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)"
+   },
+   {
+    "id": "hall_tom_fim2",
+    "arquivo": "../som/biblioteca/553896.mp3",
+    "ini_s": 2.0,
+    "dur_s": 6.13,
+    "fade_ms": 600,
+    "instante_s": 112.0,
+    "distancia_m": 6.0,
+    "teto_abaixo_da_voz_lu": 22,
+    "fonte": "553896 (CC0) — hall até o fim",
+    "plano": "S42–S43"
+   },
+   {
+    "id": "passos_s43_mulher",
+    "arquivo": "../som/biblioteca/415301.mp3",
+    "amostras": [
+     0.65,
+     2.67,
+     3.17,
+     6.78,
+     7.42
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     112.062,
+     112.703,
+     113.237,
+     113.837,
+     114.694,
+     115.211,
+     115.852,
+     116.357,
+     116.998,
+     117.544
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S42–S43",
+    "margem_mascara_db": 17.5
+   },
+   {
+    "id": "rodizio_s42",
+    "arquivo": "../som/biblioteca/877389.mp3",
+    "fade_ms": 250,
+    "distancia_m": 3.5,
+    "teto_abaixo_da_voz_lu": 22,
+    "plano": "S42–S43",
+    "fonte": "877389 'Manual Pallet Jack Rolling On Concrete Loop' (Nox_Sound, CC0) — carrinho em movimento de 112.20 a 118.13 s (movimento do storyboard: 112.2–122.2 s)",
+    "amostras": [
+     0.0
+    ],
+    "dur_s": 2.143,
+    "instantes": [
+     112.2,
+     114.093,
+     115.986
+    ],
+    "margem_mascara_db": 15.5
+   },
+   {
+    "id": "passos_s43_homem",
+    "arquivo": "../som/biblioteca/613723.mp3",
+    "amostras": [
+     2.9,
+     4.65,
+     7.48,
+     8.44,
+     10.35,
+     11.32
+    ],
+    "dur_s": 0.4,
+    "fade_ms": 15,
+    "instantes": [
+     112.466,
+     112.849,
+     113.362,
+     114.002,
+     114.602,
+     115.182,
+     115.823,
+     116.419,
+     117.061,
+     117.523
+    ],
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "fonte": "613723 'Quiet footsteps indoors rubber shoes' (dynamique, CC0) — 10 passos, cada um no pouso do pé calculado pela marcha (producao/som/sincronia.py)",
+    "plano": "S42–S43",
+    "margem_mascara_db": 16.0
+   }
+  ],
+  "fora_de_proposito": "sem whoosh, sem impacto, sem bipe artificial (o único sinal é o de chegada gravado num elevador real); fluxo de energia sem som próprio",
+  "pendente": "nenhum efeito diegético pendente na v9: passos (51, no pouso de cada pé), rodízio do carrinho/paleteira e clique do botão (S36) gerados por producao/som/sincronia.py a partir da própria animação e conferidos na camada 2"
+ }
+}
