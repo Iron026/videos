@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "0093d8719c9a308e",
+ "hash_storyboard": "76dde1f75aa3e785",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -2111,7 +2111,7 @@
    },
    "cena": "bancada",
    "objetivo": "Carga entra (caixas em palete): \"+ 800 kg\".",
-   "transicao_entrada": "fusao_0.4",
+   "transicao_entrada": "fusao_0.6",
    "bancada": {
     "portas": [
      [
@@ -3021,7 +3021,7 @@
    },
    "cena": "bancada",
    "objetivo": "17 658 N × 3 924 N (mesma escala).",
-   "transicao_entrada": "fusao_0.4",
+   "transicao_entrada": "corte",
    "bancada": {
     "contrapeso": true,
     "cargas": [
@@ -5457,7 +5457,7 @@
    },
    "cena": "elevador",
    "objetivo": "Portas abrem: conclusão.",
-   "transicao_entrada": "fusao_0.4",
+   "transicao_entrada": "corte",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -5669,7 +5669,7 @@
    },
    "cena": "elevador",
    "objetivo": "CTA discreto: ícone em \"Curta\"; nome do canal em \"siga\" (evento interno).",
-   "transicao_entrada": "fusao_0.4",
+   "transicao_entrada": "corte",
    "cabine": {
     "viagem": {
      "sentido": -1,
@@ -5884,7 +5884,7 @@
    },
    "cena": "elevador",
    "objetivo": "Pessoas saem da cabine; o CTA permanece discreto; o vídeo termina com a fala, sem vinheta separada.",
-   "transicao_entrada": "fusao_0.4",
+   "transicao_entrada": "corte",
    "cabine": {
     "viagem": {
      "sentido": -1,

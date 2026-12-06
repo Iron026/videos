@@ -1,9 +1,12 @@
 {
  "projeto": "episodio_04_elevador/producao",
  "perfil": "previa",
- "passou": true,
+ "passou": false,
  "obrigatorios": 44,
- "falhas": [],
+ "falhas": [
+  "textos e setas sem sobreposição entre si (alfa ≥ 0,3)",
+  "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)"
+ ],
  "itens": [
   {
    "camada": 1,
@@ -83,7 +86,7 @@
    "ok": true,
    "valor": 0,
    "limite": 0,
-   "nota": "3544 quadros; pares quase idênticos: 215"
+   "nota": "3544 quadros; pares quase idênticos: 153"
   },
   {
    "camada": 1,
@@ -97,7 +100,7 @@
    "camada": 1,
    "nome": "pico verdadeiro no AAC",
    "ok": true,
-   "valor": "-2.2 dBTP",
+   "valor": "-2.1 dBTP",
    "limite": "≤ −1,5",
    "nota": ""
   },
@@ -113,7 +116,7 @@
    "camada": 1,
    "nome": "diferença L−R (fonte de cancelamento em mono)",
    "ok": null,
-   "valor": "-38.6 dBFS",
+   "valor": "-22.1 dBFS",
    "limite": "",
    "nota": "música é estéreo; voz e efeito são centrais"
   },
@@ -121,7 +124,7 @@
    "camada": 1,
    "nome": "silêncio no fim (últimos 50 ms)",
    "ok": true,
-   "valor": "-70.7 dBFS",
+   "valor": "-69.0 dBFS",
    "limite": "< −50",
    "nota": ""
   },
@@ -177,7 +180,7 @@
    "camada": 1,
    "nome": "final difere do master só na faixa da legenda",
    "ok": true,
-   "valor": "fora 0.25 · dentro 6.46",
+   "valor": "fora 0.27 · dentro 6.44",
    "limite": "fora < 0,6 (ruído do codificador)",
    "nota": ""
   },
@@ -185,25 +188,25 @@
    "camada": 1,
    "nome": "master = quadros renderizados (PSNR em luminância nas amostras; índice: q casa melhor com q que com q±1)",
    "ok": true,
-   "valor": "mín 42.1 dB (Y) · índice 5/5",
+   "valor": "mín 41.8 dB (Y) · índice 5/5",
    "limite": "> 35 dB (só codificação)",
-   "nota": "RGB mín 37.3 dB (inclui a subamostragem de cor 4:2:0)"
+   "nota": "RGB mín 37.1 dB (inclui a subamostragem de cor 4:2:0)"
   },
   {
    "camada": 1,
    "nome": "textos dentro da área segura e fora da faixa de legenda",
    "ok": true,
-   "valor": "0 de 5936 caixas",
+   "valor": "0 de 6259 caixas",
    "limite": 0,
    "nota": ""
   },
   {
    "camada": 1,
    "nome": "textos e setas sem sobreposição entre si (alfa ≥ 0,3)",
-   "ok": true,
-   "valor": "0 pares",
+   "ok": false,
+   "valor": "15 pares",
    "limite": 0,
-   "nota": ""
+   "nota": "[(1785, 'seta:17658N', 'seta:17658N'), (1786, 'seta:17658N', 'seta:17658N'), (1787, 'seta:17658N', 'seta:17658N'), (1788, 'seta:17658N', 'seta:17658N')]"
   },
   {
    "camada": 1,
@@ -239,7 +242,7 @@
   },
   {
    "camada": 2,
-   "nome": "rótulos prévia × definitivo (261 quadros, 238 rótulos; 565 caixas no 1080)",
+   "nome": "rótulos prévia × definitivo (261 quadros, 264 rótulos; 610 caixas no 1080)",
    "ok": true,
    "valor": "mesmo lado e posição; área segura, sobreposição e objetos OK no 1080",
    "limite": "",
@@ -353,17 +356,17 @@
    "camada": 3,
    "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
    "ok": null,
-   "valor": "S01: pior 38 blocos, 32 quadros · S02: pior 75 blocos, 55 quadros · S03: pior 3 blocos, 76 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 3 blocos, 10 quadros · S05b: pior 17 blocos, 15 quadros · S06: pior 14 blocos, 30 quadros · S07: pior 31 blocos, 34 quadros · S08: pior 97 blocos, 57 quadros · S09: pior 35 blocos, 57 quadros · S10: pior 23 blocos, 74 quadros · S11: pior 68 blocos, 68 quadros · S12: pior 40 blocos, 54 quadros · S13: pior 40 blocos, 88 quadros · S14: pior 91 blocos, 52 quadros · S15: pior 64 blocos, 25 quadros · S16: pior 2 blocos, 4 quadros · S17: pior 1 blocos, 1 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 28 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 3 quadros · S22: pior 1 blocos, 5 quadros · S23: pior 1 blocos, 2 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 2 blocos, 3 quadros · S26: pior 11 blocos, 79 quadros · S27: pior 8 blocos, 67 quadros · S28: pior 51 blocos, 50 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 20 quadros · S31: pior 13 blocos, 90 quadros · S32: pior 0 blocos, 0 quadros · S33: pior 15 blocos, 90 quadros · S34: pior 19 blocos, 70 quadros · S35: pior 14 blocos, 65 quadros · S36: pior 19 blocos, 70 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 11 blocos, 72 quadros · S40: pior 0 blocos, 0 quadros · S41: pior 31 blocos, 20 quadros · S42: pior 10 blocos, 37 quadros · S43: pior 49 blocos, 92 quadros",
+   "valor": "S01: pior 38 blocos, 32 quadros · S02: pior 75 blocos, 51 quadros · S03: pior 3 blocos, 72 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 3 blocos, 10 quadros · S05b: pior 17 blocos, 15 quadros · S06: pior 14 blocos, 30 quadros · S07: pior 31 blocos, 33 quadros · S08: pior 97 blocos, 51 quadros · S09: pior 35 blocos, 59 quadros · S10: pior 23 blocos, 65 quadros · S11: pior 68 blocos, 64 quadros · S12: pior 40 blocos, 52 quadros · S13: pior 40 blocos, 87 quadros · S14: pior 91 blocos, 52 quadros · S15: pior 49 blocos, 25 quadros · S16: pior 2 blocos, 4 quadros · S17: pior 0 blocos, 0 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 26 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 2 quadros · S22: pior 1 blocos, 5 quadros · S23: pior 1 blocos, 1 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 2 blocos, 3 quadros · S26: pior 11 blocos, 71 quadros · S27: pior 7 blocos, 64 quadros · S28: pior 51 blocos, 50 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 18 quadros · S31: pior 13 blocos, 85 quadros · S32: pior 4 blocos, 2 quadros · S33: pior 15 blocos, 90 quadros · S34: pior 19 blocos, 69 quadros · S35: pior 14 blocos, 70 quadros · S36: pior 19 blocos, 63 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 11 blocos, 68 quadros · S40: pior 11 blocos, 4 quadros · S41: pior 31 blocos, 20 quadros · S42: pior 10 blocos, 37 quadros · S43: pior 49 blocos, 92 quadros",
    "limite": "",
    "nota": "folha: ../episodio_04_elevador/producao/saida/cintilacao_previa.png"
   },
   {
    "camada": 3,
    "nome": "velocidade em tela sem estroboscopia (blocos de alto contraste ≤ 3 % da largura por quadro)",
-   "ok": true,
-   "valor": "0 quadros rápidos",
+   "ok": false,
+   "valor": "2 quadros rápidos",
    "limite": 0,
-   "nota": "S01: p95 1.5 %, máx 5.5 %, 0 q (anterior 0 q) · S02: p95 2.6 %, máx 9.0 %, 0 q (anterior 0 q) · S03: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S04: p95 0.4 %, máx 3.7 %, 0 q (anterior 0 q) · S05: p95 0.8 %, máx 5.2 %, 0 q (anterior 4 q) · S05b: p95 1.5 %, máx 8.2 %, 0 q (anterior 6 q) · S06: p95 1.9 %, máx 7.0 %, 0 q (anterior 5 q) · S07: p95 0.8 %, máx 3.5 %, 0 q (anterior 0 q) · S08: p95 1.6 %, máx 4.4 %, 0 q (anterior 1 q) · S09: p95 1.3 %, máx 3.4 %, 0 q (anterior 0 q) · S10: p95 1.5 %, máx 2.6 %, 0 q (anterior 0 q) · S11: p95 2.2 %, máx 8.2 %, 0 q (anterior 1 q) · S12: p95 1.5 %, máx 3.3 %, 0 q (anterior 1 q) · S13: p95 1.9 %, máx 8.2 %, 0 q (anterior 0 q) · S14: p95 1.9 %, máx 7.8 %, 0 q (anterior 3 q) · S15: p95 1.2 %, máx 6.8 %, 0 q (anterior 0 q) · S16: p95 0.0 %, máx 5.6 %, 0 q (anterior 0 q) · S17: p95 0.0 %, máx 2.2 %, 0 q (anterior 2 q) · S18: p95 0.3 %, máx 0.5 %, 0 q (anterior 0 q) · S19: p95 0.0 %, máx 2.6 %, 0 q (anterior 1 q) · S20: p95 0.0 %, máx 4.5 %, 0 q (anterior 0 q) · S21: p95 0.0 %, máx 4.4 %, 0 q (anterior 0 q) · S22: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S23: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S24: p95 0.4 %, máx 7.1 %, 0 q (anterior 9 q) · S25: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S26: p95 0.7 %, máx 1.9 %, 0 q (anterior 0 q) · S27: p95 0.4 %, máx 6.1 %, 0 q (anterior 0 q) · S28: p95 1.9 %, máx 6.1 %, 0 q (anterior 1 q) · S29: p95 0.1 %, máx 3.3 %, 0 q (anterior 1 q) · S30: p95 0.4 %, máx 5.2 %, 0 q (anterior 1 q) · S31: p95 0.7 %, máx 4.5 %, 0 q (anterior 0 q) · S32: p95 0.4 %, máx 6.6 %, 0 q (anterior 27 q) · S33: p95 0.7 %, máx 1.1 %, 0 q (anterior 0 q) · S34: p95 0.4 %, máx 4.5 %, 0 q (anterior 0 q) · S35: p95 1.1 %, máx 3.3 %, 0 q (anterior 0 q) · S36: p95 1.7 %, máx 9.8 %, 0 q (anterior 4 q) · S37: p95 0.4 %, máx 2.6 %, 0 q (anterior 0 q) · S38: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S39: p95 0.5 %, máx 3.4 %, 0 q (anterior 0 q) · S40: p95 0.1 %, máx 0.4 %, 0 q (anterior 0 q) · S41: p95 0.4 %, máx 5.3 %, 0 q (anterior 0 q) · S42: p95 1.5 %, máx 5.6 %, 0 q (anterior 0 q) · S43: p95 1.5 %, máx 7.7 %, 0 q (anterior 0 q) · detector anterior (só comparação, sem veredito): 67 q"
+   "nota": "S01: p95 1.5 %, máx 5.5 %, 0 q (anterior 0 q) · S02: p95 2.6 %, máx 9.0 %, 0 q (anterior 0 q) · S03: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S04: p95 0.4 %, máx 3.7 %, 0 q (anterior 0 q) · S05: p95 0.8 %, máx 5.2 %, 0 q (anterior 2 q) · S05b: p95 1.5 %, máx 8.2 %, 0 q (anterior 6 q) · S06: p95 1.8 %, máx 7.0 %, 0 q (anterior 5 q) · S07: p95 1.0 %, máx 3.5 %, 0 q (anterior 0 q) · S08: p95 1.6 %, máx 4.4 %, 0 q (anterior 1 q) · S09: p95 1.3 %, máx 3.4 %, 0 q (anterior 0 q) · S10: p95 1.5 %, máx 2.6 %, 0 q (anterior 0 q) · S11: p95 2.1 %, máx 8.2 %, 0 q (anterior 1 q) · S12: p95 1.5 %, máx 3.3 %, 0 q (anterior 3 q) · S13: p95 1.9 %, máx 8.2 %, 0 q (anterior 0 q) · S14: p95 1.9 %, máx 7.8 %, 0 q (anterior 3 q) · S15: p95 1.2 %, máx 6.8 %, 1 q (anterior 1 q) · S16: p95 0.0 %, máx 5.6 %, 0 q (anterior 0 q) · S17: p95 0.0 %, máx 2.2 %, 0 q (anterior 1 q) · S18: p95 0.3 %, máx 4.5 %, 0 q (anterior 0 q) · S19: p95 0.3 %, máx 3.3 %, 0 q (anterior 1 q) · S20: p95 0.0 %, máx 4.5 %, 0 q (anterior 0 q) · S21: p95 0.0 %, máx 4.4 %, 0 q (anterior 0 q) · S22: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S23: p95 0.0 %, máx 6.5 %, 0 q (anterior 0 q) · S24: p95 0.4 %, máx 7.1 %, 0 q (anterior 9 q) · S25: p95 0.0 %, máx 3.0 %, 0 q (anterior 0 q) · S26: p95 0.7 %, máx 1.9 %, 0 q (anterior 0 q) · S27: p95 0.4 %, máx 6.1 %, 0 q (anterior 0 q) · S28: p95 1.7 %, máx 6.1 %, 0 q (anterior 1 q) · S29: p95 0.0 %, máx 3.3 %, 0 q (anterior 1 q) · S30: p95 0.4 %, máx 5.2 %, 0 q (anterior 1 q) · S31: p95 0.7 %, máx 4.5 %, 0 q (anterior 0 q) · S32: p95 0.4 %, máx 6.6 %, 0 q (anterior 27 q) · S33: p95 0.7 %, máx 2.2 %, 0 q (anterior 0 q) · S34: p95 0.4 %, máx 4.5 %, 0 q (anterior 0 q) · S35: p95 1.1 %, máx 3.3 %, 0 q (anterior 0 q) · S36: p95 1.6 %, máx 9.8 %, 0 q (anterior 4 q) · S37: p95 0.4 %, máx 2.6 %, 0 q (anterior 0 q) · S38: p95 0.0 %, máx 0.4 %, 0 q (anterior 0 q) · S39: p95 0.4 %, máx 3.4 %, 0 q (anterior 0 q) · S40: p95 0.1 %, máx 3.3 %, 0 q (anterior 0 q) · S41: p95 0.4 %, máx 5.3 %, 0 q (anterior 0 q) · S42: p95 1.5 %, máx 5.6 %, 0 q (anterior 0 q) · S43: p95 1.5 %, máx 7.7 %, 1 q (anterior 1 q) · detector anterior (só comparação, sem veredito): 68 q"
   },
   {
    "camada": 3,
@@ -377,7 +380,7 @@
    "camada": 4,
    "nome": "voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala",
    "ok": null,
-   "valor": "p5 13.2 dB · mediana 24.0 dB",
+   "valor": "p5 13.0 dB · mediana 23.2 dB",
    "limite": "Manual: p5 ≥ 10 dB",
    "nota": ""
   },
@@ -385,7 +388,7 @@
    "camada": 4,
    "nome": "voz − resto por palavra (celular simulado)",
    "ok": null,
-   "valor": "mín 10.3 dB · p5 13.1 dB · mediana 24.3 dB · 0 de 355 palavras < 10 dB",
+   "valor": "mín 10.4 dB · p5 12.8 dB · mediana 23.6 dB · 0 de 355 palavras < 10 dB",
    "limite": "Manual v2: nenhuma palavra < 10 dB",
    "nota": ""
   },

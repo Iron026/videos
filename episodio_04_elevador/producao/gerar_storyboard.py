@@ -433,9 +433,19 @@ sb['formato'] = dict(sb['formato'], rotulos={'escala': 1.14, 'escala_valor': 1.1
 # As trocas continuam nos mesmos quadros (mesmo ritmo, mesma sincronia com a narração): a fusão começa no primeiro quadro do
 # plano novo e o plano anterior continua a própria animação por baixo. Os textos do plano que sai somem na primeira metade da
 # fusão; texto presente nos dois planos não pisca (formato.fusao_textos_saem, só deste projeto).
+# Exceções (medidas na validação da v11b):
+# · continuações do MESMO plano de câmera (a primeira chave de câmera do plano = a última do anterior: S22→S23, S40→S41→S42→S43)
+#   ficam em corte, que ali é invisível. Na fusão, o plano que sai continua a PRÓPRIA animação e o que entra começa a dele:
+#   pessoas e carrinho em movimento apareciam duplicados por alguns quadros (S42→S43: 1 quadro rápido no detector de velocidade,
+#   fantasma das pernas visível na folha); no S22→S23 as setas de força dos dois planos se sobrepunham.
+# · S14→S15 (pessoa empurrando a paleteira nos dois planos, posições diferentes): fusão de 0,6 s. Com 0,4 s a troca de contraste
+#   dava 1 quadro rápido (q1182); com 0,6 s, nenhum.
 FUSAO = 'fusao_0.4'
+CONTINUACAO = {'S23', 'S41', 'S42', 'S43'}
+FUSAO_PLANO = {'S15': 'fusao_0.6'}
 for k, pl in enumerate(T):
-    if k > 0 and pl['transicao_entrada'] in ('corte', 'abertura'): pl['transicao_entrada'] = FUSAO
+    if k > 0 and pl['transicao_entrada'] in ('corte', 'abertura') and pl['id'] not in CONTINUACAO:
+        pl['transicao_entrada'] = FUSAO_PLANO.get(pl['id'], FUSAO)
 sb['formato'] = dict(sb['formato'], fusao_textos_saem=True)
 json.dump(sb, open(f'{AQUI}/storyboard.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(T), 'planos')

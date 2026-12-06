@@ -217,11 +217,18 @@ function desenharAvisos(g, p, lt, alfa, caixas) {
 }
 
 // alfaTexto (opcional): opacidade de rótulos, avisos e overlay, separada da imagem 3D. Padrão = alfa (comportamento anterior).
-function compor(i, t, alfa, caixas, alvo, alfaTexto = alfa) {
+// peso3D (opcional, só nas fusões com formato.fusao_textos_saem): peso visível da imagem 3D desta camada na fusão (1 − k na que
+// sai, k na que entra). As caixas que o overlay registra passam a valer o alfa realmente visto: as de peças 3D medidas (setas,
+// `medida`) × peso3D; as de texto do overlay × alfaTexto. Só muda o registro para os validadores, não o desenho.
+function compor(i, t, alfa, caixas, alvo, alfaTexto = alfa, peso3D = null) {
   const { c, p, lt } = render3D(i, t);
   alvo.globalAlpha = alfa; alvo.drawImage(renderer.domElement, 0, 0); alvo.globalAlpha = 1;
   if (alfaTexto > 0) {
-    if (c.overlay) { alvo.save(); alvo.globalAlpha = alfaTexto; c.overlay(alvo, lt, t, { telaDe: v => telaDe(c, v), fonte, caixas }); alvo.restore(); }
+    if (c.overlay) {
+      const n0 = caixas.length;
+      alvo.save(); alvo.globalAlpha = alfaTexto; c.overlay(alvo, lt, t, { telaDe: v => telaDe(c, v), fonte, caixas }); alvo.restore();
+      if (peso3D !== null) for (let j = n0; j < caixas.length; j++) caixas[j].alfa *= caixas[j].medida ? peso3D : alfaTexto;
+    }
     desenharRotulos(alvo, c, p, lt, alfaTexto, caixas);
     desenharAvisos(alvo, p, lt, alfaTexto, caixas);
   }
@@ -248,8 +255,8 @@ window.renderAt = (t) => {
       const pa = planos[i - 1], txt = q => new Set([...(q.rotulos || []).map(r => r.texto), ...(q.avisos || []).map(a => typeof a === 'string' ? a : a.texto)]);
       const ta = txt(pa), tb = txt(p), comum = new Set([...ta].filter(x => tb.has(x)));
       // os textos que saem somem na primeira metade da fusão; os que entram seguem k (e a própria entrada de cada um)
-      FUS.pular = comum; compor(i - 1, t, 1, caixas, ctx, 1 - A.smooth(Math.min(1, lt / (0.5 * f))));
-      FUS.pular = null; FUS.inteiro = comum; compor(i, t, k, caixas, ctx); FUS.inteiro = null;
+      FUS.pular = comum; compor(i - 1, t, 1, caixas, ctx, 1 - A.smooth(Math.min(1, lt / (0.5 * f))), 1 - k);
+      FUS.pular = null; FUS.inteiro = comum; compor(i, t, k, caixas, ctx, k, k); FUS.inteiro = null;
     } else {
       compor(i - 1, t, 1, [], ctx);
       compor(i, t, k, caixas, ctx);
