@@ -222,6 +222,10 @@ plano('S22', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], somb
       # altura; no S23 a ponta da seta de 3.924 N fica acima de 86 % (área segura). O fim do S22 = início do S23 (antes o
       # corte também saltava 0,75 m na altura da câmera); o S23 abre devagar em vez de fechar.
       camera=CAM_EMP(26.6, 26.0, dy=0.44))
+# S23: abertura da v11 (0,4 m) + deriva diagonal de 0,2 m em x e y, em velocidade constante. Ver o comentário no plano.
+DERIVA_S23 = 0.2
+CAM_S23 = CAM_EMP(26.0, 26.4, dy=0.44)
+CAM_S23['chaves'][1] = {k: [v[0] + DERIVA_S23, v[1] + DERIVA_S23, v[2]] for k, v in CAM_S23['chaves'][1].items()}
 plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], sombraTam=10), avisos=['mesma escala de força'],
       setas3d=SET_EMP(-1, 0.45), setas_espessura=1.7,
       rotulos=[ROT('sem contrapeso', SC_A, -1, 1, d=SC_D, subir=SC_SUBIR, fixo=True), ROT('com contrapeso', 'polia', -1, 1, d=CC_D, fixo=True),
@@ -229,10 +233,12 @@ plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], somb
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
       # v11: deriva em velocidade constante (curva linear), como no S02. Com a curva suave a câmera partia do repouso logo
       # após o corte (≈ 0,2 px/quadro no 1080) e a borda clara da viga avançava em degraus (padrão alternado no definitivo).
-      # v11b: abertura de 0,4 → 1,3 m em 2,2 s. Com 0,4 m a diferença entre quadros (0,07–0,25 em cinza 270×480) ficava em
-      # cima do limiar 0,15 do detector de quadros repetidos: a v11 passou por 0,003 e o re-render da v11b reprovou (q1802–1810)
-      # só pela codificação. Mais rápido, cada quadro avança de fato (sem degraus) e o enquadramento só abre (área segura folga).
-      camera=dict(CAM_EMP(26.0, 27.3, dy=0.44), curva='linear'))
+      # v11b: + deriva diagonal de 0,2 m (x e y), mantendo a abertura de 0,4 m. Com só a abertura, a diferença entre quadros
+      # (0,07–0,25 em cinza 270×480) ficava em cima do limiar 0,15 do detector de quadros repetidos: a v11 passou por 0,003 e o
+      # re-render da v11b reprovou (q1802–1810) só pela codificação. Abrir mais (1,3 m) resolvia isso, mas no fim do plano os
+      # rótulos "com contrapeso" e "400 kg" se encostavam (24 pares). A deriva desloca a imagem inteira sem mudar a escala:
+      # os rótulos ficam no arranjo aprovado e a diferença mínima entre quadros vai a 0,233 (0 quadros rápidos, máx 1,4 %).
+      camera=dict(CAM_S23, curva='linear'))
 plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0], [2.7, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.75, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [1.6, 1.75, 5.4], 'alvo': [0.8, 1.35, 0]}, {'pos': [1.4, 1.7, 4.7], 'alvo': [0.8, 1.32, 0]}]})

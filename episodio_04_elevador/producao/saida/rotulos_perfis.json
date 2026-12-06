@@ -1,7 +1,14 @@
 {
- "ok": true,
+ "ok": false,
  "quadros": 261,
  "rotulos_comparados": 267,
  "caixas_final": 614,
- "falhas": {}
+ "falhas": {
+  "sobre": [
+   "S23 q1832 'com contrapeso' × '400 kg'",
+   "S23 q1840 'com contrapeso' × '400 kg'",
+   "S23 q1849 'com contrapeso' × '400 kg'",
+   "S24 q1850 'com contrapeso' × '400 kg'"
+  ]
+ }
 }
