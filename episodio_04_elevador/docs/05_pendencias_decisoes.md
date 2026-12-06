@@ -1,8 +1,28 @@
 # 5. Pendências que dependem de você
 
-_Atualizado no definitivo v11 (`12_definitivo_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
+_Atualizado no definitivo v11b (`13_definitivo_v11b_relatorio.md`). Itens resolvidos ficam riscados, com o que foi feito._
 
-## Definitivo v11 (novo)
+## Definitivo v11b (novo)
+1. **Revisão humana do definitivo v11b** (`producao/saida/episodio_04_elevador_producao_final_com_legendas.mp4`, SHA-256 `f7f72d2d…`): checklist de 10 itens. Ouvir em especial:
+   - as trocas de ambiente com os sons cruzando;
+   - o fim das portas e dos cabos;
+   - as fusões dos planos com pessoas.
+2. **Licença comercial da narração ElevenLabs:** continua pendente; confirmar antes de qualquer publicação.
+3. **Exposição da narração** no histórico do repositório público: continua pendente (opções A–D em `11_exposicao_narracao.md`).
+4. **Publicação e merge:** não feitos; dependem de autorização sua.
+
+## Definitivo v11 (resolvidos na v11b)
+- ~~Efeitos "duros", interrompendo de forma abrupta~~:
+  - fades em cosseno;
+  - camadas de ambiente cruzando na troca de plano;
+  - caudas naturais, com o nível de cada efeito preservado;
+  - 0 palavras abaixo de 10 dB (`13_definitivo_v11b_relatorio.md` §1).
+- ~~Troca de cenas seca~~:
+  - 39 fusões curtas;
+  - continuações do mesmo plano de câmera mantidas em corte, que ali é invisível (§2).
+- Os itens 1–4 abaixo continuam valendo para o v11b.
+
+## Definitivo v11 — registro
 1. **Revisão humana do definitivo** (`producao/saida/episodio_04_elevador_producao_final_com_legendas.mp4`): checklist de 10 itens em `12_definitivo_relatorio.md` §7.
 2. **Licença comercial da narração ElevenLabs:** precisa ser confirmada antes de qualquer publicação.
 3. **Exposição da narração** no histórico do repositório público: opções A–D em `11_exposicao_narracao.md`.

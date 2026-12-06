@@ -1,12 +1,9 @@
 {
  "projeto": "episodio_04_elevador/producao",
  "perfil": "previa",
- "passou": false,
+ "passou": true,
  "obrigatorios": 44,
- "falhas": [
-  "textos e setas sem sobreposição entre si (alfa ≥ 0,3)",
-  "rótulos prévia × definitivo (261 quadros, 267 rótulos; 614 caixas no 1080)"
- ],
+ "falhas": [],
  "itens": [
   {
    "camada": 1,
@@ -203,10 +200,10 @@
   {
    "camada": 1,
    "nome": "textos e setas sem sobreposição entre si (alfa ≥ 0,3)",
-   "ok": false,
-   "valor": "24 pares",
+   "ok": true,
+   "valor": "0 pares",
    "limite": 0,
-   "nota": "[(1830, 'com contrapeso', '400 kg'), (1831, 'com contrapeso', '400 kg'), (1832, 'com contrapeso', '400 kg'), (1833, 'com contrapeso', '400 kg')]"
+   "nota": ""
   },
   {
    "camada": 1,
@@ -243,8 +240,8 @@
   {
    "camada": 2,
    "nome": "rótulos prévia × definitivo (261 quadros, 267 rótulos; 614 caixas no 1080)",
-   "ok": false,
-   "valor": "{'sobre': [\"S23 q1832 'com contrapeso' × '400 kg'\", \"S23 q1840 'com contrapeso' × '400 kg'\", \"S23 q1849 'com contrapeso' × '400 kg'\", \"S24 q1850 'com contrapeso' × '400 kg'\"]}",
+   "ok": true,
+   "valor": "mesmo lado e posição; área segura, sobreposição e objetos OK no 1080",
    "limite": "",
    "nota": ""
   },
@@ -342,7 +339,7 @@
    "ok": true,
    "valor": "mín 0.55 m (S07 t=17.15 cabo_lado_cabine)",
    "limite": "≥ 0.5 m",
-   "nota": "S01: 1.58 m revestimento · S02: 2.35 m parede_frontal · S03: 8.20 m chao · S04: 1.81 m laje_casa_maquinas · S05: 1.14 m laje_andar · S05b: 1.82 m chao · S06: 2.10 m laje_andar · S07: 0.55 m cabo_lado_cabine · S08: 1.39 m porca_freio · S09: 1.69 m laje_casa_maquinas · S10: 4.83 m acabamento_poco · S11: 3.97 m acabamento_poco · S12: 3.62 m acabamento_poco · S13: 7.17 m laje_andar · S14: 1.95 m laje · S15: 3.80 m laje · S16: 1.70 m laje · S17: 1.34 m laje · S18: 2.26 m visor_caixa · S19: 3.45 m laje · S20: 4.00 m laje · S21: 1.87 m laje · S22: 24.50 m laje · S23: 24.52 m laje · S24: 1.70 m laje · S25: 2.25 m laje · S26: 7.90 m parede_fundo · S27: 1.69 m polia_motriz_aro · S28: 3.80 m laje · S29: 1.87 m laje · S30: 2.90 m laje · S31: 7.90 m parede_fundo · S32: 1.45 m quadro_caixa · S33: 7.90 m parede_fundo · S34: 1.74 m manopla_liberacao · S35: 30.28 m vidro · S36: 0.84 m pessoa · S37: 1.38 m pessoa · S38: 43.51 m ENT:poste_luminaria · S39: 1.07 m laje_casa_maquinas · S40: 1.59 m revestimento · S41: 1.58 m revestimento · S42: 1.57 m revestimento · S43: 1.56 m revestimento"
+   "nota": "S01: 1.58 m revestimento · S02: 2.35 m parede_frontal · S03: 8.20 m chao · S04: 1.81 m laje_casa_maquinas · S05: 1.14 m laje_andar · S05b: 1.82 m chao · S06: 2.10 m laje_andar · S07: 0.55 m cabo_lado_cabine · S08: 1.39 m porca_freio · S09: 1.69 m laje_casa_maquinas · S10: 4.83 m acabamento_poco · S11: 3.97 m acabamento_poco · S12: 3.62 m acabamento_poco · S13: 7.17 m laje_andar · S14: 1.95 m laje · S15: 3.80 m laje · S16: 1.70 m laje · S17: 1.34 m laje · S18: 2.26 m visor_caixa · S19: 3.45 m laje · S20: 4.00 m laje · S21: 1.87 m laje · S22: 24.50 m laje · S23: 24.51 m laje · S24: 1.70 m laje · S25: 2.25 m laje · S26: 7.90 m parede_fundo · S27: 1.69 m polia_motriz_aro · S28: 3.80 m laje · S29: 1.87 m laje · S30: 2.90 m laje · S31: 7.90 m parede_fundo · S32: 1.45 m quadro_caixa · S33: 7.90 m parede_fundo · S34: 1.74 m manopla_liberacao · S35: 30.28 m vidro · S36: 0.84 m pessoa · S37: 1.38 m pessoa · S38: 43.51 m ENT:poste_luminaria · S39: 1.07 m laje_casa_maquinas · S40: 1.59 m revestimento · S41: 1.58 m revestimento · S42: 1.57 m revestimento · S43: 1.56 m revestimento"
   },
   {
    "camada": 3,
@@ -356,7 +353,7 @@
    "camada": 3,
    "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
    "ok": null,
-   "valor": "S01: pior 38 blocos, 32 quadros · S02: pior 75 blocos, 51 quadros · S03: pior 3 blocos, 72 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 3 blocos, 10 quadros · S05b: pior 17 blocos, 15 quadros · S06: pior 14 blocos, 30 quadros · S07: pior 31 blocos, 33 quadros · S08: pior 97 blocos, 51 quadros · S09: pior 35 blocos, 59 quadros · S10: pior 23 blocos, 65 quadros · S11: pior 68 blocos, 64 quadros · S12: pior 40 blocos, 52 quadros · S13: pior 40 blocos, 87 quadros · S14: pior 91 blocos, 52 quadros · S15: pior 28 blocos, 25 quadros · S16: pior 2 blocos, 4 quadros · S17: pior 0 blocos, 0 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 26 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 2 quadros · S22: pior 1 blocos, 5 quadros · S23: pior 1 blocos, 8 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 2 blocos, 3 quadros · S26: pior 11 blocos, 71 quadros · S27: pior 7 blocos, 64 quadros · S28: pior 51 blocos, 50 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 18 quadros · S31: pior 13 blocos, 85 quadros · S32: pior 4 blocos, 2 quadros · S33: pior 15 blocos, 90 quadros · S34: pior 19 blocos, 69 quadros · S35: pior 14 blocos, 70 quadros · S36: pior 19 blocos, 63 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 11 blocos, 68 quadros · S40: pior 11 blocos, 4 quadros · S41: pior 31 blocos, 20 quadros · S42: pior 10 blocos, 37 quadros · S43: pior 49 blocos, 92 quadros",
+   "valor": "S01: pior 38 blocos, 32 quadros · S02: pior 75 blocos, 51 quadros · S03: pior 3 blocos, 72 quadros · S04: pior 0 blocos, 0 quadros · S05: pior 3 blocos, 10 quadros · S05b: pior 17 blocos, 15 quadros · S06: pior 14 blocos, 30 quadros · S07: pior 31 blocos, 33 quadros · S08: pior 97 blocos, 51 quadros · S09: pior 35 blocos, 59 quadros · S10: pior 23 blocos, 65 quadros · S11: pior 68 blocos, 64 quadros · S12: pior 40 blocos, 52 quadros · S13: pior 40 blocos, 87 quadros · S14: pior 91 blocos, 52 quadros · S15: pior 28 blocos, 25 quadros · S16: pior 2 blocos, 4 quadros · S17: pior 0 blocos, 0 quadros · S18: pior 0 blocos, 0 quadros · S19: pior 5 blocos, 26 quadros · S20: pior 0 blocos, 0 quadros · S21: pior 2 blocos, 2 quadros · S22: pior 1 blocos, 5 quadros · S23: pior 2 blocos, 3 quadros · S24: pior 0 blocos, 0 quadros · S25: pior 2 blocos, 3 quadros · S26: pior 11 blocos, 71 quadros · S27: pior 7 blocos, 64 quadros · S28: pior 51 blocos, 50 quadros · S29: pior 2 blocos, 4 quadros · S30: pior 5 blocos, 18 quadros · S31: pior 13 blocos, 85 quadros · S32: pior 4 blocos, 2 quadros · S33: pior 15 blocos, 90 quadros · S34: pior 19 blocos, 69 quadros · S35: pior 14 blocos, 70 quadros · S36: pior 19 blocos, 63 quadros · S37: pior 0 blocos, 0 quadros · S38: pior 0 blocos, 0 quadros · S39: pior 11 blocos, 68 quadros · S40: pior 11 blocos, 4 quadros · S41: pior 31 blocos, 20 quadros · S42: pior 10 blocos, 37 quadros · S43: pior 49 blocos, 92 quadros",
    "limite": "",
    "nota": "folha: ../episodio_04_elevador/producao/saida/cintilacao_previa.png"
   },

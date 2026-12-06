@@ -4,7 +4,7 @@
 > "deixe os efeitos sonoros mais naturais, no quesito fluidez, sinto ele muito duro e interrompe abrupto em algumas partes, conserte isso
 > deixe a troca de cenas mais suavez e com uma transição mais fluida e renderize definitivamente"
 
-**Situação:** definitivo 1080×1920, 30 fps, renderizado de novo, montado e validado. Resultado: **{{VALIDACAO}}**.
+**Situação:** definitivo 1080×1920, 30 fps, renderizado de novo, montado e validado. Resultado: **44/44** no definitivo e **44/44** na prévia (4ª rodada; as três anteriores e o que cada uma pegou estão no §3).
 - **Sem publicação e sem merge.** Push só no ramo `ccr-131e05e2-fr7w0e`.
 - **Os MP4 não estão no git**, porque contêm a narração (`11_exposicao_narracao.md`).
 - **Mantido:**
@@ -12,15 +12,15 @@
   - personagens, texturas, estilo, direção de arte e roteiro;
   - os instantes das trocas de plano (mesmo ritmo e mesma sincronia com a fala);
   - o início de todo efeito sincronizado com a animação (`sincronia.py --conferir`: ok, 12 efeitos e 55 passos).
-- **Mudou:** a forma como os sons entram e saem, a transição entre cenas e, como consequência medida, a abertura de câmera do S23 (§3).
+- **Mudou:** a forma como os sons entram e saem, a transição entre cenas e, como consequência medida, o movimento de câmera do S23: a mesma abertura da v11, com uma deriva diagonal de 0,2 m (§3).
 - **Revisão humana:** continua obrigatória. Os 10 itens do checklist do EP04 estão em `validacao_final.json`, camada 5.
 
 ## Entregas
 
 | Item | Onde | SHA-256 |
 |---|---|---|
-| **Definitivo com legendas** (1080×1920, 30 fps, 3544 quadros, H.264 CRF 17 + AAC 256 kb/s) | `producao/saida/episodio_04_elevador_producao_final_com_legendas.mp4` | `{{SHA_LEG}}` |
-| **Master sem legendas** | `producao/saida/episodio_04_elevador_producao_final_master_sem_legendas.mp4` | `{{SHA_MASTER}}` |
+| **Definitivo com legendas** (1080×1920, 30 fps, 3544 quadros, H.264 CRF 17 + AAC 256 kb/s) | `producao/saida/episodio_04_elevador_producao_final_com_legendas.mp4` | `f7f72d2d…472e83bb` (78,1 MB) |
+| **Master sem legendas** | `producao/saida/episodio_04_elevador_producao_final_master_sem_legendas.mp4` | `7ed52d92…afba822068` (76,9 MB) |
 | Legendas (ASS queimada e SRT) | `producao/saida/legendas_final.ass`, `legendas_final.srt` | |
 | Prévia v11b (540×960), mesma montagem | `producao/saida/episodio_04_elevador_producao_previa_*.mp4` | |
 | Validações | `producao/saida/validacao_final.json`, `validacao_previa.json` | |
@@ -93,10 +93,10 @@ A v11 (MP4, stems, legendas e relatórios) está guardada em `producao/saida/ver
 |---|---|---|
 | Quedas > 20 dB em ≤ 90 ms | 6 | 5 |
 | Silêncios ≥ 0,25 s no stem de efeitos | 6 (18,9 s) | 4 (16,4 s) |
-| Voz − resto por palavra (celular simulado), mínimo | 10,3 dB | {{PALAVRA_MIN}} |
-| Palavras < 10 dB | 0 de 355 | {{PALAVRAS_ABAIXO}} |
-| Voz − resto por janelas, p5 | 13,2 dB | {{JANELA_P5}} |
-| Loudness / pico no AAC | −14,2 LUFS / −2,2 dBTP | {{LOUDNESS}} |
+| Voz − resto por palavra (celular simulado), mínimo | 10,3 dB | 10,4 dB |
+| Palavras < 10 dB | 0 de 355 | 0 de 355 |
+| Voz − resto por janelas, p5 | 13,2 dB | 13,0 dB |
+| Loudness / pico no AAC | −14,2 LUFS / −2,2 dBTP | −14,2 LUFS / −2,1 dBTP |
 
 **As 5 "quedas" que sobram não são cortes.** Conferidas na envoltória de 20 em 20 ms:
 - **40,69 s, 50,80 s e 51,11 s:** decaimento natural de impactos da própria gravação (roda batendo na soleira; estalos do cabo). O som sobe de −45 para −25 dBFS e decai em seguida.
@@ -125,19 +125,30 @@ A v11 (MP4, stems, legendas e relatórios) está guardada em `producao/saida/ver
 
 **Revisão visual:** as 39 fusões estão nas folhas `fusoes_v11b_1.jpg` e `fusoes_v11b_2.jpg`, com 4 quadros cada, tirados dos quadros 1080. As dissoluções são contínuas, sem quadro preto e sem salto. Os textos que saem desaparecem antes de os novos firmarem.
 
-## 3. Validações: três rodadas, com o que cada uma pegou
+## 3. Validações: quatro rodadas, com o que cada uma pegou
 
 | Rodada | Final | Prévia | O que falhou e a correção (no conteúdo; nenhum detector ou limite mudou) |
 |---|---|---|---|
 | 1 (todas as trocas em fusão de 0,4 s) | 42/44 | 42/44 | **Sobreposição de setas** no S22→S23 (15 pares de "seta:17658N"): as duas setas, do plano que sai e do que entra, se sobrepunham. Além disso, o motor registrava as caixas do overlay com alfa 1 durante a fusão. **Quadros rápidos** em S15 (q1182) e S43 (q3425). No S43, a folha mostrou o motivo: na continuação S42→S43 a mulher e o carrinho apareciam duplicados por alguns quadros. **Correções:** continuações do mesmo plano de câmera voltam a corte; S14→S15 passa a 0,6 s (testado na prévia: 0,4 s dá 1 quadro, 0,6 s e 0,8 s dão 0); caixas com alfa visível. |
-| 2 | 43/44 | **44/44** | **Padrão alternado** em q1802–1810 (S23). A abertura de 0,4 m em 2,2 s dava diferenças entre quadros de 0,07–0,25, em cima do limiar 0,15. A v11 tinha passado por 0,003 (0,147 contra 0,150), e o re-render reprovou só pela codificação. **Correção:** o S23 abre 1,3 m na mesma velocidade constante. Diferença mínima entre quadros, sem codificação: 0,146 (antes 0,07). No MP4: 0 trechos alternados, 0 quadros rápidos no S23 e no S24. |
-| **3 (final)** | **{{R3_FINAL}}** | **{{R3_PREVIA}}** | {{R3_NOTA}} |
+| 2 | 43/44 | **44/44** | **Padrão alternado** em q1802–1810 (S23). A abertura de 0,4 m em 2,2 s dava diferenças entre quadros de 0,07–0,25, em cima do limiar 0,15. A v11 tinha passado por 0,003 (0,147 contra 0,150), e o re-render reprovou só pela codificação. **Tentativa:** abrir 1,3 m na mesma velocidade constante. Diferença mínima sem codificação: 0,146; no MP4, 0 trechos alternados. |
+| 3 | 42/44 | 42/44 | Com a câmera abrindo mais, os rótulos "com contrapeso" e "400 kg" se encostavam no fim do S23 (q1830–1850, 24 pares). Duas verificações reprovaram: sobreposição e rótulos prévia × definitivo. **Correção:** o S23 volta à abertura aprovada da v11 (0,4 m) e ganha uma deriva diagonal de 0,2 m em x e y, em velocidade constante. A imagem desloca sem mudar de escala, e os rótulos ficam no arranjo aprovado. Diferença mínima entre quadros 0,233; 0 quadros rápidos (máx 1,4 %). |
+| **4 (final)** | **44/44** | **44/44** | Nenhuma falha. |
 
 **Destaques da rodada final:**
-{{DESTAQUES}}
+- **Formato:** 1080×1920 a 30/1; 3544 quadros nos dois MP4; áudio termina no último quadro; os dois decodificam sem erro.
+- **Áudio:** master e com legendas têm áudio idêntico. Os vídeos diferem só na faixa da legenda: fora dela 0,14, dentro 7,06.
+- **Quadros:** master = quadros renderizados (PSNR mín 43,4 dB em Y). 0 quadros pretos fora das fusões; 0 padrões alternados; 0 emendas suspeitas.
+- **Ciência:** 197/197, com setas medidas nos quadros, inclusive nos quadros de fusão. Cabos, polias, cabine e contrapeso com erro ≤ 0,002 mm / 0,0003°.
+- **Textos:** 0 de 6115 caixas fora da área segura; 0 sobreposições. Rótulos prévia × definitivo com mesmo lado e posição em 261 quadros (267 rótulos, 614 caixas no 1080).
+- **Velocidade em tela:** 0 quadros rápidos nos 44 planos.
+- **Som:**
+  - −14,2 LUFS e −2,1 dBTP; 0 cliques; sincronia voz × stem 0,00 ms;
+  - 12 efeitos e 55 passos sincronizados com a animação;
+  - voz − resto: p5 13,0 dB por janelas; por palavra, mínimo 10,4 dB, com 0 de 355 palavras abaixo de 10 dB.
+- **PoC V2:** 7/7 quadros bit a bit idênticos. **PoC do pêndulo:** quadros de fusão idênticos.
 
 **Tempos** (4 processos, bloco 30, configuração provada em `infra_v2/docs/05_benchmarks.md`):
-- re-render completo: final 28 min 29 s, prévia 13 min 33 s. Foi completo porque o motor mudou;
+- re-render completo (o motor mudou): final 28 min 29 s, prévia 13 min 33 s. Nas rodadas 3 e 4, só o S23 e o S24 (~1–2 min cada perfil);
 - montagem: final 5 min 23 s, prévia 2 min 5 s;
 - validação: final ≈ 36 min, prévia ≈ 25 min.
 
@@ -151,7 +162,7 @@ Depois de cada `validar.py`, os dumps de geometria em `/tmp` foram apagados (Man
   - fusões nas trocas de cena;
   - continuações em corte;
   - S15 com fusão de 0,6 s;
-  - S23 abrindo 1,3 m.
+  - S23 com a abertura da v11 e uma deriva diagonal de 0,2 m.
 - `episodio_04_elevador/producao/storyboard.json` e `storyboard_resolvido.json`, regenerados.
 - `episodio_04_elevador/producao/som/mix.json` e `som/sincronia.py`: fades e caudas.
 - `infra_v2/docs/manual/MANUAL_DE_PRODUCAO.md`:

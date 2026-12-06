@@ -157,3 +157,12 @@ Consequência: a regra do Manual A3 ("render por software não é determinístic
 - **Serrilhado** (medido na v11; detalhes em `episodio_04_elevador/docs/12_definitivo_relatorio.md` §3):
   - supersampling 2× (`escala=2`) custou 2,4× o tempo por quadro, para diferença média de 0,9–2,3 níveis contra o MSAA 4×;
   - MSAA 8×/16× saiu idêntico ao 4×.
+
+### 5.9 Definitivo v11b do EP04 (fusões e efeitos) — re-render completo
+- **Re-render completo** do perfil final, com a mesma configuração (`--processos 4 --bloco 30`): **28 min 29 s**, 0 erros. Foi completo porque o hash do motor mudou (`fusao_textos_saem`) e todos os planos foram descartados pelo registro. A prévia levou 13 min 33 s.
+- **Fusões não custam tempo de render perceptível.** Nos 12 quadros de cada fusão, o motor compõe dois planos (render 3D duplo), mas o total ficou igual ao da v11 (28 min 49 s): a diferença está no ruído entre rodadas.
+- **Montagem:** final 5 min 23 s; prévia 2 min 5 s.
+- **Validação:** final ≈ 36 min; prévia ≈ 25 min.
+- **Re-render parcial (S23 + S24, S24 por fusão com o S23):** ≈ 1 min 15 s no final.
+- **Geração só dos stems** (sem quadros), para medir o áudio antes da montagem: ≈ 9 min com o render rodando ao lado. Sem `stdin` fechado (`< /dev/null`), o processo em segundo plano parou à espera do ffmpeg.
+
