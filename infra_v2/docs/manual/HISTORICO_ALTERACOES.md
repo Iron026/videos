@@ -6,7 +6,8 @@
 |---|---|---|---|
 | 1.0 | 26/11/2026 | `historico/MANUAL_DE_PRODUCAO_v1.0_ep02.md` | `MANUAL_DE_PRODUCAO.md` do commit `e7bd3d9` (ramo `ccr-3e676310-v0rijq`, encerramento do Ep. 02). Cópia byte a byte: blob git `8e01dd2f`, SHA-256 `1277cd0a2b4c2e25c1de92eb1921420f85773e076de163a7acde089892121912`. |
 | 2.0 | 05/12/2026 | `historico/MANUAL_DE_PRODUCAO_v2.0_ep04_v10.md` (cópia; SHA-256 `0bf0afb1…604046`, igual ao blob do commit `4f37778`) | Incorporação autorizada pelo usuário na rodada v10 do EP04: melhorias gerais do adendo v9 (`../10_adendo_manual_v9.md`), proposta da infra_v2 (`../08_proposta_atualizacao_manual.md`, cuja evolução de infraestrutura o usuário aprovou na v10) e os itens permanentes pedidos na v10. |
-| 2.1 | 05/12/2026 | `MANUAL_DE_PRODUCAO.md` | Definitivo do EP04 (v11): lições técnicas em A0, A3 e A5, sem remover nem afrouxar nada (ver abaixo). |
+| 2.1 | 05/12/2026 | `historico/MANUAL_DE_PRODUCAO_v2.1_ep04_v11.md` (cópia; SHA-256 `8b81736b…`, igual ao arquivo do commit `bcf07c9`) | Definitivo do EP04 (v11): lições técnicas em A0, A3 e A5, sem remover nem afrouxar nada (ver abaixo). |
+| 2.2 | 06/12/2026 | `MANUAL_DE_PRODUCAO.md` | Definitivo v11b do EP04: fusões entre cenas (A4) e fluidez dos efeitos (A5), sem remover nem afrouxar nada (ver abaixo). |
 
 **Sobre o arquivo do ramo do Ep. 02.** Este ramo de trabalho só tem permissão de push para `ccr-131e05e2-fr7w0e`. Por isso, o `MANUAL_DE_PRODUCAO.md` do ramo do Ep. 02 **não foi tocado**. A v2.0 vive aqui; levá-la para a raiz do repositório, ou para o ramo principal, depende de um merge que só você autoriza.
 
@@ -79,3 +80,16 @@
 | A5 | Remover ou trocar a música obriga a refazer todas as metas no AAC | v11 (música removida no EP04) |
 
 **Mudança de ferramenta que acompanha a 2.1:** `infra_v2/ferramentas/montar.py`, AAC 192 → 256 kb/s. Os limites do `validar.py` não mudaram. A PoC V2 continua 7/7 bit a bit idêntica (a mudança não afeta quadros).
+
+## 2.1 → 2.2 (definitivo v11b do EP04)
+
+| Seção | Alteração | Origem |
+|---|---|---|
+| Cabeçalho | Versão 2.2 e cópia da 2.1 (`historico/MANUAL_DE_PRODUCAO_v2.1_ep04_v11.md`, SHA-256 `8b81736b…`, igual ao arquivo do commit `bcf07c9`) | v11b |
+| A4 | Troca de cena por fusão; continuação do mesmo plano de câmera por corte; textos que saem na primeira metade da fusão; caixas com o alfa visível; fusão mais longa contra quadro rápido, sem mexer no detector; folha de todas as fusões | v11b (pedido "troca de cenas mais suave, com transição mais fluida") |
+| A5 | Efeitos fluidos: curva cosseno; entrada e saída separadas; camadas cruzando na troca de plano; caudas naturais; transientes da gravação; nível preservado sob a regra de mascaramento; medida de quedas abruptas e silêncios no stem | v11b (pedido "efeitos sonoros mais naturais … interrompe abrupto em algumas partes") |
+
+**Mudanças de ferramenta que acompanham a 2.2** (as duas são opcionais por projeto; sem a opção, o resultado é o de antes):
+- `infra_v2/motor/src/nucleo.js`: `formato.fusao_textos_saem`. A PoC V2 continua 7/7 bit a bit idêntica, e os quadros de fusão da PoC do pêndulo (q188, q192, q466, q470), que não usa a opção, continuam idênticos.
+- `infra_v2/ferramentas/montar.py`: `fade_in_ms` / `fade_out_ms` por efeito e `curva_fade` (`linear` por padrão).
+- Os limites do `validar.py` não mudaram.

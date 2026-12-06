@@ -1,10 +1,11 @@
-# De Olho no Invisível — manual de produção (padrões e checklists) — **versão 2.1**
+# De Olho no Invisível — manual de produção (padrões e checklists) — **versão 2.2**
 
 > **Versão 2.0 (05/12/2026)**, aprovada para incorporação pelo usuário na rodada v10 do EP04 ("Autorizo a incorporação das melhorias gerais do adendo v9 ao Manual de Produção, sem remover requisitos anteriores nem reduzir critérios").
 > - **Versão anterior preservada, byte a byte:** `historico/MANUAL_DE_PRODUCAO_v1.0_ep02.md`
 >   - origem: `MANUAL_DE_PRODUCAO.md` do commit `e7bd3d9` (ramo do Ep. 02);
 >   - SHA-256 `1277cd0a…121912`.
 > - **Versão 2.1 (05/12/2026), definitivo do EP04:** lições técnicas acrescentadas em A0, A3 e A5, marcadas **[v2.1]** (limpeza dos dumps de validação; serrilhado e câmera quase parada; taxa do AAC e revalidação sem música). Nada removido nem afrouxado. Cópia da 2.0: `historico/MANUAL_DE_PRODUCAO_v2.0_ep04_v10.md`.
+> - **Versão 2.2 (06/12/2026), definitivo v11b do EP04:** fusões entre cenas e fluidez dos efeitos, marcadas **[v2.2]** em A4 e A5. Nada removido nem afrouxado. Cópia da 2.1: `historico/MANUAL_DE_PRODUCAO_v2.1_ep04_v11.md`.
 > - **Todas as alterações, item a item:** `HISTORICO_ALTERACOES.md`.
 > - **Regra desta revisão:** nenhum item da v1.0 foi removido nem afrouxado. Itens novos estão marcados **[v2]**. Onde a `infra_v2` cumpre um item da v1.0 por outro caminho, isso está anotado em *Na infra_v2*, com o item original mantido.
 > - **Particularidades de episódio não entram aqui.** As do EP04 (massas, regeneração, rótulos por plano, gravações) ficam em `episodio_04_elevador/docs/`.
@@ -140,6 +141,12 @@ As ferramentas genéricas de verificação estão em `ferramentas_producao/`:
 - [ ] Desfoque de movimento com janela CENTRADA; obturador de 180° com o sub-quadro central igual ao quadro aprovado.
 - [ ] Camadas 2D posicionadas por regras (candidatos, validade, programação dinâmica no plano inteiro); todos os quadros testados com registro das caixas.
 - [ ] Depois de QUALQUER edição na montagem: SHA-256 dos quadros compostos contra a versão anterior (`compor_janela`). Uma opção nova desligada tem de dar 100 % de quadros idênticos.
+- [ ] **[v2.2] Troca de cena por fusão; continuação do mesmo plano por corte.**
+  - Troca de cena (lugar, ângulo ou assunto novo): fusão curta (0,4 s no EP04) no primeiro quadro do plano novo, sem mudar o instante da troca nem a sincronia com a narração.
+  - Continuação do MESMO plano de câmera (primeira chave de câmera = última do plano anterior): **corte**, que ali é invisível. Numa fusão, o plano que sai continua a própria animação e o que entra começa a dele, e o que se move aparece duplicado (pernas, carrinho, setas).
+  - Textos do plano que sai somem na primeira metade da fusão; texto presente nos dois planos fica fixo, sem piscar (`formato.fusao_textos_saem`). As caixas registradas valem o alfa realmente visível (1 − k no plano que sai, k no que entra).
+  - Se a fusão gerar quadro rápido no detector de velocidade (troca de contraste entre duas posições da mesma pessoa), alongar a fusão daquele plano (0,6 s no S15 do EP04). Detector e limite não mudam.
+  - Conferir na folha de contato de todas as fusões (quadros antes, 1/3, 2/3 e depois), no 1080.
 - [ ] Trilha de áudio termina no último QUADRO (n/30), com fade de 50 ms.
 - [ ] Master sem legendas gerado junto com o definitivo; montagens em paralelo, porque são determinísticas.
 - [ ] **[v2] Sobreposição entre textos, legendas e componentes, conferida em todo quadro com texto:**
@@ -174,6 +181,13 @@ As ferramentas genéricas de verificação estão em `ferramentas_producao/`:
 - [ ] **[v2]** Sincronia MP4 × stem de voz = 0 (correlação); `alimiter` com `latency=true`.
 - [ ] **[v2.1]** AAC a **256 kb/s** com o codificador `aac` do ffmpeg. A 192 kb/s, o ruído de codificação era audível em transientes: SNR 19,8 dB no clique do botão do EP04, contra 42,4 dB a 256 kb/s. Conferir também o resíduo L−R quando voz e efeitos são centrais.
 - [ ] **[v2.1]** Ao remover ou trocar a música, refazer todas as metas no AAC: loudness, pico, inteligibilidade por janela e por palavra, cliques e chiado nas pausas. Sem música, o fundo das gravações fica exposto.
+- [ ] **[v2.2] Efeitos fluidos: nada entra nem sai seco.**
+  - Fades em curva cosseno, de potência constante (`mix.json` → `"curva_fade": "cosseno"`); entrada e saída separadas por efeito (`fade_in_ms`, `fade_out_ms`).
+  - Camadas de ambiente cruzam na troca de plano: entram ~0,3 s antes da troca (800 ms de entrada) e saem ~0,6 s depois (1,2 s de saída), em vez de começar e terminar no corte. A camada que começa com uma ação (motor que liga) não é antecipada.
+  - Efeitos pontuais (porta, cabos, sinal de chegada) com a cauda natural da gravação; passos, rodas e botão com saída longa. O instante de início, sincronizado com a animação, não muda (`sincronia.py --conferir`).
+  - Ao prolongar um trecho, conferir a gravação: a extensão não pode alcançar um transiente (batida, estalo) que não pertence à cena.
+  - Antecipação e cauda podem cair sobre fala e baixar o efeito inteiro pela regra de mascaramento. Comparar o nível final de cada efeito com a versão anterior; se cair mais de ~0,5 dB, encurtar a antecipação ou a cauda daquele efeito, sem mexer na margem.
+  - Medir no stem de efeitos as quedas abruptas (> 20 dB em ≤ 90 ms) e os silêncios. Queda que sobra precisa ser o decaimento natural de um impacto da gravação, não um corte.
 - [ ] **[v2]** Sons gerados em código, *whooshes*, *chimes*, bipes, cliques e graves sintéticos contínuos: **proibidos**. Objeto físico = gravação real (CC0 ou licença conferida), com registro por som.
 - [ ] **[v2] Efeitos sincronizados a eventos reais da animação.**
   - Passos, cliques, rodas e portas são derivados **da própria animação** (pouso de cada pé, toque do dedo, intervalo de movimento), nunca digitados à mão.
