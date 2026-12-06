@@ -3,7 +3,7 @@
  "perfil": "final",
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "quando": "2026-12-06T00:39:11",
+ "quando": "2026-12-06T02:36:35",
  "nulo_soma_stems_dbfs": -198.6,
  "loudness": [
   {
@@ -1087,8 +1087,8 @@
   }
  ],
  "arquivos": {
-  "episodio_04_elevador_producao_final_master_sem_legendas.mp4": "21218a2a2697c91fdd2bcd25096e4670fc3678003e69cf00ee311eb67db1405c",
-  "episodio_04_elevador_producao_final_com_legendas.mp4": "8e5a06b3e04047db3f9ceb8c262b909204568f4cddc13dea4a3f0f2885198ca5",
+  "episodio_04_elevador_producao_final_master_sem_legendas.mp4": "d6c76ac9cd78b1f2652d78752c040d53d2e67d9e7e6e07c0dc41e85e7f64ca57",
+  "episodio_04_elevador_producao_final_com_legendas.mp4": "72595cfeed09f667017ab05f41f27a50632f0fc7a92337431f46ba866f04194b",
   "legendas_final.ass": "52624765032605d27c715ca5cc99a8d38ecd812af86a4ff176b90dd2491ac960"
  },
  "mix": {
