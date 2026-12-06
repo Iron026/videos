@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 3544,
  "duracao_s": 118.13333333333334,
- "hash_storyboard": "76dde1f75aa3e785",
+ "hash_storyboard": "ce47b9573e6316f3",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -3174,7 +3174,7 @@
       "pos": [
        0.45,
        7.340000000000001,
-       26.4
+       27.3
       ],
       "alvo": [
        0.45,

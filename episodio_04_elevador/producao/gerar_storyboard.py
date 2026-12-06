@@ -229,7 +229,10 @@ plano('S23', 'bancada', bancada=EMP, luz=dict(BAN_LUZ, alvoLuz=[0, 6.5, 0], somb
                ROT(fmt_kg(M_CAB + M_CARGA - M_CP), 'seta1', 0.9, 1), ROT(fmt_N(N(M_CAB + M_CARGA - M_CP)), 'seta1.ponta', 1.3, -1)],
       # v11: deriva em velocidade constante (curva linear), como no S02. Com a curva suave a câmera partia do repouso logo
       # após o corte (≈ 0,2 px/quadro no 1080) e a borda clara da viga avançava em degraus (padrão alternado no definitivo).
-      camera=dict(CAM_EMP(26.0, 26.4, dy=0.44), curva='linear'))
+      # v11b: abertura de 0,4 → 1,3 m em 2,2 s. Com 0,4 m a diferença entre quadros (0,07–0,25 em cinza 270×480) ficava em
+      # cima do limiar 0,15 do detector de quadros repetidos: a v11 passou por 0,003 e o re-render da v11b reprovou (q1802–1810)
+      # só pela codificação. Mais rápido, cada quadro avança de fato (sem degraus) e o enquadramento só abre (área segura folga).
+      camera=dict(CAM_EMP(26.0, 27.3, dy=0.44), curva='linear'))
 plano('S24', 'bancada', bancada={'contrapeso': True, 'portas': [[0, 0], [1.7, 0], [2.7, 1]]}, luz=BAN_LUZ, avisos=['modelo didático'],
       rotulos=[ROT_VALOR(fmt_kg(M_CAB), 'cabine.centro', 2.75, 1, d=[0, 0.5, 0])],
       camera={'fov': 40, 'chaves': [{'pos': [1.6, 1.75, 5.4], 'alvo': [0.8, 1.35, 0]}, {'pos': [1.4, 1.7, 4.7], 'alvo': [0.8, 1.32, 0]}]})
