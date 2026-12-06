@@ -159,17 +159,17 @@
   {
    "id": "casa_maquinas_s04",
    "arquivo": "../som/biblioteca/553896.mp3",
-   "ini_s": 3.7,
-   "dur_s": 4.1,
+   "ini_s": 3.85,
+   "dur_s": 3.95,
    "fade_ms": 400,
-   "instante_s": 7.13,
+   "instante_s": 7.28,
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 21,
    "fonte": "553896 (CC0) — tom da casa de máquinas",
    "plano": "S04",
    "fade_in_ms": 800,
    "fade_out_ms": 1200,
-   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.60 s; entra em 800 ms e sai em 1200 ms (curva cosseno), cruzando com a camada vizinha no corte"
+   "nota_fluidez": "v11b: camada antecipada 0.15 s e prolongada 0.60 s; entra em 800 ms e sai em 1200 ms (curva cosseno). Antecipação/cauda escolhidas para manter o nível da v11 sob a regra de mascaramento (folga mínima da voz igual à da v11 ± 0,5 dB)"
   },
   {
    "id": "hall_tom_s05",
@@ -219,10 +219,10 @@
   {
    "id": "casa_de_maquinas",
    "arquivo": "../som/biblioteca/553896.mp3",
-   "ini_s": 0.2,
-   "dur_s": 3.5,
+   "ini_s": 0.5,
+   "dur_s": 3.2,
    "fade_ms": 300,
-   "instante_s": 21.15,
+   "instante_s": 21.45,
    "distancia_m": 3.0,
    "teto_abaixo_da_voz_lu": 21,
    "fonte": "553896 (CC0) — tom da sala (igual à PoC V2)",
@@ -231,7 +231,7 @@
    "nota_margem": "v10: margem maior só neste efeito — cobria uma palavra da narração (critério: palavra ≥ 10 dB acima do resto, banda do celular)",
    "fade_in_ms": 800,
    "fade_out_ms": 1200,
-   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.60 s; entra em 800 ms e sai em 1200 ms (curva cosseno), cruzando com a camada vizinha no corte"
+   "nota_fluidez": "v11b: camada antecipada 0.00 s e prolongada 0.60 s; entra em 800 ms e sai em 1200 ms (curva cosseno). Antecipação/cauda escolhidas para manter o nível da v11 sob a regra de mascaramento (folga mínima da voz igual à da v11 ± 0,5 dB)"
   },
   {
    "id": "poco_viagem",
@@ -487,22 +487,22 @@
    "plano": "S31",
    "fade_in_ms": 800,
    "fade_out_ms": 1200,
-   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.45 s; entra em 800 ms e sai em 1200 ms (curva cosseno), cruzando com a camada vizinha no corte"
+   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.45 s; entra em 800 ms e sai em 1200 ms (curva cosseno). Antecipação/cauda escolhidas para manter o nível da v11 sob a regra de mascaramento (folga mínima da voz igual à da v11 ± 0,5 dB)"
   },
   {
    "id": "quadro_inversor",
    "arquivo": "../som/biblioteca/553896.mp3",
-   "ini_s": 1.7,
-   "dur_s": 3.8,
+   "ini_s": 1.85,
+   "dur_s": 3.65,
    "fade_ms": 400,
-   "instante_s": 84.9,
+   "instante_s": 85.05,
    "distancia_m": 1.5,
    "teto_abaixo_da_voz_lu": 20,
    "fonte": "553896 (CC0) — zumbido elétrico da casa de máquinas junto ao quadro",
    "plano": "S32",
    "fade_in_ms": 800,
    "fade_out_ms": 1200,
-   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.60 s; entra em 800 ms e sai em 1200 ms (curva cosseno), cruzando com a camada vizinha no corte"
+   "nota_fluidez": "v11b: camada antecipada 0.15 s e prolongada 0.60 s; entra em 800 ms e sai em 1200 ms (curva cosseno). Antecipação/cauda escolhidas para manter o nível da v11 sob a regra de mascaramento (folga mínima da voz igual à da v11 ± 0,5 dB)"
   },
   {
    "id": "poco_cheia_desce",
@@ -516,8 +516,8 @@
    "fonte": "498688 (CC0) — cabine cheia descendo (motor como gerador)",
    "plano": "S33–S35",
    "fade_in_ms": 800,
-   "fade_out_ms": 1200,
-   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.50 s; entra em 800 ms e sai em 1200 ms (curva cosseno), cruzando com a camada vizinha no corte"
+   "fade_out_ms": 1800,
+   "nota_fluidez": "v11b: camada antecipada 0.30 s e prolongada 0.50 s; entra em 800 ms e sai em 1800 ms (curva cosseno). Antecipação/cauda escolhidas para manter o nível da v11 sob a regra de mascaramento (folga mínima da voz igual à da v11 ± 0,5 dB)"
   },
   {
    "id": "hall_tom_s36",
