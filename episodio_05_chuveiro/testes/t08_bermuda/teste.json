@@ -1,0 +1,123 @@
+{
+ "perfil": "previa",
+ "colunas": 6,
+ "escala_folha": 0.5,
+ "planos": [
+  {
+   "id": "v0",
+   "cena": "retrato",
+   "dur_s": 0.2,
+   "yaw": 3.14,
+   "cam": [
+    0,
+    1.55,
+    1.5
+   ],
+   "alvo": [
+    0,
+    1.0,
+    0
+   ],
+   "fov": 34,
+   "expressao": "neutro"
+  },
+  {
+   "id": "v1",
+   "cena": "retrato",
+   "dur_s": 0.2,
+   "yaw": 2.6,
+   "cam": [
+    0,
+    1.3,
+    1.3
+   ],
+   "alvo": [
+    0,
+    0.95,
+    0
+   ],
+   "fov": 34,
+   "expressao": "neutro"
+  },
+  {
+   "id": "v2",
+   "cena": "retrato",
+   "dur_s": 0.2,
+   "yaw": 3.14,
+   "cam": [
+    0,
+    0.9,
+    1.1
+   ],
+   "alvo": [
+    0,
+    0.95,
+    0
+   ],
+   "fov": 34,
+   "expressao": "neutro"
+  },
+  {
+   "id": "v3",
+   "cena": "retrato",
+   "dur_s": 0.2,
+   "yaw": 0,
+   "cam": [
+    0,
+    1.4,
+    1.4
+   ],
+   "alvo": [
+    0,
+    0.95,
+    0
+   ],
+   "fov": 34,
+   "expressao": "neutro"
+  },
+  {
+   "id": "v4",
+   "cena": "retrato",
+   "dur_s": 0.2,
+   "yaw": 1.57,
+   "cam": [
+    0,
+    1.2,
+    1.3
+   ],
+   "alvo": [
+    0,
+    0.95,
+    0
+   ],
+   "fov": 34,
+   "expressao": "neutro"
+  },
+  {
+   "id": "v5",
+   "cena": "retrato",
+   "dur_s": 0.2,
+   "yaw": 3.6,
+   "cam": [
+    0,
+    1.7,
+    1.1
+   ],
+   "alvo": [
+    0,
+    0.9,
+    0
+   ],
+   "fov": 34,
+   "expressao": "neutro"
+  }
+ ],
+ "quadros": [
+  2,
+  8,
+  14,
+  20,
+  26,
+  32
+ ]
+}

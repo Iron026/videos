@@ -1,0 +1,405 @@
+{
+ "perfil": "previa",
+ "colunas": 3,
+ "escala_folha": 0.55,
+ "planos": [
+  {
+   "id": "geral",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 52,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.6,
+        1.5,
+        2.25
+       ],
+       "alvo": [
+        0.35,
+        1.25,
+        -0.3
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       2.2,
+       0,
+       1.6
+      ]
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "box",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 46,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.1,
+        1.45,
+        1.9
+       ],
+       "alvo": [
+        0.05,
+        1.35,
+        -0.4
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0.5
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       2.2,
+       0,
+       1.6
+      ]
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pia_espelho",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 44,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        1.0,
+        1.45,
+        1.6
+       ],
+       "alvo": [
+        1.7,
+        1.2,
+        -0.5
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       2.2,
+       0,
+       1.6
+      ]
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "chuveiro",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.55,
+        1.75,
+        0.7
+       ],
+       "alvo": [
+        0,
+        1.98,
+        -0.26
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0.2
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       2.2,
+       0,
+       1.6
+      ]
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "registro",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.5,
+        1.34,
+        -0.02
+       ],
+       "alvo": [
+        0.31,
+        1.12,
+        -0.6
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       2.2,
+       0,
+       1.6
+      ]
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vidro_olho",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 46,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.05,
+        1.5,
+        1.8
+       ],
+       "alvo": [
+        0.58,
+        1.42,
+        0.08
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0.3
+     ]
+    ],
+    "embacado": [
+     [
+      0,
+      0.9
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       2.2,
+       0,
+       1.6
+      ]
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   }
+  }
+ ],
+ "quadros": [
+  4,
+  13,
+  22,
+  31,
+  40,
+  49
+ ]
+}

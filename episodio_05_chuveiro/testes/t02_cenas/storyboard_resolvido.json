@@ -1,0 +1,561 @@
+{
+ "projeto": "episodio_05_chuveiro/testes/t02_cenas",
+ "fps": 30,
+ "quadros": 84,
+ "duracao_s": 2.8,
+ "planos": [
+  {
+   "id": "geral",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 46,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.55,
+        1.45,
+        2.6
+       ],
+       "alvo": [
+        0.05,
+        1.25,
+        -0.2
+       ]
+      }
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       0,
+       0,
+       -0.12
+      ]
+     ]
+    ],
+    "yaw": [
+     [
+      0,
+      0.15
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "relaxado"
+     ]
+    ],
+    "mao0": [
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0.7
+     ]
+    ]
+   },
+   "q0": 0,
+   "q1": 9,
+   "t0": 0.0,
+   "t1": 0.3,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "registro",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.62,
+        1.35,
+        0.55
+       ],
+       "alvo": [
+        0.22,
+        1.12,
+        -0.55
+       ]
+      }
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       0,
+       0,
+       -0.12
+      ]
+     ]
+    ],
+    "yaw": [
+     [
+      0,
+      0.35
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "curioso"
+     ]
+    ],
+    "mao0": [
+     [
+      0,
+      [
+       0.31,
+       1.12,
+       -0.5
+      ]
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0.5
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0.2
+     ]
+    ]
+   },
+   "q0": 9,
+   "q1": 18,
+   "t0": 0.3,
+   "t1": 0.6,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "chuveiro",
+   "cena": "banheiro",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 38,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.45,
+        1.75,
+        0.65
+       ],
+       "alvo": [
+        0,
+        1.98,
+        -0.26
+       ]
+      }
+     ]
+    ]
+   },
+   "personagem": {
+    "raiz": [
+     [
+      0,
+      [
+       0,
+       0,
+       0.25
+      ]
+     ]
+    ],
+    "yaw": [
+     [
+      0,
+      3.14
+     ]
+    ],
+    "expressoes": [
+     [
+      0,
+      "neutro"
+     ]
+    ]
+   },
+   "estado": {
+    "registro": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vapor": [
+     [
+      0,
+      0.2
+     ]
+    ]
+   },
+   "q0": 18,
+   "q1": 27,
+   "t0": 0.6,
+   "t1": 0.9,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "corte_repouso",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.35,
+        0.62,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.36,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ],
+    "def": [
+     [
+      0,
+      0
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      0
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "q0": 27,
+   "q1": 36,
+   "t0": 0.9,
+   "t1": 1.2,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "corte_ligado",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 32,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.22,
+        0.52,
+        1.55
+       ],
+       "alvo": [
+        0,
+        0.38,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "def": [
+     [
+      0,
+      1
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      1
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      1
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 36,
+   "q1": 45,
+   "t0": 1.2,
+   "t1": 1.5,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "corte_meio",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.8,
+        0.75,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0.36,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0.5
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "def": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      0
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      0.3
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 45,
+   "q1": 54,
+   "t0": 1.5,
+   "t1": 1.8,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "_cauda",
+   "cena": "corte",
+   "dur_s": 1.0,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.8,
+        0.75,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0.36,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0.5
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "def": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      0
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      0.3
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 54,
+   "q1": 84,
+   "t0": 1.8,
+   "t1": 2.8,
+   "quadros": 30,
+   "falas": ""
+  }
+ ],
+ "formato": {
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "previa": [
+   540,
+   960
+  ],
+  "zona_legenda": [
+   0.7,
+   0.79
+  ],
+  "area_segura": {
+   "x": [
+    0.06,
+    0.94
+   ],
+   "y": [
+    0.06,
+    0.86
+   ]
+  },
+  "rotulos": {
+   "escala": 1.14,
+   "escala_valor": 1.12,
+   "fundo": "rgba(14,18,34,0.52)",
+   "linha": 1.25,
+   "conter": true
+  },
+  "avisos": {
+   "escala": 1.16
+  }
+ },
+ "identidade": {
+  "fundo": "#202B57",
+  "papel": "#F6F4EC",
+  "destaque": "#F3B544",
+  "fonte": "Montserrat"
+ },
+ "ciencia": "../../ciencia/modelo.json",
+ "erros": [],
+ "avisos": []
+}

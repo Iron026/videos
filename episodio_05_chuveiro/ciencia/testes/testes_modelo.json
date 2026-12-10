@@ -1,0 +1,255 @@
+{
+ "total": 42,
+ "passou": true,
+ "falhas": [],
+ "testes": [
+  {
+   "nome": "R inverno = 8,8 Ω",
+   "passou": true,
+   "valor": 8.8
+  },
+  {
+   "nome": "R verão ≈ 15,13 Ω (220²/3.200 = 15,125)",
+   "passou": true,
+   "valor": 15.125
+  },
+  {
+   "nome": "I inverno = 25 A (nominal máx.)",
+   "passou": true,
+   "valor": 25.0
+  },
+  {
+   "nome": "P = V·I = V²/R (consistência)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "I ≤ corrente nominal máxima em todo estado",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "energia conservada a 4 L/min (P_el = calor na água + perdas)",
+   "passou": true,
+   "valor": "5335.000 + 165.000 = 5500.000 W"
+  },
+  {
+   "nome": "energia conservada a 8 L/min (P_el = calor na água + perdas)",
+   "passou": true,
+   "valor": "5335.000 + 165.000 = 5500.000 W"
+  },
+  {
+   "nome": "5.500 W = 5.500 J por segundo (energia em 1 s)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "eficiência física: 0 < η ≤ 1",
+   "passou": true,
+   "valor": 0.97
+  },
+  {
+   "nome": "4 L/min → ≈ 43,1 °C",
+   "passou": true,
+   "valor": 43.145
+  },
+  {
+   "nome": "8 L/min → ≈ 33,6 °C",
+   "passou": true,
+   "valor": 33.572
+  },
+  {
+   "nome": "narração \"aproximadamente 43\" e \"34\" coerentes com 43,1 e 33,6",
+   "passou": true,
+   "valor": [
+    43,
+    34
+   ]
+  },
+  {
+   "nome": "ΔT(4)/ΔT(8) = 2 (dobra a vazão, metade da elevação)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "ΔT estritamente decrescente com a vazão (1–15,75 L/min)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "ΔT proporcional à potência (mesma vazão)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "verão usa menos potência que inverno; R verão > R inverno",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "registro fechado (fechado) → contatos abertos, 0 W, 0 A",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "registro fechado (fechado) → contatos abertos, 0 W, 0 A",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "ΔT = 0 com potência 0 (circuito aberto)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "cadeia consistente (aberto=True, verao)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "cadeia consistente (aberto=True, inverno)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "cadeia consistente (aberto=False, verao)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "cadeia consistente (aberto=False, inverno)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "contatos: abertos abaixo do limiar, fechados a partir dele (sobrecurso)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "sequência de abertura na ordem física",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "choque NÃO é estado de funcionamento normal (só com falha declarada)",
+   "passou": true,
+   "valor": ""
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (3200 W, 2 L/min)",
+   "passou": true,
+   "valor": 46.28
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (5500 W, 2 L/min)",
+   "passou": true,
+   "valor": 62.29
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (3200 W, 3 L/min)",
+   "passou": true,
+   "valor": 38.85
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (5500 W, 3 L/min)",
+   "passou": true,
+   "valor": 49.53
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (3200 W, 4 L/min)",
+   "passou": true,
+   "valor": 35.14
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (5500 W, 4 L/min)",
+   "passou": true,
+   "valor": 43.14
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (3200 W, 6 L/min)",
+   "passou": true,
+   "valor": 31.43
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (5500 W, 6 L/min)",
+   "passou": true,
+   "valor": 36.76
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (3200 W, 8 L/min)",
+   "passou": true,
+   "valor": 29.57
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (5500 W, 8 L/min)",
+   "passou": true,
+   "valor": 33.57
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (3200 W, 12 L/min)",
+   "passou": true,
+   "valor": 27.71
+  },
+  {
+   "nome": "sem fervura e T_saída ≥ T_entrada (5500 W, 12 L/min)",
+   "passou": true,
+   "valor": 30.38
+  },
+  {
+   "nome": "curva T_saida_4lpm: contínua (salto máx. por quadro ≤ 0,6 °C) e termina no regime",
+   "passou": true,
+   "valor": "salto máx 0.403 °C"
+  },
+  {
+   "nome": "curva T_saida_8lpm: contínua (salto máx. por quadro ≤ 0,6 °C) e termina no regime",
+   "passou": true,
+   "valor": "salto máx 0.202 °C"
+  },
+  {
+   "nome": "curva T_saida_verao_4lpm: contínua (salto máx. por quadro ≤ 0,6 °C) e termina no regime",
+   "passou": true,
+   "valor": "salto máx 0.235 °C"
+  },
+  {
+   "nome": "curva T_saida_inverno_4lpm: contínua (salto máx. por quadro ≤ 0,6 °C) e termina no regime",
+   "passou": true,
+   "valor": "salto máx 0.403 °C"
+  }
+ ],
+ "controles_negativos": [
+  {
+   "nome": "vazões trocadas no rótulo (4 L/min ↔ 33,6 °C)",
+   "reprovou": true
+  },
+  {
+   "nome": "relação direta (ΔT cresce com a vazão) seria detectada",
+   "reprovou": true
+  },
+  {
+   "nome": "aquecimento com circuito aberto seria detectado",
+   "reprovou": true
+  },
+  {
+   "nome": "contatos fechados sem água seriam detectados",
+   "reprovou": true
+  },
+  {
+   "nome": "eficiência 1,10 (calor na água > energia elétrica) é rejeitada pelo limite 0 < η ≤ 1",
+   "reprovou": true
+  },
+  {
+   "nome": "fervura (vazão 0,8 L/min) violaria o limite < 100 °C",
+   "reprovou": true
+  },
+  {
+   "nome": "verão com mais potência que inverno seria detectado",
+   "reprovou": true
+  },
+  {
+   "nome": "contatos fechados com o diafragma em repouso seriam detectados",
+   "reprovou": true
+  }
+ ],
+ "controles_ok": true
+}

@@ -1,0 +1,275 @@
+{
+ "projeto": "episodio_05_chuveiro/testes/t03_chuveiro_ext",
+ "fps": 30,
+ "quadros": 66,
+ "duracao_s": 2.2,
+ "planos": [
+  {
+   "id": "frente",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0,
+        0.2,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.36,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 0,
+   "q1": 9,
+   "t0": 0.0,
+   "t1": 0.3,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "lado",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        3.6,
+        0.4,
+        0.2
+       ],
+       "alvo": [
+        0,
+        0.36,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 9,
+   "q1": 18,
+   "t0": 0.3,
+   "t1": 0.6,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "tresq",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        2.4,
+        -0.6,
+        2.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "q0": 18,
+   "q1": 27,
+   "t0": 0.6,
+   "t1": 0.9,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "selector",
+   "cena": "corte",
+   "dur_s": 0.3,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        1.7,
+        0.25,
+        0.9
+       ],
+       "alvo": [
+        0.55,
+        0.25,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 27,
+   "q1": 36,
+   "t0": 0.9,
+   "t1": 1.2,
+   "quadros": 9,
+   "falas": ""
+  },
+  {
+   "id": "_cauda",
+   "cena": "corte",
+   "dur_s": 1.0,
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        1.7,
+        0.25,
+        0.9
+       ],
+       "alvo": [
+        0.55,
+        0.25,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      0
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "q0": 36,
+   "q1": 66,
+   "t0": 1.2,
+   "t1": 2.2,
+   "quadros": 30,
+   "falas": ""
+  }
+ ],
+ "formato": {
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "previa": [
+   540,
+   960
+  ],
+  "zona_legenda": [
+   0.7,
+   0.79
+  ],
+  "area_segura": {
+   "x": [
+    0.06,
+    0.94
+   ],
+   "y": [
+    0.06,
+    0.86
+   ]
+  },
+  "rotulos": {
+   "escala": 1.14,
+   "escala_valor": 1.12,
+   "fundo": "rgba(14,18,34,0.52)",
+   "linha": 1.25,
+   "conter": true
+  },
+  "avisos": {
+   "escala": 1.16
+  }
+ },
+ "identidade": {
+  "fundo": "#202B57",
+  "papel": "#F6F4EC",
+  "destaque": "#F3B544",
+  "fonte": "Montserrat"
+ },
+ "ciencia": "../../ciencia/modelo.json",
+ "erros": [],
+ "avisos": []
+}

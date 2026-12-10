@@ -1,0 +1,7 @@
+{
+ "_nota": "EP05 — ANIMATIC: só a narração original (sem efeitos e sem música). O desenho de som (gravações reais CC0/licença conferida, sincronizadas a eventos da animação; Manual A5) está planejado por plano em decupagem/decupagem.md (coluna Som) e entra depois da aprovação do animatic. Eu meço, não escuto: a aprovação auditiva é do proprietário.",
+ "voz": {"db": 0.0, "funcao": "narração original ElevenLabs (voz Will), sem alteração de velocidade, timbre ou conteúdo"},
+ "musica": null,
+ "efeitos": [],
+ "fora_de_proposito": "sem whoosh, riser, sub-grave, pop, ding, impacto cinematográfico ou sons sintéticos (Manual A5 e Parte B)"
+}

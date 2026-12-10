@@ -1,0 +1,5446 @@
+{
+ "versao": 1,
+ "fonte_audio": {
+  "arquivo": "voz/original/EP05_narracao_original.mp3",
+  "sha256": "3e5b3542df6cf80e5a4d854c166c16a43fb7e34c1b0f79f087b787c1c8e6cd27",
+  "duracao_s": 146.991
+ },
+ "metodo": {
+  "transcricao": "faster-whisper medium int8 CPU, pt, beam 5, word_timestamps, sem VAD; tempos frase a frase com o roteiro como prompt",
+  "conferencia": "faster-whisper small (mesmos parâmetros)",
+  "refino": "mínimo de energia RMS 10 ms (±80 ms) nos limites interpolados; recorte em silêncios < -45 dBFS ≥ 120 ms",
+  "mediana_delta_small_s": 0.12,
+  "p95_delta_small_s": 0.289,
+  "inicio_frase_menos_fim_silencio_s": {
+   "n": 26,
+   "mediana": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "correcoes_palavra_curta": [],
+  "frases_alinhadas_com_roteiro": "27/27",
+  "diferenca_inicio_frase_vs_global_s": {
+   "mediana": 0.015,
+   "p95": 0.199,
+   "max": 0.29
+  }
+ },
+ "n_palavras": 364,
+ "palavras": [
+  {
+   "i": 0,
+   "texto": "Opa!",
+   "frase": 0,
+   "ini": 0.0,
+   "fim": 0.6,
+   "p": 0.931,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    0.0,
+    0.62
+   ],
+   "delta_small": 0.0
+  },
+  {
+   "i": 1,
+   "texto": "Esse",
+   "frase": 0,
+   "ini": 0.98,
+   "fim": 1.3,
+   "p": 0.913,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    0.96,
+    1.32
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 2,
+   "texto": "banho",
+   "frase": 0,
+   "ini": 1.3,
+   "fim": 1.72,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    1.32,
+    1.7
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 3,
+   "texto": "não",
+   "frase": 0,
+   "ini": 1.72,
+   "fim": 2.0,
+   "p": 0.977,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    1.7,
+    2.02
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 4,
+   "texto": "começou",
+   "frase": 0,
+   "ini": 2.0,
+   "fim": 2.38,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    2.02,
+    2.38
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 5,
+   "texto": "muito",
+   "frase": 0,
+   "ini": 2.38,
+   "fim": 2.74,
+   "p": 0.913,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    2.38,
+    2.74
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 6,
+   "texto": "bem!",
+   "frase": 0,
+   "ini": 2.74,
+   "fim": 2.88,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    2.74,
+    2.98
+   ],
+   "delta_small": -0.22
+  },
+  {
+   "i": 7,
+   "texto": "Água",
+   "frase": 1,
+   "ini": 3.4,
+   "fim": 3.865,
+   "p": 0.911,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    3.46,
+    3.84
+   ],
+   "delta_small": 0.0
+  },
+  {
+   "i": 8,
+   "texto": "e",
+   "frase": 1,
+   "ini": 3.865,
+   "fim": 4.045,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    3.84,
+    4.04
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 9,
+   "texto": "eletricidade...",
+   "frase": 1,
+   "ini": 4.045,
+   "fim": 5.03,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    4.04,
+    5.06
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 10,
+   "texto": "dentro",
+   "frase": 1,
+   "ini": 5.19,
+   "fim": 5.525,
+   "p": 0.95,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    5.06,
+    5.54
+   ],
+   "delta_small": -0.29
+  },
+  {
+   "i": 11,
+   "texto": "do",
+   "frase": 1,
+   "ini": 5.525,
+   "fim": 5.845,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    5.54,
+    5.84
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 12,
+   "texto": "mesmo",
+   "frase": 1,
+   "ini": 5.845,
+   "fim": 6.145,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    5.84,
+    6.16
+   ],
+   "delta_small": -0.205
+  },
+  {
+   "i": 13,
+   "texto": "aparelho?",
+   "frase": 1,
+   "ini": 6.145,
+   "fim": 6.68,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    6.16,
+    7.04
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 14,
+   "texto": "Parece",
+   "frase": 1,
+   "ini": 7.185,
+   "fim": 7.385,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    7.18,
+    7.38
+   ],
+   "delta_small": -0.225
+  },
+  {
+   "i": 15,
+   "texto": "uma",
+   "frase": 1,
+   "ini": 7.385,
+   "fim": 7.645,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    7.38,
+    7.66
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 16,
+   "texto": "combinação",
+   "frase": 1,
+   "ini": 7.645,
+   "fim": 8.085,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    7.66,
+    8.08
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 17,
+   "texto": "perigosa,",
+   "frase": 1,
+   "ini": 8.085,
+   "fim": 8.725,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    8.08,
+    8.74
+   ],
+   "delta_small": -0.165
+  },
+  {
+   "i": 18,
+   "texto": "não",
+   "frase": 1,
+   "ini": 8.825,
+   "fim": 8.885,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    8.78,
+    8.9
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 19,
+   "texto": "é?",
+   "frase": 1,
+   "ini": 8.885,
+   "fim": 8.965,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    8.9,
+    9.08
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 20,
+   "texto": "Mas",
+   "frase": 2,
+   "ini": 9.4,
+   "fim": 9.63,
+   "p": 0.817,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    9.44,
+    9.64
+   ],
+   "delta_small": -0.02
+  },
+  {
+   "i": 21,
+   "texto": "como",
+   "frase": 2,
+   "ini": 9.79,
+   "fim": 10.07,
+   "p": 0.939,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    9.64,
+    10.06
+   ],
+   "delta_small": -0.21
+  },
+  {
+   "i": 22,
+   "texto": "o",
+   "frase": 2,
+   "ini": 10.07,
+   "fim": 10.23,
+   "p": 0.947,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    10.06,
+    10.22
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 23,
+   "texto": "chuveiro",
+   "frase": 2,
+   "ini": 10.23,
+   "fim": 10.57,
+   "p": 0.92,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    10.22,
+    10.56
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 24,
+   "texto": "elétrico",
+   "frase": 2,
+   "ini": 10.57,
+   "fim": 11.05,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    10.56,
+    11.06
+   ],
+   "delta_small": -0.15
+  },
+  {
+   "i": 25,
+   "texto": "consegue",
+   "frase": 2,
+   "ini": 11.05,
+   "fim": 11.43,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    11.06,
+    11.44
+   ],
+   "delta_small": -0.13
+  },
+  {
+   "i": 26,
+   "texto": "transformar",
+   "frase": 2,
+   "ini": 11.43,
+   "fim": 12.21,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    11.44,
+    12.18
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 27,
+   "texto": "água",
+   "frase": 2,
+   "ini": 12.21,
+   "fim": 12.39,
+   "p": 0.973,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    12.18,
+    12.42
+   ],
+   "delta_small": -0.17
+  },
+  {
+   "i": 28,
+   "texto": "fria",
+   "frase": 2,
+   "ini": 12.39,
+   "fim": 12.91,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    12.42,
+    12.88
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 29,
+   "texto": "em",
+   "frase": 2,
+   "ini": 12.91,
+   "fim": 13.15,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    12.88,
+    13.14
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 30,
+   "texto": "água",
+   "frase": 2,
+   "ini": 13.15,
+   "fim": 13.36,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    13.14,
+    13.52
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 31,
+   "texto": "quente",
+   "frase": 2,
+   "ini": 13.51,
+   "fim": 13.87,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    13.52,
+    13.86
+   ],
+   "delta_small": -0.23
+  },
+  {
+   "i": 32,
+   "texto": "em",
+   "frase": 2,
+   "ini": 13.87,
+   "fim": 14.13,
+   "p": 0.991,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    13.86,
+    14.12
+   ],
+   "delta_small": -0.07
+  },
+  {
+   "i": 33,
+   "texto": "apenas",
+   "frase": 2,
+   "ini": 14.13,
+   "fim": 14.51,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    14.12,
+    14.44
+   ],
+   "delta_small": -0.17
+  },
+  {
+   "i": 34,
+   "texto": "alguns",
+   "frase": 2,
+   "ini": 14.51,
+   "fim": 14.75,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    14.44,
+    14.76
+   ],
+   "delta_small": -0.25
+  },
+  {
+   "i": 35,
+   "texto": "segundos?",
+   "frase": 2,
+   "ini": 14.75,
+   "fim": 15.21,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    14.76,
+    15.24
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 36,
+   "texto": "A",
+   "frase": 3,
+   "ini": 15.66,
+   "fim": 16.03,
+   "p": 0.904,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    15.74,
+    16.02
+   ],
+   "delta_small": -0.02
+  },
+  {
+   "i": 37,
+   "texto": "resposta",
+   "frase": 3,
+   "ini": 16.03,
+   "fim": 16.43,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    16.02,
+    16.44
+   ],
+   "delta_small": -0.25
+  },
+  {
+   "i": 38,
+   "texto": "está",
+   "frase": 3,
+   "ini": 16.43,
+   "fim": 16.75,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    16.44,
+    16.74
+   ],
+   "delta_small": -0.25
+  },
+  {
+   "i": 39,
+   "texto": "escondida",
+   "frase": 3,
+   "ini": 16.75,
+   "fim": 17.35,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    16.74,
+    17.36
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 40,
+   "texto": "lá",
+   "frase": 3,
+   "ini": 17.35,
+   "fim": 17.69,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    17.36,
+    17.7
+   ],
+   "delta_small": -0.17
+  },
+  {
+   "i": 41,
+   "texto": "dentro.",
+   "frase": 3,
+   "ini": 17.69,
+   "fim": 17.99,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    17.7,
+    18.06
+   ],
+   "delta_small": -0.19
+  },
+  {
+   "i": 42,
+   "texto": "Tudo",
+   "frase": 4,
+   "ini": 18.44,
+   "fim": 18.66,
+   "p": 0.983,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    18.42,
+    18.64
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 43,
+   "texto": "começa",
+   "frase": 4,
+   "ini": 18.66,
+   "fim": 19.14,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    18.64,
+    19.16
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 44,
+   "texto": "quando",
+   "frase": 4,
+   "ini": 19.14,
+   "fim": 19.44,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    19.16,
+    19.44
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 45,
+   "texto": "você",
+   "frase": 4,
+   "ini": 19.44,
+   "fim": 19.86,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    19.44,
+    19.86
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 46,
+   "texto": "abre",
+   "frase": 4,
+   "ini": 19.86,
+   "fim": 20.08,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    19.86,
+    20.08
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 47,
+   "texto": "o",
+   "frase": 4,
+   "ini": 20.08,
+   "fim": 20.3,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    20.08,
+    20.3
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 48,
+   "texto": "registro.",
+   "frase": 4,
+   "ini": 20.3,
+   "fim": 20.68,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    20.3,
+    20.98
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 49,
+   "texto": "A",
+   "frase": 5,
+   "ini": 21.09,
+   "fim": 21.325,
+   "p": 0.865,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    21.08,
+    21.32
+   ],
+   "delta_small": -0.07
+  },
+  {
+   "i": 50,
+   "texto": "água",
+   "frase": 5,
+   "ini": 21.325,
+   "fim": 21.665,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    21.32,
+    21.66
+   ],
+   "delta_small": -0.125
+  },
+  {
+   "i": 51,
+   "texto": "entra",
+   "frase": 5,
+   "ini": 21.665,
+   "fim": 22.025,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    21.66,
+    22.02
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 52,
+   "texto": "no",
+   "frase": 5,
+   "ini": 22.025,
+   "fim": 22.185,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    22.02,
+    22.2
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 53,
+   "texto": "chuveiro",
+   "frase": 5,
+   "ini": 22.185,
+   "fim": 22.64,
+   "p": 0.977,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    22.2,
+    22.74
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 54,
+   "texto": "e",
+   "frase": 5,
+   "ini": 22.81,
+   "fim": 22.985,
+   "p": 0.87,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    22.74,
+    22.94
+   ],
+   "delta_small": -0.15
+  },
+  {
+   "i": 55,
+   "texto": "sua",
+   "frase": 5,
+   "ini": 22.985,
+   "fim": 23.105,
+   "p": 0.952,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    22.94,
+    23.12
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 56,
+   "texto": "pressão",
+   "frase": 5,
+   "ini": 23.105,
+   "fim": 23.605,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    23.12,
+    23.58
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 57,
+   "texto": "deforma",
+   "frase": 5,
+   "ini": 23.605,
+   "fim": 24.185,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    23.58,
+    24.14
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 58,
+   "texto": "uma",
+   "frase": 5,
+   "ini": 24.185,
+   "fim": 24.385,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    24.14,
+    24.42
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 59,
+   "texto": "pequena",
+   "frase": 5,
+   "ini": 24.53,
+   "fim": 24.825,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    24.42,
+    24.82
+   ],
+   "delta_small": -0.27
+  },
+  {
+   "i": 60,
+   "texto": "membrana",
+   "frase": 5,
+   "ini": 24.825,
+   "fim": 25.265,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    24.82,
+    25.24
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 61,
+   "texto": "flexível,",
+   "frase": 5,
+   "ini": 25.265,
+   "fim": 25.85,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    25.24,
+    25.94
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 62,
+   "texto": "chamada",
+   "frase": 5,
+   "ini": 26.165,
+   "fim": 26.545,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    26.18,
+    26.52
+   ],
+   "delta_small": -0.245
+  },
+  {
+   "i": 63,
+   "texto": "diafragma.",
+   "frase": 5,
+   "ini": 26.545,
+   "fim": 27.24,
+   "p": 0.977,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    26.52,
+    27.32
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 64,
+   "texto": "Essa",
+   "frase": 6,
+   "ini": 27.56,
+   "fim": 27.82,
+   "p": 0.701,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    27.32,
+    27.8
+   ],
+   "delta_small": -0.34
+  },
+  {
+   "i": 65,
+   "texto": "membrana",
+   "frase": 6,
+   "ini": 27.82,
+   "fim": 28.36,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    27.8,
+    28.36
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 66,
+   "texto": "movimenta",
+   "frase": 6,
+   "ini": 28.36,
+   "fim": 29.0,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    28.36,
+    28.98
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 67,
+   "texto": "um",
+   "frase": 6,
+   "ini": 29.0,
+   "fim": 29.14,
+   "p": 0.238,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    28.98,
+    29.14
+   ]
+  },
+  {
+   "i": 68,
+   "texto": "mecanismo",
+   "frase": 6,
+   "ini": 29.14,
+   "fim": 29.64,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    29.14,
+    29.68
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 69,
+   "texto": "que",
+   "frase": 6,
+   "ini": 29.64,
+   "fim": 29.98,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    29.68,
+    30.0
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 70,
+   "texto": "fecha",
+   "frase": 6,
+   "ini": 29.98,
+   "fim": 30.24,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    30.0,
+    30.22
+   ],
+   "delta_small": -0.24
+  },
+  {
+   "i": 71,
+   "texto": "os",
+   "frase": 6,
+   "ini": 30.24,
+   "fim": 30.5,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    30.22,
+    30.48
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 72,
+   "texto": "contatos",
+   "frase": 6,
+   "ini": 30.5,
+   "fim": 30.9,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    30.48,
+    30.88
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 73,
+   "texto": "elétricos,",
+   "frase": 6,
+   "ini": 30.9,
+   "fim": 31.47,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    30.88,
+    31.66
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 74,
+   "texto": "permitindo",
+   "frase": 6,
+   "ini": 31.78,
+   "fim": 32.2,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    31.78,
+    32.18
+   ],
+   "delta_small": -0.26
+  },
+  {
+   "i": 75,
+   "texto": "que",
+   "frase": 6,
+   "ini": 32.2,
+   "fim": 32.34,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    32.18,
+    32.34
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 76,
+   "texto": "a",
+   "frase": 6,
+   "ini": 32.34,
+   "fim": 32.52,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    32.34,
+    32.54
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 77,
+   "texto": "corrente",
+   "frase": 6,
+   "ini": 32.52,
+   "fim": 32.82,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    32.54,
+    32.82
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 78,
+   "texto": "atravesse",
+   "frase": 6,
+   "ini": 32.82,
+   "fim": 33.44,
+   "p": 0.795,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    32.82,
+    33.44
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 79,
+   "texto": "a",
+   "frase": 6,
+   "ini": 33.44,
+   "fim": 33.64,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    33.44,
+    33.64
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 80,
+   "texto": "resistência.",
+   "frase": 6,
+   "ini": 33.64,
+   "fim": 34.13,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    33.64,
+    34.36
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 81,
+   "texto": "Tudo",
+   "frase": 7,
+   "ini": 34.47,
+   "fim": 34.805,
+   "p": 0.9,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    34.48,
+    34.78
+   ],
+   "delta_small": -0.07
+  },
+  {
+   "i": 82,
+   "texto": "isso",
+   "frase": 7,
+   "ini": 34.805,
+   "fim": 35.065,
+   "p": 0.969,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    34.78,
+    35.08
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 83,
+   "texto": "acontece",
+   "frase": 7,
+   "ini": 35.065,
+   "fim": 35.685,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    35.08,
+    35.66
+   ],
+   "delta_small": -0.125
+  },
+  {
+   "i": 84,
+   "texto": "automaticamente!",
+   "frase": 7,
+   "ini": 35.685,
+   "fim": 36.845,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    35.66,
+    36.96
+   ],
+   "delta_small": -0.305
+  },
+  {
+   "i": 85,
+   "texto": "Mas",
+   "frase": 8,
+   "ini": 37.29,
+   "fim": 37.605,
+   "p": 0.732,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    37.32,
+    37.54
+   ],
+   "delta_small": -0.05
+  },
+  {
+   "i": 86,
+   "texto": "por",
+   "frase": 8,
+   "ini": 37.605,
+   "fim": 37.945,
+   "p": 0.902,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    37.54,
+    37.94
+   ],
+   "delta_small": -0.165
+  },
+  {
+   "i": 87,
+   "texto": "que",
+   "frase": 8,
+   "ini": 37.945,
+   "fim": 38.085,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    37.94,
+    38.06
+   ],
+   "delta_small": -0.205
+  },
+  {
+   "i": 88,
+   "texto": "a",
+   "frase": 8,
+   "ini": 38.085,
+   "fim": 38.405,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    38.06,
+    38.3
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 89,
+   "texto": "resistência",
+   "frase": 8,
+   "ini": 38.405,
+   "fim": 38.725,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    38.3,
+    38.74
+   ],
+   "delta_small": -0.305
+  },
+  {
+   "i": 90,
+   "texto": "esquenta?",
+   "frase": 8,
+   "ini": 38.725,
+   "fim": 39.2,
+   "p": 0.988,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    38.74,
+    39.24
+   ],
+   "delta_small": -0.125
+  },
+  {
+   "i": 91,
+   "texto": "Dentro",
+   "frase": 9,
+   "ini": 39.62,
+   "fim": 40.04,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    39.64,
+    40.02
+   ],
+   "delta_small": 0.02
+  },
+  {
+   "i": 92,
+   "texto": "do",
+   "frase": 9,
+   "ini": 40.04,
+   "fim": 40.18,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    40.02,
+    40.2
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 93,
+   "texto": "metal,",
+   "frase": 9,
+   "ini": 40.18,
+   "fim": 40.48,
+   "p": 0.989,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    40.2,
+    40.5
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 94,
+   "texto": "os",
+   "frase": 9,
+   "ini": 40.76,
+   "fim": 40.94,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    40.76,
+    40.94
+   ],
+   "delta_small": -0.02
+  },
+  {
+   "i": 95,
+   "texto": "elétrons",
+   "frase": 9,
+   "ini": 40.94,
+   "fim": 41.4,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    40.94,
+    41.4
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 96,
+   "texto": "interagem",
+   "frase": 9,
+   "ini": 41.4,
+   "fim": 42.02,
+   "p": 0.991,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    41.4,
+    42.0
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 97,
+   "texto": "com",
+   "frase": 9,
+   "ini": 42.02,
+   "fim": 42.26,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    42.0,
+    42.24
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 98,
+   "texto": "a",
+   "frase": 9,
+   "ini": 42.26,
+   "fim": 42.46,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    42.24,
+    42.46
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 99,
+   "texto": "estrutura",
+   "frase": 9,
+   "ini": 42.46,
+   "fim": 42.84,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    42.46,
+    42.84
+   ],
+   "delta_small": -0.22
+  },
+  {
+   "i": 100,
+   "texto": "do",
+   "frase": 9,
+   "ini": 42.84,
+   "fim": 43.04,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    42.84,
+    43.08
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 101,
+   "texto": "material,",
+   "frase": 9,
+   "ini": 43.04,
+   "fim": 43.46,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    43.08,
+    43.46
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 102,
+   "texto": "transferindo",
+   "frase": 9,
+   "ini": 43.94,
+   "fim": 44.34,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    44.0,
+    44.32
+   ],
+   "delta_small": -0.26
+  },
+  {
+   "i": 103,
+   "texto": "energia",
+   "frase": 9,
+   "ini": 44.34,
+   "fim": 44.86,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    44.32,
+    44.86
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 104,
+   "texto": "e",
+   "frase": 9,
+   "ini": 44.86,
+   "fim": 45.12,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    44.86,
+    45.14
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 105,
+   "texto": "aumentando",
+   "frase": 9,
+   "ini": 45.12,
+   "fim": 45.74,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    45.14,
+    45.72
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 106,
+   "texto": "sua",
+   "frase": 9,
+   "ini": 45.74,
+   "fim": 45.9,
+   "p": 0.926,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    45.72,
+    45.9
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 107,
+   "texto": "agitação",
+   "frase": 9,
+   "ini": 45.9,
+   "fim": 46.46,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    45.9,
+    46.48
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 108,
+   "texto": "térmica.",
+   "frase": 9,
+   "ini": 46.46,
+   "fim": 46.9,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    46.48,
+    46.96
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 109,
+   "texto": "Esse",
+   "frase": 10,
+   "ini": 47.22,
+   "fim": 47.54,
+   "p": 0.79,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    47.26,
+    47.54
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 110,
+   "texto": "fenômeno",
+   "frase": 10,
+   "ini": 47.54,
+   "fim": 48.0,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    47.54,
+    48.0
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 111,
+   "texto": "é",
+   "frase": 10,
+   "ini": 48.0,
+   "fim": 48.24,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    48.0,
+    48.22
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 112,
+   "texto": "conhecido",
+   "frase": 10,
+   "ini": 48.24,
+   "fim": 48.66,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    48.22,
+    48.66
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 113,
+   "texto": "como",
+   "frase": 10,
+   "ini": 48.66,
+   "fim": 48.94,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    48.66,
+    48.92
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 114,
+   "texto": "efeito",
+   "frase": 10,
+   "ini": 48.94,
+   "fim": 49.34,
+   "p": 0.85,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    48.92,
+    49.36
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 115,
+   "texto": "Joule:",
+   "frase": 10,
+   "ini": 49.34,
+   "fim": 49.77,
+   "p": 0.583,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    49.36,
+    49.82
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 116,
+   "texto": "a",
+   "frase": 10,
+   "ini": 50.18,
+   "fim": 50.4,
+   "p": 0.987,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    50.14,
+    50.42
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 117,
+   "texto": "transformação",
+   "frase": 10,
+   "ini": 50.4,
+   "fim": 51.0,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    50.42,
+    50.98
+   ],
+   "delta_small": -0.24
+  },
+  {
+   "i": 118,
+   "texto": "de",
+   "frase": 10,
+   "ini": 51.0,
+   "fim": 51.16,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    50.98,
+    51.16
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 119,
+   "texto": "energia",
+   "frase": 10,
+   "ini": 51.16,
+   "fim": 51.64,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    51.16,
+    51.64
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 120,
+   "texto": "elétrica",
+   "frase": 10,
+   "ini": 51.64,
+   "fim": 52.13,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    51.64,
+    52.16
+   ],
+   "delta_small": -0.22
+  },
+  {
+   "i": 121,
+   "texto": "em",
+   "frase": 10,
+   "ini": 52.25,
+   "fim": 52.46,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    52.16,
+    52.46
+   ],
+   "delta_small": -0.19
+  },
+  {
+   "i": 122,
+   "texto": "energia",
+   "frase": 10,
+   "ini": 52.46,
+   "fim": 52.98,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    52.46,
+    52.98
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 123,
+   "texto": "térmica.",
+   "frase": 10,
+   "ini": 52.98,
+   "fim": 53.41,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    52.98,
+    53.48
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 124,
+   "texto": "Um",
+   "frase": 11,
+   "ini": 53.78,
+   "fim": 53.975,
+   "p": 0.819,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    53.48,
+    53.96
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 125,
+   "texto": "chuveiro",
+   "frase": 11,
+   "ini": 53.975,
+   "fim": 54.375,
+   "p": 0.959,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    53.96,
+    54.36
+   ],
+   "delta_small": -0.095
+  },
+  {
+   "i": 126,
+   "texto": "de",
+   "frase": 11,
+   "ini": 54.375,
+   "fim": 54.815,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    54.36,
+    54.72
+   ],
+   "delta_small": -0.075
+  },
+  {
+   "i": 127,
+   "texto": "cinco",
+   "frase": 11,
+   "ini": 54.815,
+   "fim": 55.095,
+   "p": 0.001,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    54.72,
+    54.945
+   ]
+  },
+  {
+   "i": 128,
+   "texto": "mil",
+   "frase": 11,
+   "ini": 55.095,
+   "fim": 55.335,
+   "p": 0.972,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    54.945,
+    55.105
+   ]
+  },
+  {
+   "i": 129,
+   "texto": "e",
+   "frase": 11,
+   "ini": 55.335,
+   "fim": 55.435,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    55.105,
+    55.315
+   ]
+  },
+  {
+   "i": 130,
+   "texto": "quinhentos",
+   "frase": 11,
+   "ini": 55.435,
+   "fim": 55.875,
+   "p": 0.972,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    55.315,
+    55.68
+   ]
+  },
+  {
+   "i": 131,
+   "texto": "watts",
+   "frase": 11,
+   "ini": 55.875,
+   "fim": 56.19,
+   "p": 0.853,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    55.68,
+    56.26
+   ]
+  },
+  {
+   "i": 132,
+   "texto": "converte",
+   "frase": 11,
+   "ini": 56.35,
+   "fim": 57.055,
+   "p": 0.951,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    56.26,
+    57.04
+   ],
+   "delta_small": -0.81
+  },
+  {
+   "i": 133,
+   "texto": "cinco",
+   "frase": 11,
+   "ini": 57.055,
+   "fim": 57.455,
+   "p": 0.688,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    57.04,
+    57.465
+   ]
+  },
+  {
+   "i": 134,
+   "texto": "mil",
+   "frase": 11,
+   "ini": 57.455,
+   "fim": 57.755,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    57.465,
+    57.535
+   ]
+  },
+  {
+   "i": 135,
+   "texto": "e",
+   "frase": 11,
+   "ini": 57.755,
+   "fim": 57.915,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    57.535,
+    57.755
+   ]
+  },
+  {
+   "i": 136,
+   "texto": "quinhentos",
+   "frase": 11,
+   "ini": 57.915,
+   "fim": 58.475,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    57.755,
+    58.34
+   ]
+  },
+  {
+   "i": 137,
+   "texto": "joules",
+   "frase": 11,
+   "ini": 58.475,
+   "fim": 58.835,
+   "p": 0.908,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    58.34,
+    58.84
+   ],
+   "delta_small": -0.315
+  },
+  {
+   "i": 138,
+   "texto": "de",
+   "frase": 11,
+   "ini": 58.835,
+   "fim": 59.075,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    58.84,
+    59.06
+   ],
+   "delta_small": -0.035
+  },
+  {
+   "i": 139,
+   "texto": "energia",
+   "frase": 11,
+   "ini": 59.075,
+   "fim": 59.515,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    59.06,
+    59.52
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 140,
+   "texto": "a",
+   "frase": 11,
+   "ini": 59.515,
+   "fim": 59.995,
+   "p": 0.988,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    59.52,
+    59.98
+   ],
+   "delta_small": -0.075
+  },
+  {
+   "i": 141,
+   "texto": "cada",
+   "frase": 11,
+   "ini": 59.995,
+   "fim": 60.235,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    59.98,
+    60.24
+   ],
+   "delta_small": -0.295
+  },
+  {
+   "i": 142,
+   "texto": "segundo!",
+   "frase": 11,
+   "ini": 60.235,
+   "fim": 60.755,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    60.24,
+    60.8
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 143,
+   "texto": "Enquanto",
+   "frase": 12,
+   "ini": 61.14,
+   "fim": 61.56,
+   "p": 0.979,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    61.24,
+    61.52
+   ],
+   "delta_small": -0.24
+  },
+  {
+   "i": 144,
+   "texto": "a",
+   "frase": 12,
+   "ini": 61.56,
+   "fim": 61.78,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    61.52,
+    61.84
+   ],
+   "delta_small": -0.22
+  },
+  {
+   "i": 145,
+   "texto": "água",
+   "frase": 12,
+   "ini": 61.78,
+   "fim": 61.98,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    61.84,
+    62.02
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 146,
+   "texto": "passa",
+   "frase": 12,
+   "ini": 61.98,
+   "fim": 62.38,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    62.02,
+    62.38
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 147,
+   "texto": "pela",
+   "frase": 12,
+   "ini": 62.38,
+   "fim": 62.62,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    62.38,
+    62.62
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 148,
+   "texto": "resistência,",
+   "frase": 12,
+   "ini": 62.62,
+   "fim": 63.28,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    62.62,
+    63.44
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 149,
+   "texto": "recebe",
+   "frase": 12,
+   "ini": 63.7,
+   "fim": 63.98,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    63.76,
+    63.98
+   ],
+   "delta_small": -0.28
+  },
+  {
+   "i": 150,
+   "texto": "grande",
+   "frase": 12,
+   "ini": 63.98,
+   "fim": 64.32,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    63.98,
+    64.32
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 151,
+   "texto": "parte",
+   "frase": 12,
+   "ini": 64.32,
+   "fim": 64.7,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    64.32,
+    64.7
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 152,
+   "texto": "dessa",
+   "frase": 12,
+   "ini": 64.7,
+   "fim": 64.92,
+   "p": 0.945,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    64.7,
+    64.92
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 153,
+   "texto": "energia",
+   "frase": 12,
+   "ini": 64.92,
+   "fim": 65.42,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    64.92,
+    65.4
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 154,
+   "texto": "na",
+   "frase": 12,
+   "ini": 65.42,
+   "fim": 65.66,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    65.4,
+    65.68
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 155,
+   "texto": "forma",
+   "frase": 12,
+   "ini": 65.66,
+   "fim": 65.94,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    65.68,
+    65.94
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 156,
+   "texto": "de",
+   "frase": 12,
+   "ini": 65.94,
+   "fim": 66.16,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    65.94,
+    66.16
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 157,
+   "texto": "calor.",
+   "frase": 12,
+   "ini": 66.16,
+   "fim": 66.39,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    66.16,
+    66.46
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 158,
+   "texto": "Ela",
+   "frase": 13,
+   "ini": 66.71,
+   "fim": 67.025,
+   "p": 0.806,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    66.74,
+    67.02
+   ],
+   "delta_small": -0.01
+  },
+  {
+   "i": 159,
+   "texto": "entra",
+   "frase": 13,
+   "ini": 67.025,
+   "fim": 67.325,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    67.02,
+    67.34
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 160,
+   "texto": "fria...",
+   "frase": 13,
+   "ini": 67.325,
+   "fim": 68.185,
+   "p": 0.665,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    67.34,
+    67.94
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 161,
+   "texto": "e",
+   "frase": 13,
+   "ini": 68.185,
+   "fim": 68.285,
+   "p": 0.751,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    67.94,
+    68.3
+   ],
+   "delta_small": -0.505
+  },
+  {
+   "i": 162,
+   "texto": "sai",
+   "frase": 13,
+   "ini": 68.285,
+   "fim": 68.53,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    68.3,
+    68.64
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 163,
+   "texto": "quente!",
+   "frase": 13,
+   "ini": 68.69,
+   "fim": 69.14,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    68.64,
+    69.2
+   ],
+   "delta_small": -0.21
+  },
+  {
+   "i": 164,
+   "texto": "Mas",
+   "frase": 14,
+   "ini": 69.52,
+   "fim": 69.86,
+   "p": 0.907,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    69.54,
+    69.84
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 165,
+   "texto": "você",
+   "frase": 14,
+   "ini": 69.86,
+   "fim": 70.14,
+   "p": 0.927,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    69.84,
+    70.16
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 166,
+   "texto": "já",
+   "frase": 14,
+   "ini": 70.14,
+   "fim": 70.34,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    70.16,
+    70.36
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 167,
+   "texto": "percebeu",
+   "frase": 14,
+   "ini": 70.34,
+   "fim": 70.86,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    70.36,
+    70.84
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 168,
+   "texto": "que,",
+   "frase": 14,
+   "ini": 70.86,
+   "fim": 71.1,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    70.84,
+    71.1
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 169,
+   "texto": "quando",
+   "frase": 14,
+   "ini": 71.18,
+   "fim": 71.44,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    71.16,
+    71.42
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 170,
+   "texto": "diminui",
+   "frase": 14,
+   "ini": 71.44,
+   "fim": 71.92,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    71.42,
+    71.92
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 171,
+   "texto": "a",
+   "frase": 14,
+   "ini": 71.92,
+   "fim": 72.08,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    71.92,
+    72.08
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 172,
+   "texto": "vazão",
+   "frase": 14,
+   "ini": 72.08,
+   "fim": 72.36,
+   "p": 0.892,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    72.08,
+    72.36
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 173,
+   "texto": "do",
+   "frase": 14,
+   "ini": 72.36,
+   "fim": 72.54,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    72.36,
+    72.54
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 174,
+   "texto": "chuveiro,",
+   "frase": 14,
+   "ini": 72.54,
+   "fim": 72.93,
+   "p": 0.967,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    72.54,
+    72.98
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 175,
+   "texto": "a",
+   "frase": 14,
+   "ini": 73.22,
+   "fim": 73.34,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    73.16,
+    73.32
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 176,
+   "texto": "água",
+   "frase": 14,
+   "ini": 73.34,
+   "fim": 73.44,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    73.32,
+    73.44
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 177,
+   "texto": "pode",
+   "frase": 14,
+   "ini": 73.44,
+   "fim": 73.7,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    73.44,
+    73.72
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 178,
+   "texto": "ficar",
+   "frase": 14,
+   "ini": 73.7,
+   "fim": 74.08,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    73.72,
+    74.08
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 179,
+   "texto": "mais",
+   "frase": 14,
+   "ini": 74.08,
+   "fim": 74.5,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    74.08,
+    74.52
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 180,
+   "texto": "quente?",
+   "frase": 14,
+   "ini": 74.5,
+   "fim": 74.8,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    74.52,
+    74.88
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 181,
+   "texto": "Imagine",
+   "frase": 15,
+   "ini": 75.19,
+   "fim": 75.68,
+   "p": 0.932,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    75.22,
+    75.64
+   ],
+   "delta_small": -0.05
+  },
+  {
+   "i": 182,
+   "texto": "dois",
+   "frase": 15,
+   "ini": 75.68,
+   "fim": 76.04,
+   "p": 0.99,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    75.64,
+    76.04
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 183,
+   "texto": "chuveiros",
+   "frase": 15,
+   "ini": 76.04,
+   "fim": 76.54,
+   "p": 0.855,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    76.04,
+    76.54
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 184,
+   "texto": "funcionando",
+   "frase": 15,
+   "ini": 76.54,
+   "fim": 77.12,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    76.54,
+    77.12
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 185,
+   "texto": "com",
+   "frase": 15,
+   "ini": 77.12,
+   "fim": 77.36,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    77.12,
+    77.38
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 186,
+   "texto": "a",
+   "frase": 15,
+   "ini": 77.36,
+   "fim": 77.52,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    77.38,
+    77.5
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 187,
+   "texto": "mesma",
+   "frase": 15,
+   "ini": 77.52,
+   "fim": 77.76,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    77.5,
+    77.78
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 188,
+   "texto": "potência",
+   "frase": 15,
+   "ini": 77.76,
+   "fim": 78.27,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    77.78,
+    78.32
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 189,
+   "texto": "e",
+   "frase": 15,
+   "ini": 78.41,
+   "fim": 78.62,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    78.32,
+    78.64
+   ],
+   "delta_small": -0.21
+  },
+  {
+   "i": 190,
+   "texto": "recebendo",
+   "frase": 15,
+   "ini": 78.62,
+   "fim": 79.14,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    78.64,
+    79.12
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 191,
+   "texto": "água",
+   "frase": 15,
+   "ini": 79.14,
+   "fim": 79.38,
+   "p": 0.99,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    79.12,
+    79.38
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 192,
+   "texto": "a",
+   "frase": 15,
+   "ini": 79.38,
+   "fim": 79.62,
+   "p": 0.985,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    79.38,
+    79.6
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 193,
+   "texto": "vinte",
+   "frase": 15,
+   "ini": 79.62,
+   "fim": 79.98,
+   "p": 0.501,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    79.6,
+    79.875
+   ]
+  },
+  {
+   "i": 194,
+   "texto": "e",
+   "frase": 15,
+   "ini": 79.98,
+   "fim": 80.1,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    79.875,
+    79.875
+   ]
+  },
+  {
+   "i": 195,
+   "texto": "quatro",
+   "frase": 15,
+   "ini": 80.1,
+   "fim": 80.26,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    79.875,
+    80.12
+   ]
+  },
+  {
+   "i": 196,
+   "texto": "graus.",
+   "frase": 15,
+   "ini": 80.26,
+   "fim": 80.6,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    80.12,
+    80.84
+   ],
+   "delta_small": -0.32
+  },
+  {
+   "i": 197,
+   "texto": "No",
+   "frase": 16,
+   "ini": 80.89,
+   "fim": 81.06,
+   "p": 0.955,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    80.84,
+    81.06
+   ],
+   "delta_small": -0.31
+  },
+  {
+   "i": 198,
+   "texto": "primeiro,",
+   "frase": 16,
+   "ini": 81.06,
+   "fim": 81.47,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    81.06,
+    81.46
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 199,
+   "texto": "passam",
+   "frase": 16,
+   "ini": 81.74,
+   "fim": 82.06,
+   "p": 0.975,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    81.74,
+    82.02
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 200,
+   "texto": "quatro",
+   "frase": 16,
+   "ini": 82.06,
+   "fim": 82.42,
+   "p": 0.081,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    82.02,
+    82.42
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 201,
+   "texto": "litros",
+   "frase": 16,
+   "ini": 82.42,
+   "fim": 82.76,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    82.42,
+    82.74
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 202,
+   "texto": "de",
+   "frase": 16,
+   "ini": 82.76,
+   "fim": 83.04,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    82.74,
+    83.04
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 203,
+   "texto": "água",
+   "frase": 16,
+   "ini": 83.04,
+   "fim": 83.16,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    83.04,
+    83.16
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 204,
+   "texto": "por",
+   "frase": 16,
+   "ini": 83.16,
+   "fim": 83.36,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    83.16,
+    83.36
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 205,
+   "texto": "minuto.",
+   "frase": 16,
+   "ini": 83.36,
+   "fim": 83.74,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    83.36,
+    83.78
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 206,
+   "texto": "No",
+   "frase": 16,
+   "ini": 84.1,
+   "fim": 84.2,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    84.04,
+    84.2
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 207,
+   "texto": "segundo,",
+   "frase": 16,
+   "ini": 84.2,
+   "fim": 84.65,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    84.2,
+    84.66
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 208,
+   "texto": "passam",
+   "frase": 16,
+   "ini": 84.96,
+   "fim": 85.22,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    84.96,
+    85.2
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 209,
+   "texto": "oito.",
+   "frase": 16,
+   "ini": 85.22,
+   "fim": 85.52,
+   "p": 0.974,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    85.2,
+    85.56
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 210,
+   "texto": "Como",
+   "frase": 17,
+   "ini": 85.84,
+   "fim": 86.04,
+   "p": 0.976,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    85.76,
+    86.04
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 211,
+   "texto": "a",
+   "frase": 17,
+   "ini": 86.04,
+   "fim": 86.3,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    86.04,
+    86.3
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 212,
+   "texto": "potência",
+   "frase": 17,
+   "ini": 86.3,
+   "fim": 86.72,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    86.3,
+    86.72
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 213,
+   "texto": "é",
+   "frase": 17,
+   "ini": 86.72,
+   "fim": 86.9,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    86.72,
+    86.88
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 214,
+   "texto": "a",
+   "frase": 17,
+   "ini": 86.9,
+   "fim": 87.02,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    86.88,
+    87.0
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 215,
+   "texto": "mesma,",
+   "frase": 17,
+   "ini": 87.02,
+   "fim": 87.28,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    87.0,
+    87.32
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 216,
+   "texto": "no",
+   "frase": 17,
+   "ini": 87.54,
+   "fim": 87.7,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    87.54,
+    87.68
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 217,
+   "texto": "primeiro",
+   "frase": 17,
+   "ini": 87.7,
+   "fim": 88.06,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    87.68,
+    88.1
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 218,
+   "texto": "chuveiro",
+   "frase": 17,
+   "ini": 88.06,
+   "fim": 88.53,
+   "p": 0.951,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    88.1,
+    88.6
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 219,
+   "texto": "a",
+   "frase": 17,
+   "ini": 88.65,
+   "fim": 88.86,
+   "p": 0.249,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    88.74,
+    88.88
+   ],
+   "delta_small": 0.05
+  },
+  {
+   "i": 220,
+   "texto": "energia",
+   "frase": 17,
+   "ini": 88.86,
+   "fim": 89.28,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    88.88,
+    89.28
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 221,
+   "texto": "é",
+   "frase": 17,
+   "ini": 89.28,
+   "fim": 89.56,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    89.28,
+    89.58
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 222,
+   "texto": "distribuída",
+   "frase": 17,
+   "ini": 89.56,
+   "fim": 90.08,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    89.58,
+    90.08
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 223,
+   "texto": "entre",
+   "frase": 17,
+   "ini": 90.08,
+   "fim": 90.32,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    90.08,
+    90.3
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 224,
+   "texto": "uma",
+   "frase": 17,
+   "ini": 90.32,
+   "fim": 90.46,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    90.3,
+    90.52
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 225,
+   "texto": "quantidade",
+   "frase": 17,
+   "ini": 90.46,
+   "fim": 90.96,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    90.52,
+    90.98
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 226,
+   "texto": "menor",
+   "frase": 17,
+   "ini": 90.96,
+   "fim": 91.5,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    90.98,
+    91.5
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 227,
+   "texto": "de",
+   "frase": 17,
+   "ini": 91.5,
+   "fim": 91.88,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    91.5,
+    91.82
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 228,
+   "texto": "água.",
+   "frase": 17,
+   "ini": 91.88,
+   "fim": 91.95,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    91.82,
+    92.0
+   ],
+   "delta_small": -0.26
+  },
+  {
+   "i": 229,
+   "texto": "Nesse",
+   "frase": 18,
+   "ini": 92.26,
+   "fim": 92.625,
+   "p": 0.8,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    92.3,
+    92.62
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 230,
+   "texto": "exemplo,",
+   "frase": 18,
+   "ini": 92.625,
+   "fim": 93.025,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    92.62,
+    93.04
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 231,
+   "texto": "a",
+   "frase": 18,
+   "ini": 93.305,
+   "fim": 93.465,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    93.3,
+    93.48
+   ],
+   "delta_small": -0.125
+  },
+  {
+   "i": 232,
+   "texto": "água",
+   "frase": 18,
+   "ini": 93.465,
+   "fim": 93.625,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    93.48,
+    93.62
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 233,
+   "texto": "sai",
+   "frase": 18,
+   "ini": 93.625,
+   "fim": 93.945,
+   "p": 0.826,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    93.62,
+    93.94
+   ],
+   "delta_small": -0.105
+  },
+  {
+   "i": 234,
+   "texto": "a",
+   "frase": 18,
+   "ini": 93.945,
+   "fim": 94.165,
+   "p": 0.916,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    93.94,
+    94.14
+   ],
+   "delta_small": -0.125
+  },
+  {
+   "i": 235,
+   "texto": "aproximadamente",
+   "frase": 18,
+   "ini": 94.165,
+   "fim": 94.885,
+   "p": 0.977,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    94.14,
+    94.84
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 236,
+   "texto": "quarenta",
+   "frase": 18,
+   "ini": 94.885,
+   "fim": 95.585,
+   "p": 0.666,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    94.84,
+    95.445
+   ]
+  },
+  {
+   "i": 237,
+   "texto": "e",
+   "frase": 18,
+   "ini": 95.585,
+   "fim": 95.645,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    95.445,
+    95.495
+   ]
+  },
+  {
+   "i": 238,
+   "texto": "três",
+   "frase": 18,
+   "ini": 95.645,
+   "fim": 95.885,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    95.495,
+    95.72
+   ]
+  },
+  {
+   "i": 239,
+   "texto": "graus",
+   "frase": 18,
+   "ini": 95.885,
+   "fim": 96.165,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    95.72,
+    96.14
+   ],
+   "delta_small": -0.265
+  },
+  {
+   "i": 240,
+   "texto": "no",
+   "frase": 18,
+   "ini": 96.165,
+   "fim": 96.345,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    96.14,
+    96.32
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 241,
+   "texto": "primeiro,",
+   "frase": 18,
+   "ini": 96.345,
+   "fim": 96.665,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    96.32,
+    96.68
+   ],
+   "delta_small": -0.145
+  },
+  {
+   "i": 242,
+   "texto": "e",
+   "frase": 18,
+   "ini": 96.925,
+   "fim": 97.125,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    96.68,
+    97.04
+   ],
+   "delta_small": -0.365
+  },
+  {
+   "i": 243,
+   "texto": "apenas",
+   "frase": 18,
+   "ini": 97.125,
+   "fim": 97.45,
+   "p": 0.982,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    97.04,
+    97.58
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 244,
+   "texto": "trinta",
+   "frase": 18,
+   "ini": 97.58,
+   "fim": 97.94,
+   "p": 0.86,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    97.58,
+    97.815
+   ]
+  },
+  {
+   "i": 245,
+   "texto": "e",
+   "frase": 18,
+   "ini": 98.06,
+   "fim": 98.205,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    97.815,
+    98.045
+   ]
+  },
+  {
+   "i": 246,
+   "texto": "quatro",
+   "frase": 18,
+   "ini": 98.205,
+   "fim": 98.445,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    98.045,
+    98.22
+   ]
+  },
+  {
+   "i": 247,
+   "texto": "no",
+   "frase": 18,
+   "ini": 98.445,
+   "fim": 98.585,
+   "p": 0.988,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    98.22,
+    98.56
+   ],
+   "delta_small": -0.565
+  },
+  {
+   "i": 248,
+   "texto": "segundo!",
+   "frase": 18,
+   "ini": 98.585,
+   "fim": 99.025,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    98.56,
+    99.06
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 249,
+   "texto": "O",
+   "frase": 19,
+   "ini": 99.44,
+   "fim": 99.63,
+   "p": 0.92,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    99.42,
+    99.64
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 250,
+   "texto": "seletor",
+   "frase": 19,
+   "ini": 99.63,
+   "fim": 100.09,
+   "p": 0.973,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    99.64,
+    100.1
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 251,
+   "texto": "de",
+   "frase": 19,
+   "ini": 100.09,
+   "fim": 100.27,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    100.1,
+    100.32
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 252,
+   "texto": "temperatura",
+   "frase": 19,
+   "ini": 100.27,
+   "fim": 100.81,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    100.32,
+    100.82
+   ],
+   "delta_small": -0.15
+  },
+  {
+   "i": 253,
+   "texto": "também",
+   "frase": 19,
+   "ini": 100.81,
+   "fim": 101.35,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    100.82,
+    101.44
+   ],
+   "delta_small": -0.13
+  },
+  {
+   "i": 254,
+   "texto": "interfere",
+   "frase": 19,
+   "ini": 101.35,
+   "fim": 101.89,
+   "p": 0.947,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    101.44,
+    101.88
+   ],
+   "delta_small": -0.15
+  },
+  {
+   "i": 255,
+   "texto": "nesse",
+   "frase": 19,
+   "ini": 101.89,
+   "fim": 102.15,
+   "p": 0.854,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    101.88,
+    102.16
+   ],
+   "delta_small": -0.17
+  },
+  {
+   "i": 256,
+   "texto": "processo.",
+   "frase": 19,
+   "ini": 102.15,
+   "fim": 102.65,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    102.16,
+    102.7
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 257,
+   "texto": "Na",
+   "frase": 20,
+   "ini": 102.97,
+   "fim": 103.145,
+   "p": 0.952,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    102.98,
+    103.14
+   ],
+   "delta_small": -0.03
+  },
+  {
+   "i": 258,
+   "texto": "posição",
+   "frase": 20,
+   "ini": 103.145,
+   "fim": 103.565,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    103.14,
+    103.62
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 259,
+   "texto": "verão,",
+   "frase": 20,
+   "ini": 103.565,
+   "fim": 104.0,
+   "p": 0.823,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    103.62,
+    104.04
+   ],
+   "delta_small": -0.165
+  },
+  {
+   "i": 260,
+   "texto": "o",
+   "frase": 20,
+   "ini": 104.245,
+   "fim": 104.345,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    104.24,
+    104.38
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 261,
+   "texto": "chuveiro",
+   "frase": 20,
+   "ini": 104.345,
+   "fim": 104.725,
+   "p": 0.957,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    104.38,
+    104.72
+   ],
+   "delta_small": -0.065
+  },
+  {
+   "i": 262,
+   "texto": "utiliza",
+   "frase": 20,
+   "ini": 104.725,
+   "fim": 105.245,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    104.72,
+    105.2
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 263,
+   "texto": "menos",
+   "frase": 20,
+   "ini": 105.245,
+   "fim": 105.585,
+   "p": 0.991,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    105.2,
+    105.58
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 264,
+   "texto": "potência.",
+   "frase": 20,
+   "ini": 105.585,
+   "fim": 106.05,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    105.58,
+    106.3
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 265,
+   "texto": "Na",
+   "frase": 20,
+   "ini": 106.485,
+   "fim": 106.585,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    106.42,
+    106.56
+   ],
+   "delta_small": -0.125
+  },
+  {
+   "i": 266,
+   "texto": "posição",
+   "frase": 20,
+   "ini": 106.585,
+   "fim": 107.085,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    106.56,
+    107.1
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 267,
+   "texto": "inverno,",
+   "frase": 20,
+   "ini": 107.085,
+   "fim": 107.62,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    107.1,
+    107.8
+   ],
+   "delta_small": -0.185
+  },
+  {
+   "i": 268,
+   "texto": "utiliza",
+   "frase": 20,
+   "ini": 108.005,
+   "fim": 108.285,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    108.04,
+    108.28
+   ],
+   "delta_small": -0.285
+  },
+  {
+   "i": 269,
+   "texto": "mais.",
+   "frase": 20,
+   "ini": 108.285,
+   "fim": 108.625,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    108.28,
+    108.68
+   ],
+   "delta_small": -0.085
+  },
+  {
+   "i": 270,
+   "texto": "E",
+   "frase": 21,
+   "ini": 108.98,
+   "fim": 109.12,
+   "p": 0.571,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    108.9,
+    109.16
+   ],
+   "delta_small": -0.52
+  },
+  {
+   "i": 271,
+   "texto": "quando",
+   "frase": 21,
+   "ini": 109.12,
+   "fim": 109.38,
+   "p": 0.797,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    109.16,
+    109.36
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 272,
+   "texto": "você",
+   "frase": 21,
+   "ini": 109.38,
+   "fim": 109.82,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    109.36,
+    109.86
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 273,
+   "texto": "fecha",
+   "frase": 21,
+   "ini": 109.82,
+   "fim": 110.06,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    109.86,
+    110.06
+   ],
+   "delta_small": -0.28
+  },
+  {
+   "i": 274,
+   "texto": "o",
+   "frase": 21,
+   "ini": 110.06,
+   "fim": 110.26,
+   "p": 1.0,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    110.06,
+    110.26
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 275,
+   "texto": "registro,",
+   "frase": 21,
+   "ini": 110.26,
+   "fim": 110.66,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    110.26,
+    110.76
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 276,
+   "texto": "o",
+   "frase": 21,
+   "ini": 110.9,
+   "fim": 111.02,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    110.76,
+    111.0
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 277,
+   "texto": "diafragma",
+   "frase": 21,
+   "ini": 111.02,
+   "fim": 111.62,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    111.0,
+    111.62
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 278,
+   "texto": "retorna,",
+   "frase": 21,
+   "ini": 111.62,
+   "fim": 112.12,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    111.62,
+    112.22
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 279,
+   "texto": "os",
+   "frase": 21,
+   "ini": 112.42,
+   "fim": 112.56,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    112.38,
+    112.62
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 280,
+   "texto": "contatos",
+   "frase": 21,
+   "ini": 112.56,
+   "fim": 113.04,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    112.62,
+    113.02
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 281,
+   "texto": "elétricos",
+   "frase": 21,
+   "ini": 113.04,
+   "fim": 113.58,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    113.02,
+    113.54
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 282,
+   "texto": "se",
+   "frase": 21,
+   "ini": 113.58,
+   "fim": 113.86,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    113.54,
+    113.86
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 283,
+   "texto": "abrem",
+   "frase": 21,
+   "ini": 113.86,
+   "fim": 114.05,
+   "p": 0.992,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    113.86,
+    114.1
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 284,
+   "texto": "e",
+   "frase": 21,
+   "ini": 114.24,
+   "fim": 114.36,
+   "p": 0.923,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    114.1,
+    114.36
+   ],
+   "delta_small": -0.22
+  },
+  {
+   "i": 285,
+   "texto": "o",
+   "frase": 21,
+   "ini": 114.36,
+   "fim": 114.5,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    114.36,
+    114.5
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 286,
+   "texto": "aquecimento",
+   "frase": 21,
+   "ini": 114.5,
+   "fim": 114.98,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    114.5,
+    114.98
+   ],
+   "delta_small": -0.12
+  },
+  {
+   "i": 287,
+   "texto": "é",
+   "frase": 21,
+   "ini": 114.98,
+   "fim": 115.28,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    114.98,
+    115.28
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 288,
+   "texto": "interrompido",
+   "frase": 21,
+   "ini": 115.28,
+   "fim": 115.98,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    115.28,
+    115.94
+   ],
+   "delta_small": -0.2
+  },
+  {
+   "i": 289,
+   "texto": "automaticamente.",
+   "frase": 21,
+   "ini": 115.98,
+   "fim": 116.92,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    115.94,
+    116.98
+   ],
+   "delta_small": -0.28
+  },
+  {
+   "i": 290,
+   "texto": "Mas",
+   "frase": 22,
+   "ini": 117.28,
+   "fim": 117.535,
+   "p": 0.893,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    117.34,
+    117.54
+   ],
+   "delta_small": -0.02
+  },
+  {
+   "i": 291,
+   "texto": "atenção!",
+   "frase": 22,
+   "ini": 117.535,
+   "fim": 118.115,
+   "p": 0.755,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    117.54,
+    118.14
+   ],
+   "delta_small": -0.075
+  },
+  {
+   "i": 292,
+   "texto": "Levar",
+   "frase": 22,
+   "ini": 118.435,
+   "fim": 118.935,
+   "p": 0.965,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    118.42,
+    118.94
+   ],
+   "delta_small": -0.035
+  },
+  {
+   "i": 293,
+   "texto": "choque",
+   "frase": 22,
+   "ini": 118.935,
+   "fim": 119.335,
+   "p": 0.99,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    118.94,
+    119.32
+   ],
+   "delta_small": -0.235
+  },
+  {
+   "i": 294,
+   "texto": "durante",
+   "frase": 22,
+   "ini": 119.335,
+   "fim": 119.635,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    119.32,
+    119.64
+   ],
+   "delta_small": -0.055
+  },
+  {
+   "i": 295,
+   "texto": "o",
+   "frase": 22,
+   "ini": 119.635,
+   "fim": 119.875,
+   "p": 0.991,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    119.64,
+    119.88
+   ],
+   "delta_small": -0.095
+  },
+  {
+   "i": 296,
+   "texto": "banho",
+   "frase": 22,
+   "ini": 119.875,
+   "fim": 120.195,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    119.88,
+    120.12
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 297,
+   "texto": "não",
+   "frase": 22,
+   "ini": 120.195,
+   "fim": 120.515,
+   "p": 0.952,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    120.12,
+    120.54
+   ],
+   "delta_small": -0.175
+  },
+  {
+   "i": 298,
+   "texto": "é",
+   "frase": 22,
+   "ini": 120.515,
+   "fim": 120.735,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    120.54,
+    120.7
+   ],
+   "delta_small": -0.115
+  },
+  {
+   "i": 299,
+   "texto": "normal.",
+   "frase": 22,
+   "ini": 120.735,
+   "fim": 121.07,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    120.7,
+    121.08
+   ],
+   "delta_small": -0.115
+  },
+  {
+   "i": 300,
+   "texto": "Se",
+   "frase": 22,
+   "ini": 121.395,
+   "fim": 121.575,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    121.38,
+    121.58
+   ],
+   "delta_small": -0.075
+  },
+  {
+   "i": 301,
+   "texto": "isso",
+   "frase": 22,
+   "ini": 121.575,
+   "fim": 121.815,
+   "p": 0.99,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    121.58,
+    121.8
+   ],
+   "delta_small": -0.035
+  },
+  {
+   "i": 302,
+   "texto": "acontecer,",
+   "frase": 22,
+   "ini": 121.815,
+   "fim": 122.36,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    121.8,
+    122.38
+   ],
+   "delta_small": -0.095
+  },
+  {
+   "i": 303,
+   "texto": "interrompa",
+   "frase": 22,
+   "ini": 122.915,
+   "fim": 123.315,
+   "p": 0.989,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    122.88,
+    123.3
+   ],
+   "delta_small": -0.355
+  },
+  {
+   "i": 304,
+   "texto": "o",
+   "frase": 22,
+   "ini": 123.315,
+   "fim": 123.515,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    123.3,
+    123.5
+   ],
+   "delta_small": -0.095
+  },
+  {
+   "i": 305,
+   "texto": "uso",
+   "frase": 22,
+   "ini": 123.515,
+   "fim": 123.715,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    123.5,
+    123.72
+   ],
+   "delta_small": -0.115
+  },
+  {
+   "i": 306,
+   "texto": "e",
+   "frase": 22,
+   "ini": 123.715,
+   "fim": 124.055,
+   "p": 0.989,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    123.72,
+    124.06
+   ],
+   "delta_small": -0.055
+  },
+  {
+   "i": 307,
+   "texto": "procure",
+   "frase": 22,
+   "ini": 124.055,
+   "fim": 124.355,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    124.06,
+    124.34
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 308,
+   "texto": "um",
+   "frase": 22,
+   "ini": 124.355,
+   "fim": 124.595,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    124.34,
+    124.58
+   ],
+   "delta_small": -0.075
+  },
+  {
+   "i": 309,
+   "texto": "profissional",
+   "frase": 22,
+   "ini": 124.595,
+   "fim": 125.135,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    124.58,
+    125.14
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 310,
+   "texto": "qualificado.",
+   "frase": 22,
+   "ini": 125.135,
+   "fim": 125.82,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    125.14,
+    125.92
+   ],
+   "delta_small": -0.175
+  },
+  {
+   "i": 311,
+   "texto": "Pronto!",
+   "frase": 23,
+   "ini": 126.28,
+   "fim": 126.74,
+   "p": 0.978,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    126.34,
+    126.66
+   ],
+   "delta_small": -0.08
+  },
+  {
+   "i": 312,
+   "texto": "Com",
+   "frase": 23,
+   "ini": 126.96,
+   "fim": 127.16,
+   "p": 0.988,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    126.92,
+    127.18
+   ],
+   "delta_small": -0.04
+  },
+  {
+   "i": 313,
+   "texto": "o",
+   "frase": 23,
+   "ini": 127.16,
+   "fim": 127.3,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    127.18,
+    127.3
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 314,
+   "texto": "problema",
+   "frase": 23,
+   "ini": 127.3,
+   "fim": 127.64,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    127.3,
+    127.64
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 315,
+   "texto": "resolvido,",
+   "frase": 23,
+   "ini": 127.64,
+   "fim": 128.38,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    127.64,
+    128.4
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 316,
+   "texto": "finalmente",
+   "frase": 23,
+   "ini": 128.86,
+   "fim": 129.2,
+   "p": 0.99,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    128.76,
+    129.22
+   ],
+   "delta_small": -0.38
+  },
+  {
+   "i": 317,
+   "texto": "podemos",
+   "frase": 23,
+   "ini": 129.2,
+   "fim": 129.6,
+   "p": 0.936,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    129.22,
+    129.6
+   ],
+   "delta_small": -0.32
+  },
+  {
+   "i": 318,
+   "texto": "aproveitar",
+   "frase": 23,
+   "ini": 129.6,
+   "fim": 130.24,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    129.6,
+    130.24
+   ],
+   "delta_small": -0.06
+  },
+  {
+   "i": 319,
+   "texto": "um",
+   "frase": 23,
+   "ini": 130.24,
+   "fim": 130.52,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    130.24,
+    130.5
+   ],
+   "delta_small": -0.1
+  },
+  {
+   "i": 320,
+   "texto": "banho",
+   "frase": 23,
+   "ini": 130.52,
+   "fim": 130.7,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    130.5,
+    130.88
+   ],
+   "delta_small": -0.16
+  },
+  {
+   "i": 321,
+   "texto": "tranquilo.",
+   "frase": 23,
+   "ini": 130.88,
+   "fim": 131.45,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    130.88,
+    131.6
+   ],
+   "delta_small": -0.18
+  },
+  {
+   "i": 322,
+   "texto": "E",
+   "frase": 24,
+   "ini": 131.78,
+   "fim": 132.015,
+   "p": 0.224,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    131.6,
+    131.92
+   ],
+   "delta_small": -0.36
+  },
+  {
+   "i": 323,
+   "texto": "pensar",
+   "frase": 24,
+   "ini": 132.015,
+   "fim": 132.375,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    131.92,
+    132.36
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 324,
+   "texto": "que",
+   "frase": 24,
+   "ini": 132.375,
+   "fim": 132.52,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    132.36,
+    132.74
+   ],
+   "delta_small": -0.075
+  },
+  {
+   "i": 325,
+   "texto": "tanta",
+   "frase": 24,
+   "ini": 132.775,
+   "fim": 133.095,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    132.74,
+    133.08
+   ],
+   "delta_small": -0.255
+  },
+  {
+   "i": 326,
+   "texto": "ciência",
+   "frase": 24,
+   "ini": 133.095,
+   "fim": 133.595,
+   "p": 0.993,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    133.08,
+    133.6
+   ],
+   "delta_small": -0.195
+  },
+  {
+   "i": 327,
+   "texto": "estava",
+   "frase": 24,
+   "ini": 133.595,
+   "fim": 133.835,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    133.6,
+    133.82
+   ],
+   "delta_small": -0.155
+  },
+  {
+   "i": 328,
+   "texto": "escondida",
+   "frase": 24,
+   "ini": 133.835,
+   "fim": 134.435,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    133.82,
+    134.44
+   ],
+   "delta_small": -0.055
+  },
+  {
+   "i": 329,
+   "texto": "dentro",
+   "frase": 24,
+   "ini": 134.435,
+   "fim": 134.755,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    134.44,
+    134.76
+   ],
+   "delta_small": -0.115
+  },
+  {
+   "i": 330,
+   "texto": "de",
+   "frase": 24,
+   "ini": 134.755,
+   "fim": 134.935,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    134.76,
+    134.92
+   ],
+   "delta_small": -0.115
+  },
+  {
+   "i": 331,
+   "texto": "um",
+   "frase": 24,
+   "ini": 134.935,
+   "fim": 135.215,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    134.92,
+    135.24
+   ],
+   "delta_small": -0.095
+  },
+  {
+   "i": 332,
+   "texto": "simples",
+   "frase": 24,
+   "ini": 135.215,
+   "fim": 135.535,
+   "p": 0.964,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    135.24,
+    135.56
+   ],
+   "delta_small": -0.275
+  },
+  {
+   "i": 333,
+   "texto": "chuveiro.",
+   "frase": 24,
+   "ini": 135.535,
+   "fim": 136.0,
+   "p": 0.898,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    135.56,
+    136.2
+   ],
+   "delta_small": -0.115
+  },
+  {
+   "i": 334,
+   "texto": "Quantas",
+   "frase": 25,
+   "ini": 136.38,
+   "fim": 136.77,
+   "p": 0.923,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    136.2,
+    136.78
+   ],
+   "delta_small": -0.36
+  },
+  {
+   "i": 335,
+   "texto": "outras",
+   "frase": 25,
+   "ini": 136.77,
+   "fim": 137.07,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    136.78,
+    137.1
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 336,
+   "texto": "coisas",
+   "frase": 25,
+   "ini": 137.07,
+   "fim": 137.47,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    137.1,
+    137.48
+   ],
+   "delta_small": -0.19
+  },
+  {
+   "i": 337,
+   "texto": "do",
+   "frase": 25,
+   "ini": 137.47,
+   "fim": 137.67,
+   "p": 0.99,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    137.48,
+    137.66
+   ],
+   "delta_small": -0.13
+  },
+  {
+   "i": 338,
+   "texto": "seu",
+   "frase": 25,
+   "ini": 137.67,
+   "fim": 137.85,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    137.66,
+    137.84
+   ],
+   "delta_small": -0.13
+  },
+  {
+   "i": 339,
+   "texto": "cotidiano",
+   "frase": 25,
+   "ini": 137.85,
+   "fim": 138.41,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    137.84,
+    138.42
+   ],
+   "delta_small": -0.17
+  },
+  {
+   "i": 340,
+   "texto": "escondem",
+   "frase": 25,
+   "ini": 138.41,
+   "fim": 138.85,
+   "p": 0.995,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    138.42,
+    138.86
+   ],
+   "delta_small": -0.07
+  },
+  {
+   "i": 341,
+   "texto": "mecanismos",
+   "frase": 25,
+   "ini": 138.85,
+   "fim": 139.53,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    138.86,
+    139.52
+   ],
+   "delta_small": -0.07
+  },
+  {
+   "i": 342,
+   "texto": "que",
+   "frase": 25,
+   "ini": 139.53,
+   "fim": 139.65,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    139.52,
+    139.64
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 343,
+   "texto": "você",
+   "frase": 25,
+   "ini": 139.65,
+   "fim": 140.01,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    139.64,
+    140.02
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 344,
+   "texto": "nunca",
+   "frase": 25,
+   "ini": 140.01,
+   "fim": 140.33,
+   "p": 0.997,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    140.02,
+    140.34
+   ],
+   "delta_small": -0.25
+  },
+  {
+   "i": 345,
+   "texto": "imaginou?",
+   "frase": 25,
+   "ini": 140.33,
+   "fim": 140.8,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    140.34,
+    141.06
+   ],
+   "delta_small": -0.15
+  },
+  {
+   "i": 346,
+   "texto": "Curta",
+   "frase": 26,
+   "ini": 141.24,
+   "fim": 141.55,
+   "p": 0.874,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    141.38,
+    141.54
+   ],
+   "delta_small": -0.14
+  },
+  {
+   "i": 347,
+   "texto": "este",
+   "frase": 26,
+   "ini": 141.55,
+   "fim": 141.75,
+   "p": 0.718,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    141.54,
+    141.78
+   ],
+   "delta_small": -0.05
+  },
+  {
+   "i": 348,
+   "texto": "vídeo",
+   "frase": 26,
+   "ini": 141.75,
+   "fim": 142.11,
+   "p": 0.994,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    141.78,
+    142.12
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 349,
+   "texto": "e",
+   "frase": 26,
+   "ini": 142.11,
+   "fim": 142.45,
+   "p": 0.944,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    142.12,
+    142.46
+   ],
+   "delta_small": -0.07
+  },
+  {
+   "i": 350,
+   "texto": "siga",
+   "frase": 26,
+   "ini": 142.45,
+   "fim": 142.79,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    142.46,
+    142.8
+   ],
+   "delta_small": -0.15
+  },
+  {
+   "i": 351,
+   "texto": "o",
+   "frase": 26,
+   "ini": 142.79,
+   "fim": 142.91,
+   "p": 0.913,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    142.8,
+    142.92
+   ],
+   "delta_small": -0.05
+  },
+  {
+   "i": 352,
+   "texto": "De",
+   "frase": 26,
+   "ini": 142.91,
+   "fim": 143.11,
+   "p": 0.401,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    142.92,
+    143.12
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 353,
+   "texto": "Olho",
+   "frase": 26,
+   "ini": 143.11,
+   "fim": 143.33,
+   "p": 0.959,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    143.12,
+    143.32
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 354,
+   "texto": "no",
+   "frase": 26,
+   "ini": 143.33,
+   "fim": 143.47,
+   "p": 0.602,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    143.32,
+    143.44
+   ]
+  },
+  {
+   "i": 355,
+   "texto": "Invisível",
+   "frase": 26,
+   "ini": 143.47,
+   "fim": 143.95,
+   "p": 0.996,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    143.44,
+    143.96
+   ]
+  },
+  {
+   "i": 356,
+   "texto": "para",
+   "frase": 26,
+   "ini": 143.95,
+   "fim": 144.29,
+   "p": 0.979,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    143.96,
+    144.24
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 357,
+   "texto": "descobrir",
+   "frase": 26,
+   "ini": 144.29,
+   "fim": 144.73,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    144.24,
+    144.7
+   ],
+   "delta_small": -0.19
+  },
+  {
+   "i": 358,
+   "texto": "a",
+   "frase": 26,
+   "ini": 144.73,
+   "fim": 144.99,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    144.7,
+    145.0
+   ],
+   "delta_small": -0.19
+  },
+  {
+   "i": 359,
+   "texto": "ciência",
+   "frase": 26,
+   "ini": 144.99,
+   "fim": 145.39,
+   "p": 0.968,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    145.0,
+    145.4
+   ],
+   "delta_small": -0.21
+  },
+  {
+   "i": 360,
+   "texto": "escondida",
+   "frase": 26,
+   "ini": 145.39,
+   "fim": 146.07,
+   "p": 0.998,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    145.4,
+    146.04
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 361,
+   "texto": "ao",
+   "frase": 26,
+   "ini": 146.07,
+   "fim": 146.21,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    146.04,
+    146.2
+   ],
+   "delta_small": -0.09
+  },
+  {
+   "i": 362,
+   "texto": "seu",
+   "frase": 26,
+   "ini": 146.21,
+   "fim": 146.35,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    146.2,
+    146.36
+   ],
+   "delta_small": -0.11
+  },
+  {
+   "i": 363,
+   "texto": "redor!",
+   "frase": 26,
+   "ini": 146.35,
+   "fim": 146.68,
+   "p": 0.999,
+   "origem": "whisper_medium_frase_com_roteiro",
+   "global_medium": [
+    146.36,
+    146.72
+   ],
+   "delta_small": -0.11
+  }
+ ],
+ "divergencias": [
+  {
+   "tipo": "grafia",
+   "roteiro": "um",
+   "whisper": "o",
+   "ini": 28.98,
+   "fim": 29.14,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "cinco mil e quinhentos",
+   "whisper": "5 .500",
+   "ini": 54.72,
+   "fim": 55.68,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "cinco mil e quinhentos",
+   "whisper": "5 .500",
+   "ini": 57.04,
+   "fim": 58.34,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "vinte e quatro",
+   "whisper": "24",
+   "ini": 79.6,
+   "fim": 80.12,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "quatro",
+   "whisper": "4",
+   "ini": 82.02,
+   "fim": 82.42,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "oito.",
+   "whisper": "8.",
+   "ini": 85.2,
+   "fim": 85.56,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "quarenta e três",
+   "whisper": "43",
+   "ini": 94.84,
+   "fim": 95.72,
+   "decisao": "legenda usa a grafia do roteiro"
+  },
+  {
+   "tipo": "grafia",
+   "roteiro": "trinta e quatro",
+   "whisper": "34",
+   "ini": 97.58,
+   "fim": 98.22,
+   "decisao": "legenda usa a grafia do roteiro"
+  }
+ ],
+ "silencios": [
+  [
+   0.64,
+   0.84
+  ],
+  [
+   2.91,
+   3.4
+  ],
+  [
+   5.03,
+   5.19
+  ],
+  [
+   6.68,
+   7.09
+  ],
+  [
+   8.98,
+   9.4
+  ],
+  [
+   9.63,
+   9.79
+  ],
+  [
+   13.36,
+   13.49
+  ],
+  [
+   15.31,
+   15.66
+  ],
+  [
+   18.0,
+   18.44
+  ],
+  [
+   20.68,
+   21.09
+  ],
+  [
+   22.64,
+   22.81
+  ],
+  [
+   24.4,
+   24.53
+  ],
+  [
+   25.85,
+   25.98
+  ],
+  [
+   27.24,
+   27.56
+  ],
+  [
+   31.47,
+   31.6
+  ],
+  [
+   34.13,
+   34.47
+  ],
+  [
+   36.89,
+   37.29
+  ],
+  [
+   39.2,
+   39.62
+  ],
+  [
+   40.5,
+   40.68
+  ],
+  [
+   43.49,
+   43.72
+  ],
+  [
+   46.9,
+   47.22
+  ],
+  [
+   49.77,
+   50.06
+  ],
+  [
+   52.13,
+   52.25
+  ],
+  [
+   53.41,
+   53.78
+  ],
+  [
+   56.19,
+   56.35
+  ],
+  [
+   59.68,
+   59.87
+  ],
+  [
+   60.81,
+   61.14
+  ],
+  [
+   63.28,
+   63.49
+  ],
+  [
+   66.39,
+   66.71
+  ],
+  [
+   67.72,
+   68.04
+  ],
+  [
+   68.53,
+   68.69
+  ],
+  [
+   69.14,
+   69.52
+  ],
+  [
+   72.93,
+   73.06
+  ],
+  [
+   74.82,
+   75.19
+  ],
+  [
+   78.27,
+   78.41
+  ],
+  [
+   80.63,
+   80.89
+  ],
+  [
+   81.47,
+   81.61
+  ],
+  [
+   83.74,
+   84.01
+  ],
+  [
+   84.65,
+   84.82
+  ],
+  [
+   85.52,
+   85.84
+  ],
+  [
+   87.28,
+   87.48
+  ],
+  [
+   88.53,
+   88.65
+  ],
+  [
+   91.95,
+   92.26
+  ],
+  [
+   93.03,
+   93.16
+  ],
+  [
+   96.67,
+   96.89
+  ],
+  [
+   97.45,
+   97.58
+  ],
+  [
+   97.94,
+   98.06
+  ],
+  [
+   99.08,
+   99.44
+  ],
+  [
+   102.67,
+   102.97
+  ],
+  [
+   104.0,
+   104.18
+  ],
+  [
+   106.05,
+   106.4
+  ],
+  [
+   107.62,
+   107.78
+  ],
+  [
+   108.66,
+   108.98
+  ],
+  [
+   110.66,
+   110.81
+  ],
+  [
+   112.12,
+   112.32
+  ],
+  [
+   114.05,
+   114.24
+  ],
+  [
+   116.93,
+   117.28
+  ],
+  [
+   118.13,
+   118.38
+  ],
+  [
+   121.07,
+   121.36
+  ],
+  [
+   122.36,
+   122.54
+  ],
+  [
+   125.82,
+   126.28
+  ],
+  [
+   126.74,
+   126.96
+  ],
+  [
+   130.7,
+   130.84
+  ],
+  [
+   131.45,
+   131.78
+  ],
+  [
+   132.52,
+   132.72
+  ],
+  [
+   136.0,
+   136.38
+  ],
+  [
+   140.8,
+   141.24
+  ],
+  [
+   146.68,
+   146.99
+  ]
+ ]
+}

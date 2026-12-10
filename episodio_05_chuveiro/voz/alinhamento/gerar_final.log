@@ -1,0 +1,12 @@
+364 palavras, 27 frases, 8 divergências; Δ small mediana 0.12 s, p95 0.289 s
+início de frase − fim do silêncio: {'n': 26, 'mediana': 0.0, 'min': 0.0, 'max': 0.0}
+correções: []
+frases com roteiro: 27/27 Δ vs global: {'mediana': 0.015, 'p95': 0.199, 'max': 0.29}
+  {'tipo': 'grafia', 'roteiro': 'um', 'whisper': 'o', 'ini': 28.98, 'fim': 29.14, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'cinco mil e quinhentos', 'whisper': '5 .500', 'ini': 54.72, 'fim': 55.68, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'cinco mil e quinhentos', 'whisper': '5 .500', 'ini': 57.04, 'fim': 58.34, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'vinte e quatro', 'whisper': '24', 'ini': 79.6, 'fim': 80.12, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'quatro', 'whisper': '4', 'ini': 82.02, 'fim': 82.42, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'oito.', 'whisper': '8.', 'ini': 85.2, 'fim': 85.56, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'quarenta e três', 'whisper': '43', 'ini': 94.84, 'fim': 95.72, 'decisao': 'legenda usa a grafia do roteiro'}
+  {'tipo': 'grafia', 'roteiro': 'trinta e quatro', 'whisper': '34', 'ini': 97.58, 'fim': 98.22, 'decisao': 'legenda usa a grafia do roteiro'}

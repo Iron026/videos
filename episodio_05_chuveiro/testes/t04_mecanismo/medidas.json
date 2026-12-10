@@ -1,0 +1,60 @@
+{
+ "passou": true,
+ "medidas": [
+  {
+   "defo": 0,
+   "energia": 0,
+   "flecha_mm": 0.0,
+   "flecha_esperada_mm": 0.0,
+   "folga_mm": 5.27,
+   "folga_esperada_mm": 5.27,
+   "passou": true
+  },
+  {
+   "defo": 0.3,
+   "energia": 0,
+   "flecha_mm": 1.86,
+   "flecha_esperada_mm": 1.86,
+   "folga_mm": 3.41,
+   "folga_esperada_mm": 3.41,
+   "passou": true
+  },
+  {
+   "defo": 0.6,
+   "energia": 0,
+   "flecha_mm": 3.72,
+   "flecha_esperada_mm": 3.72,
+   "folga_mm": 1.55,
+   "folga_esperada_mm": 1.55,
+   "passou": true
+  },
+  {
+   "defo": 0.8,
+   "energia": 0,
+   "flecha_mm": 4.96,
+   "flecha_esperada_mm": 4.96,
+   "folga_mm": 0.31,
+   "folga_esperada_mm": 0.31,
+   "passou": true
+  },
+  {
+   "defo": 0.85,
+   "energia": 1,
+   "flecha_mm": 5.27,
+   "flecha_esperada_mm": 5.27,
+   "folga_mm": 0.0,
+   "folga_esperada_mm": 0.0,
+   "passou": true
+  },
+  {
+   "defo": 1.0,
+   "energia": 1,
+   "flecha_mm": 6.2,
+   "flecha_esperada_mm": 6.2,
+   "folga_mm": 0.0,
+   "folga_esperada_mm": 0.0,
+   "passou": true
+  }
+ ],
+ "criterio": "T04 — mede, na geometria EXPORTADA pelo motor (mesmo código que desenha os quadros), para cada deformação do diafragma:\nflecha do centro do diafragma (mm, escala real) e folga ponte × contatos fixos (mm). Critério: flecha = def × 6,2 mm;\nfolga = 5,27 − min(def, 0,85) × 6,2 mm (> 0 abaixo do limiar; 0 a partir dele); energia só com folga 0."
+}

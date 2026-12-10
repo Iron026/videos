@@ -1,0 +1,281 @@
+{
+ "versao": 1,
+ "fonte_audio": {
+  "arquivo": "voz/original/EP05_narracao_original.mp3",
+  "sha256": "3e5b3542df6cf80e5a4d854c166c16a43fb7e34c1b0f79f087b787c1c8e6cd27",
+  "duracao_s": 146.991
+ },
+ "n_frases": 27,
+ "frases": [
+  {
+   "i": 0,
+   "texto": "Opa! Esse banho não começou muito bem!",
+   "ini": 0.0,
+   "fim": 2.88,
+   "palavras": [
+    0,
+    6
+   ]
+  },
+  {
+   "i": 1,
+   "texto": "Água e eletricidade... dentro do mesmo aparelho? Parece uma combinação perigosa, não é?",
+   "ini": 3.4,
+   "fim": 8.965,
+   "palavras": [
+    7,
+    19
+   ]
+  },
+  {
+   "i": 2,
+   "texto": "Mas como o chuveiro elétrico consegue transformar água fria em água quente em apenas alguns segundos?",
+   "ini": 9.4,
+   "fim": 15.21,
+   "palavras": [
+    20,
+    35
+   ]
+  },
+  {
+   "i": 3,
+   "texto": "A resposta está escondida lá dentro.",
+   "ini": 15.66,
+   "fim": 17.99,
+   "palavras": [
+    36,
+    41
+   ]
+  },
+  {
+   "i": 4,
+   "texto": "Tudo começa quando você abre o registro.",
+   "ini": 18.44,
+   "fim": 20.68,
+   "palavras": [
+    42,
+    48
+   ]
+  },
+  {
+   "i": 5,
+   "texto": "A água entra no chuveiro e sua pressão deforma uma pequena membrana flexível, chamada diafragma.",
+   "ini": 21.09,
+   "fim": 27.24,
+   "palavras": [
+    49,
+    63
+   ]
+  },
+  {
+   "i": 6,
+   "texto": "Essa membrana movimenta um mecanismo que fecha os contatos elétricos, permitindo que a corrente atravesse a resistência.",
+   "ini": 27.56,
+   "fim": 34.13,
+   "palavras": [
+    64,
+    80
+   ]
+  },
+  {
+   "i": 7,
+   "texto": "Tudo isso acontece automaticamente!",
+   "ini": 34.47,
+   "fim": 36.845,
+   "palavras": [
+    81,
+    84
+   ]
+  },
+  {
+   "i": 8,
+   "texto": "Mas por que a resistência esquenta?",
+   "ini": 37.29,
+   "fim": 39.2,
+   "palavras": [
+    85,
+    90
+   ]
+  },
+  {
+   "i": 9,
+   "texto": "Dentro do metal, os elétrons interagem com a estrutura do material, transferindo energia e aumentando sua agitação térmica.",
+   "ini": 39.62,
+   "fim": 46.9,
+   "palavras": [
+    91,
+    108
+   ]
+  },
+  {
+   "i": 10,
+   "texto": "Esse fenômeno é conhecido como efeito Joule: a transformação de energia elétrica em energia térmica.",
+   "ini": 47.22,
+   "fim": 53.41,
+   "palavras": [
+    109,
+    123
+   ]
+  },
+  {
+   "i": 11,
+   "texto": "Um chuveiro de cinco mil e quinhentos watts converte cinco mil e quinhentos joules de energia a cada segundo!",
+   "ini": 53.78,
+   "fim": 60.755,
+   "palavras": [
+    124,
+    142
+   ]
+  },
+  {
+   "i": 12,
+   "texto": "Enquanto a água passa pela resistência, recebe grande parte dessa energia na forma de calor.",
+   "ini": 61.14,
+   "fim": 66.39,
+   "palavras": [
+    143,
+    157
+   ]
+  },
+  {
+   "i": 13,
+   "texto": "Ela entra fria... e sai quente!",
+   "ini": 66.71,
+   "fim": 69.14,
+   "palavras": [
+    158,
+    163
+   ]
+  },
+  {
+   "i": 14,
+   "texto": "Mas você já percebeu que, quando diminui a vazão do chuveiro, a água pode ficar mais quente?",
+   "ini": 69.52,
+   "fim": 74.8,
+   "palavras": [
+    164,
+    180
+   ]
+  },
+  {
+   "i": 15,
+   "texto": "Imagine dois chuveiros funcionando com a mesma potência e recebendo água a vinte e quatro graus.",
+   "ini": 75.19,
+   "fim": 80.6,
+   "palavras": [
+    181,
+    196
+   ]
+  },
+  {
+   "i": 16,
+   "texto": "No primeiro, passam quatro litros de água por minuto. No segundo, passam oito.",
+   "ini": 80.89,
+   "fim": 85.52,
+   "palavras": [
+    197,
+    209
+   ]
+  },
+  {
+   "i": 17,
+   "texto": "Como a potência é a mesma, no primeiro chuveiro a energia é distribuída entre uma quantidade menor de água.",
+   "ini": 85.84,
+   "fim": 91.95,
+   "palavras": [
+    210,
+    228
+   ]
+  },
+  {
+   "i": 18,
+   "texto": "Nesse exemplo, a água sai a aproximadamente quarenta e três graus no primeiro, e apenas trinta e quatro no segundo!",
+   "ini": 92.26,
+   "fim": 99.025,
+   "palavras": [
+    229,
+    248
+   ]
+  },
+  {
+   "i": 19,
+   "texto": "O seletor de temperatura também interfere nesse processo.",
+   "ini": 99.44,
+   "fim": 102.65,
+   "palavras": [
+    249,
+    256
+   ]
+  },
+  {
+   "i": 20,
+   "texto": "Na posição verão, o chuveiro utiliza menos potência. Na posição inverno, utiliza mais.",
+   "ini": 102.97,
+   "fim": 108.625,
+   "palavras": [
+    257,
+    269
+   ]
+  },
+  {
+   "i": 21,
+   "texto": "E quando você fecha o registro, o diafragma retorna, os contatos elétricos se abrem e o aquecimento é interrompido automaticamente.",
+   "ini": 108.98,
+   "fim": 116.92,
+   "palavras": [
+    270,
+    289
+   ]
+  },
+  {
+   "i": 22,
+   "texto": "Mas atenção! Levar choque durante o banho não é normal. Se isso acontecer, interrompa o uso e procure um profissional qualificado.",
+   "ini": 117.28,
+   "fim": 125.82,
+   "palavras": [
+    290,
+    310
+   ]
+  },
+  {
+   "i": 23,
+   "texto": "Pronto! Com o problema resolvido, finalmente podemos aproveitar um banho tranquilo.",
+   "ini": 126.28,
+   "fim": 131.45,
+   "palavras": [
+    311,
+    321
+   ]
+  },
+  {
+   "i": 24,
+   "texto": "E pensar que tanta ciência estava escondida dentro de um simples chuveiro.",
+   "ini": 131.78,
+   "fim": 136.0,
+   "palavras": [
+    322,
+    333
+   ]
+  },
+  {
+   "i": 25,
+   "texto": "Quantas outras coisas do seu cotidiano escondem mecanismos que você nunca imaginou?",
+   "ini": 136.38,
+   "fim": 140.8,
+   "palavras": [
+    334,
+    345
+   ]
+  },
+  {
+   "i": 26,
+   "texto": "Curta este vídeo e siga o De Olho no Invisível para descobrir a ciência escondida ao seu redor!",
+   "ini": 141.24,
+   "fim": 146.68,
+   "palavras": [
+    346,
+    363
+   ]
+  }
+ ]
+}

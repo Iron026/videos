@@ -1,0 +1,750 @@
+{
+ "projeto": "episodio_05_chuveiro/producao",
+ "perfil": "previa",
+ "quadros": 4408,
+ "duracao_s": 146.93333333333334,
+ "quando": "2026-12-10T20:38:58",
+ "nulo_soma_stems_dbfs": -240.0,
+ "loudness": [
+  {
+   "passo": 0,
+   "ganho_db": 4.6,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.3,
+   "aac_dbtp": -2.2
+  },
+  {
+   "passo": 1,
+   "ganho_db": 4.9,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.0,
+   "aac_dbtp": -2.0
+  }
+ ],
+ "efeitos": [],
+ "legendas": [
+  {
+   "inicio": 0.0,
+   "fim": 0.98,
+   "texto": "Opa!",
+   "palavras": 1
+  },
+  {
+   "inicio": 0.98,
+   "fim": 2.38,
+   "texto": "Esse banho não começou",
+   "palavras": 4
+  },
+  {
+   "inicio": 2.38,
+   "fim": 3.4,
+   "texto": "muito bem!",
+   "palavras": 2
+  },
+  {
+   "inicio": 3.4,
+   "fim": 5.19,
+   "texto": "Água e eletricidade...",
+   "palavras": 3
+  },
+  {
+   "inicio": 5.19,
+   "fim": 7.185,
+   "texto": "dentro do mesmo aparelho?",
+   "palavras": 4
+  },
+  {
+   "inicio": 7.185,
+   "fim": 8.085,
+   "texto": "Parece uma combinação",
+   "palavras": 3
+  },
+  {
+   "inicio": 8.085,
+   "fim": 9.4,
+   "texto": "perigosa, não é?",
+   "palavras": 3
+  },
+  {
+   "inicio": 9.4,
+   "fim": 10.57,
+   "texto": "Mas como o chuveiro",
+   "palavras": 4
+  },
+  {
+   "inicio": 10.57,
+   "fim": 11.43,
+   "texto": "elétrico consegue",
+   "palavras": 2
+  },
+  {
+   "inicio": 11.43,
+   "fim": 13.15,
+   "texto": "transformar água fria em",
+   "palavras": 4
+  },
+  {
+   "inicio": 13.15,
+   "fim": 14.51,
+   "texto": "água quente em apenas",
+   "palavras": 4
+  },
+  {
+   "inicio": 14.51,
+   "fim": 15.66,
+   "texto": "alguns segundos?",
+   "palavras": 2
+  },
+  {
+   "inicio": 15.66,
+   "fim": 16.75,
+   "texto": "A resposta está",
+   "palavras": 3
+  },
+  {
+   "inicio": 16.75,
+   "fim": 18.44,
+   "texto": "escondida lá dentro.",
+   "palavras": 3
+  },
+  {
+   "inicio": 18.44,
+   "fim": 19.86,
+   "texto": "Tudo começa quando você",
+   "palavras": 4
+  },
+  {
+   "inicio": 19.86,
+   "fim": 21.09,
+   "texto": "abre o registro.",
+   "palavras": 3
+  },
+  {
+   "inicio": 21.09,
+   "fim": 22.185,
+   "texto": "A água entra no",
+   "palavras": 4
+  },
+  {
+   "inicio": 22.185,
+   "fim": 23.605,
+   "texto": "chuveiro e sua pressão",
+   "palavras": 4
+  },
+  {
+   "inicio": 23.605,
+   "fim": 24.825,
+   "texto": "deforma uma pequena",
+   "palavras": 3
+  },
+  {
+   "inicio": 24.825,
+   "fim": 26.165,
+   "texto": "membrana flexível,",
+   "palavras": 2
+  },
+  {
+   "inicio": 26.165,
+   "fim": 27.56,
+   "texto": "chamada diafragma.",
+   "palavras": 2
+  },
+  {
+   "inicio": 27.56,
+   "fim": 29.0,
+   "texto": "Essa membrana movimenta",
+   "palavras": 3
+  },
+  {
+   "inicio": 29.0,
+   "fim": 30.24,
+   "texto": "um mecanismo que fecha",
+   "palavras": 4
+  },
+  {
+   "inicio": 30.24,
+   "fim": 31.78,
+   "texto": "os contatos elétricos,",
+   "palavras": 3
+  },
+  {
+   "inicio": 31.78,
+   "fim": 32.52,
+   "texto": "permitindo que a",
+   "palavras": 3
+  },
+  {
+   "inicio": 32.52,
+   "fim": 33.64,
+   "texto": "corrente atravesse a",
+   "palavras": 3
+  },
+  {
+   "inicio": 33.64,
+   "fim": 34.47,
+   "texto": "resistência.",
+   "palavras": 1
+  },
+  {
+   "inicio": 34.47,
+   "fim": 35.685,
+   "texto": "Tudo isso acontece",
+   "palavras": 3
+  },
+  {
+   "inicio": 35.685,
+   "fim": 37.29,
+   "texto": "automaticamente!",
+   "palavras": 1
+  },
+  {
+   "inicio": 37.29,
+   "fim": 38.405,
+   "texto": "Mas por que a",
+   "palavras": 4
+  },
+  {
+   "inicio": 38.405,
+   "fim": 39.62,
+   "texto": "resistência esquenta?",
+   "palavras": 2
+  },
+  {
+   "inicio": 39.62,
+   "fim": 40.76,
+   "texto": "Dentro do metal,",
+   "palavras": 3
+  },
+  {
+   "inicio": 40.76,
+   "fim": 42.02,
+   "texto": "os elétrons interagem",
+   "palavras": 3
+  },
+  {
+   "inicio": 42.02,
+   "fim": 43.94,
+   "texto": "com a estrutura do material,",
+   "palavras": 5
+  },
+  {
+   "inicio": 43.94,
+   "fim": 45.12,
+   "texto": "transferindo energia e",
+   "palavras": 3
+  },
+  {
+   "inicio": 45.12,
+   "fim": 46.46,
+   "texto": "aumentando sua agitação",
+   "palavras": 3
+  },
+  {
+   "inicio": 46.46,
+   "fim": 47.22,
+   "texto": "térmica.",
+   "palavras": 1
+  },
+  {
+   "inicio": 47.22,
+   "fim": 48.24,
+   "texto": "Esse fenômeno é",
+   "palavras": 3
+  },
+  {
+   "inicio": 48.24,
+   "fim": 50.18,
+   "texto": "conhecido como efeito Joule:",
+   "palavras": 4
+  },
+  {
+   "inicio": 50.18,
+   "fim": 51.16,
+   "texto": "a transformação de",
+   "palavras": 3
+  },
+  {
+   "inicio": 51.16,
+   "fim": 52.46,
+   "texto": "energia elétrica em",
+   "palavras": 3
+  },
+  {
+   "inicio": 52.46,
+   "fim": 53.78,
+   "texto": "energia térmica.",
+   "palavras": 2
+  },
+  {
+   "inicio": 53.78,
+   "fim": 54.815,
+   "texto": "Um chuveiro de",
+   "palavras": 3
+  },
+  {
+   "inicio": 54.815,
+   "fim": 57.055,
+   "texto": "5.500 watts converte",
+   "palavras": 3
+  },
+  {
+   "inicio": 57.055,
+   "fim": 58.835,
+   "texto": "5.500 joules",
+   "palavras": 2
+  },
+  {
+   "inicio": 58.835,
+   "fim": 61.14,
+   "texto": "de energia a cada segundo!",
+   "palavras": 5
+  },
+  {
+   "inicio": 61.14,
+   "fim": 62.38,
+   "texto": "Enquanto a água passa",
+   "palavras": 4
+  },
+  {
+   "inicio": 62.38,
+   "fim": 63.7,
+   "texto": "pela resistência,",
+   "palavras": 2
+  },
+  {
+   "inicio": 63.7,
+   "fim": 64.7,
+   "texto": "recebe grande parte",
+   "palavras": 3
+  },
+  {
+   "inicio": 64.7,
+   "fim": 65.94,
+   "texto": "dessa energia na forma",
+   "palavras": 4
+  },
+  {
+   "inicio": 65.94,
+   "fim": 66.71,
+   "texto": "de calor.",
+   "palavras": 2
+  },
+  {
+   "inicio": 66.71,
+   "fim": 68.185,
+   "texto": "Ela entra fria...",
+   "palavras": 3
+  },
+  {
+   "inicio": 68.185,
+   "fim": 69.52,
+   "texto": "e sai quente!",
+   "palavras": 3
+  },
+  {
+   "inicio": 69.52,
+   "fim": 71.18,
+   "texto": "Mas você já percebeu que,",
+   "palavras": 5
+  },
+  {
+   "inicio": 71.18,
+   "fim": 72.36,
+   "texto": "quando diminui a vazão",
+   "palavras": 4
+  },
+  {
+   "inicio": 72.36,
+   "fim": 73.22,
+   "texto": "do chuveiro,",
+   "palavras": 2
+  },
+  {
+   "inicio": 73.22,
+   "fim": 74.08,
+   "texto": "a água pode ficar",
+   "palavras": 4
+  },
+  {
+   "inicio": 74.08,
+   "fim": 75.19,
+   "texto": "mais quente?",
+   "palavras": 2
+  },
+  {
+   "inicio": 75.19,
+   "fim": 76.54,
+   "texto": "Imagine dois chuveiros",
+   "palavras": 3
+  },
+  {
+   "inicio": 76.54,
+   "fim": 77.76,
+   "texto": "funcionando com a mesma",
+   "palavras": 4
+  },
+  {
+   "inicio": 77.76,
+   "fim": 79.14,
+   "texto": "potência e recebendo",
+   "palavras": 3
+  },
+  {
+   "inicio": 79.14,
+   "fim": 80.89,
+   "texto": "água a 24 graus.",
+   "palavras": 4
+  },
+  {
+   "inicio": 80.89,
+   "fim": 81.74,
+   "texto": "No primeiro,",
+   "palavras": 2
+  },
+  {
+   "inicio": 81.74,
+   "fim": 83.16,
+   "texto": "passam 4 litros de água",
+   "palavras": 4
+  },
+  {
+   "inicio": 83.16,
+   "fim": 84.1,
+   "texto": "por minuto.",
+   "palavras": 2
+  },
+  {
+   "inicio": 84.1,
+   "fim": 84.96,
+   "texto": "No segundo,",
+   "palavras": 2
+  },
+  {
+   "inicio": 84.96,
+   "fim": 85.84,
+   "texto": "passam 8.",
+   "palavras": 2
+  },
+  {
+   "inicio": 85.84,
+   "fim": 86.9,
+   "texto": "Como a potência é",
+   "palavras": 4
+  },
+  {
+   "inicio": 86.9,
+   "fim": 87.54,
+   "texto": "a mesma,",
+   "palavras": 2
+  },
+  {
+   "inicio": 87.54,
+   "fim": 88.86,
+   "texto": "no primeiro chuveiro a",
+   "palavras": 4
+  },
+  {
+   "inicio": 88.86,
+   "fim": 90.08,
+   "texto": "energia é distribuída",
+   "palavras": 3
+  },
+  {
+   "inicio": 90.08,
+   "fim": 90.96,
+   "texto": "entre uma quantidade",
+   "palavras": 3
+  },
+  {
+   "inicio": 90.96,
+   "fim": 92.26,
+   "texto": "menor de água.",
+   "palavras": 3
+  },
+  {
+   "inicio": 92.26,
+   "fim": 93.305,
+   "texto": "Nesse exemplo,",
+   "palavras": 2
+  },
+  {
+   "inicio": 93.305,
+   "fim": 94.165,
+   "texto": "a água sai a",
+   "palavras": 4
+  },
+  {
+   "inicio": 94.165,
+   "fim": 95.885,
+   "texto": "aproximadamente 43",
+   "palavras": 2
+  },
+  {
+   "inicio": 95.885,
+   "fim": 96.925,
+   "texto": "graus no primeiro,",
+   "palavras": 3
+  },
+  {
+   "inicio": 96.925,
+   "fim": 99.44,
+   "texto": "e apenas 34 no segundo!",
+   "palavras": 5
+  },
+  {
+   "inicio": 99.44,
+   "fim": 100.81,
+   "texto": "O seletor de temperatura",
+   "palavras": 4
+  },
+  {
+   "inicio": 100.81,
+   "fim": 102.15,
+   "texto": "também interfere nesse",
+   "palavras": 3
+  },
+  {
+   "inicio": 102.15,
+   "fim": 102.97,
+   "texto": "processo.",
+   "palavras": 1
+  },
+  {
+   "inicio": 102.97,
+   "fim": 104.245,
+   "texto": "Na posição verão,",
+   "palavras": 3
+  },
+  {
+   "inicio": 104.245,
+   "fim": 105.585,
+   "texto": "o chuveiro utiliza menos",
+   "palavras": 4
+  },
+  {
+   "inicio": 105.585,
+   "fim": 106.485,
+   "texto": "potência.",
+   "palavras": 1
+  },
+  {
+   "inicio": 106.485,
+   "fim": 108.005,
+   "texto": "Na posição inverno,",
+   "palavras": 3
+  },
+  {
+   "inicio": 108.005,
+   "fim": 108.98,
+   "texto": "utiliza mais.",
+   "palavras": 2
+  },
+  {
+   "inicio": 108.98,
+   "fim": 110.06,
+   "texto": "E quando você fecha",
+   "palavras": 4
+  },
+  {
+   "inicio": 110.06,
+   "fim": 110.9,
+   "texto": "o registro,",
+   "palavras": 2
+  },
+  {
+   "inicio": 110.9,
+   "fim": 112.42,
+   "texto": "o diafragma retorna,",
+   "palavras": 3
+  },
+  {
+   "inicio": 112.42,
+   "fim": 113.86,
+   "texto": "os contatos elétricos se",
+   "palavras": 4
+  },
+  {
+   "inicio": 113.86,
+   "fim": 114.98,
+   "texto": "abrem e o aquecimento",
+   "palavras": 4
+  },
+  {
+   "inicio": 114.98,
+   "fim": 115.98,
+   "texto": "é interrompido",
+   "palavras": 2
+  },
+  {
+   "inicio": 115.98,
+   "fim": 117.28,
+   "texto": "automaticamente.",
+   "palavras": 1
+  },
+  {
+   "inicio": 117.28,
+   "fim": 118.435,
+   "texto": "Mas atenção!",
+   "palavras": 2
+  },
+  {
+   "inicio": 118.435,
+   "fim": 119.875,
+   "texto": "Levar choque durante o",
+   "palavras": 4
+  },
+  {
+   "inicio": 119.875,
+   "fim": 121.395,
+   "texto": "banho não é normal.",
+   "palavras": 4
+  },
+  {
+   "inicio": 121.395,
+   "fim": 122.915,
+   "texto": "Se isso acontecer,",
+   "palavras": 3
+  },
+  {
+   "inicio": 122.915,
+   "fim": 124.055,
+   "texto": "interrompa o uso e",
+   "palavras": 4
+  },
+  {
+   "inicio": 124.055,
+   "fim": 125.135,
+   "texto": "procure um profissional",
+   "palavras": 3
+  },
+  {
+   "inicio": 125.135,
+   "fim": 126.28,
+   "texto": "qualificado.",
+   "palavras": 1
+  },
+  {
+   "inicio": 126.28,
+   "fim": 126.96,
+   "texto": "Pronto!",
+   "palavras": 1
+  },
+  {
+   "inicio": 126.96,
+   "fim": 128.86,
+   "texto": "Com o problema resolvido,",
+   "palavras": 4
+  },
+  {
+   "inicio": 128.86,
+   "fim": 129.6,
+   "texto": "finalmente podemos",
+   "palavras": 2
+  },
+  {
+   "inicio": 129.6,
+   "fim": 130.88,
+   "texto": "aproveitar um banho",
+   "palavras": 3
+  },
+  {
+   "inicio": 130.88,
+   "fim": 131.78,
+   "texto": "tranquilo.",
+   "palavras": 1
+  },
+  {
+   "inicio": 131.78,
+   "fim": 133.095,
+   "texto": "E pensar que tanta",
+   "palavras": 4
+  },
+  {
+   "inicio": 133.095,
+   "fim": 134.435,
+   "texto": "ciência estava escondida",
+   "palavras": 3
+  },
+  {
+   "inicio": 134.435,
+   "fim": 135.535,
+   "texto": "dentro de um simples",
+   "palavras": 4
+  },
+  {
+   "inicio": 135.535,
+   "fim": 136.38,
+   "texto": "chuveiro.",
+   "palavras": 1
+  },
+  {
+   "inicio": 136.38,
+   "fim": 137.67,
+   "texto": "Quantas outras coisas do",
+   "palavras": 4
+  },
+  {
+   "inicio": 137.67,
+   "fim": 138.85,
+   "texto": "seu cotidiano escondem",
+   "palavras": 3
+  },
+  {
+   "inicio": 138.85,
+   "fim": 140.01,
+   "texto": "mecanismos que você",
+   "palavras": 3
+  },
+  {
+   "inicio": 140.01,
+   "fim": 141.24,
+   "texto": "nunca imaginou?",
+   "palavras": 2
+  },
+  {
+   "inicio": 141.24,
+   "fim": 142.45,
+   "texto": "Curta este vídeo e",
+   "palavras": 4
+  },
+  {
+   "inicio": 142.45,
+   "fim": 143.33,
+   "texto": "siga o De Olho",
+   "palavras": 4
+  },
+  {
+   "inicio": 143.33,
+   "fim": 144.29,
+   "texto": "no Invisível para",
+   "palavras": 3
+  },
+  {
+   "inicio": 144.29,
+   "fim": 145.39,
+   "texto": "descobrir a ciência",
+   "palavras": 3
+  },
+  {
+   "inicio": 145.39,
+   "fim": 147.08,
+   "texto": "escondida ao seu redor!",
+   "palavras": 4
+  }
+ ],
+ "arquivos": {
+  "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4": "46bd275af3f4e91d2f3bcd1a8302c96741a46e3a257c6d2dfa685bb747d44355",
+  "episodio_05_chuveiro_producao_previa_com_legendas.mp4": "21b671411070bae27b8d8b3f2f33a13ac4e7d91a06ae42005463c1de4f286e35",
+  "legendas_previa.ass": "33407bda79f52bfdaab9c3ca99e26c1c1beb1ef9c881f30afeca8dc830892a0d"
+ },
+ "mix": {
+  "_nota": "EP05 — ANIMATIC: só a narração original (sem efeitos e sem música). O desenho de som (gravações reais CC0/licença conferida, sincronizadas a eventos da animação; Manual A5) está planejado por plano em decupagem/decupagem.md (coluna Som) e entra depois da aprovação do animatic. Eu meço, não escuto: a aprovação auditiva é do proprietário.",
+  "voz": {
+   "db": 0.0,
+   "funcao": "narração original ElevenLabs (voz Will), sem alteração de velocidade, timbre ou conteúdo"
+  },
+  "musica": null,
+  "efeitos": [],
+  "fora_de_proposito": "sem whoosh, riser, sub-grave, pop, ding, impacto cinematográfico ou sons sintéticos (Manual A5 e Parte B)"
+ }
+}
