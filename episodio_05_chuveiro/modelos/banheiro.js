@@ -7,6 +7,7 @@
 //   Chuveiro na parede do fundo: braço saindo em y = 2,12; espalhador ~2,0 m. Registro em (+0.32, 1.12, −0.62).
 //   Fora do box (x > 0,8): pia, espelho e toalheiro (cena final).
 import * as THREE from 'three';
+import { anguloRegistro } from './objetos.js';
 
 const rngSem = (semente) => { let a = semente >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
@@ -132,7 +133,7 @@ export function criarBanheiro(opts = {}) {
   // estado: giro do registro (0 = fechado, 1 = aberto) e desenho no vidro embaçado (0..1)
   let ultDesenho = -1;
   function definir({ registro = 0, embaçado = 0, desenho = 0 } = {}) {
-    manopla.rotation.z = -registro * Math.PI * 0.75;
+    manopla.rotation.z = anguloRegistro(registro);   // v6: 1/4 de volta (modelos/objetos.js; a mão acompanha este giro)
     emb.visible = embaçado > 0.01;
     if (emb.visible) {
       const chave = Math.round(embaçado * 100) * 1000 + Math.round(desenho * 200);

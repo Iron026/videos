@@ -1,0 +1,427 @@
+{
+ "perfil": "previa",
+ "colunas": 8,
+ "escala_folha": 0.34,
+ "quadros": "todos",
+ "ciencia": "../../../ciencia/modelo.json",
+ "planos": [
+  {
+   "id": "frontal",
+   "cena": "banheiro",
+   "dur_s": 5.0,
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        0.0,
+        1.3,
+        2.6
+       ],
+       "alvo": [
+        0.0,
+        1.05,
+        0.0
+       ]
+      }
+     ]
+    ]
+   },
+   "inicio_acao": 0.0,
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "exposicao": 0.9,
+   "personagem": {
+    "nome": "neutro",
+    "inicio": 0.0,
+    "fim": 5.0,
+    "semente": 41,
+    "balanco": 1.0,
+    "pes": {
+     "ini": [
+      [
+       -0.12,
+       0.0,
+       -0.1
+      ],
+      [
+       0.12,
+       0.0,
+       0.1
+      ]
+     ],
+     "passos": []
+    },
+    "corpo0": {
+     "yaw": 0.0
+    },
+    "corpo": [],
+    "olhar": [
+     [
+      0.0,
+      [
+       0.0,
+       1.55,
+       2.0
+      ],
+      {
+       "durCabeca": 0.5
+      }
+     ],
+     [
+      2.2,
+      [
+       0.6,
+       1.5,
+       2.0
+      ],
+      {
+       "durCabeca": 0.6,
+       "piscar": true
+      }
+     ],
+     [
+      3.6,
+      [
+       0.0,
+       1.55,
+       2.0
+      ],
+      {
+       "durCabeca": 0.6
+      }
+     ]
+    ],
+    "cabeca": [],
+    "maos": [
+     [],
+     []
+    ],
+    "dedos": [
+     [],
+     []
+    ],
+    "expr": [],
+    "expr0": "neutro",
+    "dedos0": [
+     "relaxada",
+     "relaxada"
+    ],
+    "choque": [],
+    "respira": [
+     [
+      0.0,
+      0.1,
+      {
+       "amp": 1.0,
+       "periodo": 3.8
+      },
+      "suave"
+     ]
+    ],
+    "arrepio": [],
+    "piscarExtra": [],
+    "semPiscar": []
+   },
+   "ocultar": [
+    "parede_fundo",
+    "faixa"
+   ],
+   "verificar_enquadramento": false
+  },
+  {
+   "id": "lateral",
+   "cena": "banheiro",
+   "dur_s": 5.0,
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        -2.6,
+        1.3,
+        0.0
+       ],
+       "alvo": [
+        0.0,
+        1.05,
+        0.0
+       ]
+      }
+     ]
+    ]
+   },
+   "inicio_acao": 0.0,
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "exposicao": 0.9,
+   "personagem": {
+    "nome": "neutro",
+    "inicio": 0.0,
+    "fim": 5.0,
+    "semente": 41,
+    "balanco": 1.0,
+    "pes": {
+     "ini": [
+      [
+       -0.12,
+       0.0,
+       -0.1
+      ],
+      [
+       0.12,
+       0.0,
+       0.1
+      ]
+     ],
+     "passos": []
+    },
+    "corpo0": {
+     "yaw": 0.0
+    },
+    "corpo": [],
+    "olhar": [
+     [
+      0.0,
+      [
+       0.0,
+       1.55,
+       2.0
+      ],
+      {
+       "durCabeca": 0.5
+      }
+     ],
+     [
+      2.2,
+      [
+       0.6,
+       1.5,
+       2.0
+      ],
+      {
+       "durCabeca": 0.6,
+       "piscar": true
+      }
+     ],
+     [
+      3.6,
+      [
+       0.0,
+       1.55,
+       2.0
+      ],
+      {
+       "durCabeca": 0.6
+      }
+     ]
+    ],
+    "cabeca": [],
+    "maos": [
+     [],
+     []
+    ],
+    "dedos": [
+     [],
+     []
+    ],
+    "expr": [],
+    "expr0": "neutro",
+    "dedos0": [
+     "relaxada",
+     "relaxada"
+    ],
+    "choque": [],
+    "respira": [
+     [
+      0.0,
+      0.1,
+      {
+       "amp": 1.0,
+       "periodo": 3.8
+      },
+      "suave"
+     ]
+    ],
+    "arrepio": [],
+    "piscarExtra": [],
+    "semPiscar": []
+   },
+   "ocultar": [
+    "parede_fundo",
+    "faixa"
+   ],
+   "verificar_enquadramento": false
+  },
+  {
+   "id": "tres_quartos",
+   "cena": "banheiro",
+   "dur_s": 5.0,
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     [
+      0,
+      {
+       "pos": [
+        1.872,
+        1.45,
+        1.872
+       ],
+       "alvo": [
+        0.0,
+        1.05,
+        0.0
+       ]
+      }
+     ]
+    ]
+   },
+   "inicio_acao": 0.0,
+   "estado": {
+    "registro": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "exposicao": 0.9,
+   "personagem": {
+    "nome": "neutro",
+    "inicio": 0.0,
+    "fim": 5.0,
+    "semente": 41,
+    "balanco": 1.0,
+    "pes": {
+     "ini": [
+      [
+       -0.12,
+       0.0,
+       -0.1
+      ],
+      [
+       0.12,
+       0.0,
+       0.1
+      ]
+     ],
+     "passos": []
+    },
+    "corpo0": {
+     "yaw": 0.0
+    },
+    "corpo": [],
+    "olhar": [
+     [
+      0.0,
+      [
+       0.0,
+       1.55,
+       2.0
+      ],
+      {
+       "durCabeca": 0.5
+      }
+     ],
+     [
+      2.2,
+      [
+       0.6,
+       1.5,
+       2.0
+      ],
+      {
+       "durCabeca": 0.6,
+       "piscar": true
+      }
+     ],
+     [
+      3.6,
+      [
+       0.0,
+       1.55,
+       2.0
+      ],
+      {
+       "durCabeca": 0.6
+      }
+     ]
+    ],
+    "cabeca": [],
+    "maos": [
+     [],
+     []
+    ],
+    "dedos": [
+     [],
+     []
+    ],
+    "expr": [],
+    "expr0": "neutro",
+    "dedos0": [
+     "relaxada",
+     "relaxada"
+    ],
+    "choque": [],
+    "respira": [
+     [
+      0.0,
+      0.1,
+      {
+       "amp": 1.0,
+       "periodo": 3.8
+      },
+      "suave"
+     ]
+    ],
+    "arrepio": [],
+    "piscarExtra": [],
+    "semPiscar": []
+   },
+   "ocultar": [
+    "parede_fundo",
+    "faixa"
+   ],
+   "verificar_enquadramento": false
+  }
+ ],
+ "_sequencia": {
+  "t0": 0.0,
+  "t1": 5.0
+ }
+}

@@ -32,3 +32,23 @@
 | D28 | P32: polegar junto do rosto; volta da mão do vidro mais lenta | Na v3 o polegar saía cortado na borda esquerda (critério de aceitação "polegar em Curta"); 3,8 %/quadro na volta da mão |
 | D29 | Quadro de distribuição: porta 4 mm menor em cima e embaixo | Faces coplanares caixa × porta junto da dobradiça (P27/P28, 154 × 100 mm) |
 | D30 | Espelho estilizado (azul-acinzentado com dois reflexos desenhados, sem metal) | Saía preto (Manual A10: metal espelhado escurece sem ambiente rico). Não aparece nos planos do animatic; corrige a referência do banheiro |
+
+## v6 — revisão estrutural da animação dos personagens (prévia v5 reprovada artisticamente)
+
+| # | Decisão | Motivo / evidência |
+|---|---|---|
+| D31 | Rig reconstruído: esqueleto hierárquico (`modelos/rig.js`), malhas filhas dos ossos, IK de 2 ossos com polo e limites, pés plantados | Diagnóstico medido da v5 (`docs/v6/01_diagnostico.md`): cotovelo a 5–10°, antebraço dentro do tronco em até 147 de 171 quadros, pé deslizando 29 mm/quadro, braço travado fora do alcance |
+| D32 | Atuação por partitura (`modelos/atuacao.js` + `producao/acoes.py` + `producao/sequencias.py`), função pura de t; o mesmo código nas cenas, nos testes isolados e nas métricas | O que se testa isolado é o que entra no episódio |
+| D33 | Registro de 1/4 de volta (90°; antes 135°) e mão presa ao referencial da manopla | Um punho não acompanha 135° numa pegada só; com 90° a torção fica dentro do limite |
+| D34 | Pegada com dedos para a parede e antebraço alinhado ao eixo do giro (girar = pronação/supinação) | A pegada "palma para a parede" pedia 107° de punho |
+| D35 | P25 = **retomada** do incidente (tratamento de lembrança: sem cor, tom quente, moldura; ritmo 0,75; câmera fixa) | Pedido do proprietário: não representar um segundo choque no presente |
+| D36 | P26: ele já saiu do box (toalha, chuveiro desligado), não toca no registro; gesto de "pare" em "interrompa" | Mostrar que interrompeu o uso sem voltar ao aparelho defeituoso |
+| D37 | Final: banho tranquilo até o último quadro; positivo breve em "Curta" e aceno em "siga"; **sem desenho no vidro** nem símbolo | Pedido do proprietário |
+| D38 | Câmeras dos planos com personagem reenquadradas (fonte única: `sequencias.CAMERAS`); "olhar para o espectador" mira a câmera do plano (ponto fixo) | Nova encenação; o alvo dinâmico saltava no corte |
+| D39 | Marcas de frente no personagem (cós, cordão, umbigo) e toalha opcional | Frente e costas eram indistinguíveis nas vistas laterais (T02) |
+| D40 | Testes métricos de animação + 19 controles negativos no plugin de validação (camada 2) | Pedido 6 do proprietário; tolerâncias em `docs/v6/03_testes_animacao.md` |
+| D41 | Reflexo e contato com o próprio corpo são **declarados** na partitura (`reflexo`, `contatoCorpo`) e têm tolerâncias próprias | Diferenciar contato intencional de colisão indevida (pedido 6) |
+| D42 | Transferência de peso contínua; braço solto acompanha a pelve; polo do cotovelo interpolado; correção de polo contínua | Saltos achados pelas métricas (pelve 15 cm, cotovelo 18–22 cm) |
+| D43 | Prevenção de interpenetração com tronco ELÍPTICO (0,19 × 0,12 m) no rig e nas métricas | O cilindro de 15 cm acusava e empurrava errado |
+| D44 | P16 reencenado: vira-se para a parede e usa a ação de registro validada (mão direita) | Fechar de lado com a mão esquerda punha o cotovelo na parede e no tronco (T05) |
+| D45 | P27–P28: o profissional vira-se para o morador em "qualificado" (positivo em "Pronto!"); câmera do P28 mostra os dois | O giro anterior era para o lado oposto ao do morador (erro de ângulo achado pelo olhar incoerente) |

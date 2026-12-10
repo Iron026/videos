@@ -44,3 +44,15 @@ Formato: problema → causa → solução → prevenção. Só o que vale para o
 20. **Diagnóstico de velocidade por bloco** (`visuais.velocidade_tela` por par de quadros): mostra QUAL objeto anda rápido (braço, mão, tampa) antes de mexer no movimento.
 21. **Cortes na mesma cena com câmera em movimento: trajetória única e velocidade constante.** Suavização por trecho faz a câmera parar em cada emenda; o problema "pula" para a próxima emenda se só uma for corrigida (P19→P20, depois P18→P19).
 22. **Auditar o quadro, não só o número.** Os testes passaram com o polegar cortado na borda e o rosto velado pelo vapor; só a folha visual mostrou.
+
+## v6 — animação dos personagens
+
+23. **Medir a animação antes de olhar.** Um medidor em Node com o mesmo código das cenas avalia todos os quadros em segundos. Ele achou cotovelos na parede, penetrações, saltos de pelve e polos que pulavam, antes de qualquer render.
+24. **Personagem tem de ser rig hierárquico.** Cápsulas soltas no mundo deixam a torção indefinida, não acompanham o tronco e não têm limites.
+25. **Alvos de mão no referencial certo:** do corpo para gestos, do objeto para contato. Nunca pontos fixos do mundo para um corpo que se move.
+26. **Escolha discreta vira salto.** Toda decisão do rig (polo, apoio, alvo) tem de ser contínua no tempo.
+27. **Pureza testada:** a mesma pose em qualquer ordem de avaliação. Achou estado herdado (pescoço) que só aparecia fora de ordem.
+28. **Controles negativos testam o próprio teste.** Três métricas minhas estavam erradas (comparação com o pedido, NaN, controle fraco).
+29. **Vistas de teste não podem mudar a ação.** "Olhar para a câmera" usava a câmera do teste. O alvo tem de ser da produção (ponto fixo).
+30. **Retomada de um evento:** reapresentar o trecho em tempo de origem com tratamento visual, e não repetir o evento no presente.
+31. **Comentário `//` no meio da linha** voltou a comentar o resto dela (controles_negativos.mjs). Prevenção: em edições automáticas, usar `/* */`.

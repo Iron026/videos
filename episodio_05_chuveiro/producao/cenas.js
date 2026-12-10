@@ -4,7 +4,8 @@
 // Estados físicos do chuveiro vêm do storyboard, gerado a partir de ciencia/modelo.json (nada é inventado aqui).
 import * as THREE from 'three';
 import { criarPersonagem } from '/episodio_05_chuveiro/modelos/personagem.js';
-import { expressaoEm, EXPRESSOES } from '/episodio_05_chuveiro/modelos/expressoes.js';
+import { avaliar } from '/episodio_05_chuveiro/modelos/atuacao.js';
+import { frameRegistro } from '/episodio_05_chuveiro/modelos/objetos.js';
 import { criarBanheiro, criarAgua, criarFios, criarVapor } from '/episodio_05_chuveiro/modelos/banheiro.js';
 import { criarChuveiro, corTemperatura } from '/episodio_05_chuveiro/modelos/chuveiro.js';
 
@@ -87,18 +88,16 @@ function estudio(U, o = {}) {
 }
 
 // ---------- personagem dirigido por chaves globais ----------
-function dirigir(pv, d, t) {
-  if (!d) return;
-  const ex = expressaoEm(d.expressoes, t);
-  const maos = [0, 1].map(i => { const k = d['mao' + i]; if (!k) return null; const v = K(k, t, null); return v && v.length ? v : null; });
-  const gestos = [0, 1].map(i => K(d['gesto' + i], t, 'aberta'));
-  const ol = d.olhar ? K(d.olhar, t, null) : null;
-  pv.posar(Object.assign({}, ex, {
-    t, raiz: K(d.raiz, t, [0, 0, 0]), yaw: K(d.yaw, t, 0), inclina: K(d.inclina, t, 0), lateral: K(d.lateral, t, 0), torcao: K(d.torcao, t, 0),
-    agacha: K(d.agacha, t, 0), cabeca: K(d.cabeca, t, [0, 0, 0]), olhar: ol && ol.length ? ol : null, pesoOlharCabeca: d.pesoOlhar ?? 0.6,
-    maos, gestos, choque: K(d.choque, t, 0), arrepio: Math.max(ex.arrepio ?? 0, K(d.arrepio, t, 0)),
-  }));
+// v6: o personagem é dirigido por uma PARTITURA (producao/acoes.py → modelos/atuacao.js): rig hierárquico, IK com polo e
+// limites, contato com objetos, olhar com olhos e cabeça independentes, piscadas, passos. Sem partitura, o personagem some.
+function dirigir(pv, dados, t, objetos) {
+  pv.grupo.visible = !!dados;
+  if (!dados) return null;
+  const est = avaliar(THREE, dados, t, objetos); pv.posar(est); return est;
 }
+// tempo da ação: produção = t; teste isolado = t + t_desloc (avalia a MESMA partitura de produção); retomada (P25) = trecho
+// de outro instante reapresentado com tratamento visual de lembrança
+function tempoAcao(p, t) { return p.retomada ? p.retomada.de + (t - p.t0) * (p.retomada.ritmo ?? 1) : (p.inicio_acao != null ? p.inicio_acao + (t - p.t0) : t); }
 
 // ======================================================================================================
 // 1) BANHEIRO (escala real): personagem, chuveiro inteiro, registro, água, vapor, vidro embaçado
@@ -122,18 +121,23 @@ export function banheiro(p, U) {
   const ancoras = { ...Object.fromEntries(Object.entries(Ch.ancoras).map(([k, f]) => ['chuveiro_' + k, f])), ...B.ancoras,
     cabeca: () => pv.ancoras.cabeca.clone(), mao0: () => pv.ancoras.mao0.clone(), mao1: () => pv.ancoras.mao1.clone() };
   const E = p.estado || {};
-  return { scene: s, camera: cam, ancoras, update(lt, t) {
-    atualizar(t);
-    dirigir(pv, p.personagem, t); if (pv2) dirigir(pv2, p.eletricista, t);
+  // só nos testes isolados (vista frontal de quem está de frente para a parede): ocultar peças pelo nome
+  if (p.ocultar) s.traverse(o => { if (p.ocultar.includes(o.name)) o.visible = false; });
+  let ultimo = null;
+  return { scene: s, camera: cam, ancoras, update(lt, t0g) {
+    const t = tempoAcao(p, t0g);
+    atualizar(p.retomada ? t : t0g);
+    const objetos = { registro: tt => frameRegistro(THREE, K(E.registro, tt, 0)), camera: tt => ({ pos: p.camera_olhar ? K(p.camera_olhar, tt, [0, 1.5, 2]) : cam.position.toArray(), quat: new THREE.Quaternion() }) };   // camera_olhar: só nos testes (olhar para a câmera de PRODUÇÃO)
+    ultimo = dirigir(pv, p.personagem, t, objetos); if (pv2) dirigir(pv2, p.eletricista, t, objetos);
     B.definir({ registro: K(E.registro, t, 0), embaçado: K(E.embacado, t, 0), desenho: K(E.desenho, t, 0) });
     Ch.definir({ corte: K(E.raioX, t, 0), t, vazao: K(E.vazaoInterna, t, 0), def: K(E.def, t, 0), contato: K(E.def, t, 0), energia: K(E.energia, t, 0), calor: K(E.calor, t, 0), seletor: K(E.seletor, t, 1) });
     agua.definir(t, { vazao: K(E.vazao, t, 0) });
     vapor.definir(t, K(E.vapor, t, 0), pv.ancoras.cabeca ? { a: cam.position, b: pv.ancoras.cabeca, r: 0.3 } : null);   // rosto sempre legível
     return { exposicao: p.exposicao ?? 0.9 };
   }, overlay(g, lt, t, ctx) {
-    // traços de choque (cartum) junto da mão no registro — SÓ no defeito (prólogo/aviso), nunca no funcionamento normal
-    const ch = K(p.personagem?.choque, t, 0);
-    if (ch > 0.25 && p.tracos_choque) {
+    // traços de choque (cartum) junto da mão no registro — SÓ no defeito (prólogo e sua retomada), nunca no funcionamento normal
+    const ch = ultimo ? ultimo.choque : 0;
+    if (ch > 0.25 && p.tracos_choque && pv.grupo.visible) {
       const [x, y] = ctx.telaDe(pv.ancoras[p.tracos_choque].clone()); const e = U.P.escala;
       g.save(); g.strokeStyle = 'rgba(255,244,170,0.95)'; g.lineWidth = 5 * e; g.lineJoin = 'round'; g.globalAlpha = Math.min(1, (ch - 0.25) * 2);
       for (let k = 0; k < 4; k++) {
@@ -144,8 +148,24 @@ export function banheiro(p, U) {
       }
       g.restore();
     }
+    if (p.retomada) lembranca(g, U, lt);
     desenharPaineis(g, p, U, t, ctx, ancoras);
   } };
+}
+
+// retomada (P25): tratamento de LEMBRANÇA sobre a imagem já composta — sem cor, tom quente, vinheta e moldura arredondada.
+// Distingue claramente "o incidente do começo" de "o presente" (o personagem não volta a usar o chuveiro defeituoso).
+function lembranca(g, U, lt) {
+  const W = U.W, H = U.H, e = U.P.escala;
+  g.save();
+  g.globalCompositeOperation = 'saturation'; g.fillStyle = 'hsl(0, 0%, 50%)'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(214, 186, 150, 1)'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over';
+  const r = g.createRadialGradient(W / 2, H * 0.45, H * 0.22, W / 2, H * 0.5, H * 0.7); r.addColorStop(0, 'rgba(20,14,8,0)'); r.addColorStop(1, 'rgba(20,14,8,0.55)');
+  g.fillStyle = r; g.fillRect(0, 0, W, H);
+  const m = 22 * e, rr = 36 * e; g.lineWidth = 7 * e; g.strokeStyle = 'rgba(246,240,228,0.9)';
+  g.beginPath(); g.roundRect(m, m, W - 2 * m, H - 2 * m, rr); g.stroke();
+  g.restore();
 }
 
 // ======================================================================================================
@@ -256,7 +276,12 @@ export function quadro(p, U) {
   const { cam, atualizar } = cameraDe(p, U);
   const ancoras = { quadro: () => new THREE.Vector3(0.35, 1.62, -0.39), profissional: () => pv.ancoras.cabeca.clone(), testador: () => tst.position.clone() };
   return { scene: s, camera: cam, ancoras, update(lt, t) {
-    atualizar(t); dirigir(pv, p.eletricista, t); if (pv2) dirigir(pv2, p.banhista, t);
-    tst.position.copy(pv.ancoras.mao1).add(new THREE.Vector3(0, 0.05, 0.02)); tst.rotation.set(-0.3, -0.4, 0);
+    atualizar(t); const ta = tempoAcao(p, t);
+    const ob = { camera: () => ({ pos: cam.position.toArray(), quat: new THREE.Quaternion() }) };
+    dirigir(pv, p.eletricista, ta, ob); if (pv2) dirigir(pv2, p.banhista, ta, ob);
+    tst.visible = p.testador !== false;
+    // testador preso à mão ESQUERDA do profissional: costas do aparelho na palma, tela para fora, topo para os dedos
+    const qm = pv.ancoras.maoQ1, rB = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0)));
+    tst.quaternion.copy(qm).multiply(rB); tst.position.copy(pv.ancoras.mao1).add(new THREE.Vector3(-0.028, -0.01, 0).applyQuaternion(qm));
   }, overlay(g, lt, t, ctx) { desenharPaineis(g, p, U, t, ctx, ancoras); } };
 }

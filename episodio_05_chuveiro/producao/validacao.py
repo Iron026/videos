@@ -29,6 +29,24 @@ def K(ch, t, padrao=0.0):
     return ch[-1][1]
 
 
+def choque_max(p, ts):
+    """Intensidade máxima do choque no plano. v6: eventos [t0, dur] na partitura (no tempo da AÇÃO: retomada mapeada);
+    v5: chaves [[t, v]]."""
+    m = 0.0
+    for papel in ('personagem', 'banhista', 'eletricista'):
+        d = p.get(papel) or {}; ch = d.get('choque')
+        if not ch: continue
+        if 'pes' in d:                                                     # partitura v6
+            ret = p.get('retomada')
+            for t in ts:
+                ta = ret['de'] + (t - p['t0']) * ret.get('ritmo', 1) if ret else t
+                for t0, dur in ch:
+                    if t0 - 0.01 <= ta <= t0 + dur + 0.3: m = max(m, 1.0)
+        else:
+            m = max(m, max(K(ch, t, 0) for t in ts))
+    return m
+
+
 def coerencia(sb, mod, fps):
     """Lista de violações físicas, amostrando cada plano a 30 qps nas chaves do storyboard."""
     LIM = mod['limiar_contato']; viol = []
@@ -53,10 +71,10 @@ def coerencia(sb, mod, fps):
                 if K(E.get('vazao'), t, 0) > K(E.get('registro'), t, 0) + 0.02:      # a vazão nunca passa da abertura do registro
                     viol.append(f"{p['id']} t={t:.2f}: vazão maior que a abertura do registro"); break
                 if K(E.get('energia'), t, 0) > 0.01 and K(E.get('def'), t, 0) < LIM: viol.append(f"{p['id']} t={t:.2f}: interior energizado com def < limiar"); break
-        ch = (p.get('personagem') or {}).get('choque')
-        if ch and max(K(ch, t, 0) for t in ts) > 0.01 and p.get('fisica', {}).get('afirmacao') not in ('sem_afirmacao', 'choque_nao_e_normal'):
+        chm = choque_max(p, ts)
+        if chm > 0.01 and p.get('fisica', {}).get('afirmacao') not in ('sem_afirmacao', 'choque_nao_e_normal'):
             viol.append(f"{p['id']}: choque fora dos planos de defeito")
-        if ch and max(K(ch, t, 0) for t in ts) > 0.01 and p['id'] not in ('P01', 'P25'):
+        if chm > 0.01 and p['id'] not in ('P01', 'P25'):
             viol.append(f"{p['id']}: choque num plano que não é de defeito")
     return viol
 
@@ -124,11 +142,24 @@ def fenomeno(ctx):
     neg.append(('energia antes do contato', bool(coerencia(m1, mod, fps))))
     m2 = copy.deepcopy(sb); [p for p in m2['planos'] if p['id'] == 'P20'][0]['paineis'][0]['texto'] = '≈ 34 °C'; m2['planos'][[p['id'] for p in m2['planos']].index('P20')]['paineis'][1]['texto'] = '≈ 44 °C'
     neg.append(('número fora do modelo (≈ 44 °C)', bool(numeros(m2, mod)[1])))
-    m3 = copy.deepcopy(sb); [p for p in m3['planos'] if p['id'] == 'P29'][0]['personagem']['choque'] = [[0, 1]]
+    m3 = copy.deepcopy(sb); _p29 = [p for p in m3['planos'] if p['id'] == 'P29'][0]; _p29['personagem']['choque'] = [[_p29['t0'] + 0.5, 0.3]] if 'pes' in _p29['personagem'] else [[0, 1]]
     neg.append(('choque no banho normal (P29)', bool(coerencia(m3, mod, fps))))
     m4 = copy.deepcopy(sb); [p for p in m4['planos'] if p['id'] == 'P08'][0]['estado']['def'] = [[0, 1]]
     neg.append(('contatos fechados antes de «fecha»', bool(sincronia(m4, mod, fps, pal)[0])))
     item(2, f'controles negativos da verificação científica ({len(neg)} mutações devem reprovar)', all(r for _, r in neg), f"{sum(r for _, r in neg)}/{len(neg)} reprovaram", '', '; '.join(f"{n}: {'reprovou' if r else 'NÃO reprovou'}" for n, r in neg))
+    # ---- v6: testes métricos da ANIMAÇÃO dos personagens (mesmo código das cenas, em Node) + controles negativos ----
+    met = os.path.join(ep, 'testes', 'v6', 'metricas')
+    if os.path.exists(os.path.join(met, 'medir.mjs')):
+        saida = os.path.join(proj, 'saida', f'animacao_{perfil}.json')
+        run(['node', os.path.join(met, 'medir.mjs'), os.path.join(proj, 'storyboard_resolvido.json'), saida], cwd=met)
+        am = json.load(open(saida, encoding='utf-8'))
+        n = len(am['planos']); cortes = am.get('cortes', [])
+        item(2, f'animação dos personagens: testes métricos v6 ({n} plano×papel; {len(cortes)} cortes na mesma cena)', am['passou'],
+             f"{len(am['falhas'])} falhas", 0, '; '.join(am['falhas'][:4]) if am['falhas'] else 'comprimentos, limites, contato, interpenetração, pés, equilíbrio, saltos, expressão, olhar, piscar, enquadramento, pureza: ok')
+        r = run(['node', os.path.join(met, 'controles_negativos.mjs')], cwd=met)
+        cn = json.load(open(os.path.join(met, 'controles_negativos.json'), encoding='utf-8'))
+        item(2, f"controles negativos dos testes de animação ({cn['total']} defeitos propositais devem reprovar)", cn['reprovaram'] == cn['total'], f"{cn['reprovaram']}/{cn['total']} reprovaram")
+        if am['avisos']: item(4, 'animação: avisos de silhueta (gesto sobre o tronco)', None, f"{len(am['avisos'])}", '', '; '.join(am['avisos'][:3]))
     # ---- geometria: ponte × contatos fixos medidos na geometria exportada pelo motor ----
     P = {p['id']: p for p in sb['planos']}
     insts = [(pid, round(t, 3)) for pid, t in (('P08', P['P08']['q1'] / fps - 0.5), ('P24', (P['P24']['q1'] - 6) / fps), ('P07', P['P07']['q0'] / fps + 1.5), ('P13', P['P13']['q0'] / fps + 3.0))]

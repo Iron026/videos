@@ -451,6 +451,52 @@ t = plano('P32', A('Curta', 141.24), 'banheiro', 'corte',
     estado=dict(registro=[[0, 0]], vazao=[[0, 0]], vapor=[[0, 0.35]], embacado=[[0, 0.9]], desenho=[[T_SIGA, 0], [T_FIM_DES, 1]]),
     som='dedo no vidro (gravação real, discreta)', aceitacao='polegar em "Curta"; olho completo antes do fim; sem tela final desconectada')
 
+# ---------------------------------------------------------------- v6: atuação dos personagens (revisão estrutural)
+# As chaves de personagem da v5 (pontos soltos no mundo, smoothstep por chave) são SUBSTITUÍDAS pelas partituras de
+# producao/sequencias.py (rig hierárquico + atuacao.js), testadas isoladamente em testes/v6 (T01–T10). Ciência, narração,
+# legendas e tempos não mudam; mudam a atuação, as câmeras dos planos com personagem e o estado do registro/vazão gerado
+# pela MESMA ação de contato (mão e manopla no mesmo instante).
+import copy as _copy
+import sequencias as SEQ
+_ab, _ab_est = SEQ.abertura(); _reg, _reg_est = SEQ.abrir_registro(); _vz, _vz_est = SEQ.ajuste_vazao()
+_fe, _fe_est = SEQ.fechar_registro(); _in, _in_est = SEQ.interrompe(); _bf, _bf_est = SEQ.banho_feliz()
+_el, _mo = SEQ.eletricista(), SEQ.morador()
+_P = {p['id']: p for p in planos}
+def _v6(pid, papel=None, partitura=None, camera=None, estado=None, **extra):
+    p = _P[pid]
+    if partitura is not None: p[papel or 'personagem'] = partitura
+    if camera is not None: p['camera'] = _copy.deepcopy(camera)
+    if estado: p.setdefault('estado', {}).update(_copy.deepcopy(estado))
+    p.update(extra)
+for pid in ('P01', 'P02', 'P03', 'P04', 'P05'):
+    _v6(pid, partitura=_ab, camera=SEQ.CAMERAS.get(pid), rosto_em_quadro=pid in ('P01', 'P03', 'P04'))
+_P['P02'].pop('personagem_fora', None)
+_v6('P01', tracos_choque='mao1', objetivo='Gancho: ele toma banho, tranquilo; a mão esquerda vai ao registro e ele leva um choque breve (defeito): contração, a mão recua num reflexo, ele sai da água e olha a mão, preocupado.',
+    aceitacao='banho natural antes do incidente; contração breve (não "dança"); afastamento da água; preocupação legível')
+_v6('P06', partitura=_reg, camera=SEQ.CAMERAS['P06'], estado=_reg_est, objetivo='Close do registro: a mão aproxima, pega a manopla, gira 1/4 de volta em "abre" (a mão acompanha o giro), solta e volta; a água começa.',
+    aceitacao='aproximação → contato → dedos fecham → giro preso à manopla → soltura → retorno')
+_v6('P16', partitura=_vz, camera=SEQ.CAMERAS['P16'], estado=_vz_est, rosto_em_quadro=True,
+    objetivo='No banho, ele se vira e fecha um pouco o registro (mesma ação de contato) em "diminui"; o jato afina; ele sente a água e entende em "quente?".')
+_v6('P23', partitura=_fe, camera=SEQ.CAMERAS['P23'], estado=_fe_est, objetivo='Close do registro: a mesma ação de contato, fechando 1/4 de volta em "fecha"; a água para.')
+_v6('P25', partitura=_ab, camera=SEQ.CAMERAS['P25'], estado=dict(registro=[[0, 1]], vazao=[[0, 1]], vapor=[[0, 0]]), retomada=dict(de=0.0, ritmo=0.75),
+    tracos_choque='mao1', rosto_em_quadro=True,
+    objetivo='RETOMADA (lembrança) do incidente do início, com tratamento visual de lembrança (sem cor, tom quente, moldura): o choque NÃO acontece de novo no presente.',
+    aceitacao='claramente uma lembrança do começo; nada sugere que ele voltou a usar o chuveiro defeituoso')
+_v6('P26', partitura=_in, camera=SEQ.CAMERAS['P26'], estado=_in_est, rosto_em_quadro=True,
+    objetivo='Presente: ele já saiu do box (toalha nos ombros, chuveiro desligado) — interrompeu o uso; não toca de novo no registro; em "interrompa" faz o gesto de "pare".',
+    som='—', aceitacao='interrompeu o uso; não volta ao chuveiro defeituoso')
+for pid in ('P27', 'P28'):
+    _v6(pid, papel='eletricista', partitura=_el, camera=SEQ.CAMERAS[pid])
+    _v6(pid, papel='banhista', partitura=_mo)
+_v6('P28', objetivo='O profissional vira-se para o morador e faz sinal de positivo em "Pronto!"; o morador sente alívio (ombros caem, sorriso).')
+for pid in ('P29', 'P30', 'P31', 'P32'):
+    _v6(pid, partitura=_bf, camera=SEQ.CAMERAS[pid], estado=_bf_est, rosto_em_quadro=pid in ('P29', 'P31', 'P32'))
+_P['P32']['estado'].pop('desenho', None); _P['P32']['estado']['embacado'] = [[0, 0]]; _P['P31']['estado']['embacado'] = [[0, 0]]
+_v6('P29', objetivo='Banho tranquilo (problema resolvido): rosto na água, olhos semicerrados, sorriso, ombros relaxados, respiração lenta; ensaboa o peito.',
+    aceitacao='alívio e conforto; nada de braços erguidos')
+_v6('P32', objetivo='Chamada dentro do banho: positivo breve em "Curta" e aceno em "siga"; volta a se banhar, tranquilo, até o último quadro. Sem desenho no vidro, sem símbolo, sem vinheta.',
+    som='—', aceitacao='último quadro: banho feliz; nenhum símbolo do canal')
+
 # ---------------------------------------------------------------- regras de transição (Manual A4 v2.2)
 # 1) Fusão entre cenas de conteúdo muito diferente: 0,6 s (a 0,4 s o verificador do render acusou salto no P02, corr 0,910).
 # 2) Durante a fusão a câmera do plano que ENTRA fica parada (o movimento começa depois): fusão + movimento somados geravam

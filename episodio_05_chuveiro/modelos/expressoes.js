@@ -12,6 +12,11 @@ export const EXPRESSOES = {
   feliz:      { palpebra: 0.3, sorriso: 1.0, boca: 0.55, bocaForma: 'D', sobrancelha: [0.45, 0.45], sobrancelhaAng: [0.15, 0.15], pupila: 1.05, arrepio: 0 },
   riso:       { palpebra: 0.3, sorriso: 1.0, boca: 0.8, bocaForma: 'D', sobrancelha: [0.55, 0.55], sobrancelhaAng: [0.2, 0.2], pupila: 1.0, arrepio: 0 },
   concentrado:{ palpebra: 0.28, sorriso: 0.05, boca: 0, sobrancelha: [-0.35, -0.35], sobrancelhaAng: [-0.35, -0.35], pupila: 1.0, arrepio: 0 },
+  // v6: banho tranquilo (olhos semicerrados, sorriso natural, boca quase fechada), alívio e confiança (profissional)
+  sereno:     { palpebra: 0.55, sorriso: 0.78, boca: 0.06, bocaForma: 'D', sobrancelha: [0.15, 0.15], sobrancelhaAng: [0.12, 0.12], pupila: 1.0, arrepio: 0 },
+  alivio:     { palpebra: 0.32, sorriso: 0.7, boca: 0.18, bocaForma: 'D', sobrancelha: [0.35, 0.35], sobrancelhaAng: [0.3, 0.3], pupila: 1.0, arrepio: 0 },
+  confiante:  { palpebra: 0.2, sorriso: 0.65, boca: 0.05, bocaForma: 'D', sobrancelha: [0.2, 0.2], sobrancelhaAng: [-0.05, -0.05], pupila: 1.0, arrepio: 0 },
+  atento:     { palpebra: 0.12, sorriso: 0.2, boca: 0, sobrancelha: [0.25, 0.25], sobrancelhaAng: [0.05, 0.05], pupila: 1.05, arrepio: 0 },
 };
 
 const num = (x) => typeof x === 'number';

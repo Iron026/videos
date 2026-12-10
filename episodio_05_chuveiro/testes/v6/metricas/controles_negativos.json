@@ -1,0 +1,25 @@
+{
+ "reprovaram": 19,
+ "total": 19,
+ "linhas": [
+  "REPROVOU (ok)  comprimento de membro",
+  "REPROVOU (ok)  cotovelo além do limite",
+  "REPROVOU (ok)  alvo fora do alcance",
+  "REPROVOU (ok)  perda de contato",
+  "REPROVOU (ok)  orientação da mão na manipulação",
+  "REPROVOU (ok)  mão dentro do tronco",
+  "REPROVOU (ok)  mão dentro da cabeça",
+  "REPROVOU (ok)  corpo atravessa parede",
+  "REPROVOU (ok)  pé plantado desliza",
+  "REPROVOU (ok)  pé fora do chão",
+  "REPROVOU (ok)  pelve fora da base",
+  "REPROVOU (ok)  salto de pose",
+  "REPROVOU (ok)  mudança abrupta de expressão",
+  "REPROVOU (ok)  olhar incoerente",
+  "REPROVOU (ok)  sem piscar",
+  "REPROVOU (ok)  gesto fora da área segura",
+  "REPROVOU (ok)  rosto fora do quadro",
+  "REPROVOU (ok)  salto de posição no corte",
+  "REPROVOU (ok)  pose dependente do quadro anterior"
+ ]
+}

@@ -97,7 +97,7 @@ episodio_0[5-9]_*/**/render/
 episodio_0[5-9]_*/**/_descartados/
 episodio_[1-9][0-9]_*/**/quadros/
 # quadros PNG dos testes de cena e das amostras 1080 (reconstruíveis; as folhas de contato ficam versionáveis)
-episodio_0[5-9]_*/testes/**/quadros_*/
+episodio_0[5-9]_*/**/quadros_*/
 episodio_0[5-9]_*/testes/amostras_1080/P*/
 episodio_0[5-9]_*/**/_render.lock
 episodio_0[5-9]_*/**/_render.log
