@@ -1,0 +1,566 @@
+{
+ "origem": "storyboard.json da prévia v8 (commit dc3b43c) — planos de viagem da cabine, CONGELADOS como controle negativo: a validação v9 tem de recusar o S33 da v8 (rótulo do contrapeso sozinho, sem bloco físico)",
+ "planos": [
+  {
+   "id": "S26",
+   "inicio": {
+    "palavra": "gravidade",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "elevador",
+   "objetivo": "Cabine VAZIA subindo, contrapeso (mais pesado) descendo: a gravidade ajuda a cabine a subir.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -55.0
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     15,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8
+   },
+   "setas": {
+    "de_s": 0.2,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       1.25
+      ],
+      "dir": 1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -0.6
+      ],
+      "dir": -1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "1.000 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.3,
+     "estilo": "valor",
+     "ate_s": 1.2
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.4,
+     "estilo": "valor",
+     "d": [
+      0,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "avisos": [
+    "cabine vazia: o contrapeso pesa mais"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       5.25,
+       15.55,
+       -0.1
+      ],
+      "alvo": [
+       0.0,
+       15.05,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       4.8,
+       15.3,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       14.95,
+       -0.32
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S31",
+   "inicio": {
+    "palavra": "mas",
+    "ocorrencia": 4,
+    "antes_s": 0.12
+   },
+   "cena": "elevador",
+   "objetivo": "Cabine com 400 kg × contrapeso: lados equilibrados (1.400 kg × 1.400 kg) cruzando-se no poço.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": 1,
+     "tau_em_t0": -68.72
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     14.5,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     8,
+     -2
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.9
+   },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.31
+     ],
+     "semente": 21
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "1.400 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.3,
+     "estilo": "valor",
+     "ate_s": 1.5,
+     "d": [
+      0,
+      0.4,
+      0
+     ]
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.6,
+     "estilo": "valor"
+    }
+   ],
+   "avisos": [
+    "cabine + 400 kg = contrapeso"
+   ],
+   "camera": {
+    "fov": 40,
+    "chaves": [
+     {
+      "pos": [
+       4.928,
+       18.526,
+       -0.734
+      ],
+      "alvo": [
+       0.0,
+       14.55,
+       -0.42
+      ]
+     },
+     {
+      "pos": [
+       4.536,
+       18.146,
+       -0.644
+      ],
+      "alvo": [
+       0.0,
+       14.45,
+       -0.42
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S33",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 6,
+    "antes_s": 0.12
+   },
+   "cena": "elevador",
+   "objetivo": "Cabine cheia descendo, contrapeso subindo: a gravidade favorece o movimento.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -75.63
+    }
+   },
+   "luz": {
+    "alvoLuz": [
+     0,
+     14.2,
+     -0.3
+    ],
+    "solDir": [
+     6,
+     6,
+     5
+    ],
+    "sombraTam": 5,
+    "sombraLonge": 40,
+    "sol": 2.2,
+    "env": 0.85,
+    "contra": 0.8
+   },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.31
+     ],
+     "semente": 11
+    },
+    {
+     "pos": [
+      0.0,
+      0.31
+     ],
+     "semente": 12
+    }
+   ],
+   "setas": {
+    "de_s": 0.2,
+    "tam": 0.085,
+    "itens": [
+     {
+      "ancora": "cabine.centro",
+      "d": [
+       0,
+       0,
+       1.25
+      ],
+      "dir": -1,
+      "cor": "papel"
+     },
+     {
+      "ancora": "contrapeso.centro",
+      "d": [
+       0,
+       0,
+       -0.6
+      ],
+      "dir": 1,
+      "cor": "destaque"
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "1.800 kg",
+     "ancora": "cabine.centro",
+     "de_s": 0.3,
+     "estilo": "valor",
+     "ate_s": 1.6
+    },
+    {
+     "texto": "1.400 kg",
+     "ancora": "contrapeso.centro",
+     "de_s": 1.8,
+     "estilo": "valor"
+    }
+   ],
+   "avisos": [
+    "cabine cheia descendo"
+   ],
+   "camera": {
+    "fov": 42,
+    "chaves": [
+     {
+      "pos": [
+       4.4,
+       17.2,
+       2.6
+      ],
+      "alvo": [
+       0,
+       14.3,
+       -0.3
+      ]
+     },
+     {
+      "pos": [
+       4.0,
+       16.6,
+       2.4
+      ],
+      "alvo": [
+       0,
+       14.0,
+       -0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S34",
+   "inicio": {
+    "palavra": "gerador",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "elevador",
+   "objetivo": "O motor passa a gerador: fluxo de energia discreto do motor ao quadro.",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -75.63
+    }
+   },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.31
+     ],
+     "semente": 11
+    },
+    {
+     "pos": [
+      0.0,
+      0.31
+     ],
+     "semente": 12
+    }
+   ],
+   "luz": {
+    "alvoLuz": [
+     -0.2,
+     31.8,
+     -0.1
+    ],
+    "solDir": [
+     5,
+     6,
+     6
+    ],
+    "sombraTam": 3.2,
+    "sombraLonge": 25,
+    "sol": 2.4,
+    "env": 0.9,
+    "contra": 0.8,
+    "luzCabine": 0,
+    "spot": {
+     "i": 5,
+     "dist": 4,
+     "ang": 0.5,
+     "pos": [
+      0.9,
+      33.6,
+      0.9
+     ],
+     "alvo": [
+      -0.1,
+      31.8,
+      -0.1
+     ]
+    }
+   },
+   "extra": "energia_motor",
+   "modelo": {
+    "quadroAberto": true
+   },
+   "fluxo": {
+    "de_s": 0.35,
+    "crescer": 1.1
+   },
+   "ancoras_extra": {
+    "inversor": [
+     -1.3,
+     32.45,
+     -1.62
+    ]
+   },
+   "rotulos": [
+    {
+     "texto": "motor como gerador",
+     "ancora": "motor",
+     "de_s": 0.15,
+     "lado": -1
+    },
+    {
+     "texto": "inversor",
+     "ancora": "inversor",
+     "de_s": 1.3
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "chaves": [
+     {
+      "pos": [
+       1.2,
+       33.1,
+       1.4
+      ],
+      "alvo": [
+       -0.7,
+       32.2,
+       -0.8
+      ]
+     },
+     {
+      "pos": [
+       1.0,
+       33.15,
+       1.2
+      ],
+      "alvo": [
+       -0.8,
+       32.25,
+       -0.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S35",
+   "inicio": {
+    "palavra": "eletricidade",
+    "ocorrencia": 1,
+    "antes_s": 0.12
+   },
+   "cena": "elevador",
+   "objetivo": "A energia segue pela eletrocalha até a instalação do prédio (parte dela, não toda).",
+   "transicao_entrada": "corte",
+   "cabine": {
+    "viagem": {
+     "sentido": -1,
+     "tau_em_t0": -75.63
+    }
+   },
+   "cargas_cabine": [
+    {
+     "pos": [
+      0.0,
+      -0.31
+     ],
+     "semente": 11
+    },
+    {
+     "pos": [
+      0.0,
+      0.31
+     ],
+     "semente": 12
+    }
+   ],
+   "extra": "energia_predio",
+   "modelo": {
+    "quadroAberto": true
+   },
+   "fluxo": {
+    "de_s": 0.2,
+    "crescer": 1.8
+   },
+   "ancoras_extra": {
+    "quadro_geral": [
+     -1.3,
+     1.3,
+     -1.45
+    ]
+   },
+   "luz": {
+    "alvoLuz": [
+     -2,
+     15,
+     0
+    ],
+    "solDir": [
+     30,
+     45,
+     30
+    ],
+    "sombraTam": 24,
+    "sombraLonge": 120,
+    "sol": 2.3,
+    "env": 0.8,
+    "contra": 0.6
+   },
+   "rotulos": [
+    {
+     "texto": "quadro geral",
+     "ancora": "quadro_geral",
+     "de_s": 1.4
+    }
+   ],
+   "avisos": [
+    "parte da energia volta ao prédio"
+   ],
+   "camera": {
+    "fov": 34,
+    "curva": "linear",
+    "chaves": [
+     {
+      "pos": [
+       26,
+       29,
+       22
+      ],
+      "alvo": [
+       -1.3,
+       22,
+       -1
+      ]
+     },
+     {
+      "pos": [
+       28.2,
+       22.5,
+       26.5
+      ],
+      "alvo": [
+       -1.3,
+       13,
+       -1
+      ]
+     }
+    ]
+   },
+   "entorno": {
+    "pedestres": 8
+   }
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "projeto": "episodio_04_elevador/poc",
+ "nota": "PoC do mecanismo do EP04 (NÃO é o render definitivo). Trecho real da narração (21,45–36,00 s do original). Planos P1–P3 são UMA viagem de subida contínua; P4–P5 uma viagem de descida. A posição da cabine é LIDA do perfil físico (ciencia/modelo.json → perfil_viagem, 27 m, solavanco limitado); contrapeso, cabos e polias derivam dela pela geometria testada. Viagens: subida τ(t)=7,15+t (cruzamento em t≈7,7 s); descida τ(t)=4,50+t (cruzamento em t≈9,7 s). P2: revelação em t=5,68 s = início de \"contrapeso.\" no trecho.",
+ "formato": {
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "previa": [
+   540,
+   960
+  ],
+  "zona_legenda": [
+   0.7,
+   0.79
+  ],
+  "area_segura": {
+   "x": [
+    0.06,
+    0.94
+   ],
+   "y": [
+    0.06,
+    0.86
+   ]
+  }
+ },
+ "roteiro": "../voz/roteiro_referencia.json",
+ "voz": {
+  "arquivo": "voz/trecho_21.45_36.00.wav",
+  "palavras": "voz/palavras.json",
+  "atraso_s": 0.0,
+  "licenca": "ElevenLabs (narração do canal). Licença comercial A CONFIRMAR pelo usuário antes de publicar."
+ },
+ "ciencia": "../ciencia/modelo.json",
+ "modulos": [
+  "../modelos/elevador.js"
+ ],
+ "identidade": {
+  "fundo": "#202B57",
+  "papel": "#F6F4EC",
+  "destaque": "#F3B544",
+  "fonte": "Montserrat",
+  "personagem": "ausente na PoC: nenhum plano do trecho exige ação de personagem",
+  "amostras_fundo": [
+   {
+    "quadro": 412,
+    "x": 0.9,
+    "y": 0.4
+   },
+   {
+    "quadro": 415,
+    "x": 0.93,
+    "y": 0.3
+   }
+  ],
+  "nota_amostras": "Céu visível só no enquadramento final do P5 (antes do fade). Bordas evitadas: a vinheta escurece de propósito."
+ },
+ "planos": [
+  {
+   "id": "P1",
+   "inicio": {
+    "palavra": "Mas",
+    "ocorrencia": 1,
+    "antes_s": 0.25
+   },
+   "cena": "maquina",
+   "objetivo": "Casa de máquinas: a polia motriz gira e puxa os cabos; o olhar segue os cabos para 'a outra extremidade'.",
+   "viagem": {
+    "id": "subida",
+    "sentido": 1,
+    "tau_em_t0": 7.15
+   },
+   "camera": {
+    "de": [
+     2.25,
+     32.45,
+     0.95
+    ],
+    "para": [
+     1.95,
+     32.25,
+     0.8
+    ],
+    "alvo_de": [
+     0.0,
+     31.8,
+     -0.15
+    ],
+    "alvo_para": [
+     0.0,
+     31.45,
+     -0.35
+    ],
+    "fov": 36
+   },
+   "transicao_entrada": "abertura"
+  },
+  {
+   "id": "P2",
+   "inicio": {
+    "palavra": "existe",
+    "ocorrencia": 1,
+    "antes_s": 0.1
+   },
+   "cena": "descida_ao_contrapeso",
+   "objetivo": "Corte lateral do poço: a câmera desce junto com os cabos do lado do contrapeso e o revela na palavra 'contrapeso'.",
+   "viagem": {
+    "id": "subida",
+    "sentido": 1,
+    "tau_em_t0": 7.15
+   },
+   "camera": {
+    "x": 2.1,
+    "z": 0.55,
+    "y_inicio": 22.4,
+    "chegada_s": 2.9,
+    "acima_do_cp": 0.2,
+    "fov": 40,
+    "alvo_z": -0.92
+   },
+   "rotulos": [
+    {
+     "texto": "contrapeso",
+     "ancora": "contrapeso.centro",
+     "de_s": 3.48,
+     "lado": -1
+    }
+   ],
+   "transicao_entrada": "corte",
+   "revelacao_t": 5.68
+  },
+  {
+   "id": "P3",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 1,
+    "antes_s": 0.15
+   },
+   "cena": "corte_lateral",
+   "objetivo": "Plano lateral do poço em corte: a cabine sobe e o contrapeso desce; os dois se cruzam.",
+   "viagem": {
+    "id": "subida",
+    "sentido": 1,
+    "tau_em_t0": 7.15
+   },
+   "camera": {
+    "de": [
+     9.2,
+     15.7,
+     -0.1
+    ],
+    "para": [
+     8.6,
+     15.55,
+     -0.1
+    ],
+    "alvo_de": [
+     0.0,
+     15.25,
+     -0.1
+    ],
+    "alvo_para": [
+     0.0,
+     15.2,
+     -0.1
+    ],
+    "fov": 32
+   },
+   "transicao_entrada": "corte"
+  },
+  {
+   "id": "P4",
+   "inicio": {
+    "palavra": "Quando",
+    "ocorrencia": 2,
+    "antes_s": 0.1
+   },
+   "cena": "tres_quartos",
+   "objetivo": "Outra viagem, agora descendo: vista 3/4 pelo corte; o contrapeso passa subindo atrás da cabine.",
+   "viagem": {
+    "id": "descida",
+    "sentido": -1,
+    "tau_em_t0": 4.5
+   },
+   "camera": {
+    "de": [
+     2.4,
+     20.6,
+     1.3
+    ],
+    "para": [
+     2.2,
+     20.2,
+     1.2
+    ],
+    "alvo_de": [
+     0.0,
+     14.6,
+     -0.35
+    ],
+    "alvo_para": [
+     0.0,
+     14.2,
+     -0.35
+    ],
+    "fov": 40
+   },
+   "transicao_entrada": "corte"
+  },
+  {
+   "id": "P5",
+   "inicio": {
+    "palavra": "E",
+    "ocorrencia": 1,
+    "antes_s": 0.05
+   },
+   "cena": "predio_inteiro",
+   "objetivo": "Afastamento até o prédio inteiro em corte: o sistema completo (cabine, contrapeso, casa de máquinas) em escala.",
+   "viagem": {
+    "id": "descida",
+    "sentido": -1,
+    "tau_em_t0": 4.5
+   },
+   "camera": {
+    "de": [
+     7.6,
+     18.6,
+     7.2
+    ],
+    "para": [
+     44.0,
+     20.0,
+     33.0
+    ],
+    "alvo_de": [
+     0.0,
+     14.6,
+     -0.3
+    ],
+    "alvo_para": [
+     -2.6,
+     16.5,
+     -0.4
+    ],
+    "fov": 32,
+    "log": true,
+    "segurar_s": 1.0
+   },
+   "transicao_entrada": "corte"
+  }
+ ],
+ "fim": {
+  "apos_ultima_palavra_s": 0.25
+ },
+ "validacao": {
+  "coplanares": "mesma_orientacao",
+  "nota": "Faces coplanares de orientação OPOSTA (duas peças encostadas face a face, ex.: chapa sobre suporte) não produzem z-fighting: só uma delas é visível de cada lado. Reprova-se apenas sobreposição coplanar de faces voltadas para o MESMO lado."
+ },
+ "revisao_usuario": [
+  "A polia motriz e os cabos se movem de forma convincente (P1)?",
+  "O contrapeso é revelado exatamente na palavra 'contrapeso' (P2)?",
+  "O cruzamento cabine × contrapeso é legível no corte lateral (P3)?",
+  "A vista 3/4 e o afastamento até o prédio (P4–P5) têm acabamento cinematográfico suficiente?",
+  "Iluminação do corte, metais e concreto: aprovados como base para a produção?"
+ ]
+}

@@ -1,0 +1,42 @@
+# EP04: saídas reconstruíveis ficam fora do git (receitas, hashes e relatórios ficam)
+voz/alinhamento/narracao_48k.wav
+poc/voz/*.wav
+poc/quadros/
+poc/saida/*.wav
+poc/saida/_tmp*
+poc/saida/_video_*.mp4
+*.tmp
+__pycache__/
+# kit sem licença: nunca versionar
+kit/*
+!kit/.gitkeep
+poc/saida/stem_musica.flac
+som/biblioteca/
+# PoC v2: mesmas regras da v1
+poc_v2/voz/*.wav
+poc_v2/quadros/
+poc_v2/saida/*.wav
+poc_v2/saida/_tmp*
+poc_v2/saida/_video_*.mp4
+poc_v2/saida/stem_musica.flac
+# produção (episódio completo): áudio e quadros gerados ficam fora do git
+producao/voz/*.wav
+producao/quadros/
+producao/saida/*.wav
+producao/saida/_tmp*
+producao/saida/_video_*.mp4
+producao/saida/stem_musica.flac
+producao/som/*.flac
+producao/__pycache__/
+# prévia completa: stems derivados e amostras 1080 (quadros renderizados) ficam fora do git;
+# v10: MP4 com a narração NÃO são versionados enquanto a licença comercial da narração não estiver confirmada
+# (repositório público). Nada de git add -f. Hashes em docs/11_exposicao_narracao.md.
+producao/saida/stem_*.flac
+producao/saida/amostras_1080/
+producao/saida/*.mp4
+# versões anteriores da prévia (MP4 e relatórios copiados para comparação antes/depois): fora do git
+producao/saida/versoes/
+# v10: MP4 das PoCs e comparativo com narração: retirados do rastreamento (cópias locais mantidas; continuam no histórico)
+poc/saida/*.mp4
+poc_v2/saida/*.mp4
+docs/poc_v2/*.mp4

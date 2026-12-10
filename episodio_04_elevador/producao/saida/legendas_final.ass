@@ -1,0 +1,121 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: L,Montserrat Thin ExtraBold,76,&H00ECF4F6,&H00ECF4F6,&H00301B10,&H64000000,0,0,0,0,100,100,0,0,1,5,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.42,L,,0,0,0,,{\pos(540,1430)}Imagine {\alpha&H8C&\t(540,630,\alpha&H00&)}levantar {\alpha&H8C&\t(1060,1150,\alpha&H00&)}quase
+Dialogue: 0,0:00:01.42,0:00:02.92,L,,0,0,0,,{\pos(540,1430)}duas {\alpha&H8C&\t(400,490,\alpha&H00&)}toneladas {\alpha&H8C&\t(1000,1090,\alpha&H00&)}até {\alpha&H8C&\t(1200,1290,\alpha&H00&)}o
+Dialogue: 0,0:00:02.92,0:00:04.34,L,,0,0,0,,{\pos(540,1430)}último {\alpha&H8C&\t(200,290,\alpha&H00&)}andar {\alpha&H8C&\t(460,550,\alpha&H00&)}de {\alpha&H8C&\t(620,710,\alpha&H00&)}um {\alpha&H8C&\t(780,870,\alpha&H00&)}prédio.
+Dialogue: 0,0:00:04.34,0:00:05.68,L,,0,0,0,,{\pos(540,1430)}Agora {\alpha&H8C&\t(400,490,\alpha&H00&)}imagine {\alpha&H8C&\t(740,830,\alpha&H00&)}fazer {\alpha&H8C&\t(1020,1110,\alpha&H00&)}isso
+Dialogue: 0,0:00:05.68,0:00:07.55,L,,0,0,0,,{\pos(540,1430)}dezenas {\alpha&H8C&\t(700,790,\alpha&H00&)}de {\alpha&H8C&\t(840,930,\alpha&H00&)}vezes {\alpha&H8C&\t(1040,1130,\alpha&H00&)}por {\alpha&H8C&\t(1260,1350,\alpha&H00&)}dia.
+Dialogue: 0,0:00:07.55,0:00:08.16,L,,0,0,0,,{\pos(540,1430)}Parece {\alpha&H8C&\t(270,360,\alpha&H00&)}que {\alpha&H8C&\t(450,540,\alpha&H00&)}seria
+Dialogue: 0,0:00:08.16,0:00:09.04,L,,0,0,0,,{\pos(540,1430)}necessário {\alpha&H8C&\t(480,570,\alpha&H00&)}um {\alpha&H8C&\t(560,650,\alpha&H00&)}motor
+Dialogue: 0,0:00:09.04,0:00:10.24,L,,0,0,0,,{\pos(540,1430)}extremamente {\alpha&H8C&\t(780,870,\alpha&H00&)}potente,
+Dialogue: 0,0:00:10.24,0:00:10.79,L,,0,0,0,,{\pos(540,1430)}não {\alpha&H8C&\t(120,210,\alpha&H00&)}é?
+Dialogue: 0,0:00:10.79,0:00:11.59,L,,0,0,0,,{\pos(540,1430)}Mas {\alpha&H8C&\t(175,265,\alpha&H00&)}os {\alpha&H8C&\t(335,425,\alpha&H00&)}elevadores
+Dialogue: 0,0:00:11.59,0:00:12.62,L,,0,0,0,,{\pos(540,1430)}utilizam {\alpha&H8C&\t(500,590,\alpha&H00&)}um {\alpha&H8C&\t(720,810,\alpha&H00&)}segredo
+Dialogue: 0,0:00:12.62,0:00:14.53,L,,0,0,0,,{\pos(540,1430)}escondido {\alpha&H8C&\t(640,730,\alpha&H00&)}atrás {\alpha&H8C&\t(940,1030,\alpha&H00&)}das {\alpha&H8C&\t(1200,1290,\alpha&H00&)}paredes.
+Dialogue: 0,0:00:14.53,0:00:15.35,L,,0,0,0,,{\pos(540,1430)}Quando {\alpha&H8C&\t(195,285,\alpha&H00&)}você {\alpha&H8C&\t(535,625,\alpha&H00&)}entra {\alpha&H8C&\t(695,785,\alpha&H00&)}em
+Dialogue: 0,0:00:15.35,0:00:16.61,L,,0,0,0,,{\pos(540,1430)}um {\alpha&H8C&\t(120,210,\alpha&H00&)}elevador {\alpha&H8C&\t(460,550,\alpha&H00&)}de {\alpha&H8C&\t(660,750,\alpha&H00&)}tração,
+Dialogue: 0,0:00:16.61,0:00:17.64,L,,0,0,0,,{\pos(540,1430)}sua {\alpha&H8C&\t(100,190,\alpha&H00&)}cabine {\alpha&H8C&\t(440,530,\alpha&H00&)}está {\alpha&H8C&\t(600,690,\alpha&H00&)}suspensa
+Dialogue: 0,0:00:17.64,0:00:18.64,L,,0,0,0,,{\pos(540,1430)}por {\alpha&H8C&\t(260,350,\alpha&H00&)}cabos {\alpha&H8C&\t(640,730,\alpha&H00&)}de {\alpha&H8C&\t(840,930,\alpha&H00&)}aço
+Dialogue: 0,0:00:18.64,0:00:19.46,L,,0,0,0,,{\pos(540,1430)}que {\alpha&H8C&\t(260,350,\alpha&H00&)}passam {\alpha&H8C&\t(480,570,\alpha&H00&)}por {\alpha&H8C&\t(640,730,\alpha&H00&)}uma
+Dialogue: 0,0:00:19.46,0:00:20.80,L,,0,0,0,,{\pos(540,1430)}polia {\alpha&H8C&\t(360,450,\alpha&H00&)}movimentada {\alpha&H8C&\t(1000,1090,\alpha&H00&)}por {\alpha&H8C&\t(1180,1270,\alpha&H00&)}um
+Dialogue: 0,0:00:20.80,0:00:21.70,L,,0,0,0,,{\pos(540,1430)}motor {\alpha&H8C&\t(220,310,\alpha&H00&)}elétrico.
+Dialogue: 0,0:00:21.70,0:00:22.98,L,,0,0,0,,{\pos(540,1430)}Mas, {\alpha&H8C&\t(365,455,\alpha&H00&)}na {\alpha&H8C&\t(525,615,\alpha&H00&)}outra {\alpha&H8C&\t(765,855,\alpha&H00&)}extremidade
+Dialogue: 0,0:00:22.98,0:00:23.76,L,,0,0,0,,{\pos(540,1430)}desses {\alpha&H8C&\t(280,370,\alpha&H00&)}cabos,
+Dialogue: 0,0:00:23.76,0:00:24.96,L,,0,0,0,,{\pos(540,1430)}existe {\alpha&H8C&\t(385,475,\alpha&H00&)}algo {\alpha&H8C&\t(605,695,\alpha&H00&)}que {\alpha&H8C&\t(805,895,\alpha&H00&)}você
+Dialogue: 0,0:00:24.96,0:00:26.62,L,,0,0,0,,{\pos(540,1430)}provavelmente {\alpha&H8C&\t(680,770,\alpha&H00&)}nunca {\alpha&H8C&\t(1140,1230,\alpha&H00&)}viu.
+Dialogue: 0,0:00:26.62,0:00:27.99,L,,0,0,0,,{\pos(540,1430)}Um {\c&H0044B5F3&\3c&H00140C08&\bord7\alpha&H8C&\t(510,600,\alpha&H00&)}contrapeso.
+Dialogue: 0,0:00:27.99,0:00:29.11,L,,0,0,0,,{\pos(540,1430)}Quando {\alpha&H8C&\t(185,275,\alpha&H00&)}a {\alpha&H8C&\t(345,435,\alpha&H00&)}cabine {\alpha&H8C&\t(605,695,\alpha&H00&)}sobe,
+Dialogue: 0,0:00:29.11,0:00:30.27,L,,0,0,0,,{\pos(540,1430)}o {\c&H0044B5F3&\3c&H00140C08&\bord7\alpha&H8C&\t(180,270,\alpha&H00&)}contrapeso {\alpha&H8C&\t(560,650,\alpha&H00&)}desce.
+Dialogue: 0,0:00:30.27,0:00:31.38,L,,0,0,0,,{\pos(540,1430)}Quando {\alpha&H8C&\t(140,230,\alpha&H00&)}a {\alpha&H8C&\t(320,410,\alpha&H00&)}cabine {\alpha&H8C&\t(540,630,\alpha&H00&)}desce,
+Dialogue: 0,0:00:31.38,0:00:32.07,L,,0,0,0,,{\pos(540,1430)}ele {\alpha&H8C&\t(160,250,\alpha&H00&)}sobe.
+Dialogue: 0,0:00:32.07,0:00:33.19,L,,0,0,0,,{\pos(540,1430)}E {\alpha&H8C&\t(140,230,\alpha&H00&)}é {\alpha&H8C&\t(380,470,\alpha&H00&)}justamente {\alpha&H8C&\t(880,970,\alpha&H00&)}esse
+Dialogue: 0,0:00:33.19,0:00:34.53,L,,0,0,0,,{\pos(540,1430)}{\c&H0044B5F3&\3c&H00140C08&\bord7}equilíbrio {\alpha&H8C&\t(540,630,\alpha&H00&)}de {\alpha&H8C&\t(760,850,\alpha&H00&)}forças {\alpha&H8C&\t(1040,1130,\alpha&H00&)}que
+Dialogue: 0,0:00:34.53,0:00:36.05,L,,0,0,0,,{\pos(540,1430)}reduz {\alpha&H8C&\t(260,350,\alpha&H00&)}o {\c&H0044B5F3&\3c&H00140C08&\bord7\alpha&H8C&\t(440,530,\alpha&H00&)}esforço {\alpha&H8C&\t(800,890,\alpha&H00&)}necessário.
+Dialogue: 0,0:00:36.05,0:00:37.00,L,,0,0,0,,{\pos(540,1430)}Para {\alpha&H8C&\t(150,240,\alpha&H00&)}entender,
+Dialogue: 0,0:00:37.00,0:00:37.86,L,,0,0,0,,{\pos(540,1430)}imagine {\alpha&H8C&\t(140,230,\alpha&H00&)}uma {\alpha&H8C&\t(340,430,\alpha&H00&)}cabine {\alpha&H8C&\t(680,770,\alpha&H00&)}que
+Dialogue: 0,0:00:37.86,0:00:39.08,L,,0,0,0,,{\pos(540,1430)}pesa {\alpha&H8C&\t(320,410,\alpha&H00&)}mil {\alpha&H8C&\t(560,650,\alpha&H00&)}quilos {\alpha&H8C&\t(940,1030,\alpha&H00&)}e
+Dialogue: 0,0:00:39.08,0:00:39.90,L,,0,0,0,,{\pos(540,1430)}consegue {\alpha&H8C&\t(260,350,\alpha&H00&)}transportar
+Dialogue: 0,0:00:39.90,0:00:41.02,L,,0,0,0,,{\pos(540,1430)}mais {\alpha&H8C&\t(180,270,\alpha&H00&)}oitocentos.
+Dialogue: 0,0:00:41.02,0:00:41.58,L,,0,0,0,,{\pos(540,1430)}Com {\alpha&H8C&\t(140,230,\alpha&H00&)}a {\alpha&H8C&\t(280,370,\alpha&H00&)}cabine
+Dialogue: 0,0:00:41.58,0:00:43.16,L,,0,0,0,,{\pos(540,1430)}completamente {\alpha&H8C&\t(740,830,\alpha&H00&)}carregada,
+Dialogue: 0,0:00:43.16,0:00:44.83,L,,0,0,0,,{\pos(540,1430)}temos {\alpha&H8C&\t(160,250,\alpha&H00&)}1.800 kg.
+Dialogue: 0,0:00:44.83,0:00:46.03,L,,0,0,0,,{\pos(540,1430)}Sem {\alpha&H8C&\t(300,390,\alpha&H00&)}um {\c&H0044B5F3&\3c&H00140C08&\bord7\alpha&H8C&\t(600,690,\alpha&H00&)}contrapeso,
+Dialogue: 0,0:00:46.03,0:00:46.71,L,,0,0,0,,{\pos(540,1430)}o {\alpha&H8C&\t(80,170,\alpha&H00&)}motor {\alpha&H8C&\t(280,370,\alpha&H00&)}teria {\alpha&H8C&\t(540,630,\alpha&H00&)}que
+Dialogue: 0,0:00:46.71,0:00:47.95,L,,0,0,0,,{\pos(540,1430)}vencer {\alpha&H8C&\t(470,560,\alpha&H00&)}todo {\alpha&H8C&\t(760,850,\alpha&H00&)}esse {\alpha&H8C&\t(980,1070,\alpha&H00&)}peso
+Dialogue: 0,0:00:47.95,0:00:48.91,L,,0,0,0,,{\pos(540,1430)}para {\alpha&H8C&\t(180,270,\alpha&H00&)}levantá-la.
+Dialogue: 0,0:00:48.91,0:00:49.52,L,,0,0,0,,{\pos(540,1430)}Agora,
+Dialogue: 0,0:00:49.52,0:00:51.32,L,,0,0,0,,{\pos(540,1430)}vamos {\alpha&H8C&\t(120,210,\alpha&H00&)}colocar {\alpha&H8C&\t(520,610,\alpha&H00&)}1.400 kg
+Dialogue: 0,0:00:51.32,0:00:52.31,L,,0,0,0,,{\pos(540,1430)}do {\alpha&H8C&\t(200,290,\alpha&H00&)}outro {\alpha&H8C&\t(500,590,\alpha&H00&)}lado.
+Dialogue: 0,0:00:52.31,0:00:53.47,L,,0,0,0,,{\pos(540,1430)}O {\alpha&H8C&\t(200,290,\alpha&H00&)}peso {\alpha&H8C&\t(455,545,\alpha&H00&)}do {\c&H0044B5F3&\3c&H00140C08&\bord7\alpha&H8C&\t(695,785,\alpha&H00&)}contrapeso
+Dialogue: 0,0:00:53.47,0:00:54.92,L,,0,0,0,,{\pos(540,1430)}compensa {\alpha&H8C&\t(640,730,\alpha&H00&)}grande {\alpha&H8C&\t(940,1030,\alpha&H00&)}parte {\alpha&H8C&\t(1300,1390,\alpha&H00&)}do
+Dialogue: 0,0:00:54.92,0:00:56.28,L,,0,0,0,,{\pos(540,1430)}peso {\alpha&H8C&\t(220,310,\alpha&H00&)}da {\alpha&H8C&\t(440,530,\alpha&H00&)}cabine {\alpha&H8C&\t(680,770,\alpha&H00&)}carregada.
+Dialogue: 0,0:00:56.28,0:00:57.09,L,,0,0,0,,{\pos(540,1430)}A {\alpha&H8C&\t(255,345,\alpha&H00&)}diferença,
+Dialogue: 0,0:00:57.09,0:00:58.30,L,,0,0,0,,{\pos(540,1430)}que {\alpha&H8C&\t(140,230,\alpha&H00&)}antes {\alpha&H8C&\t(340,430,\alpha&H00&)}correspondia {\alpha&H8C&\t(980,1070,\alpha&H00&)}a
+Dialogue: 0,0:00:58.30,0:00:59.59,L,,0,0,0,,{\pos(540,1430)}1.800 kg,
+Dialogue: 0,0:00:59.59,0:01:00.45,L,,0,0,0,,{\pos(540,1430)}agora {\alpha&H8C&\t(140,230,\alpha&H00&)}corresponde {\alpha&H8C&\t(700,790,\alpha&H00&)}a
+Dialogue: 0,0:01:00.45,0:01:01.78,L,,0,0,0,,{\pos(540,1430)}apenas {\alpha&H8C&\t(320,410,\alpha&H00&)}quatrocentos.
+Dialogue: 0,0:01:01.78,0:01:02.84,L,,0,0,0,,{\pos(540,1430)}Mas {\alpha&H8C&\t(180,270,\alpha&H00&)}existe {\alpha&H8C&\t(480,570,\alpha&H00&)}um {\alpha&H8C&\t(660,750,\alpha&H00&)}detalhe
+Dialogue: 0,0:01:02.84,0:01:03.64,L,,0,0,0,,{\pos(540,1430)}interessante.
+Dialogue: 0,0:01:03.64,0:01:05.03,L,,0,0,0,,{\pos(540,1430)}Quando {\alpha&H8C&\t(150,240,\alpha&H00&)}a {\alpha&H8C&\t(370,460,\alpha&H00&)}cabine {\alpha&H8C&\t(570,660,\alpha&H00&)}está {\alpha&H8C&\t(750,840,\alpha&H00&)}vazia,
+Dialogue: 0,0:01:05.03,0:01:06.31,L,,0,0,0,,{\pos(540,1430)}o {\c&H0044B5F3&\3c&H00140C08&\bord7\alpha&H8C&\t(180,270,\alpha&H00&)}contrapeso {\alpha&H8C&\t(580,670,\alpha&H00&)}fica {\alpha&H8C&\t(820,910,\alpha&H00&)}mais
+Dialogue: 0,0:01:06.31,0:01:07.44,L,,0,0,0,,{\pos(540,1430)}pesado {\alpha&H8C&\t(440,530,\alpha&H00&)}do {\alpha&H8C&\t(620,710,\alpha&H00&)}que {\alpha&H8C&\t(800,890,\alpha&H00&)}ela.
+Dialogue: 0,0:01:07.44,0:01:08.24,L,,0,0,0,,{\pos(540,1430)}Nesse {\alpha&H8C&\t(330,420,\alpha&H00&)}caso,
+Dialogue: 0,0:01:08.24,0:01:09.17,L,,0,0,0,,{\pos(540,1430)}a {\alpha&H8C&\t(110,200,\alpha&H00&)}própria {\alpha&H8C&\t(370,460,\alpha&H00&)}gravidade
+Dialogue: 0,0:01:09.17,0:01:10.44,L,,0,0,0,,{\pos(540,1430)}ajuda {\alpha&H8C&\t(320,410,\alpha&H00&)}a {\alpha&H8C&\t(540,630,\alpha&H00&)}cabine {\alpha&H8C&\t(740,830,\alpha&H00&)}a {\alpha&H8C&\t(840,930,\alpha&H00&)}subir.
+Dialogue: 0,0:01:10.44,0:01:11.31,L,,0,0,0,,{\pos(540,1430)}E {\alpha&H8C&\t(130,220,\alpha&H00&)}o {\alpha&H8C&\t(230,320,\alpha&H00&)}motor {\alpha&H8C&\t(510,600,\alpha&H00&)}precisa
+Dialogue: 0,0:01:11.31,0:01:12.65,L,,0,0,0,,{\pos(540,1430)}controlar {\alpha&H8C&\t(680,770,\alpha&H00&)}esse {\alpha&H8C&\t(880,970,\alpha&H00&)}movimento
+Dialogue: 0,0:01:12.65,0:01:13.39,L,,0,0,0,,{\pos(540,1430)}para {\alpha&H8C&\t(200,290,\alpha&H00&)}que {\alpha&H8C&\t(280,370,\alpha&H00&)}ela {\alpha&H8C&\t(460,550,\alpha&H00&)}não
+Dialogue: 0,0:01:13.39,0:01:14.39,L,,0,0,0,,{\pos(540,1430)}acelere {\alpha&H8C&\t(360,450,\alpha&H00&)}demais.
+Dialogue: 0,0:01:14.39,0:01:14.96,L,,0,0,0,,{\pos(540,1430)}Quando {\alpha&H8C&\t(170,260,\alpha&H00&)}a {\alpha&H8C&\t(330,420,\alpha&H00&)}cabine
+Dialogue: 0,0:01:14.96,0:01:16.68,L,,0,0,0,,{\pos(540,1430)}transporta {\alpha&H8C&\t(520,610,\alpha&H00&)}400 kg,
+Dialogue: 0,0:01:16.68,0:01:17.64,L,,0,0,0,,{\pos(540,1430)}os {\alpha&H8C&\t(140,230,\alpha&H00&)}dois {\alpha&H8C&\t(380,470,\alpha&H00&)}lados {\alpha&H8C&\t(660,750,\alpha&H00&)}ficam
+Dialogue: 0,0:01:17.64,0:01:18.45,L,,0,0,0,,{\pos(540,1430)}equilibrados.
+Dialogue: 0,0:01:18.45,0:01:19.47,L,,0,0,0,,{\pos(540,1430)}O {\alpha&H8C&\t(155,245,\alpha&H00&)}motor {\alpha&H8C&\t(415,505,\alpha&H00&)}ainda {\alpha&H8C&\t(675,765,\alpha&H00&)}precisa
+Dialogue: 0,0:01:19.47,0:01:20.56,L,,0,0,0,,{\pos(540,1430)}acelerar {\alpha&H8C&\t(460,550,\alpha&H00&)}o {\alpha&H8C&\t(580,670,\alpha&H00&)}sistema {\alpha&H8C&\t(920,1010,\alpha&H00&)}e
+Dialogue: 0,0:01:20.56,0:01:22.06,L,,0,0,0,,{\pos(540,1430)}vencer {\alpha&H8C&\t(340,430,\alpha&H00&)}as {\alpha&H8C&\t(460,550,\alpha&H00&)}perdas {\alpha&H8C&\t(820,910,\alpha&H00&)}mecânicas,
+Dialogue: 0,0:01:22.06,0:01:23.28,L,,0,0,0,,{\pos(540,1430)}mas {\alpha&H8C&\t(240,330,\alpha&H00&)}praticamente {\alpha&H8C&\t(760,850,\alpha&H00&)}não
+Dialogue: 0,0:01:23.28,0:01:24.41,L,,0,0,0,,{\pos(540,1430)}existe {\alpha&H8C&\t(280,370,\alpha&H00&)}diferença {\alpha&H8C&\t(700,790,\alpha&H00&)}de {\alpha&H8C&\t(920,1010,\alpha&H00&)}peso
+Dialogue: 0,0:01:24.41,0:01:25.32,L,,0,0,0,,{\pos(540,1430)}entre {\alpha&H8C&\t(180,270,\alpha&H00&)}os {\alpha&H8C&\t(340,430,\alpha&H00&)}lados.
+Dialogue: 0,0:01:25.32,0:01:26.24,L,,0,0,0,,{\pos(540,1430)}Alguns {\alpha&H8C&\t(460,550,\alpha&H00&)}elevadores
+Dialogue: 0,0:01:26.24,0:01:27.60,L,,0,0,0,,{\pos(540,1430)}conseguem {\alpha&H8C&\t(420,510,\alpha&H00&)}ir {\alpha&H8C&\t(620,710,\alpha&H00&)}ainda {\alpha&H8C&\t(1000,1090,\alpha&H00&)}mais
+Dialogue: 0,0:01:27.60,0:01:28.19,L,,0,0,0,,{\pos(540,1430)}longe.
+Dialogue: 0,0:01:28.19,0:01:28.93,L,,0,0,0,,{\pos(540,1430)}Quando {\alpha&H8C&\t(140,230,\alpha&H00&)}a {\alpha&H8C&\t(300,390,\alpha&H00&)}gravidade
+Dialogue: 0,0:01:28.93,0:01:30.27,L,,0,0,0,,{\pos(540,1430)}favorece {\alpha&H8C&\t(580,670,\alpha&H00&)}o {\alpha&H8C&\t(720,810,\alpha&H00&)}movimento,
+Dialogue: 0,0:01:30.27,0:01:31.29,L,,0,0,0,,{\pos(540,1430)}o {\alpha&H8C&\t(120,210,\alpha&H00&)}motor {\alpha&H8C&\t(300,390,\alpha&H00&)}pode {\alpha&H8C&\t(520,610,\alpha&H00&)}funcionar
+Dialogue: 0,0:01:31.29,0:01:32.51,L,,0,0,0,,{\pos(540,1430)}como {\alpha&H8C&\t(180,270,\alpha&H00&)}um {\alpha&H8C&\t(420,510,\alpha&H00&)}gerador,
+Dialogue: 0,0:01:32.51,0:01:33.25,L,,0,0,0,,{\pos(540,1430)}transformando {\alpha&H8C&\t(440,530,\alpha&H00&)}parte
+Dialogue: 0,0:01:33.25,0:01:34.11,L,,0,0,0,,{\pos(540,1430)}dessa {\alpha&H8C&\t(240,330,\alpha&H00&)}energia {\alpha&H8C&\t(620,710,\alpha&H00&)}em
+Dialogue: 0,0:01:34.11,0:01:35.59,L,,0,0,0,,{\pos(540,1430)}eletricidade {\alpha&H8C&\t(780,870,\alpha&H00&)}que {\alpha&H8C&\t(1120,1210,\alpha&H00&)}retorna
+Dialogue: 0,0:01:35.59,0:01:36.63,L,,0,0,0,,{\pos(540,1430)}à {\alpha&H8C&\t(100,190,\alpha&H00&)}instalação {\alpha&H8C&\t(520,610,\alpha&H00&)}elétrica {\alpha&H8C&\t(860,950,\alpha&H00&)}do
+Dialogue: 0,0:01:36.63,0:01:37.12,L,,0,0,0,,{\pos(540,1430)}prédio.
+Dialogue: 0,0:01:37.12,0:01:38.07,L,,0,0,0,,{\pos(540,1430)}Tudo {\alpha&H8C&\t(290,380,\alpha&H00&)}isso {\alpha&H8C&\t(490,580,\alpha&H00&)}acontece
+Dialogue: 0,0:01:38.07,0:01:38.73,L,,0,0,0,,{\pos(540,1430)}enquanto {\alpha&H8C&\t(240,330,\alpha&H00&)}você
+Dialogue: 0,0:01:38.73,0:01:39.87,L,,0,0,0,,{\pos(540,1430)}simplesmente {\alpha&H8C&\t(600,690,\alpha&H00&)}aperta {\alpha&H8C&\t(1000,1090,\alpha&H00&)}um
+Dialogue: 0,0:01:39.87,0:01:41.01,L,,0,0,0,,{\pos(540,1430)}botão {\alpha&H8C&\t(360,450,\alpha&H00&)}e {\alpha&H8C&\t(580,670,\alpha&H00&)}espera {\alpha&H8C&\t(840,930,\alpha&H00&)}chegar
+Dialogue: 0,0:01:41.01,0:01:41.74,L,,0,0,0,,{\pos(540,1430)}ao {\alpha&H8C&\t(140,230,\alpha&H00&)}seu {\alpha&H8C&\t(260,350,\alpha&H00&)}andar.
+Dialogue: 0,0:01:41.74,0:01:43.08,L,,0,0,0,,{\pos(540,1430)}O {\alpha&H8C&\t(215,305,\alpha&H00&)}segredo {\alpha&H8C&\t(655,745,\alpha&H00&)}para {\alpha&H8C&\t(815,905,\alpha&H00&)}levantar
+Dialogue: 0,0:01:43.08,0:01:44.47,L,,0,0,0,,{\pos(540,1430)}toneladas {\alpha&H8C&\t(620,710,\alpha&H00&)}não {\alpha&H8C&\t(820,910,\alpha&H00&)}é {\alpha&H8C&\t(1040,1130,\alpha&H00&)}vencer
+Dialogue: 0,0:01:44.47,0:01:45.99,L,,0,0,0,,{\pos(540,1430)}toda {\alpha&H8C&\t(280,370,\alpha&H00&)}a {\alpha&H8C&\t(460,550,\alpha&H00&)}força {\alpha&H8C&\t(640,730,\alpha&H00&)}da {\alpha&H8C&\t(820,910,\alpha&H00&)}gravidade.
+Dialogue: 0,0:01:45.99,0:01:47.22,L,,0,0,0,,{\pos(540,1430)}É {\alpha&H8C&\t(155,245,\alpha&H00&)}utilizar {\alpha&H8C&\t(830,920,\alpha&H00&)}a {\alpha&H8C&\t(955,1045,\alpha&H00&)}própria
+Dialogue: 0,0:01:47.22,0:01:48.62,L,,0,0,0,,{\pos(540,1430)}gravidade {\alpha&H8C&\t(580,670,\alpha&H00&)}para {\alpha&H8C&\t(780,870,\alpha&H00&)}ajudar {\alpha&H8C&\t(1240,1330,\alpha&H00&)}a
+Dialogue: 0,0:01:48.62,0:01:49.89,L,,0,0,0,,{\pos(540,1430)}movimentar {\alpha&H8C&\t(520,610,\alpha&H00&)}o {\alpha&H8C&\t(620,710,\alpha&H00&)}elevador.
+Dialogue: 0,0:01:49.89,0:01:51.05,L,,0,0,0,,{\pos(540,1430)}Gostou {\alpha&H8C&\t(440,530,\alpha&H00&)}de {\alpha&H8C&\t(620,710,\alpha&H00&)}descobrir {\alpha&H8C&\t(880,970,\alpha&H00&)}como
+Dialogue: 0,0:01:51.05,0:01:51.93,L,,0,0,0,,{\pos(540,1430)}isso {\alpha&H8C&\t(240,330,\alpha&H00&)}funciona?
+Dialogue: 0,0:01:51.93,0:01:52.77,L,,0,0,0,,{\pos(540,1430)}Curta {\alpha&H8C&\t(320,410,\alpha&H00&)}o {\alpha&H8C&\t(460,550,\alpha&H00&)}vídeo {\alpha&H8C&\t(640,730,\alpha&H00&)}e
+Dialogue: 0,0:01:52.77,0:01:53.37,L,,0,0,0,,{\pos(540,1430)}siga {\alpha&H8C&\t(260,350,\alpha&H00&)}o {\alpha&H8C&\t(360,450,\alpha&H00&)}De {\alpha&H8C&\t(460,550,\alpha&H00&)}Olho
+Dialogue: 0,0:01:53.37,0:01:54.15,L,,0,0,0,,{\pos(540,1430)}no {\alpha&H8C&\t(140,230,\alpha&H00&)}Invisível {\alpha&H8C&\t(560,650,\alpha&H00&)}para
+Dialogue: 0,0:01:54.15,0:01:55.19,L,,0,0,0,,{\pos(540,1430)}descobrir {\alpha&H8C&\t(360,450,\alpha&H00&)}os {\alpha&H8C&\t(620,710,\alpha&H00&)}segredos
+Dialogue: 0,0:01:55.19,0:01:56.33,L,,0,0,0,,{\pos(540,1430)}escondidos {\alpha&H8C&\t(660,750,\alpha&H00&)}nas {\alpha&H8C&\t(880,970,\alpha&H00&)}coisas
+Dialogue: 0,0:01:56.33,0:01:57.47,L,,0,0,0,,{\pos(540,1430)}que {\alpha&H8C&\t(200,290,\alpha&H00&)}você {\alpha&H8C&\t(420,510,\alpha&H00&)}usa {\alpha&H8C&\t(810,900,\alpha&H00&)}todos
+Dialogue: 0,0:01:57.47,0:01:58.29,L,,0,0,0,,{\pos(540,1430)}os {\alpha&H8C&\t(240,330,\alpha&H00&)}dias.

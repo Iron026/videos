@@ -1,0 +1,350 @@
+{
+ "fenomeno": "elevador de tração idealizado 1:1 (EP04)",
+ "passou": true,
+ "total": 50,
+ "falhas": [],
+ "itens": [
+  {
+   "nome": "C1: 1800 kg × 9,81 = 17 658 N",
+   "obtido": 17658.0,
+   "esperado": 17658.0,
+   "erro": 0.0,
+   "limite": 1e-06,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "C2: (1800 − 1400) × 9,81 = 3 924 N",
+   "obtido": 3924.0,
+   "esperado": 3924.0,
+   "erro": 0.0,
+   "limite": 1e-06,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "C3: cabine vazia → resultante favorece a SUBIDA da cabine (F < 0: o motor segura)",
+   "ok": true,
+   "nota": "F = -3924 N"
+  },
+  {
+   "nome": "C3: |F| = 400 kg × 9,81 = 3 924 N (simétrico ao C2)",
+   "obtido": 3924.0,
+   "esperado": 3924.0,
+   "erro": 0.0,
+   "limite": 1e-06,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "C4: 1000 + 400 = 1400 → resultante gravitacional nula",
+   "obtido": 0.0,
+   "esperado": 0.0,
+   "erro": 0.0,
+   "limite": 1e-09,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Contrapeso = cabine + 50 % da carga nominal (faixa usual 40–50 %)",
+   "obtido": 1400.0,
+   "esperado": 1400.0,
+   "erro": 0.0,
+   "limite": 1e-09,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Redução da força gravitacional C1→C2 = 77,8 % (narração: \"de 1 800 para 400\")",
+   "obtido": 0.7777777777777778,
+   "esperado": 0.7777777777777778,
+   "erro": 0.0,
+   "limite": 1e-12,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "c1_sobe: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": 487566.00000015995,
+   "esperado": 487566.00000015297,
+   "erro": 6.984919309616089e-09,
+   "limite": 975.132000000306,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "c2_sobe: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": 116747.9999999312,
+   "esperado": 116748.00000003006,
+   "erro": 9.886571206152439e-08,
+   "limite": 233.49600000006012,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "c2_desce: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": -95148.00000001656,
+   "esperado": -95148.00000004013,
+   "erro": 2.35741026699543e-08,
+   "limite": 190.29600000008028,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "c3_sobe: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": -95148.0000000169,
+   "esperado": -95148.00000004013,
+   "erro": 2.3239408619701862e-08,
+   "limite": 190.29600000008028,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "c3_desce: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": 116747.99999993166,
+   "esperado": 116748.00000003006,
+   "erro": 9.840005077421665e-08,
+   "limite": 233.49600000006012,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "c4_sobe: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": 10799.999999993486,
+   "esperado": 10799.999999994965,
+   "erro": 1.4788383850827813e-09,
+   "limite": 50.0,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "c3_sobe_sem_regen: trabalho do motor = ΔEp + perdas (balanço de energia)",
+   "obtido": -95148.0000000169,
+   "esperado": -95148.00000004013,
+   "erro": 2.3239408619701862e-08,
+   "limite": 190.29600000008028,
+   "ok": true,
+   "nota": "integração com dt = 1 ms; ΔEc = 0 (parte e chega parada)"
+  },
+  {
+   "nome": "Perfil: chega exatamente aos 27 m",
+   "obtido": 27.000000000008946,
+   "esperado": 27.0,
+   "erro": 8.945733043219661e-12,
+   "limite": 0.001,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Perfil respeita v ≤ 1,0 m/s e a ≤ 0,8 m/s²",
+   "ok": true,
+   "nota": "v=1.0000, a=0.8000"
+  },
+  {
+   "nome": "Perfil respeita solavanco ≤ 1,0 m/s³",
+   "ok": true,
+   "nota": "j=1.0000"
+  },
+  {
+   "nome": "Ida e volta (C2): soma do trabalho do motor = só perdas por atrito (contrapeso NÃO cria energia)",
+   "obtido": 21599.99999991464,
+   "esperado": 21599.99999998993,
+   "erro": 7.529160939157009e-08,
+   "limite": 43.19999999997986,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Ida e volta consome energia elétrica líquida > 0 mesmo com regeneração",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "c3_sobe: energia devolvida à rede ≤ energia potencial liberada pela gravidade",
+   "ok": true,
+   "nota": "devolvida 80.9 kJ ≤ liberada 105.9 kJ"
+  },
+  {
+   "nome": "c2_desce: energia devolvida à rede ≤ energia potencial liberada pela gravidade",
+   "ok": true,
+   "nota": "devolvida 80.9 kJ ≤ liberada 105.9 kJ"
+  },
+  {
+   "nome": "C3 subindo: o motor trabalha como GERADOR na maior parte da viagem",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "C3 sem regeneração: nada volta à rede (vira calor no resistor de frenagem)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "C4: força máxima do motor > 0 (acelerar M_total e vencer atrito)",
+   "ok": true,
+   "nota": "F_max = 2688 N"
+  },
+  {
+   "nome": "C4: força gravitacional nula → trabalho do motor = só atrito",
+   "obtido": 10799.999999993486,
+   "esperado": 10799.999999994965,
+   "erro": 1.4788383850827813e-09,
+   "limite": 21.59999999998993,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Cabo: comprimento constante em todo o curso (0–27 m)",
+   "obtido": 7.105427357601002e-15,
+   "esperado": 0.0,
+   "erro": 7.105427357601002e-15,
+   "limite": 1e-09,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Cabo da cabine desce na vertical da polia motriz (tangente lado +z = centro da arcada)",
+   "obtido": 0.15,
+   "esperado": 0.15,
+   "erro": 0.0,
+   "limite": 1e-12,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Cabo do contrapeso desce na vertical da polia de desvio (tangente lado −z = centro do contrapeso)",
+   "obtido": -0.9199999999999999,
+   "esperado": -0.92,
+   "erro": 1.1102230246251565e-16,
+   "limite": 1e-12,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Trecho entre polias é tangente às duas (normal ⟂ trecho)",
+   "obtido": -9.992007221626409e-16,
+   "esperado": 0.0,
+   "erro": 9.992007221626409e-16,
+   "limite": 1e-09,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Polia de desvio abaixo da laje da casa de máquinas",
+   "ok": true,
+   "nota": "topo da polia 30.60 m < laje 31.00 m"
+  },
+  {
+   "nome": "Polia motriz acima do piso da casa de máquinas",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Relação D/d da polia motriz ≥ 40 (EN 81-20)",
+   "ok": true,
+   "nota": "D/d = 50"
+  },
+  {
+   "nome": "Relação D/d da polia de desvio ≥ 40 (EN 81-20)",
+   "ok": true,
+   "nota": "D/d = 40"
+  },
+  {
+   "nome": "Contrapeso: chapas + armação = massa do modelo",
+   "obtido": 1400.0,
+   "esperado": 1400.0,
+   "erro": 0.0,
+   "limite": 1e-09,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Contrapeso: massa da armação em faixa plausível",
+   "ok": true,
+   "nota": "142.0 kg"
+  },
+  {
+   "nome": "Planta: cabine × contrapeso (z)",
+   "ok": true,
+   "nota": "0.210 m"
+  },
+  {
+   "nome": "Planta: contrapeso × parede do fundo (z)",
+   "ok": true,
+   "nota": "0.120 m"
+  },
+  {
+   "nome": "Planta: guia da cabine + suporte cabem até a parede lateral (x)",
+   "ok": true,
+   "nota": "costas da guia 0.772 m, parede 1.00 m"
+  },
+  {
+   "nome": "Planta: frente da cabine × parede das portas (z)",
+   "ok": true,
+   "nota": "0.090 m"
+  },
+  {
+   "nome": "Planta: contrapeso cabe entre as guias laterais da cabine (x)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Vertical: arcada da cabine no último andar abaixo da laje do topo",
+   "ok": true,
+   "nota": "1.00 m"
+  },
+  {
+   "nome": "Vertical: contrapeso no alto abaixo da polia de desvio",
+   "ok": true,
+   "nota": "0.30 m"
+  },
+  {
+   "nome": "Vertical: contrapeso embaixo acima do fundo do poço",
+   "ok": true,
+   "nota": "2.29 m"
+  },
+  {
+   "nome": "Vertical: cabine no térreo acima do fundo do poço",
+   "ok": true,
+   "nota": "1.35 m"
+  },
+  {
+   "nome": "Cabine e contrapeso se cruzam no meio do curso sem colidir (separados em planta)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Comprimento do cabo constante ao longo da viagem simulada (cabine sobe x, contrapeso desce x)",
+   "obtido": 7.105427357601002e-15,
+   "esperado": 0.0,
+   "erro": 7.105427357601002e-15,
+   "limite": 1e-09,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Rotação da polia no fim da viagem = 27 m / r",
+   "obtido": 108.0,
+   "esperado": 108.00000000003578,
+   "erro": 3.5782932172878645e-11,
+   "limite": 0.001,
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Tração cheia_sobe_acel: T1/T2 = 1.51 ≤ e^(fα) = 1.74 (sem escorregar)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "Tração vazia_desce_acel: T1/T2 = 1.65 ≤ e^(fα) = 1.74 (sem escorregar)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "nome": "C1 \"sem contrapeso\" NÃO funciona por tração (T2 = 0 → o cabo escorrega): na tela é um experimento simplificado (guincho/tambor)",
+   "ok": true,
+   "nota": "nota de rigor para a decupagem"
+  }
+ ]
+}

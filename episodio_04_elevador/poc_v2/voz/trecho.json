@@ -1,0 +1,8 @@
+{
+ "origem": "voz/original/EP04_Narracao_1.15x.mp3",
+ "sha256_origem": "5b80df07735a5ca8684c7b0337c3741689cd0893d95d58945e515d4c31cc9ec6",
+ "de_s": 21.45,
+ "ate_s": 36.0,
+ "nota": "trecho para a PoC; nenhum processamento além de decodificação e corte",
+ "sha256_trecho": "3f1037e4864eb00f88833508648cb9f08dca51396abf245883dd828074dc76ac"
+}

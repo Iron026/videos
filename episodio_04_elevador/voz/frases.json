@@ -1,0 +1,291 @@
+{
+ "versao": 1,
+ "fonte_audio": {
+  "arquivo": "voz/original/EP04_Narracao_1.15x.mp3",
+  "sha256": "5b80df07735a5ca8684c7b0337c3741689cd0893d95d58945e515d4c31cc9ec6",
+  "duracao_s": 118.101
+ },
+ "n_frases": 28,
+ "frases": [
+  {
+   "i": 0,
+   "texto": "Imagine levantar quase duas toneladas até o último andar de um prédio.",
+   "ini": 0.0,
+   "fim": 3.88,
+   "palavras": [
+    0,
+    11
+   ]
+  },
+  {
+   "i": 1,
+   "texto": "Agora imagine fazer isso dezenas de vezes por dia.",
+   "ini": 4.34,
+   "fim": 7.1,
+   "palavras": [
+    12,
+    20
+   ]
+  },
+  {
+   "i": 2,
+   "texto": "Parece que seria necessário um motor extremamente potente, não é?",
+   "ini": 7.55,
+   "fim": 10.44,
+   "palavras": [
+    21,
+    30
+   ]
+  },
+  {
+   "i": 3,
+   "texto": "Mas os elevadores utilizam um segredo escondido atrás das paredes.",
+   "ini": 10.79,
+   "fim": 14.24,
+   "palavras": [
+    31,
+    40
+   ]
+  },
+  {
+   "i": 4,
+   "texto": "Quando você entra em um elevador de tração, sua cabine está suspensa por cabos de aço que passam por uma polia movimentada por um motor elétrico.",
+   "ini": 14.53,
+   "fim": 21.425,
+   "palavras": [
+    41,
+    66
+   ]
+  },
+  {
+   "i": 5,
+   "texto": "Mas, na outra extremidade desses cabos, existe algo que você provavelmente nunca viu.",
+   "ini": 21.7,
+   "fim": 26.265,
+   "palavras": [
+    67,
+    79
+   ]
+  },
+  {
+   "i": 6,
+   "texto": "Um contrapeso.",
+   "ini": 26.62,
+   "fim": 27.65,
+   "palavras": [
+    80,
+    81
+   ]
+  },
+  {
+   "i": 7,
+   "texto": "Quando a cabine sobe, o contrapeso desce. Quando a cabine desce, ele sobe.",
+   "ini": 27.99,
+   "fim": 31.83,
+   "palavras": [
+    82,
+    94
+   ]
+  },
+  {
+   "i": 8,
+   "texto": "E é justamente esse equilíbrio de forças que reduz o esforço necessário.",
+   "ini": 32.07,
+   "fim": 35.77,
+   "palavras": [
+    95,
+    106
+   ]
+  },
+  {
+   "i": 9,
+   "texto": "Para entender, imagine uma cabine que pesa mil quilos e consegue transportar mais oitocentos.",
+   "ini": 36.05,
+   "fim": 40.78,
+   "palavras": [
+    107,
+    120
+   ]
+  },
+  {
+   "i": 10,
+   "texto": "Com a cabine completamente carregada, temos mil e oitocentos quilos.",
+   "ini": 41.02,
+   "fim": 44.52,
+   "palavras": [
+    121,
+    130
+   ]
+  },
+  {
+   "i": 11,
+   "texto": "Sem um contrapeso, o motor teria que vencer todo esse peso para levantá-la.",
+   "ini": 44.83,
+   "fim": 48.62,
+   "palavras": [
+    131,
+    143
+   ]
+  },
+  {
+   "i": 12,
+   "texto": "Agora, vamos colocar mil e quatrocentos quilos do outro lado.",
+   "ini": 48.91,
+   "fim": 52.02,
+   "palavras": [
+    144,
+    153
+   ]
+  },
+  {
+   "i": 13,
+   "texto": "O peso do contrapeso compensa grande parte do peso da cabine carregada.",
+   "ini": 52.31,
+   "fim": 56.065,
+   "palavras": [
+    154,
+    165
+   ]
+  },
+  {
+   "i": 14,
+   "texto": "A diferença, que antes correspondia a mil e oitocentos quilos, agora corresponde a apenas quatrocentos.",
+   "ini": 56.28,
+   "fim": 61.495,
+   "palavras": [
+    166,
+    180
+   ]
+  },
+  {
+   "i": 15,
+   "texto": "Mas existe um detalhe interessante.",
+   "ini": 61.78,
+   "fim": 63.34,
+   "palavras": [
+    181,
+    185
+   ]
+  },
+  {
+   "i": 16,
+   "texto": "Quando a cabine está vazia, o contrapeso fica mais pesado do que ela.",
+   "ini": 63.64,
+   "fim": 67.21,
+   "palavras": [
+    186,
+    198
+   ]
+  },
+  {
+   "i": 17,
+   "texto": "Nesse caso, a própria gravidade ajuda a cabine a subir.",
+   "ini": 67.44,
+   "fim": 70.19,
+   "palavras": [
+    199,
+    208
+   ]
+  },
+  {
+   "i": 18,
+   "texto": "E o motor precisa controlar esse movimento para que ela não acelere demais.",
+   "ini": 70.44,
+   "fim": 74.07,
+   "palavras": [
+    209,
+    221
+   ]
+  },
+  {
+   "i": 19,
+   "texto": "Quando a cabine transporta quatrocentos quilos, os dois lados ficam equilibrados.",
+   "ini": 74.39,
+   "fim": 78.18,
+   "palavras": [
+    222,
+    232
+   ]
+  },
+  {
+   "i": 20,
+   "texto": "O motor ainda precisa acelerar o sistema e vencer as perdas mecânicas, mas praticamente não existe diferença de peso entre os lados.",
+   "ini": 78.45,
+   "fim": 84.925,
+   "palavras": [
+    233,
+    254
+   ]
+  },
+  {
+   "i": 21,
+   "texto": "Alguns elevadores conseguem ir ainda mais longe.",
+   "ini": 85.32,
+   "fim": 87.88,
+   "palavras": [
+    255,
+    261
+   ]
+  },
+  {
+   "i": 22,
+   "texto": "Quando a gravidade favorece o movimento, o motor pode funcionar como um gerador, transformando parte dessa energia em eletricidade que retorna à instalação elétrica do prédio.",
+   "ini": 88.19,
+   "fim": 96.86,
+   "palavras": [
+    262,
+    287
+   ]
+  },
+  {
+   "i": 23,
+   "texto": "Tudo isso acontece enquanto você simplesmente aperta um botão e espera chegar ao seu andar.",
+   "ini": 97.12,
+   "fim": 101.49,
+   "palavras": [
+    288,
+    302
+   ]
+  },
+  {
+   "i": 24,
+   "texto": "O segredo para levantar toneladas não é vencer toda a força da gravidade.",
+   "ini": 101.74,
+   "fim": 105.715,
+   "palavras": [
+    303,
+    315
+   ]
+  },
+  {
+   "i": 25,
+   "texto": "É utilizar a própria gravidade para ajudar a movimentar o elevador.",
+   "ini": 105.99,
+   "fim": 109.6,
+   "palavras": [
+    316,
+    326
+   ]
+  },
+  {
+   "i": 26,
+   "texto": "Gostou de descobrir como isso funciona?",
+   "ini": 109.89,
+   "fim": 111.65,
+   "palavras": [
+    327,
+    332
+   ]
+  },
+  {
+   "i": 27,
+   "texto": "Curta o vídeo e siga o De Olho no Invisível para descobrir os segredos escondidos nas coisas que você usa todos os dias.",
+   "ini": 111.93,
+   "fim": 117.89,
+   "palavras": [
+    333,
+    355
+   ]
+  }
+ ]
+}

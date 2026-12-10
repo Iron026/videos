@@ -1,0 +1,9 @@
+{
+ "_nota": "Configuração ÚNICA de render (lição do Ep. 01/02). Testes e definitivo usam o MESMO perfil 'final'; 'previa' só muda a escala. Overrides por URL só para benchmarks.",
+ "perfis": {
+  "rascunho": {"escala": 0.25, "msaa": 0, "sombras": 0, "ao": 0, "bloom": 0},
+  "previa":   {"escala": 0.5,  "msaa": 4, "sombras": 1, "mapa_sombra": 1024, "ao": 0, "bloom": 0.15},
+  "final":    {"escala": 1.0,  "msaa": 4, "sombras": 1, "mapa_sombra": 2048, "ao": 0, "bloom": 0.15}
+ },
+ "verificacao": {"bytes_min": 4000, "luma_min": 3, "corr_min": 0.93, "dif_max": 6.0, "bloco": 30}
+}

@@ -1,0 +1,22 @@
+{
+ "audio": "../episodio_04_elevador/voz/alinhamento/narracao_48k.wav",
+ "duracao_s": 118.101,
+ "palavras_roteiro": 356,
+ "ouvidas_exatas": 343,
+ "interpoladas_ou_grafia_diferente": [
+  "oitocentos.",
+  "mil",
+  "e",
+  "oitocentos",
+  "levantá-la.",
+  "mil",
+  "e",
+  "quatrocentos",
+  "mil",
+  "e",
+  "oitocentos",
+  "quatrocentos.",
+  "quatrocentos"
+ ],
+ "transcricao": "Imagine levantar quase duas toneladas até o último andar de um prédio. Agora imagine fazer isso dezenas de vezes por dia. Parece que seria necessário um motor extremamente potente, não é? Mas os elevadores utilizam um segredo escondido atrás das paredes. Quando você entra em um elevador de tração, sua cabine está suspensa por cabos de aço que passam por uma polia movimentada por um motor elétrico. Mas na outra extremidade desses cabos, existe algo que você provavelmente nunca viu, um contrapeso. Quando a cabine sobe, o contrapeso desce. Quando a cabine desce, ele sobe. E é justamente esse equilíbrio de forças que reduz o esforço necessário. Para entender, imagine uma cabine que pesa mil quilos e consegue transportar mais 800. Com a cabine completamente carregada, temos 1 .800 quilos. Sem um contrapeso, o motor teria que vencer todo esse peso para levantá -la. Agora, vamos colocar 1 .400 quilos do outro lado. O peso do contrapeso compensa grande parte do peso da cabine carregada. A diferença, que antes correspondia a 1 .800 quilos, agora corresponde a apenas 400. Mas existe um detalhe interessante. Quando a cabine está vazia, o contrapeso fica mais pesado do que ela. Nesse caso, a própria gravidade ajuda a cabine a subir. E o motor precisa controlar esse movimento para que ela não acelere demais. Quando a cabine transporta 400 quilos, os dois lados ficam equilibrados. O motor ainda precisa acelerar o sistema e vencer as perdas mecânicas, mas praticamente realmente não existe diferença de peso entre os lados. Alguns elevadores conseguem ir ainda mais longe. Quando a gravidade favorece o movimento, o motor pode funcionar como um gerador, transformando parte dessa energia em eletricidade que retorna à instalação elétrica do prédio. Tudo isso acontece enquanto você simplesmente aperta um botão e espera chegar ao seu andar. O segredo para levantar toneladas não é vencer toda a força da gravidade, é utilizar a própria gravidade para ajudar a movimentar o elevador. Gostou de descobrir como isso funciona? Curta o vídeo e siga o de olho no Invisível para descobrir os segredos escondidos nas coisas que você usa todos os dias."
+}

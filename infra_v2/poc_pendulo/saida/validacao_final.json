@@ -1,0 +1,313 @@
+{
+ "projeto": "poc_pendulo",
+ "perfil": "final",
+ "passou": true,
+ "obrigatorios": 28,
+ "falhas": [],
+ "itens": [
+  {
+   "camada": 1,
+   "nome": "final: resolução e fps",
+   "ok": true,
+   "valor": "1080×1920 @ 30/1",
+   "limite": "1080×1920 @ 30",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final: quadros = storyboard",
+   "ok": true,
+   "valor": "748",
+   "limite": 748,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final: áudio termina no último quadro",
+   "ok": true,
+   "valor": "24.933 s",
+   "limite": "24.933 ± 1 quadro",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final: decodifica inteiro sem erro",
+   "ok": true,
+   "valor": "sem erros",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: resolução e fps",
+   "ok": true,
+   "valor": "1080×1920 @ 30/1",
+   "limite": "1080×1920 @ 30",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: quadros = storyboard",
+   "ok": true,
+   "valor": "748",
+   "limite": 748,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: áudio termina no último quadro",
+   "ok": true,
+   "valor": "24.933 s",
+   "limite": "24.933 ± 1 quadro",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master: decodifica inteiro sem erro",
+   "ok": true,
+   "valor": "sem erros",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "quadros pretos fora das fusões declaradas",
+   "ok": true,
+   "valor": 0,
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "padrão alternado de quadros repetidos (herdada Ep. 02)",
+   "ok": true,
+   "valor": 0,
+   "limite": 0,
+   "nota": "748 quadros; pares quase idênticos: 207"
+  },
+  {
+   "camada": 1,
+   "nome": "loudness integrada no AAC",
+   "ok": true,
+   "valor": "-14.1 LUFS",
+   "limite": "−14 ± 0,5",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "pico verdadeiro no AAC",
+   "ok": true,
+   "valor": "-2.1 dBTP",
+   "limite": "≤ −1,5",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "compatibilidade mono (perda de loudness L+R)",
+   "ok": true,
+   "valor": "3.00 LU",
+   "limite": "≤ 3,5 (estéreo idêntico ≈ 3,0)",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "diferença L−R (fonte de cancelamento em mono)",
+   "ok": null,
+   "valor": "-9.4 dBFS",
+   "limite": "",
+   "nota": "música é estéreo; voz e efeito são centrais"
+  },
+  {
+   "camada": 1,
+   "nome": "silêncio no fim (últimos 50 ms)",
+   "ok": true,
+   "valor": "-60.2 dBFS",
+   "limite": "< −50",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "cliques (salto de 2ª diferença > 12× RMS local e > 0,25)",
+   "ok": true,
+   "valor": 0,
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "sincronia voz no MP4 × stem de voz",
+   "ok": true,
+   "valor": "0.00 ms",
+   "limite": "≤ 2 ms",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "legenda começa na palavra (tempo real)",
+   "ok": true,
+   "valor": "máx 0.0 ms em 27 legendas",
+   "limite": "≤ 1 quadro",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "toda palavra aparece em alguma legenda",
+   "ok": true,
+   "valor": "68/68",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master e final com o MESMO áudio",
+   "ok": true,
+   "valor": "idêntico",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "final difere do master só na faixa da legenda",
+   "ok": true,
+   "valor": "fora 0.05 · dentro 5.65",
+   "limite": "fora < 0,6 (ruído do codificador)",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "master = quadros renderizados (PSNR nas amostras, mesmo índice)",
+   "ok": true,
+   "valor": "mín 43.2 dB",
+   "limite": "> 35 dB (só codificação)",
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "textos dentro da área segura e fora da faixa de legenda",
+   "ok": true,
+   "valor": "0 de 1465 caixas",
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 1,
+   "nome": "cor de fundo = identidade (#202B57)",
+   "ok": true,
+   "valor": "erro máx 2 níveis em 3 amostras",
+   "limite": "≤ 3",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "modelo físico: 23 testes numéricos",
+   "ok": true,
+   "valor": "todos passaram",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "animação segue a simulação (ângulo medido na geometria × curva)",
+   "ok": true,
+   "valor": "erro máx 0.0003° em 16 medidas",
+   "limite": "< 0,05°",
+   "nota": ""
+  },
+  {
+   "camada": 2,
+   "nome": "P1: pesos não se interpenetram (distância mínima entre centros)",
+   "ok": true,
+   "valor": "30.8 cm",
+   "limite": "> 13 cm",
+   "nota": ""
+  },
+  {
+   "camada": 3,
+   "nome": "faces coplanares entre peças (herdada Ep. 02, geometria exportada do motor)",
+   "ok": true,
+   "valor": "0 pares",
+   "limite": 0,
+   "nota": ""
+  },
+  {
+   "camada": 3,
+   "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
+   "ok": null,
+   "valor": "P1: pior 18 blocos, 144 quadros · P2: pior 10 blocos, 3 quadros · P3: pior 16 blocos, 94 quadros · P4: pior 19 blocos, 24 quadros · P5: pior 4 blocos, 14 quadros",
+   "limite": "",
+   "nota": "folha: poc_pendulo/saida/cintilacao_final.png"
+  },
+  {
+   "camada": 3,
+   "nome": "emendas entre blocos de render (diferença na emenda × vizinhas)",
+   "ok": true,
+   "valor": "0 suspeitas",
+   "limite": 0,
+   "nota": "[]"
+  },
+  {
+   "camada": 4,
+   "nome": "voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala",
+   "ok": null,
+   "valor": "p5 10.2 dB · mediana 23.9 dB",
+   "limite": "Manual: p5 ≥ 10 dB",
+   "nota": ""
+  },
+  {
+   "camada": 4,
+   "nome": "LRA",
+   "ok": null,
+   "valor": "1.3 LU",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "timbre e naturalidade da voz provisória (Kokoro)",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "presença e caráter da música",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "o som da porca (gravação real) combina com a imagem",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "ritmo dos cortes e fusões",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "legibilidade das legendas no celular",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  },
+  {
+   "camada": 5,
+   "nome": "a vista explodida comunica a montagem",
+   "ok": null,
+   "valor": "pendente — avaliação humana",
+   "limite": "",
+   "nota": ""
+  }
+ ]
+}
