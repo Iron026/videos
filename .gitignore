@@ -56,3 +56,63 @@ episodio_02_geladeira/arquivo/cenas_r11/
 # Skill motion-director: a licença proíbe redistribuir os arquivos da skill
 .claude/skills/motion-director/
 backups_ep04/
+
+# ======================================================================================================
+# F2 (10/12/2026): proteção geral do repositório PÚBLICO. Só acrescenta regras; nenhuma acima foi removida.
+# Regras de ignorar não tiram do git o que já está rastreado (auditoria: docs/LICENCAS_E_PROCEDENCIA.md).
+# ------------------------------------------------------------------------------------------------------
+# Credenciais e segredos (nunca versionar; chaves só em variáveis/segredos do ambiente)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+**/segredos/
+**/secrets/
+.voz/
+.claude/settings.local.json
+# Narrações e mídia dos episódios a partir do Ep. 05: originais e derivados (MP3, WAV, FLAC, M4A, MP4) ficam
+# FORA do git, independentemente da licença (decisão do proprietário, 10/12/2026). Hash registrado nos docs.
+episodio_0[5-9]_*/**/*.mp3
+episodio_0[5-9]_*/**/*.wav
+episodio_0[5-9]_*/**/*.flac
+episodio_0[5-9]_*/**/*.m4a
+episodio_0[5-9]_*/**/*.aac
+episodio_0[5-9]_*/**/*.ogg
+episodio_0[5-9]_*/**/*.mp4
+episodio_0[5-9]_*/**/*.mov
+episodio_0[5-9]_*/voz/original/
+episodio_[1-9][0-9]_*/**/*.mp3
+episodio_[1-9][0-9]_*/**/*.wav
+episodio_[1-9][0-9]_*/**/*.flac
+episodio_[1-9][0-9]_*/**/*.m4a
+episodio_[1-9][0-9]_*/**/*.mp4
+episodio_[1-9][0-9]_*/voz/original/
+# Renders e intermediários dos episódios novos (reconstruíveis: o render da infra_v2 é determinístico)
+episodio_0[5-9]_*/**/quadros/
+episodio_0[5-9]_*/**/render/
+episodio_0[5-9]_*/**/_descartados/
+episodio_[1-9][0-9]_*/**/quadros/
+# Recursos externos sem licença confirmada (kit WillianIA e afins) e área de quarentena de material externo
+kit-video-3d*/
+*WillianIA*
+**/externos_sem_licenca/
+# Dependências instaladas e caches
+node_modules/
+.venv/
+venv/
+.cache/
+*.pyc
+.pytest_cache/
+# Temporários
+*.tmp
+*.part
+*.swp
+.DS_Store
+Thumbs.db
+# Dumps de validação: o validar.py grava em /tmp (fora do repositório; apagar após cada validação, Manual A0 [v2.1]).
+# Se algum dia forem gravados dentro do repositório, ficam fora do git:
+**/dumps_validacao/

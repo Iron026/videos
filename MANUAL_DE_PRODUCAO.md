@@ -1,3 +1,14 @@
+> **⚠ DOCUMENTO HISTÓRICO: MANUAL DE PRODUÇÃO v1.0 (26/11/2026, encerramento do Ep. 02). NÃO É MAIS O VIGENTE.**
+>
+> - **Sucedido pelo Manual de Produção v2.2 (06/12/2026), o documento normativo vigente:** `infra_v2/docs/manual/MANUAL_DE_PRODUCAO.md`.
+> - Histórico de versões e alterações, item a item: `infra_v2/docs/manual/HISTORICO_ALTERACOES.md`.
+> - A v2.x não removeu nem afrouxou nenhum requisito desta versão.
+> - Este aviso foi acrescentado na integração de 10/12/2026 (fase F2). **Abaixo da linha, o texto da v1.0 está sem nenhuma alteração.**
+> - Cópia byte a byte da v1.0, sem este aviso: `infra_v2/docs/manual/historico/MANUAL_DE_PRODUCAO_v1.0_ep02.md`, SHA-256 `1277cd0a2b4c2e25c1de92eb1921420f85773e076de163a7acde089892121912`.
+> - Em caso de divergência, vale a v2.2.
+
+---
+
 # De Olho no Invisível — manual de produção (padrões e checklists)
 
 Consolida a experiência dos episódios 01 (navio) e 02 (geladeira). Detalhes, causas e números estão em:

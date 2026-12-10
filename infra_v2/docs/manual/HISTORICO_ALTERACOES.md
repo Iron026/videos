@@ -93,3 +93,15 @@
 - `infra_v2/motor/src/nucleo.js`: `formato.fusao_textos_saem`. A PoC V2 continua 7/7 bit a bit idêntica, e os quadros de fusão da PoC do pêndulo (q188, q192, q466, q470), que não usa a opção, continuam idênticos.
 - `infra_v2/ferramentas/montar.py`: `fade_in_ms` / `fade_out_ms` por efeito e `curva_fade` (`linear` por padrão).
 - Os limites do `validar.py` não mudaram.
+
+## Integração dos ramos (10/12/2026, fases F1/F2), sem mudança normativa
+
+- **O Manual v2.2 não foi alterado.** `MANUAL_DE_PRODUCAO.md` continua com SHA-256 `7517af88a9d21b681256ec1ec4fde9e4dd6912442555d464f4c48e47d5c61115`.
+- **Ramos integrados:** o do Ep. 02 (`ccr-3e676310-v0rijq`, `e7bd3d9`) e o do EP04 e da infra_v2 (`ccr-131e05e2-fr7w0e`, `2fc66e3`) foram integrados no ramo de trabalho. A v2.2 passa a conviver com a v1.0 na raiz do repositório.
+- **Manual da raiz:**
+  - o `MANUAL_DE_PRODUCAO.md` da raiz (v1.0) recebeu **só um aviso no topo**, dizendo que foi sucedido pela v2.2;
+  - abaixo do aviso, o texto continua byte a byte igual a `historico/MANUAL_DE_PRODUCAO_v1.0_ep02.md` (SHA-256 `1277cd0a…121912`, conferido).
+- **`CLAUDE.md` da raiz:**
+  - reescrito (v2) para apontar para esta v2.2 como documento normativo vigente;
+  - a v1.0 dele ficou preservada em `docs/historico/CLAUDE_v1.0_ep02.md`.
+- **Registro completo:** `docs/integracao/REGISTRO_F1_F2.md`.
