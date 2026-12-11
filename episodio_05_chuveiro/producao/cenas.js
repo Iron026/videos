@@ -311,9 +311,12 @@ export function comparacao(p, U) {
     });
     recs.forEach(({ agua, mAg, yC, i }) => {
       const h = nivel(i, t) * R.altura, k = K(E['calor' + i], t, 0);
-      agua.visible = h > 0.002; agua.scale.y = Math.max(0.002, h); agua.position.y = h / 2;
+      // v9: a água começa 2 mm acima do fundo do recipiente e ganha opacidade nos primeiros 2 cm (com altura ~0 a face de cima
+      // coincidia com o fundo e piscava em quadros alternados no início do enchimento)
+      agua.visible = h > 0.0005; agua.scale.y = Math.max(0.0005, h); agua.position.y = 0.006 + h / 2;
+      mAg.opacity = 0.62 * Math.min(1, h / 0.02);
       mAg.color.set(0xbfe6f2).lerp(corTemperatura(k), 0.45 * k);
-      yC.value = PISO + 0.005 + Math.max(0.004, h);
+      yC.value = PISO + 0.005 + 0.006 + Math.max(0.0005, h);
     });
     return { exposicao: p.exposicao ?? 0.82 };
   }, overlay(g, lt, t, ctx) { desenharPaineis(g, p, U, t, ctx, ancoras); } };

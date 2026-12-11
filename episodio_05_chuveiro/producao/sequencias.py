@@ -202,7 +202,7 @@ def abertura():
     P.cabeca(4.6, 0.6, roll=-0.1)
     # "dentro do mesmo aparelho?": aponta o chuveiro com a mão ESQUERDA (o chuveiro está à esquerda) e baixa
     ta = T('aparelho', 6.14)
-    P.mao(1, ta - 1.15, 1.0, apontar_para(C1, Y1, 1, CHUV, dist=0.5), 'suave'); P.dedos(1, ta - 0.95, 0.4, 'apontar')
+    P.mao(1, ta - 1.95, 1.8, apontar_para(C1, Y1, 1, CHUV, dist=0.35), 'suave'); P.dedos(1, ta - 0.95, 0.4, 'apontar')   # v9: subida em 1,8 s e braço menos estendido (dist 0,35): em 1,0 s o braço subia a > 3 %/quadro no 1080
     mostrar(P, 1, ta - 0.15, ta + 0.4)
     P.mao(1, ta + 0.4, 1.4, SOLTO, 'suave'); P.dedos(1, ta + 0.45, 0.4, 'relaxada')
     # P03 "Parece uma combinação perigosa, não é?": vira-se para o espectador (giro no lugar), preocupado; dá de ombros

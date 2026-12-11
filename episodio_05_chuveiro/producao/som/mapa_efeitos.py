@@ -5,13 +5,14 @@ Uso: python3 mapa_efeitos.py [B]  → docs/v7/mapa_efeitos_<V>.csv e .md"""
 import csv, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); PROD = os.path.dirname(AQUI); EP = os.path.dirname(PROD)
 V = sys.argv[1] if len(sys.argv) > 1 else 'B'
-mix = json.load(open(os.path.join(AQUI, f'mix_{V}.json'), encoding='utf-8'))
+mix = json.load(open(os.path.join(PROD, 'saida', 'definitivo', 'mix.json') if V == 'definitivo' else os.path.join(AQUI, f'mix_{V}.json'), encoding='utf-8'))
 reg = {x['id']: x for x in json.load(open(os.path.join(AQUI, 'registro_sfx.json'), encoding='utf-8'))}
-PASTA = f'v7_{V}' if V in ('A', 'B', 'C') else V; DOCS = 'v7' if V in ('A', 'B', 'C') else 'v8'
-mont = json.load(open(os.path.join(PROD, 'saida', 'versoes', PASTA, 'montagem_previa.json'), encoding='utf-8'))
+PASTA = f'v7_{V}' if V in ('A', 'B', 'C') else V; DOCS = 'v7' if V in ('A', 'B', 'C') else ('final' if V == 'definitivo' else 'v8')
+BASE = os.path.join(PROD, 'saida', 'definitivo') if V == 'definitivo' else os.path.join(PROD, 'saida', 'versoes', PASTA)
+mont = json.load(open(os.path.join(BASE, 'montagem_final.json' if V == 'definitivo' else 'montagem_previa.json'), encoding='utf-8'))
 niv = {e['id']: e for e in mont['efeitos']}
 import subprocess, numpy as np
-D = os.path.join(PROD, 'saida', 'versoes', PASTA)
+D = BASE
 def _au(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 SV, SE = _au(os.path.join(D, 'stem_voz.flac')), _au(os.path.join(D, 'stem_efeitos.flac'))
 def pico_rel(t, dur):

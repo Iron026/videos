@@ -1,0 +1,1826 @@
+{
+ "projeto": "episodio_05_chuveiro/producao",
+ "perfil": "final",
+ "quadros": 4408,
+ "duracao_s": 146.93333333333334,
+ "quando": "2026-12-11T20:33:58",
+ "nulo_soma_stems_dbfs": -221.6,
+ "loudness": [
+  {
+   "passo": 0,
+   "ganho_db": 4.5,
+   "teto_limitador_db": -2.2,
+   "aac_lufs": -14.2,
+   "aac_dbtp": -2.1
+  }
+ ],
+ "efeitos": [
+  {
+   "id": "agua_P01",
+   "instante_s": 0.0,
+   "fala_ativa_lufs": -17.6,
+   "efeito_lufs_final": -41.46,
+   "folga_min_mascaramento_antes_db": 10.1,
+   "corte_mascaramento_db": 1.9,
+   "alvo_regra_perspectiva": -25.73,
+   "teto": -39.6
+  },
+  {
+   "id": "agua_P02",
+   "instante_s": 2.98,
+   "fala_ativa_lufs": -18.6,
+   "efeito_lufs_final": -41.14,
+   "folga_min_mascaramento_antes_db": 11.5,
+   "corte_mascaramento_db": 0.5,
+   "alvo_regra_perspectiva": -33.71,
+   "teto": -40.6
+  },
+  {
+   "id": "agua_P03",
+   "instante_s": 6.885,
+   "fala_ativa_lufs": -18.7,
+   "efeito_lufs_final": -43.7,
+   "folga_min_mascaramento_antes_db": 21.4,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -30.82,
+   "teto": -43.7
+  },
+  {
+   "id": "agua_P04",
+   "instante_s": 9.0,
+   "fala_ativa_lufs": -19.4,
+   "efeito_lufs_final": -41.4,
+   "folga_min_mascaramento_antes_db": 14.5,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -25.06,
+   "teto": -41.4
+  },
+  {
+   "id": "agua_P05",
+   "instante_s": 15.36,
+   "fala_ativa_lufs": -21.6,
+   "efeito_lufs_final": -43.6,
+   "folga_min_mascaramento_antes_db": 21.3,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -29.95,
+   "teto": -43.6
+  },
+  {
+   "id": "agua_P06",
+   "instante_s": 19.94,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -43.3,
+   "folga_min_mascaramento_antes_db": 16.6,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -31.74,
+   "teto": -43.3
+  },
+  {
+   "id": "agua_P16_cheia",
+   "instante_s": 69.12,
+   "fala_ativa_lufs": -19.9,
+   "efeito_lufs_final": -50.84,
+   "folga_min_mascaramento_antes_db": 11.1,
+   "corte_mascaramento_db": 8.9,
+   "alvo_regra_perspectiva": -30.12,
+   "teto": -41.9
+  },
+  {
+   "id": "agua_P16_reduzida",
+   "instante_s": 71.62,
+   "fala_ativa_lufs": -20.2,
+   "efeito_lufs_final": -45.7,
+   "folga_min_mascaramento_antes_db": 15.3,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -33.88,
+   "teto": -45.7
+  },
+  {
+   "id": "agua_P23",
+   "instante_s": 108.58,
+   "fala_ativa_lufs": -19.0,
+   "efeito_lufs_final": -43.61,
+   "folga_min_mascaramento_antes_db": 18.4,
+   "corte_mascaramento_db": 2.6,
+   "alvo_regra_perspectiva": -29.04,
+   "teto": -41.0
+  },
+  {
+   "id": "agua_P25",
+   "instante_s": 116.88,
+   "fala_ativa_lufs": -16.1,
+   "efeito_lufs_final": -41.1,
+   "folga_min_mascaramento_antes_db": 13.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -29.36,
+   "teto": -41.1
+  },
+  {
+   "id": "agua_P29",
+   "instante_s": 128.46,
+   "fala_ativa_lufs": -19.5,
+   "efeito_lufs_final": -41.5,
+   "folga_min_mascaramento_antes_db": 13.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -34.45,
+   "teto": -41.5
+  },
+  {
+   "id": "agua_P30",
+   "instante_s": 131.48,
+   "fala_ativa_lufs": -21.2,
+   "efeito_lufs_final": -48.94,
+   "folga_min_mascaramento_antes_db": 14.3,
+   "corte_mascaramento_db": 5.7,
+   "alvo_regra_perspectiva": -31.77,
+   "teto": -43.2
+  },
+  {
+   "id": "agua_P31",
+   "instante_s": 135.98,
+   "fala_ativa_lufs": -18.9,
+   "efeito_lufs_final": -43.9,
+   "folga_min_mascaramento_antes_db": 18.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.48,
+   "teto": -43.9
+  },
+  {
+   "id": "agua_P32",
+   "instante_s": 140.94,
+   "fala_ativa_lufs": -17.0,
+   "efeito_lufs_final": -42.0,
+   "folga_min_mascaramento_antes_db": 17.4,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -35.89,
+   "teto": -42.0
+  },
+  {
+   "id": "enchimento_P19",
+   "instante_s": 85.84,
+   "fala_ativa_lufs": -18.7,
+   "efeito_lufs_final": -44.64,
+   "folga_min_mascaramento_antes_db": 10.1,
+   "corte_mascaramento_db": 1.9,
+   "alvo_regra_perspectiva": -39.2,
+   "teto": -42.7
+  },
+  {
+   "id": "tampa_P05_0",
+   "instante_s": 15.72,
+   "fala_ativa_lufs": -22.1,
+   "efeito_lufs_final": -46.1,
+   "folga_min_mascaramento_antes_db": 14.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.52,
+   "teto": -46.1
+  },
+  {
+   "id": "tampa_P30_1",
+   "instante_s": 133.0,
+   "fala_ativa_lufs": -21.7,
+   "efeito_lufs_final": -45.7,
+   "folga_min_mascaramento_antes_db": 18.2,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.12,
+   "teto": -45.7
+  },
+  {
+   "id": "tampa_P30_2",
+   "instante_s": 134.95,
+   "fala_ativa_lufs": -21.9,
+   "efeito_lufs_final": -45.9,
+   "folga_min_mascaramento_antes_db": 15.3,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.32,
+   "teto": -45.9
+  },
+  {
+   "id": "registro_P06",
+   "instante_s": 19.88,
+   "fala_ativa_lufs": -18.6,
+   "efeito_lufs_final": -44.61,
+   "folga_min_mascaramento_antes_db": 10.0,
+   "corte_mascaramento_db": 8.0,
+   "alvo_regra_perspectiva": -27.79,
+   "teto": -36.6
+  },
+  {
+   "id": "registro_P16",
+   "instante_s": 71.5,
+   "fala_ativa_lufs": -19.4,
+   "efeito_lufs_final": -37.4,
+   "folga_min_mascaramento_antes_db": 15.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -30.78,
+   "teto": -37.4
+  },
+  {
+   "id": "registro_P23",
+   "instante_s": 109.84,
+   "fala_ativa_lufs": -18.9,
+   "efeito_lufs_final": -36.9,
+   "folga_min_mascaramento_antes_db": 19.0,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -28.28,
+   "teto": -36.9
+  },
+  {
+   "id": "choque_P01",
+   "instante_s": 0.42,
+   "fala_ativa_lufs": -18.4,
+   "efeito_lufs_final": -27.4,
+   "folga_min_mascaramento_antes_db": 9.9,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -24.21,
+   "teto": -27.4
+  },
+  {
+   "id": "choque_P25",
+   "instante_s": 117.74,
+   "fala_ativa_lufs": -16.9,
+   "efeito_lufs_final": -35.9,
+   "folga_min_mascaramento_antes_db": 26.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -27.8,
+   "teto": -35.9
+  },
+  {
+   "id": "passos_banhista",
+   "instante_s": 1.185,
+   "fala_ativa_lufs": -18.8,
+   "efeito_lufs_final": -52.48,
+   "folga_min_mascaramento_antes_db": 14.3,
+   "corte_mascaramento_db": 12.7,
+   "alvo_regra_perspectiva": -34.59,
+   "teto": -39.8
+  },
+  {
+   "id": "passos_eletricista",
+   "instante_s": 125.23,
+   "fala_ativa_lufs": -18.7,
+   "efeito_lufs_final": -39.7,
+   "folga_min_mascaramento_antes_db": 18.0,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.01,
+   "teto": -39.7
+  },
+  {
+   "id": "contatos_P08",
+   "instante_s": 30.252,
+   "fala_ativa_lufs": -19.4,
+   "efeito_lufs_final": -39.4,
+   "folga_min_mascaramento_antes_db": 23.5,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -39.34,
+   "teto": -39.4
+  },
+  {
+   "id": "contatos_P24",
+   "instante_s": 113.825,
+   "fala_ativa_lufs": -18.3,
+   "efeito_lufs_final": -38.3,
+   "folga_min_mascaramento_antes_db": 24.8,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.24,
+   "teto": -38.3
+  },
+  {
+   "id": "seletor_verão",
+   "instante_s": 103.945,
+   "fala_ativa_lufs": -18.5,
+   "efeito_lufs_final": -38.5,
+   "folga_min_mascaramento_antes_db": 14.5,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.44,
+   "teto": -38.5
+  },
+  {
+   "id": "seletor_inverno",
+   "instante_s": 107.465,
+   "fala_ativa_lufs": -18.6,
+   "efeito_lufs_final": -38.6,
+   "folga_min_mascaramento_antes_db": 17.7,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -38.54,
+   "teto": -38.6
+  },
+  {
+   "id": "toalha_P26_0",
+   "instante_s": 122.615,
+   "fala_ativa_lufs": -17.1,
+   "efeito_lufs_final": -40.1,
+   "folga_min_mascaramento_antes_db": 19.4,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -35.8,
+   "teto": -40.1
+  },
+  {
+   "id": "toalha_P28_1",
+   "instante_s": 126.88,
+   "fala_ativa_lufs": -15.6,
+   "efeito_lufs_final": -38.6,
+   "folga_min_mascaramento_antes_db": 18.5,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -34.3,
+   "teto": -38.6
+  },
+  {
+   "id": "gotas_P23",
+   "instante_s": 110.48,
+   "fala_ativa_lufs": -17.9,
+   "efeito_lufs_final": -41.9,
+   "folga_min_mascaramento_antes_db": 14.1,
+   "corte_mascaramento_db": 0.0,
+   "alvo_regra_perspectiva": -35.9,
+   "teto": -41.9
+  }
+ ],
+ "legendas": [
+  {
+   "inicio": 0.0,
+   "fim": 0.98,
+   "texto": "Opa!",
+   "palavras": 1
+  },
+  {
+   "inicio": 0.98,
+   "fim": 2.38,
+   "texto": "Esse banho não começou",
+   "palavras": 4
+  },
+  {
+   "inicio": 2.38,
+   "fim": 3.4,
+   "texto": "muito bem!",
+   "palavras": 2
+  },
+  {
+   "inicio": 3.4,
+   "fim": 5.19,
+   "texto": "Água e eletricidade...",
+   "palavras": 3
+  },
+  {
+   "inicio": 5.19,
+   "fim": 7.185,
+   "texto": "dentro do mesmo aparelho?",
+   "palavras": 4
+  },
+  {
+   "inicio": 7.185,
+   "fim": 8.085,
+   "texto": "Parece uma combinação",
+   "palavras": 3
+  },
+  {
+   "inicio": 8.085,
+   "fim": 9.4,
+   "texto": "perigosa, não é?",
+   "palavras": 3
+  },
+  {
+   "inicio": 9.4,
+   "fim": 10.57,
+   "texto": "Mas como o chuveiro",
+   "palavras": 4
+  },
+  {
+   "inicio": 10.57,
+   "fim": 11.43,
+   "texto": "elétrico consegue",
+   "palavras": 2
+  },
+  {
+   "inicio": 11.43,
+   "fim": 13.15,
+   "texto": "transformar água fria em",
+   "palavras": 4
+  },
+  {
+   "inicio": 13.15,
+   "fim": 14.51,
+   "texto": "água quente em apenas",
+   "palavras": 4
+  },
+  {
+   "inicio": 14.51,
+   "fim": 15.66,
+   "texto": "alguns segundos?",
+   "palavras": 2
+  },
+  {
+   "inicio": 15.66,
+   "fim": 16.75,
+   "texto": "A resposta está",
+   "palavras": 3
+  },
+  {
+   "inicio": 16.75,
+   "fim": 18.44,
+   "texto": "escondida lá dentro.",
+   "palavras": 3
+  },
+  {
+   "inicio": 18.44,
+   "fim": 19.86,
+   "texto": "Tudo começa quando você",
+   "palavras": 4
+  },
+  {
+   "inicio": 19.86,
+   "fim": 21.09,
+   "texto": "abre o registro.",
+   "palavras": 3
+  },
+  {
+   "inicio": 21.09,
+   "fim": 22.185,
+   "texto": "A água entra no",
+   "palavras": 4
+  },
+  {
+   "inicio": 22.185,
+   "fim": 23.605,
+   "texto": "chuveiro e sua pressão",
+   "palavras": 4
+  },
+  {
+   "inicio": 23.605,
+   "fim": 24.825,
+   "texto": "deforma uma pequena",
+   "palavras": 3
+  },
+  {
+   "inicio": 24.825,
+   "fim": 26.165,
+   "texto": "membrana flexível,",
+   "palavras": 2
+  },
+  {
+   "inicio": 26.165,
+   "fim": 27.56,
+   "texto": "chamada diafragma.",
+   "palavras": 2
+  },
+  {
+   "inicio": 27.56,
+   "fim": 29.0,
+   "texto": "Essa membrana movimenta",
+   "palavras": 3
+  },
+  {
+   "inicio": 29.0,
+   "fim": 30.24,
+   "texto": "um mecanismo que fecha",
+   "palavras": 4
+  },
+  {
+   "inicio": 30.24,
+   "fim": 31.78,
+   "texto": "os contatos elétricos,",
+   "palavras": 3
+  },
+  {
+   "inicio": 31.78,
+   "fim": 32.52,
+   "texto": "permitindo que a",
+   "palavras": 3
+  },
+  {
+   "inicio": 32.52,
+   "fim": 33.64,
+   "texto": "corrente atravesse a",
+   "palavras": 3
+  },
+  {
+   "inicio": 33.64,
+   "fim": 34.47,
+   "texto": "resistência.",
+   "palavras": 1
+  },
+  {
+   "inicio": 34.47,
+   "fim": 35.685,
+   "texto": "Tudo isso acontece",
+   "palavras": 3
+  },
+  {
+   "inicio": 35.685,
+   "fim": 37.29,
+   "texto": "automaticamente!",
+   "palavras": 1
+  },
+  {
+   "inicio": 37.29,
+   "fim": 38.405,
+   "texto": "Mas por que a",
+   "palavras": 4
+  },
+  {
+   "inicio": 38.405,
+   "fim": 39.62,
+   "texto": "resistência esquenta?",
+   "palavras": 2
+  },
+  {
+   "inicio": 39.62,
+   "fim": 40.76,
+   "texto": "Dentro do metal,",
+   "palavras": 3
+  },
+  {
+   "inicio": 40.76,
+   "fim": 42.02,
+   "texto": "os elétrons interagem",
+   "palavras": 3
+  },
+  {
+   "inicio": 42.02,
+   "fim": 43.94,
+   "texto": "com a estrutura do material,",
+   "palavras": 5
+  },
+  {
+   "inicio": 43.94,
+   "fim": 45.12,
+   "texto": "transferindo energia e",
+   "palavras": 3
+  },
+  {
+   "inicio": 45.12,
+   "fim": 46.46,
+   "texto": "aumentando sua agitação",
+   "palavras": 3
+  },
+  {
+   "inicio": 46.46,
+   "fim": 47.22,
+   "texto": "térmica.",
+   "palavras": 1
+  },
+  {
+   "inicio": 47.22,
+   "fim": 48.24,
+   "texto": "Esse fenômeno é",
+   "palavras": 3
+  },
+  {
+   "inicio": 48.24,
+   "fim": 50.18,
+   "texto": "conhecido como efeito Joule:",
+   "palavras": 4
+  },
+  {
+   "inicio": 50.18,
+   "fim": 51.16,
+   "texto": "a transformação de",
+   "palavras": 3
+  },
+  {
+   "inicio": 51.16,
+   "fim": 52.46,
+   "texto": "energia elétrica em",
+   "palavras": 3
+  },
+  {
+   "inicio": 52.46,
+   "fim": 53.78,
+   "texto": "energia térmica.",
+   "palavras": 2
+  },
+  {
+   "inicio": 53.78,
+   "fim": 54.815,
+   "texto": "Um chuveiro de",
+   "palavras": 3
+  },
+  {
+   "inicio": 54.815,
+   "fim": 57.055,
+   "texto": "5.500 watts converte",
+   "palavras": 3
+  },
+  {
+   "inicio": 57.055,
+   "fim": 58.835,
+   "texto": "5.500 joules",
+   "palavras": 2
+  },
+  {
+   "inicio": 58.835,
+   "fim": 61.14,
+   "texto": "de energia a cada segundo!",
+   "palavras": 5
+  },
+  {
+   "inicio": 61.14,
+   "fim": 62.38,
+   "texto": "Enquanto a água passa",
+   "palavras": 4
+  },
+  {
+   "inicio": 62.38,
+   "fim": 63.7,
+   "texto": "pela resistência,",
+   "palavras": 2
+  },
+  {
+   "inicio": 63.7,
+   "fim": 64.7,
+   "texto": "recebe grande parte",
+   "palavras": 3
+  },
+  {
+   "inicio": 64.7,
+   "fim": 65.94,
+   "texto": "dessa energia na forma",
+   "palavras": 4
+  },
+  {
+   "inicio": 65.94,
+   "fim": 66.71,
+   "texto": "de calor.",
+   "palavras": 2
+  },
+  {
+   "inicio": 66.71,
+   "fim": 68.185,
+   "texto": "Ela entra fria...",
+   "palavras": 3
+  },
+  {
+   "inicio": 68.185,
+   "fim": 69.52,
+   "texto": "e sai quente!",
+   "palavras": 3
+  },
+  {
+   "inicio": 69.52,
+   "fim": 71.18,
+   "texto": "Mas você já percebeu que,",
+   "palavras": 5
+  },
+  {
+   "inicio": 71.18,
+   "fim": 72.36,
+   "texto": "quando diminui a vazão",
+   "palavras": 4
+  },
+  {
+   "inicio": 72.36,
+   "fim": 73.22,
+   "texto": "do chuveiro,",
+   "palavras": 2
+  },
+  {
+   "inicio": 73.22,
+   "fim": 74.08,
+   "texto": "a água pode ficar",
+   "palavras": 4
+  },
+  {
+   "inicio": 74.08,
+   "fim": 75.19,
+   "texto": "mais quente?",
+   "palavras": 2
+  },
+  {
+   "inicio": 75.19,
+   "fim": 76.54,
+   "texto": "Imagine dois chuveiros",
+   "palavras": 3
+  },
+  {
+   "inicio": 76.54,
+   "fim": 77.76,
+   "texto": "funcionando com a mesma",
+   "palavras": 4
+  },
+  {
+   "inicio": 77.76,
+   "fim": 79.14,
+   "texto": "potência e recebendo",
+   "palavras": 3
+  },
+  {
+   "inicio": 79.14,
+   "fim": 80.89,
+   "texto": "água a 24 graus.",
+   "palavras": 4
+  },
+  {
+   "inicio": 80.89,
+   "fim": 81.74,
+   "texto": "No primeiro,",
+   "palavras": 2
+  },
+  {
+   "inicio": 81.74,
+   "fim": 83.16,
+   "texto": "passam 4 litros de água",
+   "palavras": 4
+  },
+  {
+   "inicio": 83.16,
+   "fim": 84.1,
+   "texto": "por minuto.",
+   "palavras": 2
+  },
+  {
+   "inicio": 84.1,
+   "fim": 84.96,
+   "texto": "No segundo,",
+   "palavras": 2
+  },
+  {
+   "inicio": 84.96,
+   "fim": 85.84,
+   "texto": "passam 8.",
+   "palavras": 2
+  },
+  {
+   "inicio": 85.84,
+   "fim": 86.9,
+   "texto": "Como a potência é",
+   "palavras": 4
+  },
+  {
+   "inicio": 86.9,
+   "fim": 87.54,
+   "texto": "a mesma,",
+   "palavras": 2
+  },
+  {
+   "inicio": 87.54,
+   "fim": 88.86,
+   "texto": "no primeiro chuveiro a",
+   "palavras": 4
+  },
+  {
+   "inicio": 88.86,
+   "fim": 90.08,
+   "texto": "energia é distribuída",
+   "palavras": 3
+  },
+  {
+   "inicio": 90.08,
+   "fim": 90.96,
+   "texto": "entre uma quantidade",
+   "palavras": 3
+  },
+  {
+   "inicio": 90.96,
+   "fim": 92.26,
+   "texto": "menor de água.",
+   "palavras": 3
+  },
+  {
+   "inicio": 92.26,
+   "fim": 93.305,
+   "texto": "Nesse exemplo,",
+   "palavras": 2
+  },
+  {
+   "inicio": 93.305,
+   "fim": 94.165,
+   "texto": "a água sai a",
+   "palavras": 4
+  },
+  {
+   "inicio": 94.165,
+   "fim": 95.885,
+   "texto": "aproximadamente 43",
+   "palavras": 2
+  },
+  {
+   "inicio": 95.885,
+   "fim": 96.925,
+   "texto": "graus no primeiro,",
+   "palavras": 3
+  },
+  {
+   "inicio": 96.925,
+   "fim": 99.44,
+   "texto": "e apenas 34 no segundo!",
+   "palavras": 5
+  },
+  {
+   "inicio": 99.44,
+   "fim": 100.81,
+   "texto": "O seletor de temperatura",
+   "palavras": 4
+  },
+  {
+   "inicio": 100.81,
+   "fim": 102.15,
+   "texto": "também interfere nesse",
+   "palavras": 3
+  },
+  {
+   "inicio": 102.15,
+   "fim": 102.97,
+   "texto": "processo.",
+   "palavras": 1
+  },
+  {
+   "inicio": 102.97,
+   "fim": 104.245,
+   "texto": "Na posição verão,",
+   "palavras": 3
+  },
+  {
+   "inicio": 104.245,
+   "fim": 105.585,
+   "texto": "o chuveiro utiliza menos",
+   "palavras": 4
+  },
+  {
+   "inicio": 105.585,
+   "fim": 106.485,
+   "texto": "potência.",
+   "palavras": 1
+  },
+  {
+   "inicio": 106.485,
+   "fim": 108.005,
+   "texto": "Na posição inverno,",
+   "palavras": 3
+  },
+  {
+   "inicio": 108.005,
+   "fim": 108.98,
+   "texto": "utiliza mais.",
+   "palavras": 2
+  },
+  {
+   "inicio": 108.98,
+   "fim": 110.06,
+   "texto": "E quando você fecha",
+   "palavras": 4
+  },
+  {
+   "inicio": 110.06,
+   "fim": 110.9,
+   "texto": "o registro,",
+   "palavras": 2
+  },
+  {
+   "inicio": 110.9,
+   "fim": 112.42,
+   "texto": "o diafragma retorna,",
+   "palavras": 3
+  },
+  {
+   "inicio": 112.42,
+   "fim": 113.86,
+   "texto": "os contatos elétricos se",
+   "palavras": 4
+  },
+  {
+   "inicio": 113.86,
+   "fim": 114.98,
+   "texto": "abrem e o aquecimento",
+   "palavras": 4
+  },
+  {
+   "inicio": 114.98,
+   "fim": 115.98,
+   "texto": "é interrompido",
+   "palavras": 2
+  },
+  {
+   "inicio": 115.98,
+   "fim": 117.28,
+   "texto": "automaticamente.",
+   "palavras": 1
+  },
+  {
+   "inicio": 117.28,
+   "fim": 118.435,
+   "texto": "Mas atenção!",
+   "palavras": 2
+  },
+  {
+   "inicio": 118.435,
+   "fim": 119.875,
+   "texto": "Levar choque durante o",
+   "palavras": 4
+  },
+  {
+   "inicio": 119.875,
+   "fim": 121.395,
+   "texto": "banho não é normal.",
+   "palavras": 4
+  },
+  {
+   "inicio": 121.395,
+   "fim": 122.915,
+   "texto": "Se isso acontecer,",
+   "palavras": 3
+  },
+  {
+   "inicio": 122.915,
+   "fim": 124.055,
+   "texto": "interrompa o uso e",
+   "palavras": 4
+  },
+  {
+   "inicio": 124.055,
+   "fim": 125.135,
+   "texto": "procure um profissional",
+   "palavras": 3
+  },
+  {
+   "inicio": 125.135,
+   "fim": 126.28,
+   "texto": "qualificado.",
+   "palavras": 1
+  },
+  {
+   "inicio": 126.28,
+   "fim": 126.96,
+   "texto": "Pronto!",
+   "palavras": 1
+  },
+  {
+   "inicio": 126.96,
+   "fim": 128.86,
+   "texto": "Com o problema resolvido,",
+   "palavras": 4
+  },
+  {
+   "inicio": 128.86,
+   "fim": 129.6,
+   "texto": "finalmente podemos",
+   "palavras": 2
+  },
+  {
+   "inicio": 129.6,
+   "fim": 130.88,
+   "texto": "aproveitar um banho",
+   "palavras": 3
+  },
+  {
+   "inicio": 130.88,
+   "fim": 131.78,
+   "texto": "tranquilo.",
+   "palavras": 1
+  },
+  {
+   "inicio": 131.78,
+   "fim": 133.095,
+   "texto": "E pensar que tanta",
+   "palavras": 4
+  },
+  {
+   "inicio": 133.095,
+   "fim": 134.435,
+   "texto": "ciência estava escondida",
+   "palavras": 3
+  },
+  {
+   "inicio": 134.435,
+   "fim": 135.535,
+   "texto": "dentro de um simples",
+   "palavras": 4
+  },
+  {
+   "inicio": 135.535,
+   "fim": 136.38,
+   "texto": "chuveiro.",
+   "palavras": 1
+  },
+  {
+   "inicio": 136.38,
+   "fim": 137.67,
+   "texto": "Quantas outras coisas do",
+   "palavras": 4
+  },
+  {
+   "inicio": 137.67,
+   "fim": 138.85,
+   "texto": "seu cotidiano escondem",
+   "palavras": 3
+  },
+  {
+   "inicio": 138.85,
+   "fim": 140.01,
+   "texto": "mecanismos que você",
+   "palavras": 3
+  },
+  {
+   "inicio": 140.01,
+   "fim": 141.24,
+   "texto": "nunca imaginou?",
+   "palavras": 2
+  },
+  {
+   "inicio": 141.24,
+   "fim": 142.45,
+   "texto": "Curta este vídeo e",
+   "palavras": 4
+  },
+  {
+   "inicio": 142.45,
+   "fim": 143.33,
+   "texto": "siga o De Olho",
+   "palavras": 4
+  },
+  {
+   "inicio": 143.33,
+   "fim": 144.29,
+   "texto": "no Invisível para",
+   "palavras": 3
+  },
+  {
+   "inicio": 144.29,
+   "fim": 145.39,
+   "texto": "descobrir a ciência",
+   "palavras": 3
+  },
+  {
+   "inicio": 145.39,
+   "fim": 147.08,
+   "texto": "escondida ao seu redor!",
+   "palavras": 4
+  }
+ ],
+ "arquivos": {
+  "episodio_05_chuveiro_producao_final_master_sem_legendas.mp4": "3acaf413d711b8237d3478a95b285c98a37d21b21432f814c7fbff4405de1371",
+  "episodio_05_chuveiro_producao_final_com_legendas.mp4": "48ec2090f1d6d5881409530575015f4631d34daada4b48403551f3944f492c14",
+  "legendas_final.ass": "cb8357403481354a61a2990b70586a07b96c99976f9668579f11a03fc110020b"
+ },
+ "mix": {
+  "_nota": "EP05 v8 — mixagem consolidada. Gerado por som/sincronia.py a partir de som/eventos.json, do storyboard resolvido e de som/escolhas.json. NÃO editar à mão.",
+  "variante": "v8",
+  "voz": {
+   "db": 0.0,
+   "funcao": "narração original (ElevenLabs, voz Will), sem alteração"
+  },
+  "musica": {
+   "arquivo": "som/musica_643540_v8_auto.flac",
+   "inicio_s": 0.0,
+   "db": -15.0,
+   "abaixa_banda_voz_db": 20.0,
+   "fade_in_ms": 0,
+   "fade_out_ms": 0,
+   "segura_pausa_s": 0.6,
+   "funcao": "'Curiosity Play' (Sonican, Pixabay 643540; escolha do proprietário; Pixabay Content License). Editada por preparar_musica_v8.py: 3 saltos em frases equivalentes, sem mudar a velocidade; começa do início original aos 0,95 s (logo depois do choque) e termina com o final original (último toque aos 145,9 s)."
+  },
+  "efeitos": [
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.77,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P01",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 12.0,
+    "dur_s": 3.867,
+    "instante_s": 0.0,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "banho mostrado; o choque acontece dentro do banho",
+    "plano": "P01",
+    "decisao": "banho mostrado; o choque acontece dentro do banho",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.72,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P02",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 21.0,
+    "dur_s": 4.82,
+    "instante_s": 2.98,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "o jato é o assunto do plano («Água e eletricidade»)",
+    "plano": "P02",
+    "decisao": "o jato é o assunto do plano («Água e eletricidade»)",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.22,
+    "teto_abaixo_da_voz_lu": 25,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P03",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 30.0,
+    "dur_s": 3.015,
+    "instante_s": 6.885,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "mesma cena, chuveiro ligado atrás dele: continuidade da cena, mais baixo (perspectiva)",
+    "plano": "P03",
+    "decisao": "mesma cena, chuveiro ligado atrás dele: continuidade da cena, mais baixo (perspectiva)",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.58,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P04",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 39.0,
+    "dur_s": 7.267,
+    "instante_s": 9.0,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "a mão entra no jato",
+    "plano": "P04",
+    "decisao": "a mão entra no jato",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.79,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P05",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 48.0,
+    "dur_s": 2.04,
+    "instante_s": 15.36,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1500,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "a câmera vai ao chuveiro e o foco passa para o interior: a água sai em fade",
+    "plano": "P05",
+    "decisao": "a câmera vai ao chuveiro e o foco passa para o interior: a água sai em fade",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.42,
+    "teto_abaixo_da_voz_lu": 25,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P06",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 57.0,
+    "dur_s": 1.3,
+    "instante_s": 19.94,
+    "fade_in_ms": 760,
+    "fade_out_ms": 700,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro (abre com o registro)",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "consequência do registro aberto: só o começo da água (fora de quadro), encerrado no corte técnico",
+    "plano": "P06",
+    "decisao": "consequência do registro aberto: só o começo da água (fora de quadro), encerrado no corte técnico",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.98,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 20.0,
+    "id": "agua_P16_cheia",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 12.0,
+    "dur_s": 5.933,
+    "instante_s": 69.12,
+    "fade_in_ms": 800,
+    "fade_out_ms": 3432,
+    "fonte_fisica": "água do chuveiro (vazão cheia)",
+    "acao": "banho; ele vai diminuir a vazão",
+    "sincronia": "estado.vazao do plano (queda entre o início e o fim do giro do registro)",
+    "justificativa": "o banho volta a ser mostrado; a vazão diminui na imagem",
+    "plano": "P16",
+    "decisao": "o banho volta a ser mostrado; a vazão diminui na imagem",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.46,
+    "teto_abaixo_da_voz_lu": 25.5,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P16_reduzida",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 21.0,
+    "dur_s": 4.08,
+    "instante_s": 71.62,
+    "fade_in_ms": 3432,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro (vazão 45 %)",
+    "acao": "vazão diminuída",
+    "sincronia": "estado.vazao (0,45) a partir do giro do registro",
+    "justificativa": "menos água, som mais baixo (−3,5 dB)",
+    "plano": "P16",
+    "decisao": "o banho volta a ser mostrado; a vazão diminui na imagem",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.96,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 21.0,
+    "id": "agua_P23",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 30.0,
+    "dur_s": 2.0,
+    "instante_s": 108.58,
+    "fade_in_ms": 800,
+    "fade_out_ms": 999,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro (fecha com o registro)",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "a água para quando o registro fecha (o som some junto)",
+    "plano": "P23",
+    "decisao": "a água para quando o registro fecha (o som some junto)",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.39,
+    "teto_abaixo_da_voz_lu": 25,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P25",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 39.0,
+    "dur_s": 5.12,
+    "instante_s": 116.88,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "lembrança do banho do início, mais distante",
+    "plano": "P25",
+    "decisao": "lembrança do banho do início, mais distante",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.69,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P29",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 48.0,
+    "dur_s": 3.907,
+    "instante_s": 128.46,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "banho tranquilo mostrado",
+    "plano": "P29",
+    "decisao": "banho tranquilo mostrado",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.02,
+    "teto_abaixo_da_voz_lu": 22,
+    "margem_mascara_db": 20.0,
+    "id": "agua_P30",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 57.0,
+    "dur_s": 5.387,
+    "instante_s": 131.48,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "o chuveiro despejando água em quadro",
+    "plano": "P30",
+    "decisao": "o chuveiro despejando água em quadro",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.88,
+    "teto_abaixo_da_voz_lu": 25,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P31",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 12.0,
+    "dur_s": 5.853,
+    "instante_s": 135.98,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1200,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "ele continua no banho (água em quadro atrás dele)",
+    "plano": "P31",
+    "decisao": "ele continua no banho (água em quadro atrás dele)",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.66,
+    "teto_abaixo_da_voz_lu": 25,
+    "margem_mascara_db": 12.0,
+    "id": "agua_P32",
+    "arquivo": "som/biblioteca/744446.mp3",
+    "ini_s": 21.0,
+    "dur_s": 5.873,
+    "instante_s": 140.94,
+    "fade_in_ms": 800,
+    "fade_out_ms": 1500,
+    "fonte_fisica": "água do chuveiro",
+    "acao": "chuveiro ligado em quadro",
+    "sincronia": "estado.vazao do plano > 0, recortado pela decisão de direção",
+    "justificativa": "banho feliz até o escurecimento",
+    "plano": "P32",
+    "decisao": "banho feliz até o escurecimento",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 3.2,
+    "teto_abaixo_da_voz_lu": 24,
+    "margem_mascara_db": 12.0,
+    "id": "enchimento_P19",
+    "arquivo": "som/biblioteca/384181.mp3",
+    "ini_s": 5.0,
+    "dur_s": 11.86,
+    "instante_s": 85.84,
+    "fade_in_ms": 250,
+    "fade_out_ms": 1500,
+    "plano": "P19–P20",
+    "fonte_fisica": "jatos caindo em dois recipientes",
+    "acao": "os recipientes enchem (mesmo tempo, vazões 4 e 8 L/min)",
+    "sincronia": "recipientes.t_ini (corte para P19) até a câmera deixar os recipientes no P20",
+    "justificativa": "a água caindo nos recipientes é a demonstração mostrada",
+    "decisao": "jatos atingindo uma superfície mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.0,
+    "teto_abaixo_da_voz_lu": 24,
+    "margem_mascara_db": 12.0,
+    "id": "tampa_P05_0",
+    "arquivo": "som/biblioteca/634160.mp3",
+    "ini_s": 0.0,
+    "dur_s": 1.4,
+    "instante_s": 15.72,
+    "fade_in_ms": 40,
+    "fade_out_ms": 400,
+    "plano": "P05",
+    "fonte_fisica": "carcaça plástica deslizando",
+    "acao": "a metade da frente sai (revela o interior)",
+    "sincronia": "estado.raioX: início do deslizamento",
+    "justificativa": "revelação mostrada; discreta",
+    "decisao": "movimento de peça mostrado",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.0,
+    "teto_abaixo_da_voz_lu": 24,
+    "margem_mascara_db": 12.0,
+    "id": "tampa_P30_1",
+    "arquivo": "som/biblioteca/634160.mp3",
+    "ini_s": 0.0,
+    "dur_s": 1.4,
+    "instante_s": 133.0,
+    "fade_in_ms": 40,
+    "fade_out_ms": 400,
+    "plano": "P30",
+    "fonte_fisica": "carcaça plástica deslizando",
+    "acao": "a metade da frente sai (revela o interior)",
+    "sincronia": "estado.raioX: início do deslizamento",
+    "justificativa": "revelação mostrada; discreta",
+    "decisao": "movimento de peça mostrado",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.0,
+    "teto_abaixo_da_voz_lu": 24,
+    "margem_mascara_db": 12.0,
+    "id": "tampa_P30_2",
+    "arquivo": "som/biblioteca/634160.mp3",
+    "ini_s": 0.0,
+    "dur_s": 1.2,
+    "instante_s": 134.95,
+    "fade_in_ms": 40,
+    "fade_out_ms": 400,
+    "plano": "P30",
+    "fonte_fisica": "carcaça plástica deslizando",
+    "acao": "a metade da frente volta (fecha)",
+    "sincronia": "estado.raioX: início do deslizamento",
+    "justificativa": "revelação mostrada; discreta",
+    "decisao": "movimento de peça mostrado",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.87,
+    "teto_abaixo_da_voz_lu": 18,
+    "margem_mascara_db": 18.0,
+    "id": "registro_P06",
+    "arquivo": "som/biblioteca/870874.mp3",
+    "ini_s": 1.2,
+    "dur_s": 1.01,
+    "instante_s": 19.88,
+    "fade_in_ms": 40,
+    "fade_out_ms": 250,
+    "plano": "P06",
+    "fonte_fisica": "manopla do registro (metal/plástico)",
+    "acao": "abre o registro",
+    "sincronia": "estado.registro: início do giro da manopla (a mão já em contato)",
+    "justificativa": "ação mostrada em close; som curto e próximo",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.12,
+    "teto_abaixo_da_voz_lu": 18,
+    "margem_mascara_db": 12.0,
+    "id": "registro_P16",
+    "arquivo": "som/biblioteca/870874.mp3",
+    "ini_s": 17.2,
+    "dur_s": 0.91,
+    "instante_s": 71.5,
+    "fade_in_ms": 40,
+    "fade_out_ms": 250,
+    "plano": "P16",
+    "fonte_fisica": "manopla do registro (metal/plástico)",
+    "acao": "diminui a vazão",
+    "sincronia": "estado.registro: início do giro da manopla (a mão já em contato)",
+    "justificativa": "ação mostrada em close; som curto e próximo",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.89,
+    "teto_abaixo_da_voz_lu": 18,
+    "margem_mascara_db": 12.0,
+    "id": "registro_P23",
+    "arquivo": "som/biblioteca/870874.mp3",
+    "ini_s": 6.75,
+    "dur_s": 0.99,
+    "instante_s": 109.84,
+    "fade_in_ms": 40,
+    "fade_out_ms": 250,
+    "plano": "P23",
+    "fonte_fisica": "manopla do registro (metal/plástico)",
+    "acao": "fecha o registro",
+    "sincronia": "estado.registro: início do giro da manopla (a mão já em contato)",
+    "justificativa": "ação mostrada em close; som curto e próximo",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 0.59,
+    "teto_abaixo_da_voz_lu": 9,
+    "margem_mascara_db": 0.0,
+    "id": "choque_P01",
+    "arquivo": "som/choque_testes/alt_E.flac",
+    "ini_s": 0.0,
+    "dur_s": 0.5,
+    "instante_s": 0.42,
+    "fade_in_ms": 2,
+    "fade_out_ms": 60,
+    "plano": "P01",
+    "fonte_fisica": "curto-circuito real (aparelho doméstico) + faíscas reais",
+    "acao": "choque ao tocar o registro (DEFEITO)",
+    "sincronia": "partitura.choque: o ataque cai no início da contração do corpo",
+    "justificativa": "dramatização breve de uma falha elétrica; nunca no funcionamento normal",
+    "decisao": "susto do gancho",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 1.06,
+    "teto_abaixo_da_voz_lu": 19,
+    "margem_mascara_db": 12.0,
+    "id": "choque_P25",
+    "arquivo": "som/choque_testes/alt_E.flac",
+    "ini_s": 0.0,
+    "dur_s": 0.5,
+    "instante_s": 117.74,
+    "fade_in_ms": 2,
+    "fade_out_ms": 60,
+    "plano": "P25",
+    "fonte_fisica": "curto-circuito real (aparelho doméstico) + faíscas reais",
+    "acao": "choque ao tocar o registro (DEFEITO) — lembrança",
+    "sincronia": "partitura.choque: o ataque cai no início da contração do corpo",
+    "justificativa": "dramatização breve de uma falha elétrica; nunca no funcionamento normal",
+    "decisao": "susto do gancho",
+    "gerado": true
+   },
+   {
+    "fade_ms": 15,
+    "distancia_m": 1.86,
+    "teto_abaixo_da_voz_lu": 21,
+    "margem_mascara_db": 27.0,
+    "id": "passos_banhista",
+    "arquivo": "som/biblioteca/197404.mp3",
+    "amostras": [
+     2.785,
+     24.76
+    ],
+    "dur_s": 0.3,
+    "instantes": [
+     1.185,
+     1.68,
+     3.315,
+     3.81,
+     10.035,
+     10.86,
+     70.268,
+     71.01,
+     73.667,
+     74.41,
+     118.773,
+     119.433
+    ],
+    "fade_in_ms": 5,
+    "fade_out_ms": 180,
+    "plano": "P01, P02, P04, P16, P25",
+    "fonte_fisica": "pé descalço no piso molhado",
+    "acao": "passos da animação",
+    "sincronia": "pouso de cada pé (fim de cada passo da partitura)",
+    "justificativa": "movimento mostrado; discreto",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 15,
+    "distancia_m": 2.79,
+    "teto_abaixo_da_voz_lu": 21,
+    "margem_mascara_db": 12.0,
+    "id": "passos_eletricista",
+    "arquivo": "som/biblioteca/415301.mp3",
+    "amostras": [
+     0.65,
+     2.67,
+     3.17,
+     6.78,
+     7.42
+    ],
+    "dur_s": 0.4,
+    "instantes": [
+     125.23,
+     125.945
+    ],
+    "fade_in_ms": 5,
+    "fade_out_ms": 180,
+    "plano": "P27",
+    "fonte_fisica": "pé calçado no piso",
+    "acao": "passos da animação",
+    "sincronia": "pouso de cada pé (fim de cada passo da partitura)",
+    "justificativa": "movimento mostrado; discreto",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "margem_mascara_db": 12.0,
+    "id": "contatos_P08",
+    "arquivo": "som/curtos/contatos_P08.flac",
+    "ini_s": 0.0,
+    "dur_s": 0.6,
+    "instante_s": 30.252,
+    "fade_in_ms": 2,
+    "fade_out_ms": 20,
+    "plano": "P08",
+    "fonte_fisica": "ponte de contato encostando/afastando dos contatos fixos",
+    "acao": "contatos fecham",
+    "sincronia": "def cruza o limiar de contato (0,85) — mesma regra da física",
+    "justificativa": "o clique real de um contato mecânico; sem faísca (funcionamento normal)",
+    "decisao": "peça em close",
+    "som_curto": {
+     "arquivo": "som/biblioteca/807384.mp3",
+     "ini": 2.425,
+     "dur": 0.22,
+     "fi": 0.005,
+     "fo": 0.12,
+     "total": 0.6
+    },
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "margem_mascara_db": 12.0,
+    "id": "contatos_P24",
+    "arquivo": "som/curtos/contatos_P24.flac",
+    "ini_s": 0.0,
+    "dur_s": 0.6,
+    "instante_s": 113.825,
+    "fade_in_ms": 2,
+    "fade_out_ms": 20,
+    "plano": "P24",
+    "fonte_fisica": "ponte de contato encostando/afastando dos contatos fixos",
+    "acao": "contatos abrem",
+    "sincronia": "def cruza o limiar de contato (0,85) — mesma regra da física",
+    "justificativa": "o clique real de um contato mecânico; sem faísca (funcionamento normal)",
+    "decisao": "peça em close",
+    "som_curto": {
+     "arquivo": "som/biblioteca/807384.mp3",
+     "ini": 3.435,
+     "dur": 0.22,
+     "fi": 0.005,
+     "fo": 0.12,
+     "total": 0.6
+    },
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "margem_mascara_db": 12.0,
+    "id": "seletor_verão",
+    "arquivo": "som/curtos/seletor_verão.flac",
+    "ini_s": 0.0,
+    "dur_s": 0.6,
+    "instante_s": 103.945,
+    "fade_in_ms": 2,
+    "fade_out_ms": 20,
+    "plano": "P22",
+    "fonte_fisica": "alavanca do seletor (plástico) encaixando na posição",
+    "acao": "seletor vai para verão",
+    "sincronia": "estado.seletor: fim do movimento (encaixe)",
+    "justificativa": "a mudança de posição é o assunto do plano",
+    "decisao": "peça em close",
+    "som_curto": {
+     "arquivo": "som/biblioteca/879759.mp3",
+     "ini": 1.42,
+     "dur": 0.2,
+     "fi": 0.005,
+     "fo": 0.1,
+     "total": 0.6
+    },
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 3.0,
+    "teto_abaixo_da_voz_lu": 20,
+    "margem_mascara_db": 12.0,
+    "id": "seletor_inverno",
+    "arquivo": "som/curtos/seletor_inverno.flac",
+    "ini_s": 0.0,
+    "dur_s": 0.6,
+    "instante_s": 107.465,
+    "fade_in_ms": 2,
+    "fade_out_ms": 20,
+    "plano": "P22",
+    "fonte_fisica": "alavanca do seletor (plástico) encaixando na posição",
+    "acao": "seletor vai para inverno",
+    "sincronia": "estado.seletor: fim do movimento (encaixe)",
+    "justificativa": "a mudança de posição é o assunto do plano",
+    "decisao": "peça em close",
+    "som_curto": {
+     "arquivo": "som/biblioteca/879759.mp3",
+     "ini": 1.42,
+     "dur": 0.2,
+     "fi": 0.005,
+     "fo": 0.1,
+     "total": 0.6
+    },
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.6,
+    "teto_abaixo_da_voz_lu": 23,
+    "margem_mascara_db": 12.0,
+    "id": "toalha_P26_0",
+    "arquivo": "som/biblioteca/435296.mp3",
+    "ini_s": 32.3,
+    "dur_s": 0.7,
+    "instante_s": 122.615,
+    "fade_in_ms": 60,
+    "fade_out_ms": 250,
+    "plano": "P26",
+    "fonte_fisica": "toalha nos ombros",
+    "acao": "gesto com a toalha",
+    "sincronia": "chave de mão da partitura (início do gesto)",
+    "justificativa": "movimento mostrado; muito discreto",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.6,
+    "teto_abaixo_da_voz_lu": 23,
+    "margem_mascara_db": 12.0,
+    "id": "toalha_P28_1",
+    "arquivo": "som/biblioteca/435296.mp3",
+    "ini_s": 35.62,
+    "dur_s": 0.9,
+    "instante_s": 126.88,
+    "fade_in_ms": 60,
+    "fade_out_ms": 250,
+    "plano": "P28",
+    "fonte_fisica": "toalha nos ombros",
+    "acao": "gesto com a toalha",
+    "sincronia": "chave de mão da partitura (início do gesto)",
+    "justificativa": "movimento mostrado; muito discreto",
+    "decisao": "ação mostrada",
+    "gerado": true
+   },
+   {
+    "fade_ms": 200,
+    "distancia_m": 2.4,
+    "teto_abaixo_da_voz_lu": 24,
+    "margem_mascara_db": 12.0,
+    "id": "gotas_P23",
+    "arquivo": "som/biblioteca/515361.mp3",
+    "ini_s": 0.25,
+    "dur_s": 0.92,
+    "instante_s": 110.48,
+    "fade_in_ms": 200,
+    "fade_out_ms": 500,
+    "plano": "P23",
+    "fonte_fisica": "gotas do espalhador no piso",
+    "acao": "o chuveiro goteja depois de fechado",
+    "sincronia": "fim do giro do registro; termina no corte para o interior",
+    "justificativa": "consequência física do fechamento; curta",
+    "decisao": "consequência mostrada",
+    "gerado": true
+   }
+  ],
+  "curva_fade": "cosseno",
+  "direcao_agua": {
+   "com_agua": {
+    "P01": "banho mostrado; o choque acontece dentro do banho",
+    "P02": "o jato é o assunto do plano («Água e eletricidade»)",
+    "P03": "mesma cena, chuveiro ligado atrás dele: continuidade da cena, mais baixo (perspectiva)",
+    "P04": "a mão entra no jato",
+    "P05": "a câmera vai ao chuveiro e o foco passa para o interior: a água sai em fade",
+    "P06": "consequência do registro aberto: só o começo da água (fora de quadro), encerrado no corte técnico",
+    "P16": "o banho volta a ser mostrado; a vazão diminui na imagem",
+    "P23": "a água para quando o registro fecha (o som some junto)",
+    "P25": "lembrança do banho do início, mais distante",
+    "P29": "banho tranquilo mostrado",
+    "P30": "o chuveiro despejando água em quadro",
+    "P31": "ele continua no banho (água em quadro atrás dele)",
+    "P32": "banho feliz até o escurecimento"
+   },
+   "sem_agua": "cortes técnicos, escala atômica, comparação sem recipientes, quadro e o chuveiro desligado: música e narração bastam (pedido do proprietário, v8)"
+  },
+  "fora_de_proposito": "sem whoosh, riser, impacto, pop/ding, grave sintético, ruído de fundo permanente; nada sintetizado; sem som para fenômenos microscópicos (Joule, elétrons) nem para a deformação do diafragma (inaudível)",
+  "recusadas": {
+   "440993": "chuveiro elétrico brasileiro real, mas com tom contínuo 30 dB acima do espectro (855 Hz)",
+   "881277": "v8 choque: etiquetas futuristic/game",
+   "776446": "v8 choque: alternativa A dos testes: zumbido contínuo de arco (irregularidade 1,3 dB; 6 dB abaixo de 350 Hz)",
+   "729252": "v8 choque: DSGNSynth (sintético)",
+   "470625": "toalha: nível −53 dBFS e zumbido de rede (58,6 Hz, 33 dB)",
+   "870603": "lençol: zumbido 57,5 dB a 70 Hz",
+   "369869": "registro: nível muito baixo (−25 dBFS máx., eventos a −45 dB)",
+   "876593": "relé: evento só 26 dB acima do fundo (mínimo 45)",
+   "740252": "relé: 0,033 % de amostras saturadas (máximo 0 %)",
+   "872341": "etiqueta 'game'",
+   "679738": "música com batida lo-fi e etiqueta 'game' (competiria com a narração)",
+   "338106": "pé descalço em azulejo molhado (o mais parecido), mas o evento fica só 43,8 dB acima do fundo (mínimo 45)",
+   "210878": "arco de alta tensão: 0,004 % de amostras saturadas e fundo a 15 dB do evento",
+   "868255": "'Riser' de isopor (fricção) — não é faísca; riser é proibido",
+   "871766": "etiqueta 'game'; cama de arco contínuo (zumbido)",
+   "554864": "aparador elétrico ('glitch', 'lo-fi') — não é faísca",
+   "341617": "ambiência elétrica ('design', 'glitches')",
+   "435294": "tecido: evento só 31,9 dB acima do fundo",
+   "481081": "jeans: 28,3 dB acima do fundo e tom em 41 Hz",
+   "369642": "passos em madeira (piso diferente) com tom de 76 Hz",
+   "237393": "'Shower Running 02': milhares de transientes tipo clique na gravação (2ª diferença até 1,0 num sinal de −36 dBFS) — o validador acusou 22 cliques na variante A",
+   "802544": "757 cliques/min na gravação",
+   "881463": "cliques (2ª diferença 1,77)",
+   "456838": "76 cliques/min",
+   "237392": "132 cliques/min",
+   "643861": "v8: choque reprovado pelo proprietário (pouco convincente)",
+   "536793": "v8 choque: Cartoon/Cinematic (designed)",
+   "413405": "v8 choque: digital/glitch (sintético)",
+   "884358": "v8 choque: etiqueta Synthetic",
+   "867585": "v8 choque: generative/procedural (sintético)",
+   "189630": "v8 choque: alternativa B dos testes (com 870307): curta demais (0,17 s úteis), estalo seco",
+   "814061": "v8 choque: zumbido de 41 Hz a 37 dB do fundo",
+   "875011": "v8 choque: ruído de conector de fone (eletrônico, não falha de instalação)"
+  }
+ }
+}

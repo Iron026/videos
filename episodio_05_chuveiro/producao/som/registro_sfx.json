@@ -2775,5 +2775,64 @@
   ],
   "licenca_conferida_em": "2026-12-11",
   "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "499690",
+  "titulo": "High Voltage Sparks 3x",
+  "autor": "Kinoton",
+  "url_pagina": "https://freesound.org/people/kinoton/sounds/499690/",
+  "url_arquivo": null,
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "9fd77390a382ce7506002f8f976d4d1c3574dbcd5bce01569024c2f4b1ea286c",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "arquivo enviado pelo proprietário (v9)",
+  "descricao": "licença conferida na página do Freesound em 11/12/2026 (creativecommons.org/publicdomain/zero/1.0)",
+  "etiquetas": [
+   "50hz",
+   "arc",
+   "electricity",
+   "high",
+   "hum",
+   "jacobs-ladder",
+   "laboratory",
+   "power",
+   "shock",
+   "sparks",
+   "voltage"
+  ],
+  "origem": "enviado pelo proprietário; cópia local em som/biblioteca_proprietario/ (fora do git)"
+ },
+ {
+  "id": "740198",
+  "titulo": "Zapping - High Voltage Electricity Buzz Isolated",
+  "autor": "el_boss",
+  "url_pagina": "https://freesound.org/people/El_Boss/sounds/740198/",
+  "url_arquivo": null,
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "bac525989a02a7e0b03d928cd752e1405efa30dadc5e4cfe7a486f4c9b1bfc6f",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "arquivo enviado pelo proprietário (v9)",
+  "descricao": "licença conferida na página do Freesound em 11/12/2026 (creativecommons.org/publicdomain/zero/1.0)",
+  "etiquetas": [
+   "arc",
+   "buzz",
+   "electric",
+   "electrical",
+   "electricity",
+   "glitch",
+   "hum",
+   "power",
+   "spark",
+   "sparks",
+   "voltage",
+   "zap"
+  ],
+  "origem": "enviado pelo proprietário; cópia local em som/biblioteca_proprietario/ (fora do git)"
  }
 ]

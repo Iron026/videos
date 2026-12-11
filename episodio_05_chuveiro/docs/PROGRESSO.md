@@ -20,6 +20,7 @@ PARAR antes do render definitivo 1080. Sem push, merge ou publicação.
 | Animação v6 (rig, atuação, testes) | **prévia 540 v6 completa: 37/37 verificações automáticas** (animação 0 falhas, 19/19 controles negativos, estroboscopia 0); **aprovada pelo proprietário** | `docs/ENTREGA_2.md`, `docs/v6/`, `testes/v6/` |
 | v7: chuveiro aprimorado + produção sonora | **3 prévias 540 (A sem música, B referência, C efeitos mais presentes): 38/38 cada; camada 4 (inteligibilidade) sem palavra < 10 dB**; geometria funcional = v6; aguarda revisão humana | `docs/ENTREGA_3.md`, `docs/v7/`, `testes/v7/`, `producao/som/` |
 | v8: ritmo, direção sonora e retenção | **prévia 540 v8 consolidada: 38/38; 0 de 361 palavras < 10 dB**; trilha Curiosity Play (Pixabay, Content ID registrado); água só onde é vista; choque novo (C); 7 planos de detalhe + recipientes validados; aguarda revisão humana | `docs/ENTREGA_4.md`, `docs/v8/`, `testes/v8/` |
+| v9 + DEFINITIVO 1080 | **definitivo 1080 × 1920 validado: 38/38**; câmera contínua nas sequências técnicas; piscada de 02:14 e demais defeitos corrigidos; choque E (escolha do proprietário); aguarda revisão final e publicação (Content ID: guardar certificado da Pixabay) | `docs/ENTREGA_FINAL.md`, `docs/final/`, `docs/v9/`, `producao/saida/definitivo/` |
 
 ## Decisões (resumo; detalhes em `docs/decisoes/`)
 - D01 Narração: o arquivo com o nome informado ("ElevenLabs_2026-12-10T11_19_12_Will…mp3") não está entre os uploads; o

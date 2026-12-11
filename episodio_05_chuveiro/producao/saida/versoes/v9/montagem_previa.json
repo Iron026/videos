@@ -3,7 +3,7 @@
  "perfil": "previa",
  "quadros": 4408,
  "duracao_s": 146.93333333333334,
- "quando": "2026-12-11T17:43:45",
+ "quando": "2026-12-11T19:35:15",
  "nulo_soma_stems_dbfs": -221.6,
  "loudness": [
   {
@@ -1047,8 +1047,8 @@
   }
  ],
  "arquivos": {
-  "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4": "e74eb8bc823066bf02d4183f19ce25195757d8d2086b068ffe6f8822ee4d62c3",
-  "episodio_05_chuveiro_producao_previa_com_legendas.mp4": "8153e636494f0591873ef3204d46aa21d6de1624019fff371e7779cec1452c59",
+  "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4": "b350f668d752d08ae3a1659c26381cb9bd63597389e6487c2bc8e7bb26d4b224",
+  "episodio_05_chuveiro_producao_previa_com_legendas.mp4": "d9c828a9b3da9c2a5f590261e177ffd1abe859481647c6d14705e44d01e06402",
   "legendas_previa.ass": "33407bda79f52bfdaab9c3ca99e26c1c1beb1ef9c881f30afeca8dc830892a0d"
  },
  "mix": {

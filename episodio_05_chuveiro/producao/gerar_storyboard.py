@@ -617,6 +617,9 @@ _cadeia(('P17', 'P18'), [
 _cadeia(('P19', 'P20'), [
     (85.84, [0, -0.5, 3.15], [0, -0.78, 0]), (92.26, [0, -0.32, 3.95], [0, -0.58, 0]),
     (99.34, [0, 0.2, 4.6], [0, 0.12, 0])], 46)
+_cadeia(('P21', 'P22'), [                                                                       # v9: aproxima do seletor e orbita, sem corte (01:43)
+    (99.34, [1.9, 0.55, 2.1], [0.4, 0.3, 0]), (100.19, [1.9, 0.55, 2.1], [0.4, 0.3, 0]),
+    (102.97, [1.58, 0.37, 1.2], [0.52, 0.26, 0]), (108.98, [1.05, 0.22, 1.62], [0.5, 0.24, 0])], 32)
 _cadeia(('P24', 'P24b'), [
     (110.78, [0.3, 0.62, 1.7], [0, 0.45, 0]), (112.03, [0.3, 0.62, 1.7], [0, 0.45, 0]),         # «retorna»: o diafragma
     (113.86, [0.2, 0.46, 1.32], [0, 0.34, 0]),                                                   # «abrem»: os contatos
@@ -649,7 +652,7 @@ _leva('P11b', 'P12', 'agitação térmica', 48.4); _leva('P12', 'P12b', 'Efeito 
 _leva('P14b', 'P15', 'calor → água', 67.4); _leva('P17', 'P18', 'água a 24 °C', 81.9); _leva('P24', 'P24b', 'contatos abertos', 115.0)
 # textos nas cadeias: o corte agora é invisível, então o texto de um plano não pode sumir de uma vez no limite. Sai em fade
 # (0,3 s) terminando 0,05 s antes do limite — salvo quando o plano seguinte mostra o MESMO texto no mesmo lugar (continua).
-for _cad in (('P07', 'P07b', 'P08', 'P08b', 'P09'), ('P11', 'P11b', 'P12', 'P12b'), ('P13', 'P13b', 'P14', 'P14b', 'P15'), ('P17', 'P18'), ('P19', 'P20'), ('P24', 'P24b')):
+for _cad in (('P21', 'P22'), ('P07', 'P07b', 'P08', 'P08b', 'P09'), ('P11', 'P11b', 'P12', 'P12b'), ('P13', 'P13b', 'P14', 'P14b', 'P15'), ('P17', 'P18'), ('P19', 'P20'), ('P24', 'P24b')):
     for a, b in zip(_cad, _cad[1:]):
         pa, pb = _P[a], _P[b]; fim = pb['_t0']
         for q in pa.get('paineis', []):

@@ -25,5 +25,23 @@
   "crista_db": 15.7,
   "energia_ate_350Hz_db": -9.9,
   "energia_2a8kHz_db": -4.0
+ },
+ "D": {
+  "subida_ms": 10.0,
+  "duracao_util_s": 0.437,
+  "irregularidade_db": 2.2,
+  "centroide_hz": 7912,
+  "crista_db": 22.4,
+  "energia_ate_350Hz_db": -18.1,
+  "energia_2a8kHz_db": -3.3
+ },
+ "E": {
+  "subida_ms": 9.9,
+  "duracao_util_s": 0.366,
+  "irregularidade_db": 2.2,
+  "centroide_hz": 5943,
+  "crista_db": 23.8,
+  "energia_ate_350Hz_db": -8.6,
+  "energia_2a8kHz_db": -3.9
  }
 }

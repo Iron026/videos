@@ -10,10 +10,10 @@
    }
   ],
   "dur_s": 0.55,
-  "ganho_db": -7.0,
+  "ganho_db": -7.4,
   "folga_min_palavras_db": 12.0,
   "palavras_tocadas": 1,
-  "pico_choque_menos_pico_voz_db": -7.9,
+  "pico_choque_menos_pico_voz_db": -8.3,
   "instante_s": 0.42
  },
  "B": {
@@ -33,7 +33,7 @@
   ],
   "dur_s": 0.5,
   "ganho_db": 0.0,
-  "folga_min_palavras_db": 27.8,
+  "folga_min_palavras_db": 27.4,
   "palavras_tocadas": 1,
   "pico_choque_menos_pico_voz_db": -0.9,
   "instante_s": 0.42
@@ -54,10 +54,54 @@
    }
   ],
   "dur_s": 0.6,
-  "ganho_db": -3.5,
+  "ganho_db": -3.8,
   "folga_min_palavras_db": 13.9,
   "palavras_tocadas": 2,
-  "pico_choque_menos_pico_voz_db": -4.4,
+  "pico_choque_menos_pico_voz_db": -4.8,
+  "instante_s": 0.42
+ },
+ "D": {
+  "nome": "estalo + rajada de arco (arquivos do proprietário)",
+  "descricao": "estalo real 189630 (WAV original 48 kHz) no ataque + rajada real de arco de alta tensão 499690 (Kinoton, CC0) que começa do silêncio, passa-alta 120 Hz (tira os 50 Hz), −3 dB; 0,55 s",
+  "fontes": [
+   {
+    "freesound": 189630,
+    "ini_s": 0.0,
+    "dur_s": 0.17
+   },
+   {
+    "freesound": 499690,
+    "ini_s": 16.85,
+    "dur_s": 0.55
+   }
+  ],
+  "dur_s": 0.55,
+  "ganho_db": 0.0,
+  "folga_min_palavras_db": 20.1,
+  "palavras_tocadas": 1,
+  "pico_choque_menos_pico_voz_db": -0.9,
+  "instante_s": 0.42
+ },
+ "E": {
+  "nome": "estalo + zumbido de descarga (arquivos do proprietário)",
+  "descricao": "estalo real 189630 no ataque + zumbido de descarga 740198 (el_boss, CC0), passa-alta 120 Hz, −6 dB; 0,5 s",
+  "fontes": [
+   {
+    "freesound": 189630,
+    "ini_s": 0.0,
+    "dur_s": 0.17
+   },
+   {
+    "freesound": 740198,
+    "ini_s": 2.0,
+    "dur_s": 0.5
+   }
+  ],
+  "dur_s": 0.5,
+  "ganho_db": 0.0,
+  "folga_min_palavras_db": 19.9,
+  "palavras_tocadas": 1,
+  "pico_choque_menos_pico_voz_db": -0.9,
   "instante_s": 0.42
  }
 }

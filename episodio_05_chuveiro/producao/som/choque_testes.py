@@ -10,8 +10,10 @@ import json, os, subprocess
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt
 A = os.path.dirname(os.path.abspath(__file__)); PROD = os.path.dirname(A); SR = 48000
-def dec(i, a, d):
-    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', os.path.join(A, 'biblioteca', f'{i}.mp3'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+PROPRIO = {189630: 'biblioteca_proprietario/189630.wav', 499690: 'biblioteca_proprietario/499690.wav', 740198: 'biblioteca_proprietario/740198.mp3'}   # arquivos enviados pelo proprietário (v9)
+def dec(i, a, d, proprio=False):
+    f = os.path.join(A, PROPRIO[i]) if proprio else os.path.join(A, 'biblioteca', f'{i}.mp3')
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                                         capture_output=True).stdout, np.float32).astype(np.float64)
 def fade(x, fi, fo):
     n1, n2 = int(fi * SR), int(fo * SR); x = x.copy()
@@ -31,6 +33,12 @@ ALT = {
               montar=lambda: fade(mix((fade(dec(189630, 0, 0.17), 0.002, 0.04), 0), (fade(norm(dec(870307, 13.86, 0.5)) * np.sqrt(np.mean(dec(189630, 0, 0.17) ** 2)), 0.01, 0.2), -5)), 0.002, 0.15)),
     'C': dict(nome='curto-circuito doméstico', fontes=[(171378, 3.61, 0.6), (396240, 2.29, 0.45)], descr='curto real de um aparelho doméstico (171378, passa-alta 150 Hz: tira o zumbido de 100 Hz) + faíscas reais (396240) −6 dB; 0,6 s',
               montar=lambda: fade(mix((hp(dec(171378, 3.61, 0.6), 150), 0), (norm(hp(dec(396240, 2.29, 0.45), 150)) * np.sqrt(np.mean(hp(dec(171378, 3.61, 0.6), 150) ** 2)), -6)), 0.003, 0.2)),
+    'D': dict(nome='estalo + rajada de arco (arquivos do proprietário)', fontes=[(189630, 0.0, 0.17), (499690, 16.85, 0.55)],
+              descr='estalo real 189630 (WAV original 48 kHz) no ataque + rajada real de arco de alta tensão 499690 (Kinoton, CC0) que começa do silêncio, passa-alta 120 Hz (tira os 50 Hz), −3 dB; 0,55 s',
+              montar=lambda: fade(mix((fade(dec(189630, 0, 0.17, True), 0.002, 0.05), 0), (norm(hp(dec(499690, 16.85, 0.55, True), 120)) * np.sqrt(np.mean(dec(189630, 0, 0.17, True) ** 2)), -3)), 0.002, 0.18)),
+    'E': dict(nome='estalo + zumbido de descarga (arquivos do proprietário)', fontes=[(189630, 0.0, 0.17), (740198, 2.0, 0.5)],
+              descr='estalo real 189630 no ataque + zumbido de descarga 740198 (el_boss, CC0), passa-alta 120 Hz, −6 dB; 0,5 s',
+              montar=lambda: fade(mix((fade(dec(189630, 0, 0.17, True), 0.002, 0.05), 0), (norm(hp(dec(740198, 2.0, 0.5, True), 120)) * np.sqrt(np.mean(dec(189630, 0, 0.17, True) ** 2)), -6)), 0.002, 0.18)),
 }
 ev = json.load(open(os.path.join(A, 'eventos.json'), encoding='utf-8'))['choque'][0]; T = ev['t']
 voz = sf.read(os.path.join(PROD, 'saida', 'stem_voz.flac'))[0][:, 0][:int(4.0 * SR)]

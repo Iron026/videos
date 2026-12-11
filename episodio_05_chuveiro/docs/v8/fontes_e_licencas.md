@@ -28,8 +28,8 @@ A licença de cada som foi conferida na página dele no momento do download (`in
 | passos_sapato | 415301 | Indoor Footsteps.mp3 | Yin_Yang_Jake007 | CC0 1.0 | https://freesound.org/people/Yin_Yang_Jake007/sounds/415301/ | `c39e72f6d62ae228…` |
 | gotas | 515361 | gotejamento - dripping water on shower drain | hchiurciu | CC0 1.0 | https://freesound.org/people/hchiurciu/sounds/515361/ | `3b1d479033d16e9c…` |
 | passos_descalco | 197404 | 01-14 Footsteps, Tile, Male Barefoot, Scuffs.wav | SpliceSound | CC0 1.0 | https://freesound.org/people/SpliceSound/sounds/197404/ | `4aaf57fe99004a79…` |
-| choque (camada, alternativa C) | 171378 | Microwave Powers Up and Short-Circuits | JakIsDead | CC0 1.0 | https://freesound.org/people/JakIsDead/sounds/171378/ | `e66eb8ccd8878432…` |
-| choque (camada, alternativa C) | 396240 | Welding_Electric Sparks.wav | weaveofkev | CC0 1.0 | https://freesound.org/people/weaveofkev/sounds/396240/ | `ffd8e3cc4eebf2ea…` |
+| choque (camada, alternativa C) | 189630 | Spark | elliott.klein | CC0 1.0 | https://freesound.org/people/elliott.klein/sounds/189630/ | `73081928ac0a508c…` |
+| choque (camada, alternativa C) | 740198 | Zapping - High Voltage Electricity Buzz Isolated | el_boss | CC0 1.0 | https://freesound.org/people/El_Boss/sounds/740198/ | `bac525989a02a7e0…` |
 | toalha | 435296 | Cloth Rustle 8.wav | zazz.sound.design | CC0 1.0 | https://freesound.org/people/zazz.sound.design/sounds/435296/ | `9595050ad949eac7…` |
 | enchimento | 384181 | Filling bucket with water | XiiiSamples | CC0 1.0 | https://freesound.org/people/XiiiSamples/sounds/384181/ | `63937593d09cc832…` |
 | tampa | 634160 | Remove Knife with Plastic Cover from Drawer | Erbsland-Music | CC0 1.0 | https://freesound.org/people/Erbsland-Music/sounds/634160/ | `f5b509d4522d2045…` |
@@ -76,7 +76,7 @@ A licença de cada som foi conferida na página dele no momento do download (`in
 
 **Trilha anterior (v7):** 810857 (CVLTIV8R, CC0) substituída por decisão do proprietário; nada dela é usado na v8.
 
-Registro completo (todas as 93 gravações baixadas nas buscas, com etiquetas e URL): `producao/som/registro_sfx.json`.
+Registro completo (todas as 95 gravações baixadas nas buscas, com etiquetas e URL): `producao/som/registro_sfx.json`.
 Conferência técnica: `producao/som/conferencia_gravacoes.json` (saturação, dinâmica, tom) e o detector de cliques do validador.
 
 **Narração:** o MP3 original continua fora do git, inalterado (SHA-256 `3e5b3542…cd27`); nenhuma voz nova gerada.

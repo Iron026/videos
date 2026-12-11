@@ -77,3 +77,15 @@ Formato: problema → causa → solução → prevenção. Só o que vale para o
 49. **Estender música por frases equivalentes.** Similaridade espectral + croma por batida acha saltos de 2 em 2 compassos; alinhar por correlação do envelope e conferir o pulso através da emenda. Registrar quantas vezes cada região toca: "no máximo duas vezes" estava errado na primeira redação (uma região toca três).
 50. **Auditoria de ritmo precisa de critério estrito.** Contar qualquer deriva de câmera como "mudança" dá zero trechos parados até na versão criticada; só corte ou mudança real de enquadramento (≥ 4° ou ≥ 12 %) revelou os 7 trechos > 5 s.
 51. **Demonstração física coerente também no tempo.** Recipientes presentes desde o início com jatos caindo e nível parado seriam um erro físico; entrar no corte, já com as vazões estabelecidas, resolve sem tocar na narração.
+
+## v9 — auditoria final e continuidade
+
+52. **"Corte" dentro da mesma cena técnica é quase sempre um salto.** Dividir um plano para variar a imagem cria cortes com troca de lado e de escala (razão 30–155× o movimento vizinho). A solução que preserva a variedade é uma trajetória contínua compartilhada pelos planos (Hermite/Catmull-Rom com velocidade contínua) — os planos continuam para textos e tempos, mas o corte some.
+53. **A interpolação de câmera tem de ser UMA só fórmula em todo lugar:** motor (cenas.js), verificador de velocidade, cálculo de distâncias do som e auditoria. Implementar a curva nova nos quatro de uma vez.
+54. **Limite de visibilidade no modelo vira piscada quando a animação o toca de passagem.** `visible = corte < 0,98` + chave que vai a 1,0 e volta sem pausa = 7 quadros sem a tampa. A animação nunca deve tocar um limite discreto do modelo; ou o modelo deve usar opacidade contínua.
+55. **Defeito determinístico de um quadro só: re-renderizar isolado antes de teorizar.** O sumiço da água no recipiente se repetiu bit a bit; a primeira hipótese (compilação do véu) caiu com um experimento de 10 s.
+56. **Transparência sobre um piso de sombra que grava profundidade + superfície coplanar = z-fighting dependente do ângulo.** Afastar 5 mm e desligar `depthWrite` do piso sob objetos transparentes.
+57. **Estados físicos em degrau podem ter representação visual em rampa curta**, causal e começando no instante exato: a física continua validada pelo estado, e a imagem não pisca.
+58. **Com o corte invisível, textos precisam de saída própria**: fade antes do limite ou continuidade no plano seguinte; senão somem no meio do movimento.
+59. **Disco:** o render guarda os quadros obsoletos em `_descartados` (24 GB acumulados em 8 versões). Medir antes do definitivo.
+60. **O detector de velocidade é mais sensível em 1080 que na prévia 540.** Um gesto que passava na prévia (0 quadros) acusou no definitivo. Antes do definitivo, rodar o detector em amostras 1080 dos planos com gestos amplos — e corrigir pelo movimento (duração e amplitude), nunca pelo limite.

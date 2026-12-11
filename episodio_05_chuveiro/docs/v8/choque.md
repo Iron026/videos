@@ -34,3 +34,23 @@ Na lembrança (P25) o mesmo som entra mais distante (perspectiva ×1,8 e teto 19
 - 1ª montagem: o teto de mascaramento do `montar.py` (margem de 12 dB em janelas de 400 ms) cortou 11,6 dB: pico do choque 26,7 dB abaixo do pico da voz — não transmitiria susto.
 - O choque cai quase todo no **intervalo** entre «Opa!» (0,00–0,60 s) e «Esse» (0,98 s). O critério do Manual é **por palavra** (nenhuma < 10 dB acima do resto) e continua conferido pelo validador. Ajuste só deste evento: margem de janela 0 e teto de perspectiva 9 LU abaixo da voz (era 14).
 - Resultado: −13,6 LU da voz ativa; pico 16,8 dB abaixo do pico da voz; «Opa!» 25,4 dB e «Esse» 14,0 dB acima de choque + água; 0 de 361 palavras < 10 dB no episódio.
+
+## v9: escolha final do proprietário — E
+
+Na etapa final o proprietário enviou três arquivos do Freesound, todos **CC0 1.0**, com licença conferida na página de cada um:
+- 189630 "Spark", elliott.klein;
+- 499690 "High Voltage Sparks 3x", Kinoton;
+- 740198 "Zapping – High Voltage Electricity Buzz Isolated", el_boss.
+
+Com eles foram montadas duas alternativas novas, com os mesmos critérios de nível e sincronia (`som/choque_testes.py`):
+
+| | duração útil | ataque | irregularidade | centroide | < 350 Hz | 2–8 kHz |
+|---|---|---|---|---|---|---|
+| C (v8) | 0,56 s | 11,8 ms | 3,5 dB | 6166 Hz | −9,9 dB | −4,0 dB |
+| D (189630 + rajada de arco 499690) | 0,44 s | 10,0 ms | 2,2 dB | 7912 Hz | −18,1 dB | −3,3 dB |
+| **E (189630 + zumbido 740198)** | 0,37 s | 9,9 ms | 2,2 dB | 5943 Hz | −8,6 dB | −3,9 dB |
+
+**O proprietário escolheu E**, ouvindo as amostras de 4 s (`producao/saida/v8_testes_choque/choque_C|D|E.mp4`). E substitui C nos dois eventos: P01 e a lembrança P25. Os demais critérios continuam:
+- o ataque cai no início da contração;
+- o choque fica no intervalo entre «Opa!» e «Esse»;
+- inteligibilidade conferida no definitivo.

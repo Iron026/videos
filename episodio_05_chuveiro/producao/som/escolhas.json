@@ -119,17 +119,18 @@
   "fonte": "197404 '01-14 Footsteps, Tile, Male Barefoot, Scuffs' (SpliceSound, CC0) — pé descalço em piso cerâmico; 48 dB acima do fundo; os 2 passos mais limpos, alternados"
  },
  "choque": {
-  "arquivo": "choque_testes/alt_C.flac",
+  "arquivo": "choque_testes/alt_E.flac",
   "trechos": [
    0.0
   ],
-  "dur_s": 0.6,
+  "dur_s": 0.5,
   "alternativas": "choque_testes/medidas.json",
-  "funcao": "alternativa C (escolhida entre 3 testes): curto real de aparelho doméstico (171378, passa-alta 150 Hz) + faíscas reais (396240) −6 dB; 0,6 s; ataque 12 ms; crepitação irregular",
+  "funcao": "alternativa E (escolhida pelo PROPRIETÁRIO na v9, entre C, D e E): estalo real 189630 (elliott.klein, CC0) no ataque + zumbido de descarga 740198 (el_boss, CC0), passa-alta 120 Hz, −6 dB; 0,5 s; ataque de 10 ms",
   "fontes": [
-   171378,
-   396240
-  ]
+   189630,
+   740198
+  ],
+  "substitui": "C (171378 + 396240), escolhido na v8"
  },
  "toalha": {
   "arquivo": "435296.mp3",
