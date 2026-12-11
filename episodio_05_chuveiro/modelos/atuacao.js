@@ -82,7 +82,7 @@ export function avaliar(THREE, dados, t, objetos = {}) {
   const desloc = V(pesC[0].x - pesC[1].x, 0, pesC[0].z - pesC[1].z).multiplyScalar(0.19 * peso);
   // ---------- choque (contração breve) ----------
   let env = 0;
-  for (const [t0, d] of dados.choque || []) { const e0 = cl((t - t0) / 0.16), e = e0 * e0 * (3 - 2 * e0) * (1 - cl((t - t0 - d) / 0.3)); /* subida em 0,16 s (≈5 quadros; pico do sobressalto ~150 ms), suave: reflexo rápido sem salto de imagem */ env = Math.max(env, e); }
+  for (const [t0, d] of dados.choque || []) { const e0 = cl((t - t0) / 0.22), e = e0 * e0 * (3 - 2 * e0) * (1 - cl((t - t0 - d) / 0.3)); /* subida em 0,22 s (≈7 quadros; em close, mais rápido que isso estrobosca), suave: reflexo rápido sem salto de imagem */ env = Math.max(env, e); }
   const vib = env * Math.sin(2 * Math.PI * 7 * t);                     // 7 Hz, pequena (a 30 qps não serrilha)
   // ---------- respiração ----------
   const resp = dobrar(dados.respira, t, { amp: 1, periodo: 3.8 });
@@ -94,7 +94,7 @@ export function avaliar(THREE, dados, t, objetos = {}) {
     dy: -corpo.agacha - 0.01 * Math.abs(pesoPasso) - 0.015 * env, pitch: corpo.pelvePitch, yaw: 0, roll: 0.03 * peso,
   };
   const coluna = { flexao: corpo.flexao - 0.12 * env, lateral: corpo.lateral - 0.04 * peso, torcao: corpo.torcao };
-  const clav = [0, 1].map(i => ({ elev: (corpo.elev[i] ?? 0) + 0.32 * env + 0.012 * resp.amp * (fase + 1), prot: (corpo.prot[i] ?? 0) + 0.12 * env }));
+  const clav = [0, 1].map(i => ({ elev: (corpo.elev[i] ?? 0) + 0.24 * env + 0.012 * resp.amp * (fase + 1), prot: (corpo.prot[i] ?? 0) + 0.12 * env }));
   // ---------- olhar (olhos lideram; a cabeça segue com atraso) ----------
   const alvoMundo = (a) => {
     if (!a) return null;
@@ -111,12 +111,12 @@ export function avaliar(THREE, dados, t, objetos = {}) {
     const a = alvoMundo(alvo) || V(meio.x, 1.55, meio.z).addScaledVector(fw, 2);
     const ang = antes ? a.clone().sub(olhoAprox).angleTo(antes.clone().sub(olhoAprox)) : 0; antes = a;
     const dCab = o.durCabeca ?? 0.45, dOlho = o.dur ?? (ang > 0.8 ? Math.max(0.14, dCab * 0.7) : 0.14);
-    return [t0, dOlho, a, o.curva || 'sai'];
+    return [t0, dOlho, a, o.curva || 'sai', dCab];
   });
   const combV = (a, b, k) => a.clone().lerp(b, k);
   const ini0 = olharK.length ? olharK[0][2] : V(meio.x, 1.55, meio.z).addScaledVector(fw, 2);
   const olhos = dobrar(olharK, t, ini0, combV);
-  const cabK = (dados.olhar || []).map(([t0, alvo, o = {}], j) => [t0 + (o.atrasoCabeca ?? 0.06), o.durCabeca ?? 0.45, olharK[j][2], 'suave']);
+  const cabK = (dados.olhar || []).map(([t0, alvo, o = {}], j) => [t0 + (o.atrasoCabeca ?? 0.06), olharK[j][4], olharK[j][2], 'suave']);
   const alvoCab = dobrar(cabK, t, ini0, combV);
   const pesoCab = dobrar((dados.olhar || []).map(([t0, , o = {}]) => [t0, 0.4, o.peso ?? 0.75, 'suave']), t, (dados.olhar?.[0]?.[2]?.peso) ?? 0.75);
   const cabeca = dobrar(dados.cabeca, t, { yaw: 0, pitch: 0, roll: 0 }, (a, b, k) => ({ yaw: lerp(a.yaw, b.yaw ?? 0, k), pitch: lerp(a.pitch, b.pitch ?? 0, k), roll: lerp(a.roll, b.roll ?? 0, k) }));

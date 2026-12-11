@@ -32,7 +32,7 @@ CAMERA = dict(ref='obj', obj='camera')
 def _c(fov, *ch, curva=None):
     d = dict(fov=fov, chaves=[[t, dict(pos=list(p), alvo=list(a))] for t, p, a in ch]); return d
 CAMERAS = {
-    'P01': _c(62, (0.95, (0.76, 1.42, -0.3), (0.0, 1.22, -0.17)), (1.65, (0.77, 1.44, -0.1), (-0.22, 1.24, -0.04))),   # v6: a panorâmica acompanha o recuo (0,95–1,65 s, janela escolhida medindo a trilha da cabeça na tela e o salto no render); parada antes e depois. Mesmas posições inicial e final   # frente-esquerda dele: o rosto vira para o registro e depois para o chuveiro DO LADO DA CÂMERA
+    'P01': _c(74, (0.9, (0.76, 1.42, -0.3), (0.0, 1.22, -0.17)), (1.8, (0.768, 1.435, -0.148), (-0.167, 1.235, -0.071))),   # v6: a câmera acompanha o 1º tempo do recuo (0,9–1,8 s) e para; o 2º tempo acontece no corte para o P02
     'P02': _c(46, (3.28, (0.75, 1.62, 1.25), (-0.1, 1.72, -0.12)), (7.18, (0.8, 1.62, 1.35), (-0.1, 1.72, -0.12))),   # o personagem E o chuveiro no quadro (antes o braço que aponta entrava solto pela borda)
     'P03': _c(40, (7.18, (0.62, 1.58, 0.3), (-0.25, 1.52, 0.0)), (9.3, (0.58, 1.58, 0.26), (-0.25, 1.53, 0.0))),
     'P04': _c(58, (9.3, (0.52, 2.02, -0.52), (-0.06, 1.38, 0.04)), (15.66, (0.51, 2.01, -0.5), (-0.05, 1.39, 0.04))),   # v6 rev.: mais aberta (cabeça, tronco e jato); antes, close que cortava a cabeça e punha as etiquetas sobre ela   # ponto de vista do chuveiro (fixa): o rosto olhando para cima
@@ -150,7 +150,7 @@ def abertura():
                   maos0=[corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), 'TOQUE_PRE'])
     P.respira(0.0, 0.1, 0.9, 4.2)
     P.cabeca(0.0, 0.1, pitch=-0.12, roll=0.05)
-    esfregar(P, 0, 0.0, 0.45, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.5, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])   # ensaboa o próprio peito (não cruza o corpo)
+    esfregar(P, 0, 0.0, 0.45, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.9, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])   # ensaboa o próprio peito (não cruza o corpo)
     P.d['contatoCorpo'].append([0.0, 0.5, 0])
     # a mão esquerda já ia ao registro (ajustar a água): aproxima e encosta, palma para baixo sobre o braço da cruz
     toque = toque_registro(1, [0.272, 1.152, -0.548], [0.8, -0.35, -0.5], [0.0, -1.0, 0.0], r=1)
@@ -163,37 +163,39 @@ def abertura():
     # CHOQUE (defeito) em 0,42 s: contração breve; a mão recua num reflexo; a outra vai ao peito
     tc = 0.42
     P.choque(tc, 0.3); reflexo(P, tc - 0.02, tc + 0.6); P.sem_piscar(tc - 0.1, tc + 0.7)
-    P.expr(tc + 0.02, 0.2, 'choque'); P.cabeca(tc, 0.2, 'sai', pitch=0.05, roll=0.0)   # reação escalonada: contração → rosto → mãos (ação sobreposta; sem salto de imagem em close)
-    P.mao(1, tc + 0.05, 0.3, corpo([0.14, 1.24, 0.26], [0.15, 0.45, 1], [-0.4, -0.1, 1], polo=[0.3, -1, 0.5]), 'sai', arco=0.0)   # recuo reto para o peito, cotovelo para baixo (longe da parede)
+    P.expr(tc + 0.02, 0.4, 'choque'); P.cabeca(tc, 0.35, 'suave', pitch=0.05, roll=0.0)   # reação escalonada: contração → rosto → mãos (ação sobreposta; sem salto de imagem em close)
+    P.mao(1, tc + 0.05, 0.7, corpo([0.14, 1.24, 0.26], [0.15, 0.45, 1], [-0.4, -0.1, 1], polo=[0.3, -1, 0.5]), 'suave', arco=0.0)   # recuo reto para o peito, cotovelo para baixo (longe da parede)
     P.dedos(1, tc + 0.05, 0.12, 'aberta')
-    P.mao(0, tc + 0.1, 0.3, corpo([0.03, 1.3, 0.2], [0.35, 0.55, 0.5], [0.2, 0, -1]), 'sai')
+    P.mao(0, tc + 0.3, 0.75, corpo([0.03, 1.3, 0.2], [0.35, 0.55, 0.5], [0.2, 0, -1]), 'suave')   # depois do reflexo da outra mão (sobreposição, não simultâneo)
     P.d['contatoCorpo'].append([tc + 0.3, 2.2, 0])
     P.corpo(tc, 0.2, 'sai', flexao=-0.07)
     # recua, saindo da água: dois passos para trás e para a direita (pés plantados, peso transferido). Dali o chuveiro fica
     # 40° à esquerda e o espectador 40° à direita: ele olha um e outro sem girar o corpo (o rosto continua visível)
     C1 = [-0.25, 0.0]
     P.expr(0.8, 0.3, 'susto')
-    P.mover(0.82, 1.0, C1, 1.6, primeiro=0)
+    Cm = [-0.19, -0.04]                  # recuo em DOIS tempos: passo reflexo logo após o choque e, depois do balanço de cabeça, mais um
+    P.mover(0.82, 0.9, Cm, 1.6, primeiro=0)   # (22 + 8 cm: o 1º já o tira de baixo do jato; um só de 30 cm em 1 s, em close, estroboscopava na tela)
+    P.mover(2.95, 0.9, C1, 1.6, primeiro=0)   # 2º tempo depois do balanço de cabeça; atravessa o corte para o P02 (plano aberto)
     P.corpo(1.0, 0.4, 'suave', flexao=0.04)
     # olha a própria mão (o que foi isso?) e sacode de leve o formigamento
-    P.olhar(1.4, dict(ref='corpo', p=[0.15, 1.22, 0.28]), durCabeca=0.35, piscar=True)
-    for k, (x, y) in enumerate([(0.17, 1.2), (0.13, 1.26), (0.16, 1.22)]):
-        P.mao(1, 1.5 + 0.16 * k, 0.16, corpo([x, y, 0.26], [0.15, 0.45, 1], [-0.4, -0.1, 1], polo=[0.3, -1, 0.5]), 'suave')
+    P.olhar(1.4, dict(ref='corpo', p=[0.15, 1.22, 0.28]), durCabeca=0.6, piscar=True)
+    for k, (x, y) in enumerate([(0.17, 1.2), (0.14, 1.24), (0.16, 1.22)]):
+        P.mao(1, 1.45 + 0.22 * k, 0.22, corpo([x, y, 0.26], [0.15, 0.45, 1], [-0.4, -0.1, 1], polo=[0.3, -1, 0.5]), 'suave')
     P.expr(1.7, 0.6, 'preocupado')
     # olha o chuveiro (à esquerda), desconfiado
     Y1 = 1.6
-    P.olhar(2.1, CHUV, dur=0.42, durCabeca=0.5, atrasoCabeca=0.03, peso=0.85)   # mudança grande: os olhos acompanham a cabeça
-    P.mao(0, 2.0, 0.5, corpo([0.13, 1.2, 0.22], [0.9, -0.2, 0.3], [0, 0.3, -1]), 'suave')   # segura o antebraço esquerdo
-    P.mao(1, 2.0, 0.5, corpo([0.2, 1.15, 0.2], [0.1, 0.3, 1], [-0.6, 0.3, 0.6]), 'suave')
+    P.olhar(2.0, CHUV, dur=0.52, durCabeca=0.75, atrasoCabeca=0.03, peso=0.85)   # mudança grande: os olhos acompanham a cabeça
+    P.mao(0, 1.95, 0.75, corpo([0.13, 1.2, 0.22], [0.9, -0.2, 0.3], [0, 0.3, -1]), 'suave')   # segura o antebraço esquerdo
+    P.mao(1, 2.05, 0.75, corpo([0.2, 1.15, 0.2], [0.1, 0.3, 1], [-0.6, 0.3, 0.6]), 'suave')
     # "não começou muito bem!": balança a cabeça devagar, olhando o chuveiro (desaprovação)
     tb = T('muito', 2.38)
-    P.cabeca(tb - 0.2, 0.3, yaw=-0.12); P.cabeca(tb + 0.1, 0.3, yaw=0.1); P.cabeca(tb + 0.4, 0.35, yaw=0.0)
+    P.cabeca(tb + 0.25, 0.7, roll=-0.06); P.expr(tb + 0.3, 0.5, 'desconfiado')   # sem balançar a cabeça (sobreposto ao olhar, estroboscopava): inclina e desaprova com as sobrancelhas   # balanço lento (antes 0,3 s: a cabeça 'pulava' em close)
     # P02 "Água e eletricidade...": olha o jato; em "eletricidade" sobe o olhar ao chuveiro (fios)
-    P.olhar(T('Água', 3.4) - 0.05, JATO, durCabeca=0.5, peso=0.8, piscar=True)
+    P.olhar(T('Água', 3.4) - 0.1, JATO, durCabeca=0.7, peso=0.8, piscar=True)
     P.expr(T('Água', 3.4), 0.5, 'atento')
-    P.mao(1, 3.3, 0.6, SOLTO, 'suave'); P.dedos(1, 3.4, 0.4, 'relaxada')
-    P.mao(0, 3.5, 0.6, SOLTO, 'suave'); P.dedos(0, 3.6, 0.4, 'relaxada')
-    P.olhar(T('eletricidade', 4.04) + 0.1, [0.02, 2.02, -0.3], durCabeca=0.55, peso=0.9)
+    P.mao(1, 3.3, 0.8, SOLTO, 'suave'); P.dedos(1, 3.4, 0.4, 'relaxada')
+    P.mao(0, 3.9, 0.8, SOLTO, 'suave'); P.dedos(0, 4.0, 0.4, 'relaxada')   # depois do 2º passo do recuo (durante ele o cotovelo saltava)
+    P.olhar(T('eletricidade', 4.04) + 0.05, [0.02, 2.02, -0.3], durCabeca=0.75, peso=0.9)
     P.corpo(T('eletricidade', 4.04), 0.6, 'suave', flexao=-0.05)
     P.expr(T('eletricidade', 4.04) + 0.3, 0.5, 'desconfiado')
     P.cabeca(4.6, 0.6, roll=-0.1)
@@ -201,7 +203,7 @@ def abertura():
     ta = T('aparelho', 6.14)
     P.mao(1, ta - 1.15, 1.0, apontar_para(C1, Y1, 1, CHUV, dist=0.5), 'suave'); P.dedos(1, ta - 0.95, 0.4, 'apontar')
     mostrar(P, 1, ta - 0.15, ta + 0.4)
-    P.mao(1, ta + 0.4, 1.05, SOLTO, 'suave'); P.dedos(1, ta + 0.45, 0.4, 'relaxada')
+    P.mao(1, ta + 0.4, 1.4, SOLTO, 'suave'); P.dedos(1, ta + 0.45, 0.4, 'relaxada')
     # P03 "Parece uma combinação perigosa, não é?": vira-se para o espectador (giro no lugar), preocupado; dá de ombros
     # (P03: a câmera fica à frente dele — não precisa girar)
     P.olhar(T('Parece', 7.18) - 0.2, cam_pos('P03', 7.4), durCabeca=0.6, piscar=True)
@@ -217,13 +219,16 @@ def abertura():
     P.olhar(T('Mas', 9.4), CHUV, durCabeca=0.55, peso=0.9, piscar=True)
     P.mover(9.4, 1.5, C2, Y2, primeiro=1)
     P.expr(T('como', 9.79), 0.5, 'curioso'); P.cabeca(10.2, 0.6, roll=0.14)
-    P.mao(0, 10.45, 0.95, corpo([-0.03, 1.44, 0.19], [0.25, 0.95, -0.15], [0.3, 0.2, -1]), 'suave')   # no queixo (antes 1,39 m: lia-se como mão no ombro); P.dedos(0, 10.6, 0.45, 'punho')
-    P.mao(1, 10.6, 0.7, corpo([0.215, 0.99, 0.0], [0.25, -0.7, 0.65], [-1, 0, 0]), 'suave')     # mão na cintura (pose de quem pensa)
-    P.d['contatoCorpo'] += [[10.9, 15.7, 0], [11.0, 15.7, 1]]
+    # mão no queixo com a ESQUERDA (lado oposto à câmera do P04, que fica acima e à direita dele): o braço direito subindo passava
+    # perto da lente (cotovelo a 6 %/quadro na tela). A direita vai à cintura depois (escalonado).
+    P.mao(1, 10.2, 1.6, corpo([0.03, 1.44, 0.19], [-0.25, 0.95, -0.15], [-0.3, 0.2, -1]), 'suave', arco=0.0)   # no queixo, trajeto reto
+    P.dedos(1, 10.6, 0.45, 'punho')
+    P.mao(0, 11.5, 1.2, corpo([-0.215, 0.99, 0.0], [-0.25, -0.7, 0.65], [1, 0, 0]), 'suave')     # mão na cintura (pose de quem pensa)
+    P.d['contatoCorpo'] += [[11.4, 15.7, 1], [12.3, 15.7, 0]]
     # "água fria em água quente": acompanha a água descendo e volta ao chuveiro
     P.olhar(T('fria', 12.39) - 0.3, [0.0, 1.5, -0.26], durCabeca=0.9, peso=0.5)   # os olhos descem mais que a cabeça: vista do chuveiro, o rosto continua legível (antes: 1,3 m e 0,6 s trocavam o rosto pelo topo da cabeça e o render parava em P04 q374)
-    P.olhar(T('quente', 13.51) - 0.1, CHUV, durCabeca=0.6, peso=0.9)
-    P.expr(T('quente', 13.51), 0.5, 'atento'); P.cabeca(13.4, 0.5, roll=-0.06)
+    P.olhar(T('quente', 13.51) - 0.15, [0.0, 1.86, -0.26], durCabeca=0.75, peso=0.75)   # a saída do jato: um pouco menos para cima; os olhos fazem mais
+    P.expr(T('quente', 13.51), 0.5, 'atento'); P.cabeca(13.4, 0.9, roll=-0.06)
     # "em apenas alguns segundos?": olha o espectador, intrigado
     P.olhar(T('segundos', 14.75) - 0.25, cam_pos('P04', 14.6), durCabeca=0.5, piscar=True)
     P.expr(T('segundos', 14.75), 0.4, 'curioso')

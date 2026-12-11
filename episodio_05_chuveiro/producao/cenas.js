@@ -141,7 +141,7 @@ export function banheiro(p, U) {
       const [x, y] = ctx.telaDe(pv.ancoras[p.tracos_choque].clone()); const e = U.P.escala;
       g.save(); g.strokeStyle = 'rgba(255,244,170,0.95)'; g.lineWidth = 5 * e; g.lineJoin = 'round'; g.globalAlpha = Math.min(1, (ch - 0.25) * 2);
       for (let k = 0; k < 4; k++) {
-        const a = -0.9 + k * 0.6 + 0.1 * Math.sin(t * 12 + k), r0 = 34 * e, r1 = 92 * e;
+        const a = -0.9 + k * 0.6, r0 = 34 * e, r1 = 92 * e;   // v6: forma fixa (a oscilação a cada quadro estroboscopava em close)
         g.beginPath();
         for (let j = 0; j <= 4; j++) { const r = r0 + (r1 - r0) * j / 4, o = (j % 2 ? 1 : -1) * 9 * e; g.lineTo(x + Math.cos(a) * r - Math.sin(a) * o, y + Math.sin(a) * r + Math.cos(a) * o); }
         g.stroke();
