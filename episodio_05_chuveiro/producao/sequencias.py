@@ -36,9 +36,9 @@ CAMERAS = {
     'P02': _c(46, (3.28, (0.75, 1.62, 1.25), (-0.1, 1.72, -0.12)), (7.18, (0.8, 1.62, 1.35), (-0.1, 1.72, -0.12))),   # o personagem E o chuveiro no quadro (antes o braço que aponta entrava solto pela borda)
     'P03': _c(40, (7.18, (0.62, 1.58, 0.3), (-0.25, 1.52, 0.0)), (9.3, (0.58, 1.58, 0.26), (-0.25, 1.53, 0.0))),
     'P04': _c(58, (9.3, (0.52, 2.02, -0.52), (-0.06, 1.38, 0.04)), (15.66, (0.51, 2.01, -0.5), (-0.05, 1.39, 0.04))),   # v6 rev.: mais aberta (cabeça, tronco e jato); antes, close que cortava a cabeça e punha as etiquetas sobre ela   # ponto de vista do chuveiro (fixa): o rosto olhando para cima
-    'P06': _c(40, (18.34, (0.8, 1.4, 0.06), (0.3, 1.12, -0.56)), (21.09, (0.78, 1.39, 0.02), (0.3, 1.12, -0.56))),
+    'P06': _c(54, (18.34, (0.88, 1.28, 0.12), (0.28, 0.96, -0.48)), (21.09, (0.86, 1.27, 0.08), (0.28, 0.96, -0.48))),   # v6 rev.: mais aberta e mais baixa — mão, antebraço e registro no quadro desde o início do gesto (antes a mão surgia da borda e o render parava em P06)
     'P16': _c(50, (69.42, (0.74, 1.52, 0.4), (0.12, 1.28, -0.3)), (75.19, (0.73, 1.52, 0.36), (0.1, 1.3, -0.28))),   # junto ao vidro: perfil + registro na ação; rosto 3/4 quando ele se volta
-    'P23': _c(40, (108.88, (0.8, 1.4, 0.06), (0.3, 1.12, -0.56)), (110.9, (0.78, 1.39, 0.02), (0.3, 1.12, -0.56))),
+    'P23': _c(54, (108.88, (0.88, 1.28, 0.12), (0.28, 0.96, -0.48)), (110.9, (0.86, 1.27, 0.08), (0.28, 0.96, -0.48))),   # mesmo enquadramento do P06
     'P26': _c(40, (121.39, (0.55, 1.52, 2.45), (0.28, 1.38, 0.7)), (124.06, (0.58, 1.52, 2.35), (0.28, 1.4, 0.72))),
     'P27': _c(44, (123.76, (0.12, 1.55, 2.55), (-0.1, 1.4, 0.25)), (126.28, (0.1, 1.55, 2.4), (-0.11, 1.41, 0.25))),   # perpendicular à linha entre os dois: os dois rostos
     'P28': _c(44, (126.28, (0.02, 1.56, 2.3), (-0.12, 1.42, 0.28)), (128.86, (0.0, 1.56, 2.2), (-0.12, 1.43, 0.28))),
@@ -69,9 +69,11 @@ def abrir_registro():
     P.olhar(18.2, dict(ref='obj', obj='registro'), dur=0.2)
     P.expr(18.4, 0.4, 'concentrado')
     # antecipação: o tronco recua um pouco e então inclina para o alcance; o peso vai para a frente
-    P.corpo(18.45, 0.25, 'suave', flexao=-0.03)
-    P.corpo(18.7, 0.55, 'suave', flexao=0.08, dz=0.02, peso=0.3)
-    e = manipular_registro(P, 0, t_alcance=18.75, t_contato=19.4, t_gira0=t_abre + 0.02, t_gira1=t_abre + 0.78, t_solta=t_abre + 0.9,
+    P.corpo(18.2, 0.25, 'suave', flexao=-0.03)
+    P.corpo(18.4, 0.7, 'suave', flexao=0.08, dz=0.02, peso=0.3)   # inclina junto com a aproximação (0,85 s; antes 0,45 s — rápido demais)
+    # o plano começa com a ação em andamento (abre em fusão): a mão direita já está a caminho do registro, visível no quadro
+    P.d.setdefault('maos0', [dict(SOLTO), dict(SOLTO)])[0] = corpo([-0.17, 1.02, 0.24], [0.15, 0.25, 1], [0.85, 0.0, 0.2], polo=[-0.3, -1, -0.3])
+    e = manipular_registro(P, 0, t_alcance=18.45, t_contato=19.4, t_gira0=t_abre + 0.02, t_gira1=t_abre + 0.78, t_solta=t_abre + 0.9,
                            r0=0, r1=1, volta=SOLTO, dur_volta=0.65)
     # a água começa: ele endireita o corpo e olha para o chuveiro, satisfeito
     P.corpo(t_abre + 0.9, 0.7, 'suave', flexao=-0.03, dz=0.0, peso=0.0)          # endireita o tronco
@@ -239,13 +241,13 @@ def ajuste_vazao():
     P = Partitura('ajuste_vazao', 69.3, 75.3, centro=C, yaw=Y, semente=8, expr0='sereno',
                   maos0=[corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), None])
     P.respira(69.3, 0.1, 1.1, 4.4)
-    esfregar(P, 0, 69.3, 70.3, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.7, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
-    P.d['contatoCorpo'].append([69.3, 70.4, 0])
+    esfregar(P, 0, 69.3, 70.0, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.7, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
+    P.d['contatoCorpo'].append([69.3, 70.1, 0])
     td = T('diminui', 71.44)
-    P.olhar(70.2, dict(ref='obj', obj='registro'), durCabeca=0.45, piscar=True)
-    P.mover(70.25, 0.8, CR, YR, primeiro=1)                                                         # vira-se para o registro
+    P.olhar(69.9, dict(ref='obj', obj='registro'), durCabeca=0.45, piscar=True)
+    P.mover(70.0, 1.0, CR, YR, primeiro=1)                                                          # vira-se para o registro (1,0 s; antes 0,8 s junto com o alcance: apressado, parava o render em P16)
     P.expr(70.5, 0.45, 'concentrado')
-    e = manipular_registro(P, 0, t_alcance=70.55, t_contato=td - 0.06, t_gira0=td + 0.06, t_gira1=td + 0.72, t_solta=td + 0.84, r0=1, r1=0.45,
+    e = manipular_registro(P, 0, t_alcance=70.4, t_contato=td - 0.06, t_gira0=td + 0.06, t_gira1=td + 0.72, t_solta=td + 0.84, r0=1, r1=0.45,
                            volta=SOLTO, dur_volta=0.85)
     tv = td + 1.0
     P.mover(tv, 0.85, C, Y, primeiro=0)                                                             # volta-se para a água
@@ -270,7 +272,8 @@ def fechar_registro():
     P.olhar(108.75, dict(ref='obj', obj='registro'), durCabeca=0.4)
     P.expr(108.95, 0.4, 'concentrado')
     P.corpo(108.9, 0.5, 'suave', flexao=0.07, dz=0.02, peso=0.3)
-    e = manipular_registro(P, 0, t_alcance=108.72, t_contato=tf - 0.25, t_gira0=tf + 0.02, t_gira1=tf + 0.76, t_solta=tf + 0.88, r0=1, r1=0, volta=SOLTO, dur_volta=0.65)
+    P.d.setdefault('maos0', [dict(SOLTO), dict(SOLTO)])[0] = corpo([-0.17, 1.02, 0.24], [0.15, 0.25, 1], [0.85, 0.0, 0.2], polo=[-0.3, -1, -0.3])   # começa com a mão a caminho (como no P06)
+    e = manipular_registro(P, 0, t_alcance=108.9, t_contato=tf - 0.25, t_gira0=tf + 0.02, t_gira1=tf + 0.76, t_solta=tf + 0.88, r0=1, r1=0, volta=SOLTO, dur_volta=0.65)
     P.corpo(tf + 0.9, 0.6, 'suave', flexao=0.0, dz=0.0, peso=0.0)
     reg = [[108.0, 1]] + e['registro']
     return P.fim(), dict(registro=reg, vazao=reg, vapor=[[0, 0.35], [tf + 0.8, 0.1]])

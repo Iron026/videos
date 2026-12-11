@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 4408,
  "duracao_s": 146.93333333333334,
- "hash_storyboard": "c88ddd700f51ed82",
+ "hash_storyboard": "c885409c69dd1a64",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -5612,20 +5612,20 @@
    "objetivo": "Close do registro: a mão aproxima, pega a manopla, gira 1/4 de volta em \"abre\" (a mão acompanha o giro), solta e volta; a água começa.",
    "fenomeno": "Registro aberto → vazão.",
    "camera": {
-    "fov": 40,
+    "fov": 54,
     "chaves": [
      [
       18.34,
       {
        "pos": [
-        0.8,
-        1.4,
-        0.06
+        0.88,
+        1.28,
+        0.12
        ],
        "alvo": [
-        0.3,
-        1.12,
-        -0.56
+        0.28,
+        0.96,
+        -0.48
        ]
       }
      ],
@@ -5633,14 +5633,14 @@
       19.19,
       {
        "pos": [
-        0.8,
-        1.4,
-        0.06
+        0.88,
+        1.28,
+        0.12
        ],
        "alvo": [
-        0.3,
-        1.12,
-        -0.56
+        0.28,
+        0.96,
+        -0.48
        ]
       }
      ],
@@ -5648,14 +5648,14 @@
       21.09,
       {
        "pos": [
-        0.78,
-        1.39,
-        0.02
+        0.86,
+        1.27,
+        0.08
        ],
        "alvo": [
-        0.3,
-        1.12,
-        -0.56
+        0.28,
+        0.96,
+        -0.48
        ]
       }
      ]
@@ -5687,7 +5687,7 @@
     },
     "corpo": [
      [
-      18.45,
+      18.2,
       0.25,
       {
        "flexao": -0.03
@@ -5695,8 +5695,8 @@
       "suave"
      ],
      [
-      18.7,
-      0.55,
+      18.4,
+      0.7,
       {
        "flexao": 0.08,
        "dz": 0.02,
@@ -5727,7 +5727,7 @@
       }
      ],
      [
-      18.5,
+      18.2,
       {
        "ref": "obj",
        "obj": "registro"
@@ -5755,8 +5755,8 @@
     "maos": [
      [
       [
-       18.75,
-       0.45,
+       18.45,
+       0.75,
        {
         "ref": "obj",
         "obj": "registro",
@@ -5848,7 +5848,7 @@
     "dedos": [
      [
       [
-       18.85,
+       18.55,
        0.3,
        "aberta"
       ],
@@ -5901,7 +5901,35 @@
     ],
     "arrepio": [],
     "piscarExtra": [],
-    "semPiscar": []
+    "semPiscar": [],
+    "maos0": [
+     {
+      "ref": "corpo",
+      "p": [
+       -0.17,
+       1.02,
+       0.24
+      ],
+      "dedos": [
+       0.15,
+       0.25,
+       1
+      ],
+      "palma": [
+       0.85,
+       0.0,
+       0.2
+      ],
+      "polo": [
+       -0.3,
+       -1,
+       -0.3
+      ]
+     },
+     {
+      "ref": "solto"
+     }
+    ]
    },
    "estado": {
     "registro": [
@@ -5941,8 +5969,8 @@
    "som": "registro girando (metal) + água começando",
    "aceitacao": "aproximação → contato → dedos fecham → giro preso à manopla → soltura → retorno",
    "_camera_max": {
-    "giro_grau_q": 0.02,
-    "desloc_pct_q": 0.147,
+    "giro_grau_q": 0.027,
+    "desloc_pct_q": 0.136,
     "t": 20.17
    },
    "palavra_idx": 42,
@@ -7291,8 +7319,8 @@
      ],
      "passos": [
       [
-       70.25,
-       70.61,
+       70.0,
+       70.45,
        1,
        [
         0.0351,
@@ -7303,8 +7331,8 @@
        0.25
       ],
       [
-       70.73,
-       71.05,
+       70.6,
+       71.0,
        0,
        [
         0.2649,
@@ -7312,7 +7340,7 @@
         2.75
        ],
        0.06,
-       0.2
+       0.25
       ],
       [
        72.44,
@@ -7345,8 +7373,8 @@
     },
     "corpo": [
      [
-      70.25,
-      0.8,
+      70.0,
+      1.0,
       {
        "yaw": 2.85
       },
@@ -7363,7 +7391,7 @@
     ],
     "olhar": [
      [
-      70.2,
+      69.9,
       {
        "ref": "obj",
        "obj": "registro"
@@ -7374,7 +7402,7 @@
       }
      ],
      [
-      70.3,
+      70.15,
       {
        "ref": "obj",
        "obj": "registro"
@@ -7468,34 +7496,8 @@
        }
       ],
       [
-       70.0,
-       0.35,
-       {
-        "ref": "corpo",
-        "p": [
-         -0.07,
-         1.12,
-         0.155
-        ],
-        "dedos": [
-         0.7,
-         0.65,
-         0.1
-        ],
-        "palma": [
-         0,
-         0,
-         -1
-        ]
-       },
-       "suave",
-       {
-        "arco": 0.0
-       }
-      ],
-      [
-       70.55,
-       0.63,
+       70.4,
+       0.78,
        {
         "ref": "obj",
         "obj": "registro",
@@ -7655,7 +7657,7 @@
     "dedos": [
      [
       [
-       70.65,
+       70.5,
        0.3,
        "aberta"
       ],
@@ -7749,12 +7751,12 @@
     "contatoCorpo": [
      [
       69.65,
-      70.3,
+      70.0,
       0
      ],
      [
       69.3,
-      70.4,
+      70.1,
       0
      ]
     ]
@@ -8731,20 +8733,20 @@
    "objetivo": "Close do registro: a mesma ação de contato, fechando 1/4 de volta em \"fecha\"; a água para.",
    "fenomeno": "Registro fechado → vazão zero.",
    "camera": {
-    "fov": 40,
+    "fov": 54,
     "chaves": [
      [
       108.88,
       {
        "pos": [
-        0.8,
-        1.4,
-        0.06
+        0.88,
+        1.28,
+        0.12
        ],
        "alvo": [
-        0.3,
-        1.12,
-        -0.56
+        0.28,
+        0.96,
+        -0.48
        ]
       }
      ],
@@ -8752,14 +8754,14 @@
       110.13,
       {
        "pos": [
-        0.8,
-        1.4,
-        0.06
+        0.88,
+        1.28,
+        0.12
        ],
        "alvo": [
-        0.3,
-        1.12,
-        -0.56
+        0.28,
+        0.96,
+        -0.48
        ]
       }
      ],
@@ -8767,14 +8769,14 @@
       110.9,
       {
        "pos": [
-        0.78,
-        1.39,
-        0.02
+        0.86,
+        1.27,
+        0.08
        ],
        "alvo": [
-        0.3,
-        1.12,
-        -0.56
+        0.28,
+        0.96,
+        -0.48
        ]
       }
      ]
@@ -8828,7 +8830,7 @@
     ],
     "olhar": [
      [
-      108.47,
+      108.65,
       {
        "ref": "obj",
        "obj": "registro"
@@ -8853,8 +8855,8 @@
     "maos": [
      [
       [
-       108.72,
-       0.65,
+       108.9,
+       0.47,
        {
         "ref": "obj",
         "obj": "registro",
@@ -8946,7 +8948,7 @@
     "dedos": [
      [
       [
-       108.82,
+       109.0,
        0.3,
        "aberta"
       ],
@@ -8994,7 +8996,35 @@
     ],
     "arrepio": [],
     "piscarExtra": [],
-    "semPiscar": []
+    "semPiscar": [],
+    "maos0": [
+     {
+      "ref": "corpo",
+      "p": [
+       -0.17,
+       1.02,
+       0.24
+      ],
+      "dedos": [
+       0.15,
+       0.25,
+       1
+      ],
+      "palma": [
+       0.85,
+       0.0,
+       0.2
+      ],
+      "polo": [
+       -0.3,
+       -1,
+       -0.3
+      ]
+     },
+     {
+      "ref": "solto"
+     }
+    ]
    },
    "estado": {
     "registro": [
@@ -9046,8 +9076,8 @@
    "som": "registro (metal); água parando",
    "aceitacao": "a água para depois da manopla",
    "_camera_max": {
-    "giro_grau_q": 0.05,
-    "desloc_pct_q": 0.361,
+    "giro_grau_q": 0.066,
+    "desloc_pct_q": 0.335,
     "t": 110.55
    },
    "palavra_idx": 270,
