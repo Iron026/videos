@@ -10,7 +10,7 @@ x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(A,
 h = int(0.01 * SR); env = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(h) / h, 'same')) + 1e-9)[::h // 2]; dt = 0.005
 mx = env.max(); picos = []
 for k in range(30, len(env) - 30):
-    if env[k] < mx - 24 or env[k] < env[k - 1] or env[k] < env[k + 1]: continue
+    if env[k] < mx - float(os.environ.get("LIM", 24)) or env[k] < env[k - 1] or env[k] < env[k + 1]: continue
     if env[k - 30:k - 6].max() > env[k] - 15: continue
     if picos and (k * dt - picos[-1][0]) < isol: continue
     fim = next((j for j in range(k, len(env)) if env[j] < env[k] - 30), len(env) - 1)

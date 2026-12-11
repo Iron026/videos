@@ -38,7 +38,7 @@ def gerar(variante):
         ini, fim = max(a['t0'], t_on[0]), min(a['t1'], t_on[-1] + 0.1)
         # cruza com a camada vizinha na troca de plano (Manual v2.2): entra 0,3 s antes (800 ms) e sai 0,6 s depois (1,2 s)
         abre = any(v < 0.01 for t, v in vz[:2]); fecha = vz[-1][1] < 0.01
-        ini_c = ini if abre else ini - 0.3; fim_c = fim if fecha else fim + 0.6
+        ini_c = ini if abre else max(0.0, ini - 0.3); fim_c = fim if fecha else fim + 0.6   # o vídeo começa em 0
         dur = fim_c - ini_c
         d = a['dist_m'] * (1.6 if a['retomada'] else 1.0)                 # lembrança: mais distante (mais baixa)
         vmax = max(v for t, v in vz)
@@ -105,7 +105,11 @@ def gerar(variante):
     # ---------- toalha (gesto com a toalha nos ombros) ----------
     if 'toalha' in G:
         tw = G['toalha']
-        for j, w in enumerate(EV['toalha']):
+        tws = []
+        for w in EV['toalha']:                                   # gestos das duas mãos a < 0,3 s = um só som de tecido
+            if tws and w['plano'] == tws[-1]['plano'] and w['t'] - tws[-1]['t'] < 0.3: tws[-1] = dict(tws[-1], dur=max(tws[-1]['dur'], w['t'] - tws[-1]['t'] + w['dur'])); continue
+            tws.append(w)
+        for j, w in enumerate(tws):
             E.append(ef(id=f"toalha_{w['plano']}_{j}", arquivo=B + tw['arquivo'], ini_s=tw['trechos'][j % len(tw['trechos'])], dur_s=round(w['dur'] + 0.2, 3), instante_s=w['t'],
                         fade_in_ms=60, fade_out_ms=250, distancia_m=2.6, teto_abaixo_da_voz_lu=23 - sobe, plano=w['plano'], fonte_fisica='toalha nos ombros', acao='gesto com a toalha',
                         sincronia='chave de mão da partitura (início do gesto)', justificativa='movimento mostrado; muito discreto'))

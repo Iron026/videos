@@ -190,5 +190,77 @@
   "pico_rms_dbfs": -20.2,
   "tom_db": 7.5,
   "tom_hz": 404.3
+ },
+ "810857": {
+  "duracao_s": 99.26,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 22.8,
+  "pico_rms_dbfs": -15.7,
+  "tom_db": 56.3,
+  "tom_hz": 416.0
+ },
+ "338106": {
+  "duracao_s": 18.69,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 28.7,
+  "pico_rms_dbfs": -37.1,
+  "tom_db": 30.6,
+  "tom_hz": 76.2
+ },
+ "210878": {
+  "duracao_s": 5.59,
+  "saturacao_pct": 0.004,
+  "dinamica_db": 5.4,
+  "pico_rms_dbfs": -13.7,
+  "tom_db": 32.2,
+  "tom_hz": 240.2
+ },
+ "643861": {
+  "duracao_s": 0.42,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 34.5,
+  "pico_rms_dbfs": -44.7,
+  "tom_db": 16.9,
+  "tom_hz": 7576.2
+ },
+ "435296": {
+  "duracao_s": 93.77,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 31.8,
+  "pico_rms_dbfs": -23.4,
+  "tom_db": 16.0,
+  "tom_hz": 515.6
+ },
+ "435294": {
+  "duracao_s": 48.39,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 20.1,
+  "pico_rms_dbfs": -29.3,
+  "tom_db": 12.6,
+  "tom_hz": 52.7
+ },
+ "481081": {
+  "duracao_s": 27.51,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 9.7,
+  "pico_rms_dbfs": -41.4,
+  "tom_db": 33.6,
+  "tom_hz": 41.0
+ },
+ "197404": {
+  "duracao_s": 29.22,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 38.3,
+  "pico_rms_dbfs": -39.6,
+  "tom_db": 3.1,
+  "tom_hz": 7224.6
+ },
+ "369642": {
+  "duracao_s": 40.88,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 34.1,
+  "pico_rms_dbfs": -14.9,
+  "tom_db": 31.3,
+  "tom_hz": 76.2
  }
 }
