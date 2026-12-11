@@ -339,7 +339,7 @@ export function criarChuveiro(opts = {}) {
       const vis = vazao > 0.01 && i < Math.round(NF * Math.min(1, vazao + 0.05)); cm.m.visible = vis; if (!vis) return;
       for (let v = 0; v < cm.aqV.length; v++) { c.copy(corTemperatura(k * cm.aqV[v])).lerp(new THREE.Color(0xffffff), 0.25); cm.cor[3 * v] = c.r; cm.cor[3 * v + 1] = c.g; cm.cor[3 * v + 2] = c.b; }
       cm.m.geometry.attributes.color.needsUpdate = true;
-      cm.m.material.alphaMap.offset.y = -(t * 0.55 * (0.6 + 0.4 * vazao) + cm.fase);
+      cm.m.material.alphaMap.offset.y = -(t * 0.85 * (0.6 + 0.4 * vazao) + cm.fase);   // movimento contínuo bem acima do limiar de 'quadro repetido' (plano parado do P13)
       cm.m.material.opacity = 0.7 * Math.min(1, vazao * 1.5);
     });
     // seletor: −46° (verão) … +46° (inverno), em torno do eixo normal à casca
