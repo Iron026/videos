@@ -37,7 +37,7 @@ CAMERAS = {
     'P03': _c(40, (7.18, (0.62, 1.58, 0.3), (-0.25, 1.52, 0.0)), (9.3, (0.58, 1.58, 0.26), (-0.25, 1.53, 0.0))),
     'P04': _c(58, (9.3, (0.52, 2.02, -0.52), (-0.06, 1.38, 0.04)), (15.66, (0.51, 2.01, -0.5), (-0.05, 1.39, 0.04))),   # v6 rev.: mais aberta (cabeça, tronco e jato); antes, close que cortava a cabeça e punha as etiquetas sobre ela   # ponto de vista do chuveiro (fixa): o rosto olhando para cima
     'P06': _c(54, (18.34, (0.88, 1.28, 0.12), (0.28, 0.96, -0.48)), (21.09, (0.86, 1.27, 0.08), (0.28, 0.96, -0.48))),   # v6 rev.: mais aberta e mais baixa — mão, antebraço e registro no quadro desde o início do gesto (antes a mão surgia da borda e o render parava em P06)
-    'P16': _c(50, (69.42, (0.74, 1.52, 0.4), (0.12, 1.28, -0.3)), (75.19, (0.73, 1.52, 0.36), (0.1, 1.3, -0.28))),   # junto ao vidro: perfil + registro na ação; rosto 3/4 quando ele se volta
+    'P16': _c(78, (69.42, (0.74, 1.52, 0.4), (0.12, 1.28, -0.3)), (75.19, (0.73, 1.52, 0.36), (0.1, 1.3, -0.28))),   # junto ao vidro: perfil + registro na ação; rosto 3/4 quando ele se volta
     'P23': _c(54, (108.88, (0.88, 1.28, 0.12), (0.28, 0.96, -0.48)), (110.9, (0.86, 1.27, 0.08), (0.28, 0.96, -0.48))),   # mesmo enquadramento do P06
     'P26': _c(40, (121.39, (0.55, 1.52, 2.45), (0.28, 1.38, 0.7)), (124.06, (0.58, 1.52, 2.35), (0.28, 1.4, 0.72))),
     'P27': _c(44, (123.76, (0.12, 1.55, 2.55), (-0.1, 1.4, 0.25)), (126.28, (0.1, 1.55, 2.4), (-0.11, 1.41, 0.25))),   # perpendicular à linha entre os dois: os dois rostos
@@ -246,24 +246,24 @@ def ajuste_vazao():
     P = Partitura('ajuste_vazao', 69.3, 75.3, centro=C, yaw=Y, semente=8, expr0='sereno',
                   maos0=[corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), None])
     P.respira(69.3, 0.1, 1.1, 4.4)
-    esfregar(P, 0, 69.3, 70.0, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.7, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
-    P.d['contatoCorpo'].append([69.3, 70.1, 0])
+    esfregar(P, 0, 69.3, 69.75, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.7, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
+    P.d['contatoCorpo'].append([69.3, 69.85, 0])
     td = T('diminui', 71.44)
-    P.olhar(69.9, dict(ref='obj', obj='registro'), durCabeca=0.45, piscar=True)
-    P.mover(70.0, 1.0, CR, YR, primeiro=1)                                                          # vira-se para o registro (1,0 s; antes 0,8 s junto com o alcance: apressado, parava o render em P16)
+    P.olhar(69.6, dict(ref='obj', obj='registro'), durCabeca=0.7, piscar=True)
+    P.mover(69.7, 1.35, CR, YR, primeiro=1)                                                          # vira-se para o registro (1,35 s; antes 0,8 s junto com o alcance: apressado, parava o render e estroboscopava em P16)
     P.expr(70.5, 0.45, 'concentrado')
-    e = manipular_registro(P, 0, t_alcance=70.4, t_contato=td - 0.06, t_gira0=td + 0.06, t_gira1=td + 0.72, t_solta=td + 0.84, r0=1, r1=0.45,
-                           volta=SOLTO, dur_volta=0.85)
-    tv = td + 1.0
-    P.mover(tv, 0.85, C, Y, primeiro=0)                                                             # volta-se para a água
-    P.olhar(tv + 0.25, dict(ref='corpo', p=[0.08, 1.24, 0.34]), durCabeca=0.5, piscar=True)
-    P.mao(1, tv + 0.4, 0.7, corpo([0.08, 1.22, 0.3], [0.25, 0.1, 1], [0, 1, 0], [0.3, -1, -0.3]), 'suave'); P.dedos(1, tv + 0.5, 0.4, 'aberta')
+    e = manipular_registro(P, 0, t_alcance=70.5, t_contato=td - 0.06, t_gira0=td + 0.06, t_gira1=td + 0.72, t_solta=td + 0.84, r0=1, r1=0.45,
+                           volta=SOLTO, dur_volta=1.05)
+    tv = td + 1.66                                                                                  # baixa o braço e SÓ ENTÃO gira (braço estendido girando com o corpo varria o quadro)
+    P.mover(tv, 1.35, C, Y, primeiro=0)                                                             # volta-se para a água
+    P.olhar(tv + 0.25, dict(ref='corpo', p=[0.08, 1.24, 0.34]), durCabeca=0.7, piscar=True)
+    P.mao(1, tv + 0.85, 0.65, corpo([0.08, 1.22, 0.3], [0.25, 0.1, 1], [0, 1, 0], [0.3, -1, -0.3]), 'suave'); P.dedos(1, tv + 0.9, 0.4, 'aberta')
     P.expr(T('água', 73.34) - 0.2, 0.75, 'curioso')
-    P.mao(1, 73.75, 0.35, corpo([0.07, 1.2, 0.31], [0.25, 0.1, 1], [0, 1, 0], [0.3, -1, -0.3]), 'suave')
+    # (sem reajuste da mão: ela chega à água depois do giro, em "água… mais quente")
     tq = T('quente', 74.5)
-    P.olhar(tq - 0.15, cam_pos('P16', tq), durCabeca=0.5, piscar=True)
+    P.olhar(tq - 0.2, cam_pos('P16', tq), durCabeca=0.7, piscar=True)
     P.expr(tq, 0.45, 'entendeu')
-    P.mao(1, tq + 0.1, 0.7, SOLTO, 'suave'); P.dedos(1, tq + 0.2, 0.4, 'relaxada')
+    P.mao(1, tq + 0.3, 1.0, SOLTO, 'suave'); P.dedos(1, tq + 0.4, 0.4, 'relaxada')
     reg = [[69.0, 1]] + e['registro']
     return P.fim(), dict(registro=reg, vazao=reg, vapor=[[0, 0.35], [74.8, 0.85]])
 
