@@ -109,6 +109,14 @@ def gerar(variante):
             E.append(ef(id=f"toalha_{w['plano']}_{j}", arquivo=B + tw['arquivo'], ini_s=tw['trechos'][j % len(tw['trechos'])], dur_s=round(w['dur'] + 0.2, 3), instante_s=w['t'],
                         fade_in_ms=60, fade_out_ms=250, distancia_m=2.6, teto_abaixo_da_voz_lu=23 - sobe, plano=w['plano'], fonte_fisica='toalha nos ombros', acao='gesto com a toalha',
                         sincronia='chave de mão da partitura (início do gesto)', justificativa='movimento mostrado; muito discreto'))
+    # ---------- gotas depois que o registro FECHA (o chuveiro ainda goteja) ----------
+    if 'gotas' in G:
+        gt = G['gotas']
+        for r in EV['registro']:
+            if r['para'] == 0:
+                E.append(ef(id=f"gotas_{r['plano']}", arquivo=B + gt['arquivo'], ini_s=gt['trechos'][0], dur_s=gt['dur_s'], instante_s=round(r['fim'] - 0.1, 3), fade_in_ms=300, fade_out_ms=1400,
+                            distancia_m=2.4, teto_abaixo_da_voz_lu=24 - sobe, plano=r['plano'] + '–P24', fonte_fisica='gotas do espalhador no piso', acao='o chuveiro goteja depois de fechado',
+                            sincronia='fim do giro do registro (estado.registro chega a 0)', justificativa='consequência física do fechamento; discreta e curta'))
     for e in E: e['gerado'] = True
     mus = G.get('musica') if variante != 'A' else None
     musica = dict(arquivo=None, funcao='variante A: sem música') if not mus else dict(

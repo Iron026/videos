@@ -1,0 +1,20 @@
+{
+ "fonte": "Freesound 810857 (CC0 1.0) — \"Piano Ambience chord progression 82bpm (sharps keys not quantized, …)\", CVLTIV8R",
+ "url": "https://freesound.org/people/CVLTIV8R/sounds/810857/",
+ "sha256_fonte": "0859289d16188c7c49e2dfe27b1830c303cbe2882e0339a48dafb1107d1c13d8",
+ "duracao_fonte_s": 99.261,
+ "grade_compasso_s": 2.9268,
+ "fase_s": 1.04,
+ "saida_s": 62.503,
+ "retorno_s": 15.674,
+ "distancia_espectral": 0.0055,
+ "emenda_cruzada_s": 2.0,
+ "emenda_no_episodio_s": 63.346,
+ "inicio_no_episodio_s": 2.9,
+ "entrada_cosseno_s": 1.8,
+ "corte_inicio_s": 2.057,
+ "duracao_saida_s": 146.933,
+ "pico_saida": 0.3954,
+ "sha256_saida": "4a60e5fbec8deca28c45bda9c49b00176df6cf75758a5b8e2907e7b807cca8be",
+ "nota": "só cortes e uma emenda da gravação CC0 (nada sintetizado); o .flac é regenerado por este script"
+}
