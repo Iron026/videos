@@ -83,13 +83,13 @@
    "ok": true,
    "valor": 0,
    "limite": 0,
-   "nota": "4408 quadros; pares quase idênticos: 39"
+   "nota": "4408 quadros; pares quase idênticos: 28"
   },
   {
    "camada": 1,
    "nome": "loudness integrada no AAC",
    "ok": true,
-   "valor": "-14.0 LUFS",
+   "valor": "-14.2 LUFS",
    "limite": "−14 ± 0,5",
    "nota": ""
   },
@@ -97,7 +97,7 @@
    "camada": 1,
    "nome": "pico verdadeiro no AAC",
    "ok": true,
-   "valor": "-2.1 dBTP",
+   "valor": "-2.0 dBTP",
    "limite": "≤ −1,5",
    "nota": ""
   },
@@ -105,7 +105,7 @@
    "camada": 1,
    "nome": "compatibilidade mono (perda de loudness L+R)",
    "ok": true,
-   "valor": "3.00 LU",
+   "valor": "3.10 LU",
    "limite": "≤ 3,5 (estéreo idêntico ≈ 3,0)",
    "nota": ""
   },
@@ -113,7 +113,7 @@
    "camada": 1,
    "nome": "diferença L−R (fonte de cancelamento em mono)",
    "ok": null,
-   "valor": "-17.0 dBFS",
+   "valor": "-11.2 dBFS",
    "limite": "",
    "nota": "música é estéreo; voz e efeito são centrais"
   },
@@ -121,7 +121,7 @@
    "camada": 1,
    "nome": "silêncio no fim (últimos 50 ms)",
    "ok": true,
-   "valor": "-85.3 dBFS",
+   "valor": "-85.7 dBFS",
    "limite": "< −50",
    "nota": ""
   },
@@ -177,7 +177,7 @@
    "camada": 1,
    "nome": "final difere do master só na faixa da legenda",
    "ok": true,
-   "valor": "fora 0.27 · dentro 6.41",
+   "valor": "fora 0.29 · dentro 6.40",
    "limite": "fora < 0,6 (ruído do codificador)",
    "nota": ""
   },
@@ -187,13 +187,13 @@
    "ok": true,
    "valor": "mín 40.5 dB (Y) · índice 5/5",
    "limite": "> 35 dB (só codificação)",
-   "nota": "RGB mín 36.2 dB (inclui a subamostragem de cor 4:2:0)"
+   "nota": "RGB mín 36.3 dB (inclui a subamostragem de cor 4:2:0)"
   },
   {
    "camada": 1,
    "nome": "textos dentro da área segura e fora da faixa de legenda",
    "ok": true,
-   "valor": "0 de 3117 caixas",
+   "valor": "0 de 2611 caixas",
    "limite": 0,
    "nota": ""
   },
@@ -255,7 +255,7 @@
   },
   {
    "camada": 2,
-   "nome": "sons sincronizados com a animação (sincronia.py: 42 efeitos, 14 passos)",
+   "nome": "sons sincronizados com a animação (sincronia.py: 32 efeitos, 14 passos)",
    "ok": true,
    "valor": "mix.json = eventos atuais da animação",
    "limite": "",
@@ -281,7 +281,7 @@
    "camada": 2,
    "nome": "contato medido na geometria do motor (ponte encosta ⇔ energia)",
    "ok": true,
-   "valor": "P08 t=33.97: folga +0.00 mm (escala real), energia 1.00; P24 t=116.97: folga +5.27 mm (escala real), energia 0.00; P07 t=22.50: folga +5.27 mm (escala real), energia 0.00; P13 t=56.67: folga +0.00 mm (escala real), energia 1.00",
+   "valor": "P08 t=31.27: folga +0.00 mm (escala real), energia 1.00; P24 t=114.30: folga +5.09 mm (escala real), energia 0.00; P07 t=22.50: folga +5.27 mm (escala real), energia 0.00; P13 t=56.67: folga +0.00 mm (escala real), energia 1.00",
    "limite": "|folga| ≤ 0,05 mm com energia; ≥ 0,5 mm sem",
    "nota": ""
   },
@@ -291,7 +291,7 @@
    "ok": true,
    "valor": "mín 0.32 m (P01 t=0.05 parede_fundo)",
    "limite": "≥ 0.15 m",
-   "nota": "P01: 0.32 m parede_fundo · P02: 0.98 m teto · P03: 0.73 m personagem · P04: 0.51 m agua#974 · P05: 0.38 m espalhador_frente · P06: 0.49 m personagem · P07: 1.21 m suporte_resistencia · P08: 0.92 m resistencia_calor · P09: 1.01 m espalhador_furos · P10: 0.60 m resistencia_calor · P11: 2.89 m ions#88 · P12: 2.78 m ions#85 · P13: 2.98 m espalhador_furos · P14: 0.80 m espalhador_furos · P15: 0.80 m espalhador_furos · P16: 0.64 m toalha_ombros · P17: 4.74 m espalhador_frente · P18: 4.53 m espalhador_frente · P19: 4.26 m espalhador_frente · P20: 3.97 m agua · P21: 1.34 m casca_frente · P22: 1.20 m espalhador_frente · P23: 0.49 m personagem · P24: 0.93 m resistencia_calor · P25: 0.32 m parede_fundo · P26: 1.20 m personagem · P27: 1.75 m personagem · P28: 1.60 m personagem · P29: 1.37 m personagem · P30: 0.82 m espalhador_frente · P31: 1.40 m personagem · P32: 1.40 m personagem"
+   "nota": "P01: 0.32 m parede_fundo · P02: 0.98 m teto · P03: 0.73 m personagem · P04: 0.51 m agua#974 · P05: 0.38 m espalhador_frente · P06: 0.49 m personagem · P07: 1.86 m espalhador_furos · P07b: 0.85 m diafragma · P08: 0.67 m resistencia_calor · P08b: 0.66 m resistencia_calor · P09: 1.01 m espalhador_furos · P10: 0.60 m resistencia_calor · P11: 3.04 m ions#82 · P11b: 1.86 m ions#85 · P12: 2.81 m ions#88 · P12b: 2.40 m ions#79 · P13: 2.89 m espalhador_furos · P13b: 0.95 m espalhador_furos · P14: 0.97 m espalhador_furos · P14b: 0.70 m suporte_resistencia · P15: 0.80 m espalhador_furos · P16: 0.64 m toalha_ombros · P17: 4.04 m espalhador_frente · P18: 3.86 m agua · P19: 3.24 m recipiente_borda · P20: 3.88 m recipiente_borda · P21: 1.34 m casca_frente · P22: 1.24 m espalhador_frente · P23: 0.49 m personagem · P24: 0.84 m resistencia_calor · P24b: 0.87 m espalhador_furos · P25: 0.32 m parede_fundo · P26: 1.20 m personagem · P27: 1.75 m personagem · P28: 1.60 m personagem · P29: 1.37 m personagem · P30: 0.82 m espalhador_frente · P31: 1.40 m personagem · P32: 1.40 m personagem"
   },
   {
    "camada": 3,
@@ -305,7 +305,7 @@
    "camada": 3,
    "nome": "cintilação — triagem (algoritmo do Ep. 02; confirmar na folha)",
    "ok": null,
-   "valor": "P01: pior 62 blocos, 96 quadros · P02: pior 38 blocos, 107 quadros · P03: pior 17 blocos, 14 quadros · P04: pior 86 blocos, 188 quadros · P05: pior 23 blocos, 36 quadros · P06: pior 15 blocos, 23 quadros · P07: pior 96 blocos, 52 quadros · P08: pior 36 blocos, 56 quadros · P09: pior 96 blocos, 63 quadros · P10: pior 2 blocos, 11 quadros · P11: pior 2 blocos, 21 quadros · P12: pior 1 blocos, 21 quadros · P13: pior 0 blocos, 0 quadros · P14: pior 0 blocos, 0 quadros · P15: pior 192 blocos, 63 quadros · P16: pior 17 blocos, 75 quadros · P17: pior 6 blocos, 8 quadros · P18: pior 2 blocos, 5 quadros · P19: pior 0 blocos, 0 quadros · P20: pior 0 blocos, 0 quadros · P21: pior 37 blocos, 30 quadros · P22: pior 3 blocos, 5 quadros · P23: pior 3 blocos, 12 quadros · P24: pior 31 blocos, 75 quadros · P25: pior 26 blocos, 107 quadros · P26: pior 6 blocos, 11 quadros · P27: pior 14 blocos, 33 quadros · P28: pior 22 blocos, 26 quadros · P29: pior 12 blocos, 63 quadros · P30: pior 18 blocos, 47 quadros · P31: pior 28 blocos, 42 quadros · P32: pior 13 blocos, 72 quadros",
+   "valor": "P01: pior 62 blocos, 96 quadros · P02: pior 38 blocos, 107 quadros · P03: pior 17 blocos, 14 quadros · P04: pior 86 blocos, 188 quadros · P05: pior 23 blocos, 36 quadros · P06: pior 15 blocos, 23 quadros · P07: pior 54 blocos, 33 quadros · P07b: pior 0 blocos, 0 quadros · P08: pior 6 blocos, 21 quadros · P08b: pior 0 blocos, 0 quadros · P09: pior 96 blocos, 63 quadros · P10: pior 2 blocos, 11 quadros · P11: pior 2 blocos, 19 quadros · P11b: pior 3 blocos, 24 quadros · P12: pior 2 blocos, 10 quadros · P12b: pior 3 blocos, 27 quadros · P13: pior 3 blocos, 3 quadros · P13b: pior 0 blocos, 0 quadros · P14: pior 0 blocos, 0 quadros · P14b: pior 0 blocos, 0 quadros · P15: pior 192 blocos, 63 quadros · P16: pior 17 blocos, 75 quadros · P17: pior 9 blocos, 55 quadros · P18: pior 7 blocos, 10 quadros · P19: pior 77 blocos, 1 quadros · P20: pior 0 blocos, 0 quadros · P21: pior 37 blocos, 30 quadros · P22: pior 3 blocos, 5 quadros · P23: pior 3 blocos, 12 quadros · P24: pior 33 blocos, 55 quadros · P24b: pior 0 blocos, 0 quadros · P25: pior 26 blocos, 106 quadros · P26: pior 6 blocos, 11 quadros · P27: pior 14 blocos, 33 quadros · P28: pior 22 blocos, 26 quadros · P29: pior 12 blocos, 63 quadros · P30: pior 18 blocos, 47 quadros · P31: pior 28 blocos, 42 quadros · P32: pior 13 blocos, 72 quadros",
    "limite": "",
    "nota": "folha: episodio_05_chuveiro/producao/saida/cintilacao_previa.png"
   },
@@ -315,7 +315,7 @@
    "ok": true,
    "valor": "0 quadros rápidos",
    "limite": 0,
-   "nota": "P01: p95 2.2 %, máx 8.0 %, 0 q (anterior 7 q) · P02: p95 1.3 %, máx 8.5 %, 0 q (anterior 0 q) · P03: p95 1.5 %, máx 3.2 %, 0 q (anterior 0 q) · P04: p95 1.9 %, máx 6.8 %, 0 q (anterior 1 q) · P05: p95 1.2 %, máx 5.1 %, 0 q (anterior 0 q) · P06: p95 1.5 %, máx 4.6 %, 0 q (anterior 1 q) · P07: p95 0.8 %, máx 8.2 %, 0 q (anterior 0 q) · P08: p95 0.7 %, máx 8.9 %, 0 q (anterior 0 q) · P09: p95 1.3 %, máx 5.0 %, 0 q (anterior 0 q) · P10: p95 0.5 %, máx 7.8 %, 0 q (anterior 0 q) · P11: p95 1.2 %, máx 9.8 %, 0 q (anterior 0 q) · P12: p95 1.5 %, máx 8.5 %, 0 q (anterior 0 q) · P13: p95 0.5 %, máx 3.9 %, 0 q (anterior 0 q) · P14: p95 0.1 %, máx 3.0 %, 0 q (anterior 0 q) · P15: p95 1.5 %, máx 6.7 %, 0 q (anterior 0 q) · P16: p95 1.5 %, máx 8.4 %, 0 q (anterior 1 q) · P17: p95 0.0 %, máx 7.0 %, 0 q (anterior 0 q) · P18: p95 0.0 %, máx 0.5 %, 0 q (anterior 0 q) · P19: p95 0.0 %, máx 0.2 %, 0 q (anterior 0 q) · P20: p95 0.0 %, máx 1.8 %, 0 q (anterior 0 q) · P21: p95 0.4 %, máx 1.9 %, 0 q (anterior 0 q) · P22: p95 0.0 %, máx 1.7 %, 0 q (anterior 0 q) · P23: p95 0.7 %, máx 6.7 %, 0 q (anterior 0 q) · P24: p95 0.8 %, máx 6.9 %, 0 q (anterior 2 q) · P25: p95 1.5 %, máx 7.0 %, 0 q (anterior 0 q) · P26: p95 0.4 %, máx 4.1 %, 0 q (anterior 0 q) · P27: p95 1.0 %, máx 8.2 %, 0 q (anterior 0 q) · P28: p95 0.4 %, máx 8.6 %, 0 q (anterior 0 q) · P29: p95 0.9 %, máx 4.0 %, 0 q (anterior 1 q) · P30: p95 1.3 %, máx 8.5 %, 0 q (anterior 2 q) · P31: p95 0.5 %, máx 7.2 %, 0 q (anterior 0 q) · P32: p95 0.7 %, máx 3.7 %, 0 q (anterior 0 q) · detector anterior (só comparação, sem veredito): 15 q"
+   "nota": "P01: p95 2.2 %, máx 8.0 %, 0 q (anterior 7 q) · P02: p95 1.3 %, máx 8.5 %, 0 q (anterior 0 q) · P03: p95 1.5 %, máx 3.2 %, 0 q (anterior 0 q) · P04: p95 1.9 %, máx 6.8 %, 0 q (anterior 1 q) · P05: p95 1.2 %, máx 5.1 %, 0 q (anterior 0 q) · P06: p95 1.5 %, máx 4.6 %, 0 q (anterior 1 q) · P07: p95 1.2 %, máx 7.1 %, 0 q (anterior 0 q) · P07b: p95 0.2 %, máx 1.5 %, 0 q (anterior 0 q) · P08: p95 0.4 %, máx 1.9 %, 0 q (anterior 0 q) · P08b: p95 0.4 %, máx 4.8 %, 0 q (anterior 0 q) · P09: p95 1.3 %, máx 5.0 %, 0 q (anterior 0 q) · P10: p95 0.5 %, máx 7.8 %, 0 q (anterior 0 q) · P11: p95 1.2 %, máx 9.5 %, 0 q (anterior 0 q) · P11b: p95 1.7 %, máx 7.2 %, 0 q (anterior 0 q) · P12: p95 1.5 %, máx 7.0 %, 0 q (anterior 0 q) · P12b: p95 1.5 %, máx 4.9 %, 0 q (anterior 0 q) · P13: p95 1.1 %, máx 3.2 %, 0 q (anterior 0 q) · P13b: p95 0.1 %, máx 0.4 %, 0 q (anterior 0 q) · P14: p95 0.0 %, máx 1.8 %, 0 q (anterior 0 q) · P14b: p95 0.1 %, máx 0.5 %, 0 q (anterior 0 q) · P15: p95 1.5 %, máx 6.7 %, 0 q (anterior 0 q) · P16: p95 1.5 %, máx 8.4 %, 0 q (anterior 1 q) · P17: p95 0.1 %, máx 7.0 %, 0 q (anterior 0 q) · P18: p95 0.4 %, máx 1.1 %, 0 q (anterior 0 q) · P19: p95 0.2 %, máx 7.8 %, 0 q (anterior 0 q) · P20: p95 0.4 %, máx 4.5 %, 0 q (anterior 0 q) · P21: p95 0.4 %, máx 3.8 %, 0 q (anterior 0 q) · P22: p95 0.4 %, máx 3.4 %, 0 q (anterior 0 q) · P23: p95 0.7 %, máx 6.7 %, 0 q (anterior 0 q) · P24: p95 0.8 %, máx 6.9 %, 0 q (anterior 2 q) · P24b: p95 0.4 %, máx 1.5 %, 0 q (anterior 0 q) · P25: p95 1.5 %, máx 7.0 %, 0 q (anterior 0 q) · P26: p95 0.4 %, máx 4.1 %, 0 q (anterior 0 q) · P27: p95 1.0 %, máx 8.2 %, 0 q (anterior 0 q) · P28: p95 0.4 %, máx 8.6 %, 0 q (anterior 0 q) · P29: p95 0.9 %, máx 4.0 %, 0 q (anterior 1 q) · P30: p95 1.3 %, máx 8.5 %, 0 q (anterior 2 q) · P31: p95 0.5 %, máx 7.2 %, 0 q (anterior 0 q) · P32: p95 0.7 %, máx 3.7 %, 0 q (anterior 0 q) · detector anterior (só comparação, sem veredito): 15 q"
   },
   {
    "camada": 3,
@@ -329,7 +329,7 @@
    "camada": 4,
    "nome": "voz − resto no celular simulado (mono 350 Hz–7 kHz), janelas com fala",
    "ok": null,
-   "valor": "p5 14.0 dB · mediana 25.2 dB",
+   "valor": "p5 15.6 dB · mediana 27.1 dB",
    "limite": "Manual: p5 ≥ 10 dB",
    "nota": ""
   },
@@ -337,7 +337,7 @@
    "camada": 4,
    "nome": "voz − resto por palavra (celular simulado)",
    "ok": null,
-   "valor": "mín 10.7 dB · p5 15.9 dB · mediana 25.6 dB · 0 de 361 palavras < 10 dB",
+   "valor": "mín 10.6 dB · p5 16.7 dB · mediana 27.8 dB · 0 de 361 palavras < 10 dB",
    "limite": "Manual v2: nenhuma palavra < 10 dB",
    "nota": ""
   },
@@ -345,7 +345,7 @@
    "camada": 4,
    "nome": "LRA",
    "ok": null,
-   "valor": "3.2 LU",
+   "valor": "3.3 LU",
    "limite": "",
    "nota": ""
   },

@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 4408,
  "duracao_s": 146.93333333333334,
- "hash_storyboard": "76c38c0211014f49",
+ "hash_storyboard": "4586f619af7a4137",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -6131,31 +6131,16 @@
       }
      ],
      [
-      24.6,
+      23.605,
       {
        "pos": [
-        0.3,
-        0.66,
-        1.75
+        0.34,
+        0.7,
+        2.25
        ],
        "alvo": [
         0,
-        0.5,
-        0
-       ]
-      }
-     ],
-     [
-      27.56,
-      {
-       "pos": [
-        0.24,
-        0.62,
-        1.48
-       ],
-       "alvo": [
-        0,
-        0.5,
+        0.46,
         0
        ]
       }
@@ -6232,13 +6217,6 @@
      ]
     ]
    },
-   "rotulos": [
-    {
-     "texto": "diafragma",
-     "ancora": "diafragma",
-     "de_s": 5.555
-    }
-   ],
    "fisica": {
     "grandezas": [
      "vazão",
@@ -6253,17 +6231,166 @@
    "som": "água entrando (borbulhar contido)",
    "aceitacao": "membrana cede só depois da água; contatos ainda abertos (folga visível)",
    "_camera_max": {
-    "giro_grau_q": 0.032,
-    "desloc_pct_q": 1.421,
-    "t": 23.72
+    "giro_grau_q": 0.022,
+    "desloc_pct_q": 1.506,
+    "t": 23.06
    },
    "palavra_idx": 49,
    "t0": 20.99,
    "q0": 630,
+   "q1": 708,
+   "t1": 23.6,
+   "quadros": 78,
+   "falas": "A água entra no chuveiro e sua pressão"
+  },
+  {
+   "id": "P07b",
+   "inicio": {
+    "palavra": "deforma",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "corte",
+   "transicao_entrada": "corte",
+   "objetivo": "Detalhe: a membrana (diafragma) cedendo à pressão da água, de perto e de lado.",
+   "fenomeno": "Pressão da água deforma o diafragma.",
+   "camera": {
+    "fov": 30,
+    "chaves": [
+     [
+      23.605,
+      {
+       "pos": [
+        -0.36,
+        0.64,
+        1.22
+       ],
+       "alvo": [
+        0,
+        0.5,
+        0
+       ]
+      }
+     ],
+     [
+      27.56,
+      {
+       "pos": [
+        -0.29,
+        0.6,
+        1.02
+       ],
+       "alvo": [
+        0,
+        0.49,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      21.665,
+      0
+     ],
+     [
+      22.265,
+      1
+     ]
+    ],
+    "cheia": [
+     [
+      0,
+      0
+     ],
+     [
+      22.064999999999998,
+      1
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      0
+     ],
+     [
+      22.905,
+      0
+     ],
+     [
+      23.605,
+      1
+     ]
+    ],
+    "def": [
+     [
+      23.105,
+      0
+     ],
+     [
+      24.384999999999998,
+      0.6
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      0
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      0
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "vazão",
+     "deformação do diafragma"
+    ],
+    "afirmacao": "sem_afirmacao",
+    "estado_coerente": {
+     "contatos": "abertos",
+     "energia": 0
+    }
+   },
+   "som": "—",
+   "aceitacao": "a flecha do diafragma é legível; a ponte ainda afastada",
+   "rotulos": [
+    {
+     "texto": "diafragma",
+     "ancora": "diafragma",
+     "de_s": 2.94
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.009,
+    "desloc_pct_q": 0.233,
+    "t": 25.74
+   },
+   "palavra_idx": 57,
+   "t0": 23.605,
+   "q0": 708,
    "q1": 827,
    "t1": 27.566666666666666,
-   "quadros": 197,
-   "falas": "A água entra no chuveiro e sua pressão deforma uma pequena membrana flexível, chamada diafragma. Essa"
+   "quadros": 119,
+   "falas": "deforma uma pequena membrana flexível, chamada diafragma. Essa"
   },
   {
    "id": "P08",
@@ -6283,13 +6410,13 @@
       27.56,
       {
        "pos": [
-        0.24,
-        0.62,
-        1.48
+        0.26,
+        0.56,
+        1.36
        ],
        "alvo": [
         0,
-        0.5,
+        0.42,
         0
        ]
       }
@@ -6299,8 +6426,8 @@
       {
        "pos": [
         0.22,
-        0.44,
-        1.36
+        0.45,
+        1.2
        ],
        "alvo": [
         0,
@@ -6310,16 +6437,16 @@
       }
      ],
      [
-      34.47,
+      31.78,
       {
        "pos": [
-        0.34,
-        0.36,
-        1.5
+        0.2,
+        0.43,
+        1.12
        ],
        "alvo": [
         0,
-        0.24,
+        0.34,
         0
        ]
       }
@@ -6405,11 +6532,6 @@
      "texto": "contatos",
      "ancora": "contatos",
      "de_s": 2.94
-    },
-    {
-     "texto": "resistência",
-     "ancora": "resistencia",
-     "de_s": 6.08
     }
    ],
    "fisica": {
@@ -6426,17 +6548,170 @@
    "som": "\"clique\" real dos contatos (gravação), discreto",
    "aceitacao": "a ponte só encosta em \"fecha\"; energia só depois do contato",
    "_camera_max": {
-    "giro_grau_q": 0.009,
-    "desloc_pct_q": 0.311,
-    "t": 28.83
+    "giro_grau_q": 0.016,
+    "desloc_pct_q": 0.313,
+    "t": 28.86
    },
    "palavra_idx": 64,
    "t0": 27.56,
    "q0": 827,
+   "q1": 953,
+   "t1": 31.766666666666666,
+   "quadros": 126,
+   "falas": "Essa membrana movimenta um mecanismo que fecha os contatos elétricos,"
+  },
+  {
+   "id": "P08b",
+   "inicio": {
+    "palavra": "permitindo",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "corte",
+   "transicao_entrada": "corte",
+   "objetivo": "Detalhe: com o circuito fechado, a corrente chega à resistência (ela passa a aquecer).",
+   "fenomeno": "Contatos fecham ⇒ corrente na resistência.",
+   "camera": {
+    "fov": 34,
+    "chaves": [
+     [
+      31.78,
+      {
+       "pos": [
+        0.56,
+        0.33,
+        1.26
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ],
+     [
+      34.47,
+      {
+       "pos": [
+        0.46,
+        0.29,
+        1.06
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "cheia": [
+     [
+      0,
+      1
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      1
+     ]
+    ],
+    "def": [
+     [
+      0,
+      0.6
+     ],
+     [
+      29.98,
+      0.6
+     ],
+     [
+      30.48,
+      1
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      0
+     ],
+     [
+      30.272,
+      0
+     ],
+     [
+      30.273,
+      1
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      0
+     ],
+     [
+      30.273,
+      0
+     ],
+     [
+      34.47,
+      0.35
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "deformação",
+     "contatos",
+     "corrente"
+    ],
+    "afirmacao": "sem_afirmacao",
+    "estado_coerente": {
+     "limiar": 0.85
+    }
+   },
+   "som": "—",
+   "aceitacao": "a resistência é o assunto do quadro em «resistência»",
+   "rotulos": [
+    {
+     "texto": "resistência",
+     "ancora": "resistencia",
+     "de_s": 1.86
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.016,
+    "desloc_pct_q": 0.332,
+    "t": 33.25
+   },
+   "palavra_idx": 74,
+   "t0": 31.78,
+   "q0": 953,
    "q1": 1034,
    "t1": 34.46666666666667,
-   "quadros": 207,
-   "falas": "Essa membrana movimenta um mecanismo que fecha os contatos elétricos, permitindo que a corrente atravesse a resistência."
+   "quadros": 81,
+   "falas": "permitindo que a corrente atravesse a resistência."
   },
   {
    "id": "P09",
@@ -6744,12 +7019,12 @@
       }
      ],
      [
-      47.22,
+      43.94,
       {
        "pos": [
-        0.8,
-        0.2,
-        3.1
+        0.5,
+        0.25,
+        3.25
        ],
        "alvo": [
         0,
@@ -6802,15 +7077,6 @@
      "de_s": 2.94
     }
    ],
-   "paineis": [
-    {
-     "texto": "agitação térmica",
-     "x": 0.5,
-     "y": 0.16,
-     "de": 45.9,
-     "cor": "quente"
-    }
-   ],
    "fisica": {
     "grandezas": [
      "agitação térmica"
@@ -6821,17 +7087,123 @@
    "som": "—",
    "aceitacao": "rótulos presos; agitação cresce junto da narração",
    "_camera_max": {
-    "giro_grau_q": 0.08,
-    "desloc_pct_q": 0.149,
-    "t": 44.15
+    "giro_grau_q": 0.072,
+    "desloc_pct_q": 0.139,
+    "t": 42.42
    },
    "palavra_idx": 91,
    "t0": 39.519999999999996,
    "q0": 1186,
+   "q1": 1318,
+   "t1": 43.93333333333333,
+   "quadros": 132,
+   "falas": "Dentro do metal, os elétrons interagem com a estrutura do material,"
+  },
+  {
+   "id": "P11b",
+   "inicio": {
+    "palavra": "transferindo",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "joule",
+   "transicao_entrada": "corte",
+   "objetivo": "Escala atômica, outro ângulo e mais perto: a agitação dos íons cresce enquanto os elétrons passam.",
+   "fenomeno": "Interação elétron–rede → agitação térmica.",
+   "camera": {
+    "fov": 36,
+    "chaves": [
+     [
+      43.94,
+      {
+       "pos": [
+        -1.15,
+        0.5,
+        2.25
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      47.22,
+      {
+       "pos": [
+        -0.95,
+        0.42,
+        1.98
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "eletrons": [
+     [
+      39.52,
+      0
+     ],
+     [
+      40.94,
+      0.2
+     ],
+     [
+      42.14,
+      1
+     ]
+    ],
+    "agitacao": [
+     [
+      0,
+      0.15
+     ],
+     [
+      43.94,
+      0.2
+     ],
+     [
+      46.9,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "agitação térmica"
+    ],
+    "afirmacao": "sem_afirmacao"
+   },
+   "som": "—",
+   "aceitacao": "a agitação crescente é visível de perto",
+   "paineis": [
+    {
+     "texto": "agitação térmica",
+     "x": 0.5,
+     "y": 0.16,
+     "de": 45.9,
+     "cor": "quente"
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.022,
+    "desloc_pct_q": 0.219,
+    "t": 45.67
+   },
+   "palavra_idx": 102,
+   "t0": 43.94,
+   "q0": 1318,
    "q1": 1417,
    "t1": 47.233333333333334,
-   "quadros": 231,
-   "falas": "Dentro do metal, os elétrons interagem com a estrutura do material, transferindo energia e aumentando sua agitação térmica. Esse"
+   "quadros": 99,
+   "falas": "transferindo energia e aumentando sua agitação térmica. Esse"
   },
   {
    "id": "P12",
@@ -6863,16 +7235,16 @@
       }
      ],
      [
-      53.78,
+      50.4,
       {
        "pos": [
-        -0.4,
-        0.4,
-        3.0
+        0.25,
+        0.28,
+        3.05
        ],
        "alvo": [
         0,
-        0.05,
+        0.02,
         0
        ]
       }
@@ -6901,13 +7273,6 @@
      "de": 48.94,
      "cor": "destaque",
      "px": 58
-    },
-    {
-     "texto": "energia elétrica → energia térmica",
-     "x": 0.5,
-     "y": 0.25,
-     "de": 50.4,
-     "px": 40
     }
    ],
    "fisica": {
@@ -6919,17 +7284,107 @@
    "som": "—",
    "aceitacao": "nome e conversão legíveis",
    "_camera_max": {
-    "giro_grau_q": 0.171,
-    "desloc_pct_q": 0.303,
-    "t": 50.65
+    "giro_grau_q": 0.155,
+    "desloc_pct_q": 0.28,
+    "t": 48.89
    },
    "palavra_idx": 109,
    "t0": 47.22,
    "q0": 1417,
+   "q1": 1512,
+   "t1": 50.4,
+   "quadros": 95,
+   "falas": "Esse fenômeno é conhecido como efeito Joule: a"
+  },
+  {
+   "id": "P12b",
+   "inicio": {
+    "palavra": "transformação",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "joule",
+   "transicao_entrada": "corte",
+   "objetivo": "A conversão (elétrica → térmica) com a rede vista de baixo, subindo: revelação lenta.",
+   "fenomeno": "Efeito Joule.",
+   "camera": {
+    "fov": 36,
+    "chaves": [
+     [
+      50.4,
+      {
+       "pos": [
+        -0.62,
+        -0.32,
+        2.62
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      53.78,
+      {
+       "pos": [
+        -0.42,
+        0.38,
+        3.0
+       ],
+       "alvo": [
+        0,
+        0.05,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "eletrons": [
+     [
+      0,
+      1
+     ]
+    ],
+    "agitacao": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "energia"
+    ],
+    "afirmacao": "sem_afirmacao"
+   },
+   "som": "—",
+   "aceitacao": "texto da conversão legível; movimento suave",
+   "paineis": [
+    {
+     "texto": "energia elétrica → energia térmica",
+     "x": 0.5,
+     "y": 0.25,
+     "de": 50.4,
+     "px": 40
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.209,
+    "desloc_pct_q": 0.426,
+    "t": 52.03
+   },
+   "palavra_idx": 117,
+   "t0": 50.4,
+   "q0": 1512,
    "q1": 1610,
    "t1": 53.666666666666664,
-   "quadros": 193,
-   "falas": "Esse fenômeno é conhecido como efeito Joule: a transformação de energia elétrica em energia térmica."
+   "quadros": 98,
+   "falas": "transformação de energia elétrica em energia térmica."
   },
   {
    "id": "P13",
@@ -6976,12 +7431,12 @@
       }
      ],
      [
-      61.14,
+      56.35,
       {
        "pos": [
-        0.6,
-        0.55,
-        3.5
+        -0.05,
+        0.58,
+        3.45
        ],
        "alvo": [
         0,
@@ -7050,13 +7505,6 @@
      "de": 55.875,
      "cor": "destaque",
      "px": 60
-    },
-    {
-     "texto": "5.500 J a cada segundo",
-     "x": 0.5,
-     "y": 0.23,
-     "de": 58.475,
-     "px": 40
     }
    ],
    "fisica": {
@@ -7071,17 +7519,143 @@
    "som": "—",
    "aceitacao": "números = modelo; legíveis no celular",
    "_camera_max": {
-    "giro_grau_q": 0.156,
-    "desloc_pct_q": 0.273,
-    "t": 58.11
+    "giro_grau_q": 0.304,
+    "desloc_pct_q": 0.565,
+    "t": 55.68
    },
    "palavra_idx": 124,
    "t0": 53.68,
    "q0": 1610,
+   "q1": 1691,
+   "t1": 56.36666666666667,
+   "quadros": 81,
+   "falas": "Um chuveiro de cinco mil e quinhentos watts converte"
+  },
+  {
+   "id": "P13b",
+   "inicio": {
+    "palavra": "converte",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "corte",
+   "transicao_entrada": "corte",
+   "objetivo": "A resistência inteira vista de baixo (contra-plongée), com a água saindo: é ela que converte a energia a cada segundo.",
+   "fenomeno": "5.500 W = 5.500 J/s (modelo).",
+   "camera": {
+    "fov": 38,
+    "chaves": [
+     [
+      56.35,
+      {
+       "pos": [
+        0.95,
+        -0.02,
+        1.6
+       ],
+       "alvo": [
+        0,
+        0.16,
+        0
+       ]
+      }
+     ],
+     [
+      61.14,
+      {
+       "pos": [
+        0.78,
+        0.04,
+        1.36
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "cheia": [
+     [
+      0,
+      1
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      1
+     ]
+    ],
+    "def": [
+     [
+      0,
+      1
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      1
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      1
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "potência"
+    ],
+    "afirmacao": "sem_afirmacao"
+   },
+   "som": "—",
+   "aceitacao": "números = modelo; resistência no centro",
+   "paineis": [
+    {
+     "texto": "5.500 J a cada segundo",
+     "x": 0.5,
+     "y": 0.23,
+     "de": 58.475,
+     "px": 40
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.012,
+    "desloc_pct_q": 0.183,
+    "t": 58.92
+   },
+   "palavra_idx": 132,
+   "t0": 56.35,
+   "q0": 1691,
    "q1": 1834,
    "t1": 61.13333333333333,
-   "quadros": 224,
-   "falas": "Um chuveiro de cinco mil e quinhentos watts converte cinco mil e quinhentos joules de energia a cada segundo!"
+   "quadros": 143,
+   "falas": "converte cinco mil e quinhentos joules de energia a cada segundo!"
   },
   {
    "id": "P14",
@@ -7113,12 +7687,12 @@
       }
      ],
      [
-      66.71,
+      63.7,
       {
        "pos": [
-        0.4,
-        0.3,
-        1.3
+        0.52,
+        0.34,
+        1.44
        ],
        "alvo": [
         0,
@@ -7179,13 +7753,6 @@
      ]
     ]
    },
-   "rotulos": [
-    {
-     "texto": "calor → água",
-     "ancora": "camara",
-     "de_s": 4.42
-    }
-   ],
    "fisica": {
     "grandezas": [
      "calor"
@@ -7195,17 +7762,141 @@
    "som": "—",
    "aceitacao": "a cor da água muda junto da resistência",
    "_camera_max": {
-    "giro_grau_q": 0.044,
-    "desloc_pct_q": 0.201,
-    "t": 64.17
+    "giro_grau_q": 0.038,
+    "desloc_pct_q": 0.182,
+    "t": 62.47
    },
    "palavra_idx": 143,
    "t0": 61.14,
    "q0": 1834,
+   "q1": 1911,
+   "t1": 63.7,
+   "quadros": 77,
+   "falas": "Enquanto a água passa pela resistência,"
+  },
+  {
+   "id": "P14b",
+   "inicio": {
+    "palavra": "recebe",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "corte",
+   "transicao_entrada": "corte",
+   "objetivo": "A água passando sobre a resistência, de perto e do outro lado: a cor da água esquenta.",
+   "fenomeno": "Transferência de calor para a água.",
+   "camera": {
+    "fov": 32,
+    "chaves": [
+     [
+      63.7,
+      {
+       "pos": [
+        -0.52,
+        0.23,
+        1.2
+       ],
+       "alvo": [
+        0,
+        0.2,
+        0
+       ]
+      }
+     ],
+     [
+      66.71,
+      {
+       "pos": [
+        -0.42,
+        0.25,
+        1.06
+       ],
+       "alvo": [
+        0,
+        0.2,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      0,
+      1
+     ]
+    ],
+    "cheia": [
+     [
+      0,
+      1
+     ]
+    ],
+    "jatos": [
+     [
+      0,
+      1
+     ]
+    ],
+    "def": [
+     [
+      0,
+      1
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      1
+     ]
+    ],
+    "calor": [
+     [
+      0,
+      1
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "calor"
+    ],
+    "afirmacao": "sem_afirmacao"
+   },
+   "som": "—",
+   "aceitacao": "a mudança de cor da água é legível",
+   "rotulos": [
+    {
+     "texto": "calor → água",
+     "ancora": "camara",
+     "de_s": 1.86
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.036,
+    "desloc_pct_q": 0.235,
+    "t": 65.3
+   },
+   "palavra_idx": 149,
+   "t0": 63.7,
+   "q0": 1911,
    "q1": 2001,
    "t1": 66.7,
-   "quadros": 167,
-   "falas": "Enquanto a água passa pela resistência, recebe grande parte dessa energia na forma de calor."
+   "quadros": 90,
+   "falas": "recebe grande parte dessa energia na forma de calor."
   },
   {
    "id": "P15",
@@ -7922,19 +8613,18 @@
    "fenomeno": "Variável isolada: só a vazão muda.",
    "camera": {
     "fov": 36,
-    "curva": "linear",
     "chaves": [
      [
       75.09,
       {
        "pos": [
         0,
-        0.5,
-        5.2
+        0.55,
+        5.4
        ],
        "alvo": [
         0,
-        0.35,
+        0.32,
         0
        ]
       }
@@ -7944,42 +8634,27 @@
       {
        "pos": [
         0,
-        0.5,
-        5.2
+        0.55,
+        5.4
        ],
        "alvo": [
         0,
-        0.35,
+        0.32,
         0
        ]
       }
      ],
      [
-      76.34,
+      80.89,
       {
        "pos": [
         0,
-        0.5,
-        5.2
+        0.4,
+        4.3
        ],
        "alvo": [
         0,
-        0.35,
-        0
-       ]
-      }
-     ],
-     [
-      99.44,
-      {
-       "pos": [
-        0,
-        0.1,
-        4.2
-       ],
-       "alvo": [
-        0,
-        0.05,
+        0.22,
         0
        ]
       }
@@ -8055,9 +8730,9 @@
    "som": "dois jatos (mesma gravação, perspectiva)",
    "aceitacao": "dois chuveiros IGUAIS; textos simétricos",
    "_camera_max": {
-    "giro_grau_q": 0.002,
-    "desloc_pct_q": 0.037,
-    "t": 99.42
+    "giro_grau_q": 0.0,
+    "desloc_pct_q": 0.253,
+    "t": 78.82
    },
    "palavra_idx": 181,
    "t0": 75.09,
@@ -8076,53 +8751,37 @@
    },
    "cena": "comparacao",
    "transicao_entrada": "corte",
-   "objetivo": "As vazões: 4 L/min (esquerda) e 8 L/min (direita).",
+   "objetivo": "As vazões: 4 L/min (esquerda) e 8 L/min (direita). v8: câmera baixa: o jato da direita fica visivelmente mais cheio.",
    "fenomeno": "Vazão diferente.",
    "camera": {
-    "fov": 36,
-    "curva": "linear",
+    "fov": 44,
     "chaves": [
      [
-      75.09,
+      80.89,
       {
        "pos": [
         0,
-        0.5,
-        5.2
+        0.25,
+        4.9
        ],
        "alvo": [
         0,
-        0.35,
+        0.0,
         0
        ]
       }
      ],
      [
-      76.34,
+      85.84,
       {
        "pos": [
         0,
-        0.5,
-        5.2
+        -0.1,
+        4.1
        ],
        "alvo": [
         0,
-        0.35,
-        0
-       ]
-      }
-     ],
-     [
-      99.44,
-      {
-       "pos": [
-        0,
-        0.1,
-        4.2
-       ],
-       "alvo": [
-        0,
-        0.05,
+        -0.38,
         0
        ]
       }
@@ -8214,9 +8873,9 @@
    "som": "jatos (o da direita mais cheio)",
    "aceitacao": "jato da direita visivelmente maior",
    "_camera_max": {
-    "giro_grau_q": 0.002,
-    "desloc_pct_q": 0.037,
-    "t": 99.42
+    "giro_grau_q": 0.01,
+    "desloc_pct_q": 0.196,
+    "t": 83.56
    },
    "palavra_idx": 197,
    "t0": 80.89,
@@ -8235,53 +8894,37 @@
    },
    "cena": "comparacao",
    "transicao_entrada": "corte",
-   "objetivo": "Mesma energia por segundo, dividida por menos água na esquerda.",
+   "objetivo": "Mesma energia por segundo, dividida por menos água na esquerda. v8: no corte, um recipiente transparente igual sob cada chuveiro; enchem no mesmo tempo: o da esquerda recebe metade da água do da direita.",
    "fenomeno": "Mesma potência, massa por segundo diferente.",
    "camera": {
-    "fov": 36,
-    "curva": "linear",
+    "fov": 50,
     "chaves": [
      [
-      75.09,
+      85.84,
       {
        "pos": [
-        0,
-        0.5,
-        5.2
+        0.0,
+        -0.22,
+        4.6
        ],
        "alvo": [
         0,
-        0.35,
+        -0.56,
         0
        ]
       }
      ],
      [
-      76.34,
+      92.26,
       {
        "pos": [
-        0,
-        0.5,
-        5.2
+        0.0,
+        -0.42,
+        3.55
        ],
        "alvo": [
         0,
-        0.35,
-        0
-       ]
-      }
-     ],
-     [
-      99.44,
-      {
-       "pos": [
-        0,
-        0.1,
-        4.2
-       ],
-       "alvo": [
-        0,
-        0.05,
+        -0.72,
         0
        ]
       }
@@ -8340,14 +8983,22 @@
     {
      "texto": "67 mL/s",
      "x": 0.27,
-     "y": 0.62,
+     "y": 0.4,
      "de": 89.56
     },
     {
      "texto": "133 mL/s",
      "x": 0.73,
-     "y": 0.62,
+     "y": 0.4,
      "de": 89.56
+    },
+    {
+     "texto": "mesmo tempo",
+     "x": 0.5,
+     "y": 0.22,
+     "de": 88.76,
+     "px": 34,
+     "cor": "papel"
     }
    ],
    "fisica": {
@@ -8365,10 +9016,26 @@
    },
    "som": "—",
    "aceitacao": "a mesma energia para menos água (esquerda)",
+   "recipientes": {
+    "t_ini": 85.84,
+    "t_fim": 98.9,
+    "vazoes_lpm": [
+     4,
+     8
+    ],
+    "nivel_max": 0.86,
+    "raio": 0.36,
+    "altura": 0.62,
+    "volume_L": [
+     0.8707,
+     1.7413
+    ],
+    "nota": "nível = vazão × tempo / seção; a seção é igual nos dois"
+   },
    "_camera_max": {
-    "giro_grau_q": 0.002,
-    "desloc_pct_q": 0.037,
-    "t": 99.42
+    "giro_grau_q": 0.005,
+    "desloc_pct_q": 0.205,
+    "t": 89.37
    },
    "palavra_idx": 210,
    "t0": 85.84,
@@ -8387,38 +9054,22 @@
    },
    "cena": "comparacao",
    "transicao_entrada": "corte",
-   "objetivo": "Resultado calculado: ≈ 43 °C (4 L/min) e ≈ 34 °C (8 L/min).",
+   "objetivo": "Resultado calculado: ≈ 43 °C (4 L/min) e ≈ 34 °C (8 L/min). v8: a câmera sobe dos recipientes (½ e cheio) aos chuveiros, junto das temperaturas.",
    "fenomeno": "ΔT = η·P/(ṁ·c).",
    "camera": {
-    "fov": 36,
-    "curva": "linear",
+    "fov": 46,
     "chaves": [
      [
-      75.09,
+      92.26,
       {
        "pos": [
         0,
-        0.5,
-        5.2
+        -0.35,
+        4.2
        ],
        "alvo": [
         0,
-        0.35,
-        0
-       ]
-      }
-     ],
-     [
-      76.34,
-      {
-       "pos": [
-        0,
-        0.5,
-        5.2
-       ],
-       "alvo": [
-        0,
-        0.35,
+        -0.62,
         0
        ]
       }
@@ -8428,12 +9079,12 @@
       {
        "pos": [
         0,
-        0.1,
-        4.2
+        0.2,
+        4.6
        ],
        "alvo": [
         0,
-        0.05,
+        0.12,
         0
        ]
       }
@@ -8517,10 +9168,26 @@
    },
    "som": "—",
    "aceitacao": "43 e 34 iguais ao modelo (43,14 e 33,57 arredondados); \"calculados\" visível",
+   "recipientes": {
+    "t_ini": 85.84,
+    "t_fim": 98.9,
+    "vazoes_lpm": [
+     4,
+     8
+    ],
+    "nivel_max": 0.86,
+    "raio": 0.36,
+    "altura": 0.62,
+    "volume_L": [
+     0.8707,
+     1.7413
+    ],
+    "nota": "nível = vazão × tempo / seção; a seção é igual nos dois"
+   },
    "_camera_max": {
-    "giro_grau_q": 0.002,
-    "desloc_pct_q": 0.037,
-    "t": 99.42
+    "giro_grau_q": 0.019,
+    "desloc_pct_q": 0.108,
+    "t": 95.76
    },
    "palavra_idx": 229,
    "t0": 92.26,
@@ -8669,9 +9336,9 @@
       102.97,
       {
        "pos": [
-        1.55,
-        0.35,
-        1.25
+        1.62,
+        0.4,
+        1.05
        ],
        "alvo": [
         0.52,
@@ -8684,12 +9351,12 @@
       108.98,
       {
        "pos": [
-        1.45,
-        0.3,
-        1.15
+        1.05,
+        0.22,
+        1.62
        ],
        "alvo": [
-        0.52,
+        0.5,
         0.24,
         0
        ]
@@ -8785,9 +9452,9 @@
    "som": "clique do seletor (gravação real), discreto",
    "aceitacao": "alavanca muda junto da palavra; potências = modelo",
    "_camera_max": {
-    "giro_grau_q": 0.008,
-    "desloc_pct_q": 0.081,
-    "t": 106.1
+    "giro_grau_q": 0.24,
+    "desloc_pct_q": 0.438,
+    "t": 105.77
    },
    "palavra_idx": 257,
    "t0": 102.97,
@@ -9224,16 +9891,16 @@
       }
      ],
      [
-      117.28,
+      114.5,
       {
        "pos": [
-        0.5,
-        0.5,
-        2.8
+        0.22,
+        0.42,
+        1.3
        ],
        "alvo": [
         0,
-        0.3,
+        0.33,
         0
        ]
       }
@@ -9343,16 +10010,6 @@
      "de_s": 3.23
     }
    ],
-   "paineis": [
-    {
-     "texto": "0 W",
-     "x": 0.5,
-     "y": 0.14,
-     "de": 115.28,
-     "cor": "papel",
-     "px": 56
-    }
-   ],
    "fisica": {
     "grandezas": [
      "deformação",
@@ -9367,17 +10024,188 @@
    "som": "clique de abertura dos contatos (gravação real, distinta da do fechamento)",
    "aceitacao": "energia some exatamente quando a ponte se afasta",
    "_camera_max": {
-    "giro_grau_q": 0.017,
-    "desloc_pct_q": 1.073,
-    "t": 115.15
+    "giro_grau_q": 0.05,
+    "desloc_pct_q": 0.657,
+    "t": 113.05
    },
    "palavra_idx": 277,
    "t0": 110.89999999999999,
    "q0": 3327,
+   "q1": 3435,
+   "t1": 114.5,
+   "quadros": 108,
+   "falas": "o diafragma retorna, os contatos elétricos se abrem e o"
+  },
+  {
+   "id": "P24b",
+   "inicio": {
+    "palavra": "aquecimento",
+    "ocorrencia": 1,
+    "antes_s": 0.0
+   },
+   "cena": "corte",
+   "transicao_entrada": "corte",
+   "objetivo": "Detalhe: sem corrente, a resistência deixa de aquecer (a cor térmica some aos poucos).",
+   "fenomeno": "Desligamento automático (contatos abertos ⇒ 0 W).",
+   "camera": {
+    "fov": 34,
+    "chaves": [
+     [
+      114.5,
+      {
+       "pos": [
+        0.58,
+        0.32,
+        1.3
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ],
+     [
+      117.28,
+      {
+       "pos": [
+        0.66,
+        0.38,
+        1.6
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "estado": {
+    "corte": [
+     [
+      0,
+      1
+     ]
+    ],
+    "vazao": [
+     [
+      110.78,
+      1
+     ],
+     [
+      112.02000000000001,
+      0
+     ]
+    ],
+    "cheia": [
+     [
+      0,
+      1
+     ],
+     [
+      114.86,
+      1
+     ],
+     [
+      114.96,
+      0
+     ]
+    ],
+    "jatos": [
+     [
+      110.78,
+      1
+     ],
+     [
+      111.6,
+      0
+     ]
+    ],
+    "def": [
+     [
+      111.62,
+      1
+     ],
+     [
+      112.42,
+      0.86
+     ],
+     [
+      113.81,
+      0.86
+     ],
+     [
+      114.36,
+      0
+     ]
+    ],
+    "energia": [
+     [
+      0,
+      1
+     ],
+     [
+      113.844,
+      1
+     ],
+     [
+      113.845,
+      0
+     ]
+    ],
+    "calor": [
+     [
+      113.845,
+      1
+     ],
+     [
+      117.2,
+      0.15
+     ]
+    ],
+    "seletor": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fisica": {
+    "grandezas": [
+     "potência"
+    ],
+    "afirmacao": "sem_afirmacao",
+    "estado_coerente": {
+     "contatos": "abertos",
+     "energia": 0
+    }
+   },
+   "som": "—",
+   "aceitacao": "«0 W» junto do esfriamento",
+   "paineis": [
+    {
+     "texto": "0 W",
+     "x": 0.5,
+     "y": 0.14,
+     "de": 115.28,
+     "cor": "papel",
+     "px": 56
+    }
+   ],
+   "_camera_max": {
+    "giro_grau_q": 0.031,
+    "desloc_pct_q": 0.361,
+    "t": 115.8
+   },
+   "palavra_idx": 286,
+   "t0": 114.5,
+   "q0": 3435,
    "q1": 3515,
    "t1": 117.16666666666667,
-   "quadros": 188,
-   "falas": "o diafragma retorna, os contatos elétricos se abrem e o aquecimento é interrompido automaticamente."
+   "quadros": 80,
+   "falas": "aquecimento é interrompido automaticamente."
   },
   {
    "id": "P25",
@@ -17007,7 +17835,8 @@
   }
  ],
  "avisos": [
-  "P03: início a 0.550 quadro — perto de meio quadro (conferido pela regra única de arredondamento)"
+  "P03: início a 0.550 quadro — perto de meio quadro (conferido pela regra única de arredondamento)",
+  "P13b: início a 0.500 quadro — perto de meio quadro (conferido pela regra única de arredondamento)"
  ],
  "erros": [],
  "formato": {

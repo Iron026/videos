@@ -239,14 +239,55 @@ export function comparacao(p, U) {
     return { Ch, ag, sd };
   });
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ color: 0x0a0f24, opacity: 0.22 })); sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.15; sombra.receiveShadow = true; sombra.name = 'parede_sombra'; s.add(sombra);
+  // v8: RECIPIENTES transparentes iguais sob cada chuveiro, enchendo no MESMO intervalo (volume = vazão × tempo; seção igual ⇒
+  // altura ∝ vazão). Enchimento LINEAR no tempo (vazão constante), nunca suavizado. Os jatos param na superfície da água
+  // (descartados abaixo dela no shader do próprio material: nada muda no motor nem em banheiro.js).
+  const R = p.recipientes, PISO = -1.15, recs = [];
+  if (R) lados.forEach(({ sd, ag }, i) => {
+    const gR = new THREE.Group(); gR.position.set(sd * X, PISO, 0); s.add(gR);
+    const vidro = new THREE.MeshPhysicalMaterial({ color: 0xeaf6fb, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, depthWrite: false });
+    // parede em duas passadas (faces de trás primeiro, depois as da frente): com DoubleSide numa malha só, a ordem das faces
+    // transparentes criava uma emenda vertical no vidro
+    const gP = new THREE.CylinderGeometry(R.raio, R.raio * 0.97, R.altura, 64, 1, true);
+    const vidroT = vidro.clone(); vidroT.side = THREE.BackSide; vidro.side = THREE.FrontSide;
+    const paredeT = new THREE.Mesh(gP, vidroT); paredeT.position.y = R.altura / 2; paredeT.renderOrder = 1; paredeT.name = 'recipiente_parede_tras'; gR.add(paredeT);
+    const parede = new THREE.Mesh(gP, vidro); parede.position.y = R.altura / 2; parede.renderOrder = 4; parede.name = 'recipiente_parede'; gR.add(parede);
+    const fundo = new THREE.Mesh(new THREE.CircleGeometry(R.raio * 0.97, 64), vidro); fundo.rotation.x = -Math.PI / 2; fundo.position.y = 0.004; fundo.name = 'recipiente_fundo'; fundo.renderOrder = 1; gR.add(fundo);
+    const borda = new THREE.Mesh(new THREE.TorusGeometry(R.raio, 0.007, 10, 72), new THREE.MeshPhysicalMaterial({ color: 0xf4fbff, roughness: 0.15, transparent: true, opacity: 0.55, clearcoat: 1 }));
+    borda.rotation.x = Math.PI / 2; borda.position.y = R.altura; borda.name = 'recipiente_borda'; borda.renderOrder = 5; gR.add(borda);
+    const mMarca = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, depthWrite: false });
+    for (let m = 1; m <= 4; m++) {   // marcas iguais nos dois (¼, ½, ¾, cheio): só comparação visual, sem números
+      const mk = new THREE.Mesh(new THREE.TorusGeometry(R.raio * (1.0 - 0.03 * m / 4) + 0.001, 0.0025, 6, 72, Math.PI * 0.5), mMarca);
+      mk.rotation.set(Math.PI / 2, 0, Math.PI * 0.25); mk.position.y = R.altura * R.nivel_max * m / 4; mk.name = 'recipiente_marca'; mk.renderOrder = 3; gR.add(mk);
+    }
+    const mAg = new THREE.MeshPhysicalMaterial({ color: 0xbfe6f2, roughness: 0.05, transparent: true, opacity: 0.62, clearcoat: 1, clearcoatRoughness: 0.08, depthWrite: false });
+    const agua = new THREE.Mesh(new THREE.CylinderGeometry(R.raio * 0.955, R.raio * 0.93, 1, 64, 1, false), mAg); agua.name = 'recipiente_agua'; agua.renderOrder = 2; gR.add(agua);
+    // jatos: descarta o que estiver abaixo da superfície (uniforme por lado)
+    const yC = { value: PISO - 1 };
+    ag.material.onBeforeCompile = (sh) => {
+      sh.uniforms.yCorte = yC;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vYm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYm = (modelMatrix * vec4(transformed, 1.0)).y;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vYm;\nuniform float yCorte;').replace('void main() {', 'void main() {\n  if (vYm < yCorte) discard;');
+    };
+    ag.material.needsUpdate = true; ag.malha.renderOrder = 3;
+    recs.push({ agua, mAg, yC, i });
+  });
+  const nivel = (i, t) => { if (!R) return 0; const u = Math.min(1, Math.max(0, (t - R.t_ini) / (R.t_fim - R.t_ini))); return u * R.vazoes_lpm[i] / Math.max(...R.vazoes_lpm) * R.nivel_max; };
   const { cam, atualizar } = cameraDe(p, U);
-  const ancoras = { esq: () => lados[0].Ch.ancoras.corpo(), dir: () => lados[1].Ch.ancoras.corpo(), jato_esq: () => new THREE.Vector3(-X, 0.1, 0), jato_dir: () => new THREE.Vector3(X, 0.1, 0) };
+  const ancoras = { esq: () => lados[0].Ch.ancoras.corpo(), dir: () => lados[1].Ch.ancoras.corpo(), jato_esq: () => new THREE.Vector3(-X, 0.1, 0), jato_dir: () => new THREE.Vector3(X, 0.1, 0),
+                    recipiente_esq: () => new THREE.Vector3(-X, PISO + 0.3, R ? R.raio : 0), recipiente_dir: () => new THREE.Vector3(X, PISO + 0.3, R ? R.raio : 0) };
   return { scene: s, camera: cam, ancoras, update(lt, t) {
     atualizar(t);
     lados.forEach(({ Ch, ag }, i) => {
       const k = K(E['calor' + i], t, 0);
       Ch.definir({ corte: 0, t, vazao: 0, def: 1, contato: 1, energia: K(E.energia, t, 0), calor: k, seletor: 1 });
       ag.definir(t, { vazao: K(E['vazao' + i], t, 0), corGota: new THREE.Color(0xdff2f7).lerp(corTemperatura(k), 0.6 * k) });
+    });
+    recs.forEach(({ agua, mAg, yC, i }) => {
+      const h = nivel(i, t) * R.altura, k = K(E['calor' + i], t, 0);
+      agua.visible = h > 0.002; agua.scale.y = Math.max(0.002, h); agua.position.y = h / 2;
+      mAg.color.set(0xbfe6f2).lerp(corTemperatura(k), 0.45 * k);
+      yC.value = PISO + Math.max(0.004, h);
     });
     return { exposicao: p.exposicao ?? 0.82 };
   }, overlay(g, lt, t, ctx) { desenharPaineis(g, p, U, t, ctx, ancoras); } };

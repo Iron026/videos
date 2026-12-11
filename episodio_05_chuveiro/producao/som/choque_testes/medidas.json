@@ -1,0 +1,63 @@
+{
+ "A": {
+  "nome": "arco elétrico curto",
+  "descricao": "arco real (ELECArc 776446): ataque seco + crepitação irregular; 0,55 s; filtro passa-alta 120 Hz (tira o ronco)",
+  "fontes": [
+   {
+    "freesound": 776446,
+    "ini_s": 0.33,
+    "dur_s": 0.55
+   }
+  ],
+  "dur_s": 0.55,
+  "ganho_db": -7.0,
+  "folga_min_palavras_db": 12.0,
+  "palavras_tocadas": 1,
+  "pico_choque_menos_pico_voz_db": -7.9,
+  "instante_s": 0.42
+ },
+ "B": {
+  "nome": "estalo + crepitação",
+  "descricao": "estalo real (189630) como ataque + crepitação real (870307) como cauda, −5 dB; 0,5 s",
+  "fontes": [
+   {
+    "freesound": 189630,
+    "ini_s": 0.0,
+    "dur_s": 0.17
+   },
+   {
+    "freesound": 870307,
+    "ini_s": 13.86,
+    "dur_s": 0.5
+   }
+  ],
+  "dur_s": 0.5,
+  "ganho_db": 0.0,
+  "folga_min_palavras_db": 27.8,
+  "palavras_tocadas": 1,
+  "pico_choque_menos_pico_voz_db": -0.9,
+  "instante_s": 0.42
+ },
+ "C": {
+  "nome": "curto-circuito doméstico",
+  "descricao": "curto real de um aparelho doméstico (171378, passa-alta 150 Hz: tira o zumbido de 100 Hz) + faíscas reais (396240) −6 dB; 0,6 s",
+  "fontes": [
+   {
+    "freesound": 171378,
+    "ini_s": 3.61,
+    "dur_s": 0.6
+   },
+   {
+    "freesound": 396240,
+    "ini_s": 2.29,
+    "dur_s": 0.45
+   }
+  ],
+  "dur_s": 0.6,
+  "ganho_db": -3.5,
+  "folga_min_palavras_db": 13.9,
+  "palavras_tocadas": 2,
+  "pico_choque_menos_pico_voz_db": -4.4,
+  "instante_s": 0.42
+ }
+}

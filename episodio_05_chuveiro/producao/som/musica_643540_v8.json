@@ -1,0 +1,70 @@
+{
+ "obra": "Curiosity Play – Sneaky Whimsical Music",
+ "autor": "Sonican",
+ "fonte": "https://pixabay.com/music/mystery-curiosity-play-sneaky-whimsical-music-643540/",
+ "licenca": "Pixabay Content License (https://pixabay.com/service/license-summary/): uso comercial permitido, sem atribuição obrigatória, modificação permitida; proibido distribuir o arquivo isolado",
+ "content_id": "a página da faixa indica \"Content ID Registered\": o YouTube pode abrir reivindicação (não é strike); contestação com o certificado de licença da Pixabay baixado na conta do proprietário",
+ "escolha": "proprietário do canal (v8): não buscar substituta",
+ "arquivo_original": "musica_643540_original.mp3",
+ "sha256_original": "8020fa67ccded783e20119599a53b2be7884d73aef485bd371aa2af4614bb37f",
+ "duracao_original_s": 88.503,
+ "grade": {
+  "bpm": 135.99,
+  "batida_s": 0.4412,
+  "fase_s": 0.225
+ },
+ "saltos": [
+  {
+   "sai_da_faixa_s": 40.815,
+   "volta_para_s": 9.049,
+   "batidas": 72,
+   "repete_s": 31.766,
+   "similaridade_frase": 0.9435,
+   "ajuste_ms": 4.8,
+   "corr_envelope": 0.919
+  },
+  {
+   "sai_da_faixa_s": 54.051,
+   "volta_para_s": 29.344,
+   "batidas": 56,
+   "repete_s": 24.707,
+   "similaridade_frase": 0.8909,
+   "ajuste_ms": -0.8,
+   "corr_envelope": 0.813
+  },
+  {
+   "sai_da_faixa_s": 75.67,
+   "volta_para_s": 72.141,
+   "batidas": 8,
+   "repete_s": 3.53,
+   "similaridade_frase": 0.9226,
+   "ajuste_ms": -3.5,
+   "corr_envelope": 0.823
+  }
+ ],
+ "trechos_da_faixa": [
+  [
+   0.0,
+   40.8
+  ],
+  [
+   9.039,
+   54.036
+  ],
+  [
+   29.328,
+   75.655
+  ],
+  [
+   72.123,
+   88.503
+  ]
+ ],
+ "cruz_ms": 30.0,
+ "velocidade": "inalterada (sem estiramento nem reamostragem de tempo)",
+ "inicio_no_episodio_s": 0.948,
+ "ultimo_toque_no_episodio_s": 145.9,
+ "duracao_editada_s": 148.504,
+ "saida": "musica_643540_v8.flac",
+ "sha256_saida": "960a462acb80bcc5d5a2327af6ec7406de1c83324b098588627dda974b532402"
+}

@@ -1,0 +1,16 @@
+{
+ "v7_B": {
+  "voz_fala_lufs": -13.4,
+  "musica_menos_voz_na_fala": -23.3,
+  "musica_menos_voz_nas_pausas": -26.8,
+  "efeitos_menos_voz_na_fala": -20.0,
+  "efeitos_menos_voz_nas_pausas": -23.6
+ },
+ "v8": {
+  "voz_fala_lufs": -13.8,
+  "musica_menos_voz_na_fala": -12.5,
+  "musica_menos_voz_nas_pausas": -13.3,
+  "efeitos_menos_voz_na_fala": -23.3,
+  "efeitos_menos_voz_nas_pausas": -23.6
+ }
+}

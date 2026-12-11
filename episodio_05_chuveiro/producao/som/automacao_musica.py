@@ -2,11 +2,12 @@
 """EP05 v7 — automação de volume LOCAL da trilha (prática comum de mixagem), só sob palavras em que a música, sozinha,
 ficou a menos de 16 dB da voz na banda do celular (350 Hz–7 kHz) depois do abaixamento do montar.py. Não mexe na narração
 nem na infraestrutura: gera uma cópia da trilha (…_auto.flac) com ganhos locais declarados em automacao_musica.json.
-Rampa de descida 60 ms antes da palavra; volta em 400 ms depois dela (sem "bombear" o acorde). Uso: python3 automacao_musica.py"""
+Rampa de descida 60 ms antes da palavra; volta em 400 ms depois dela (sem "bombear" o acorde). Uso: python3 automacao_musica.py [automacao_musica_v8.json]"""
 import json, os, subprocess
 import numpy as np, soundfile as sf
 A = os.path.dirname(os.path.abspath(__file__))
-cfg = json.load(open(os.path.join(A, 'automacao_musica.json'), encoding='utf-8'))
+import sys
+cfg = json.load(open(os.path.join(A, sys.argv[1] if len(sys.argv) > 1 else 'automacao_musica.json'), encoding='utf-8'))
 x, sr = sf.read(os.path.join(A, cfg['entrada']), always_2d=True)
 g_db = np.zeros(len(x))
 for p in cfg['pontos']:

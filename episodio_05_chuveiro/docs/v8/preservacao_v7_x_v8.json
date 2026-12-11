@@ -1,0 +1,319 @@
+{
+ "antes": "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4",
+ "depois": "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4",
+ "limite_ruido": 0.6,
+ "planos": [
+  {
+   "plano": "P01",
+   "cena": "banheiro",
+   "quadros": 98,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P02",
+   "cena": "banheiro",
+   "quadros": 118,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P03",
+   "cena": "banheiro",
+   "quadros": 63,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P04",
+   "cena": "banheiro",
+   "quadros": 191,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P05",
+   "cena": "banheiro",
+   "quadros": 80,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P06",
+   "cena": "banheiro",
+   "quadros": 80,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P07",
+   "cena": "corte",
+   "quadros": 78,
+   "mudaram": 39,
+   "dif_max": 33.42,
+   "dif_media": 10.12
+  },
+  {
+   "plano": "P07b",
+   "cena": "corte",
+   "quadros": 119,
+   "mudaram": 119,
+   "dif_max": 67.26,
+   "dif_media": 65.399
+  },
+  {
+   "plano": "P08",
+   "cena": "corte",
+   "quadros": 126,
+   "mudaram": 126,
+   "dif_max": 62.86,
+   "dif_media": 45.184
+  },
+  {
+   "plano": "P08b",
+   "cena": "corte",
+   "quadros": 81,
+   "mudaram": 81,
+   "dif_max": 59.09,
+   "dif_media": 49.159
+  },
+  {
+   "plano": "P09",
+   "cena": "corte",
+   "quadros": 82,
+   "mudaram": 77,
+   "dif_max": 0.84,
+   "dif_media": 0.754
+  },
+  {
+   "plano": "P10",
+   "cena": "corte",
+   "quadros": 70,
+   "mudaram": 10,
+   "dif_max": 0.86,
+   "dif_media": 0.564
+  },
+  {
+   "plano": "P11",
+   "cena": "joule",
+   "quadros": 132,
+   "mudaram": 85,
+   "dif_max": 5.89,
+   "dif_media": 2.701
+  },
+  {
+   "plano": "P11b",
+   "cena": "joule",
+   "quadros": 99,
+   "mudaram": 99,
+   "dif_max": 45.31,
+   "dif_media": 40.24
+  },
+  {
+   "plano": "P12",
+   "cena": "joule",
+   "quadros": 95,
+   "mudaram": 95,
+   "dif_max": 6.78,
+   "dif_media": 4.224
+  },
+  {
+   "plano": "P12b",
+   "cena": "joule",
+   "quadros": 98,
+   "mudaram": 98,
+   "dif_max": 29.38,
+   "dif_media": 20.087
+  },
+  {
+   "plano": "P13",
+   "cena": "corte",
+   "quadros": 81,
+   "mudaram": 81,
+   "dif_max": 21.84,
+   "dif_media": 9.028
+  },
+  {
+   "plano": "P13b",
+   "cena": "corte",
+   "quadros": 143,
+   "mudaram": 143,
+   "dif_max": 60.93,
+   "dif_media": 59.163
+  },
+  {
+   "plano": "P14",
+   "cena": "corte",
+   "quadros": 77,
+   "mudaram": 72,
+   "dif_max": 10.72,
+   "dif_media": 6.647
+  },
+  {
+   "plano": "P14b",
+   "cena": "corte",
+   "quadros": 90,
+   "mudaram": 90,
+   "dif_max": 35.76,
+   "dif_media": 29.317
+  },
+  {
+   "plano": "P15",
+   "cena": "corte",
+   "quadros": 82,
+   "mudaram": 78,
+   "dif_max": 1.01,
+   "dif_media": 0.859
+  },
+  {
+   "plano": "P16",
+   "cena": "banheiro",
+   "quadros": 170,
+   "mudaram": 27,
+   "dif_max": 1.01,
+   "dif_media": 0.529
+  },
+  {
+   "plano": "P17",
+   "cena": "comparacao",
+   "quadros": 174,
+   "mudaram": 173,
+   "dif_max": 19.66,
+   "dif_media": 12.1
+  },
+  {
+   "plano": "P18",
+   "cena": "comparacao",
+   "quadros": 148,
+   "mudaram": 148,
+   "dif_max": 34.5,
+   "dif_media": 27.637
+  },
+  {
+   "plano": "P19",
+   "cena": "comparacao",
+   "quadros": 193,
+   "mudaram": 193,
+   "dif_max": 43.79,
+   "dif_media": 39.87
+  },
+  {
+   "plano": "P20",
+   "cena": "comparacao",
+   "quadros": 212,
+   "mudaram": 212,
+   "dif_max": 42.75,
+   "dif_media": 37.204
+  },
+  {
+   "plano": "P21",
+   "cena": "corte",
+   "quadros": 109,
+   "mudaram": 50,
+   "dif_max": 42.76,
+   "dif_media": 4.243
+  },
+  {
+   "plano": "P22",
+   "cena": "corte",
+   "quadros": 177,
+   "mudaram": 177,
+   "dif_max": 39.13,
+   "dif_media": 28.37
+  },
+  {
+   "plano": "P23",
+   "cena": "banheiro",
+   "quadros": 61,
+   "mudaram": 29,
+   "dif_max": 38.69,
+   "dif_media": 10.192
+  },
+  {
+   "plano": "P24",
+   "cena": "corte",
+   "quadros": 108,
+   "mudaram": 63,
+   "dif_max": 36.24,
+   "dif_media": 3.845
+  },
+  {
+   "plano": "P24b",
+   "cena": "corte",
+   "quadros": 80,
+   "mudaram": 80,
+   "dif_max": 67.41,
+   "dif_media": 60.686
+  },
+  {
+   "plano": "P25",
+   "cena": "banheiro",
+   "quadros": 127,
+   "mudaram": 127,
+   "dif_max": 67.44,
+   "dif_media": 7.981
+  },
+  {
+   "plano": "P26",
+   "cena": "banheiro",
+   "quadros": 71,
+   "mudaram": 0,
+   "dif_max": 0.44,
+   "dif_media": 0.335
+  },
+  {
+   "plano": "P27",
+   "cena": "quadro",
+   "quadros": 75,
+   "mudaram": 0,
+   "dif_max": 0.5,
+   "dif_media": 0.376
+  },
+  {
+   "plano": "P28",
+   "cena": "quadro",
+   "quadros": 75,
+   "mudaram": 0,
+   "dif_max": 0.39,
+   "dif_media": 0.351
+  },
+  {
+   "plano": "P29",
+   "cena": "banheiro",
+   "quadros": 90,
+   "mudaram": 0,
+   "dif_max": 0.46,
+   "dif_media": 0.301
+  },
+  {
+   "plano": "P30",
+   "cena": "banheiro",
+   "quadros": 135,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P31",
+   "cena": "banheiro",
+   "quadros": 149,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  },
+  {
+   "plano": "P32",
+   "cena": "banheiro",
+   "quadros": 171,
+   "mudaram": 0,
+   "dif_max": 0.0,
+   "dif_media": 0.0
+  }
+ ]
+}

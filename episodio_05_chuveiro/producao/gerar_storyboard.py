@@ -499,6 +499,93 @@ _v6('P29', objetivo='Banho tranquilo (problema resolvido): rosto na água, olhos
 _v6('P32', objetivo='Chamada dentro do banho: positivo breve em "Curta" e aceno em "siga"; volta a se banhar, tranquilo, até o último quadro. Sem desenho no vidro, sem símbolo, sem vinheta.',
     som='—', aceitacao='último quadro: banho feliz; nenhum símbolo do canal')
 
+# ---------------------------------------------------------------- v8: ritmo visual (planos de detalhe e comparação)
+# Auditoria de ritmo (docs/v8/auditoria_ritmo.md): os planos técnicos longos (6–8 s com uma só aproximação lenta) e a comparação
+# (24 s numa única reta de câmera) eram os trechos com menos evolução visual. Cada plano novo DIVIDE um plano existente numa
+# palavra da narração e mostra a peça de que a frase fala (escala geral → detalhe). Nada muda no roteiro, na narração, nos tempos
+# físicos nem nos estados: o plano novo herda o estado (chaves em tempo global) do plano de origem. Os planos usados pelos
+# testes de sincronia física (P07 «pressão», P08 «fecha», P22 verão/inverno, P24 «abrem») continuam contendo esses instantes.
+def _dividir(pid, novo, palavra, perto, cam_pai, cam_novo, objetivo, aceitacao, som='—', fisica=None):
+    p = _P[pid]; (anc, ts) = A(palavra, perto)
+    q = _copy.deepcopy(p)
+    for k in ('rotulos', 'paineis', 'personagem', 'rosto_em_quadro', 'rosto_janelas', '_camera_max'): q.pop(k, None)
+    q.update(id=novo, inicio=dict(anc, antes_s=0.0), transicao_entrada='corte', camera=cam_novo, objetivo=objetivo, aceitacao=aceitacao, som=som)
+    q['fisica'] = fisica or dict(grandezas=list(p.get('fisica', {}).get('grandezas', [])), afirmacao='sem_afirmacao')
+    if 'estado_coerente' in p.get('fisica', {}) and not fisica: q['fisica']['estado_coerente'] = _copy.deepcopy(p['fisica']['estado_coerente'])
+    p['camera'] = cam_pai
+    # painéis (tempo global) com início depois da divisão vão para o plano novo; rótulos (tempo local) idem, convertidos
+    pt0 = p['_t0']
+    q['paineis'] = [x for x in p.get('paineis', []) if x['de'] >= ts]; p['paineis'] = [x for x in p.get('paineis', []) if x['de'] < ts]
+    rq = []
+    for r in list(p.get('rotulos', [])):
+        g = pt0 + r['de_s']
+        if g >= ts:
+            r2 = dict(r, de_s=round(g - ts, 3));
+            if 'ate_s' in r: r2['ate_s'] = round(pt0 + r['ate_s'] - ts, 3)
+            rq.append(r2); p['rotulos'].remove(r)
+    q['rotulos'] = rq
+    for k in ('paineis', 'rotulos'):
+        if not p.get(k): p.pop(k, None)
+        if not q.get(k): q.pop(k, None)
+    planos.insert(planos.index(p) + 1, q); _P[novo] = q
+    return q
+# início de cada plano (palavra − antes_s), para converter rótulos locais
+for _p in planos: _p['_t0'] = round(PAL[ocorrencias(_p['inicio']['palavra'])[_p['inicio']['ocorrencia'] - 1]]['s'] - _p['inicio'].get('antes_s', 0.0), 3)
+
+_dividir('P07', 'P07b', 'deforma', 23.6,
+    cam([20.99, [0.5, 0.75, 3.4], [0, 0.42, 0]], [23.605, [0.34, 0.7, 2.25], [0, 0.46, 0]], fov=32),
+    cam([23.605, [-0.36, 0.64, 1.22], [0, 0.5, 0]], [27.56, [-0.29, 0.6, 1.02], [0, 0.49, 0]], fov=30),
+    'Detalhe: a membrana (diafragma) cedendo à pressão da água, de perto e de lado.', 'a flecha do diafragma é legível; a ponte ainda afastada')
+_dividir('P08', 'P08b', 'permitindo', 31.78,
+    cam([27.56, [0.26, 0.56, 1.36], [0, 0.42, 0]], [T_FECHA, [0.22, 0.45, 1.2], [0, 0.34, 0]], [31.78, [0.2, 0.43, 1.12], [0, 0.34, 0]], fov=32),
+    cam([31.78, [0.56, 0.33, 1.26], [0, 0.17, 0]], [34.47, [0.46, 0.29, 1.06], [0, 0.17, 0]], fov=34),
+    'Detalhe: com o circuito fechado, a corrente chega à resistência (ela passa a aquecer).', 'a resistência é o assunto do quadro em «resistência»')
+_dividir('P11', 'P11b', 'transferindo', 43.94,
+    cam([39.52, [0.25, 0.3, 3.4], [0, 0, 0]], [43.94, [0.5, 0.25, 3.25], [0, 0, 0]], fov=36),
+    cam([43.94, [-1.15, 0.5, 2.25], [0, 0, 0]], [47.22, [-0.95, 0.42, 1.98], [0, 0, 0]], fov=36),
+    'Escala atômica, outro ângulo e mais perto: a agitação dos íons cresce enquanto os elétrons passam.', 'a agitação crescente é visível de perto')
+_dividir('P12', 'P12b', 'transformação', 50.4,
+    cam([47.22, [0.8, 0.2, 3.1], [0, 0, 0]], [50.4, [0.25, 0.28, 3.05], [0, 0.02, 0]], fov=36),
+    cam([50.4, [-0.62, -0.32, 2.62], [0, 0, 0]], [53.78, [-0.42, 0.38, 3.0], [0, 0.05, 0]], fov=36),
+    'A conversão (elétrica → térmica) com a rede vista de baixo, subindo: revelação lenta.', 'texto da conversão legível; movimento suave')
+_dividir('P13', 'P13b', 'converte', 56.35,
+    cam([53.68, [-0.6, 0.6, 3.6], [0, 0.3, 0]], [56.35, [-0.05, 0.58, 3.45], [0, 0.3, 0]], fov=32),
+    cam([56.35, [0.95, -0.02, 1.6], [0, 0.16, 0]], [61.14, [0.78, 0.04, 1.36], [0, 0.17, 0]], fov=38),
+    'A resistência inteira vista de baixo (contra-plongée), com a água saindo: é ela que converte a energia a cada segundo.', 'números = modelo; resistência no centro')
+_dividir('P14', 'P14b', 'recebe', 63.7,
+    cam([61.14, [0.62, 0.36, 1.55], [0, 0.18, 0]], [63.7, [0.52, 0.34, 1.44], [0, 0.18, 0]], fov=34),
+    cam([63.7, [-0.52, 0.23, 1.2], [0, 0.2, 0]], [66.71, [-0.42, 0.25, 1.06], [0, 0.2, 0]], fov=32),
+    'A água passando sobre a resistência, de perto e do outro lado: a cor da água esquenta.', 'a mudança de cor da água é legível')
+_dividir('P24', 'P24b', 'aquecimento', 114.5,
+    cam([110.78, [0.3, 0.62, 1.7], [0, 0.45, 0]], [T_ABR, [0.22, 0.44, 1.38], [0, 0.34, 0]], [114.5, [0.22, 0.42, 1.3], [0, 0.33, 0]], fov=32),
+    cam([114.5, [0.58, 0.32, 1.3], [0, 0.17, 0]], [117.28, [0.66, 0.38, 1.6], [0, 0.18, 0]], fov=34),
+    'Detalhe: sem corrente, a resistência deixa de aquecer (a cor térmica some aos poucos).', '«0 W» junto do esfriamento',
+    fisica=dict(grandezas=['potência'], afirmacao='sem_afirmacao', estado_coerente=dict(contatos='abertos', energia=0)))
+
+# comparação: câmeras por plano (cortes com movimento contínuo dentro de cada plano) e RECIPIENTES transparentes que enchem no
+# MESMO intervalo de tempo. Volume = vazão × tempo (validado em testes/v8/t_recipientes): a altura da água é proporcional à vazão
+# (mesma seção), logo o da esquerda (4 L/min) fica com a METADE do da direita (8 L/min) em todo instante.
+T_ENCHE0, T_ENCHE1 = T('Como', 85.84), 98.9    # recipientes entram no corte para P19 (vazões já estabelecidas em 85,62 s)
+RECIP = dict(t_ini=T_ENCHE0, t_fim=T_ENCHE1, vazoes_lpm=[4, 8], nivel_max=0.86, raio=0.36, altura=0.62,
+             volume_L=[round(q * (T_ENCHE1 - T_ENCHE0) / 60, 4) for q in (4, 8)], nota='nível = vazão × tempo / seção; a seção é igual nos dois')
+# câmeras com movimento MOTIVADO (auditoria estrita: P17–P20 tinham até 7 s sem mudança de enquadramento): P17 aproxima dos dois
+# chuveiros iguais; P18 desce para os jatos (4 × 8 L/min); P19 aproxima dos recipientes enchendo; P20 sobe dos recipientes às
+# temperaturas. Velocidades conferidas pelo verificador de câmera abaixo (≤ 0,6°/quadro e ≤ 2 %/quadro).
+for pid, c in (('P17', cam([75.09, [0, 0.55, 5.4], [0, 0.32, 0]], [80.89, [0, 0.4, 4.3], [0, 0.22, 0]], fov=36)),
+               ('P18', cam([80.89, [0, 0.25, 4.9], [0, 0.0, 0]], [85.84, [0, -0.1, 4.1], [0, -0.38, 0]], fov=44)),
+               ('P19', cam([85.84, [0.0, -0.22, 4.6], [0, -0.56, 0]], [92.26, [0.0, -0.42, 3.55], [0, -0.72, 0]], fov=50)),
+               ('P20', cam([92.26, [0, -0.35, 4.2], [0, -0.62, 0]], [99.44, [0, 0.2, 4.6], [0, 0.12, 0]], fov=46))):
+    _P[pid]['camera'] = c
+    if pid in ('P19', 'P20'): _P[pid]['recipientes'] = RECIP
+for _q in _P['P19']['paineis']:
+    if 'mL/s' in _q['texto']: _q['y'] = 0.40      # v8: acima dos recipientes (em 0,62 cobriam a água)
+_P['P22']['camera'] = cam([102.97, [1.62, 0.4, 1.05], [0.52, 0.26, 0]], [108.98, [1.05, 0.22, 1.62], [0.5, 0.24, 0]], fov=32)   # v8: órbita lenta (5,9 s parado na auditoria)
+_P['P19'].setdefault('paineis', []).append(painel('mesmo tempo', 0.5, 0.22, T('distribuída', 89.56) - 0.8, px=34, cor='papel'))
+_P['P18']['objetivo'] += ' v8: câmera baixa: o jato da direita fica visivelmente mais cheio.'
+_P['P19']['objetivo'] += ' v8: no corte, um recipiente transparente igual sob cada chuveiro; enchem no mesmo tempo: o da esquerda recebe metade da água do da direita.'
+_P['P20']['objetivo'] += ' v8: a câmera sobe dos recipientes (½ e cheio) aos chuveiros, junto das temperaturas.'
+for _p in planos: _p.pop('_t0', None)
+
 # ---------------------------------------------------------------- regras de transição (Manual A4 v2.2)
 # 1) Fusão entre cenas de conteúdo muito diferente: 0,6 s (a 0,4 s o verificador do render acusou salto no P02, corr 0,910).
 # 2) Durante a fusão a câmera do plano que ENTRA fica parada (o movimento começa depois): fusão + movimento somados geravam

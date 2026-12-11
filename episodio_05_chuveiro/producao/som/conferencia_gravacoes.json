@@ -270,5 +270,85 @@
   "pico_rms_dbfs": -27.7,
   "tom_db": 11.6,
   "tom_hz": 117.2
+ },
+ "189630": {
+  "duracao_s": 0.17,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 24.4,
+  "pico_rms_dbfs": -17.2,
+  "tom_db": 20.5,
+  "tom_hz": 46.9
+ },
+ "814061": {
+  "duracao_s": 10.6,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 9.3,
+  "pico_rms_dbfs": -30.5,
+  "tom_db": 37.1,
+  "tom_hz": 41.0
+ },
+ "171378": {
+  "duracao_s": 23.01,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 15.4,
+  "pico_rms_dbfs": -19.6,
+  "tom_db": 36.2,
+  "tom_hz": 99.6
+ },
+ "396240": {
+  "duracao_s": 4.5,
+  "saturacao_pct": 0.001,
+  "dinamica_db": 16.4,
+  "pico_rms_dbfs": -26.5,
+  "tom_db": 13.5,
+  "tom_hz": 117.2
+ },
+ "870307": {
+  "duracao_s": 59.87,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 15.5,
+  "pico_rms_dbfs": -30.4,
+  "tom_db": 3.4,
+  "tom_hz": 11888.7
+ },
+ "384181": {
+  "duracao_s": 22.14,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 7.5,
+  "pico_rms_dbfs": -19.2,
+  "tom_db": 14.9,
+  "tom_hz": 609.4
+ },
+ "657175": {
+  "duracao_s": 67.77,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 35.3,
+  "pico_rms_dbfs": -17.1,
+  "tom_db": 9.5,
+  "tom_hz": 357.4
+ },
+ "378314": {
+  "duracao_s": 30.67,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 11.3,
+  "pico_rms_dbfs": -14.8,
+  "tom_db": 25.8,
+  "tom_hz": 275.4
+ },
+ "634160": {
+  "duracao_s": 6.5,
+  "saturacao_pct": 0.022,
+  "dinamica_db": 26.8,
+  "pico_rms_dbfs": -12.9,
+  "tom_db": 28.6,
+  "tom_hz": 398.4
+ },
+ "506534": {
+  "duracao_s": 9.52,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 84.0,
+  "pico_rms_dbfs": -29.4,
+  "tom_db": 10.9,
+  "tom_hz": 1828.1
  }
 }

@@ -1,0 +1,26 @@
+{
+ "passou": true,
+ "falhas": [],
+ "medidas": {
+  "intervalo_s": 13.06,
+  "volume_L": [
+   0.8707,
+   1.7413
+  ],
+  "razao_alturas": [
+   0.5,
+   0.5
+  ],
+  "nivel_final": [
+   0.43,
+   0.86
+  ],
+  "amostras": 392
+ },
+ "controles_negativos": {
+  "vazões 4/6 (razão errada)": true,
+  "enchimento antes de «oito»": true,
+  "transborda": true
+ },
+ "controles_ok": true
+}

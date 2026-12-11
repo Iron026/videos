@@ -1,0 +1,129 @@
+{
+ "_nota": "Gravações escolhidas para a v7 (Freesound, CC0 1.0, licença conferida na página de cada som pelo buscar_freesound.py; registro em registro_sfx.json). Conferência técnica em conferencia_gravacoes.json e fundo_evento.py (saturação 0 %, evento ≥ 45 dB acima do fundo, sem tom contínuo nas camadas contínuas). Trechos = início no arquivo (s), escolhidos pelos picos medidos (analisar_ataques.py).",
+ "agua": {
+  "arquivo": "744446.mp3",
+  "trechos": [
+   12.0,
+   21.0,
+   30.0,
+   39.0,
+   48.0,
+   57.0
+  ],
+  "fonte": "744446 'Showering' (callmethefoo, CC0; gravação sem processamento) — chuveiro ligado, estável entre 12 e 66 s (±2 dB), sem cliques, tom 11,6 dB"
+ },
+ "registro": {
+  "arquivo": "870874.mp3",
+  "trechos": [
+   1.2,
+   17.2,
+   6.75
+  ],
+  "fonte": "870874 'Shower Valves Squeak' (CHallSmith, CC0) — dois rangidos seguidos (≈ 0,6 s) cobrem o giro; evento 54 dB acima do fundo"
+ },
+ "contatos": {
+  "arquivo": "807384.mp3",
+  "trechos": [
+   2.425,
+   3.435
+  ],
+  "antes": 0.02,
+  "dur_s": 0.22,
+  "fonte": "807384 'Contactor/motor overload relay noises' (tt_runscript, CC0) — clique de contato eletromecânico real; 62 dB acima do fundo"
+ },
+ "seletor": {
+  "arquivo": "879759.mp3",
+  "trechos": [
+   1.42,
+   3.285
+  ],
+  "antes": 0.02,
+  "dur_s": 0.2,
+  "fonte": "879759 'Power Strip Rocker Switch' (lihachoff, CC0) — encaixe de chave plástica; 60 dB acima do fundo"
+ },
+ "passos_sapato": {
+  "arquivo": "415301.mp3",
+  "trechos": [
+   0.65,
+   2.67,
+   3.17,
+   6.78,
+   7.42
+  ],
+  "antes": 0.04,
+  "dur_s": 0.4,
+  "fonte": "415301 'Indoor Footsteps' (Yin_Yang_Jake007, CC0) — mesmos trechos conferidos no EP04"
+ },
+ "gotas": {
+  "arquivo": "515361.mp3",
+  "trechos": [
+   0.25
+  ],
+  "dur_s": 2.4,
+  "fonte": "515361 'gotejamento - dripping water on shower drain' (hchiurciu, CC0) — gotas depois que o registro fecha; 46 dB acima do fundo"
+ },
+ "musica": {
+  "arquivo": "som/musica_810857_v7_auto.flac",
+  "inicio_s": 0.0,
+  "db": -8.0,
+  "abaixa_banda_voz_db": 14.0,
+  "fade_in_ms": 0,
+  "fade_out_ms": 1500,
+  "segura_pausa_s": 0.6,
+  "funcao": "810857 'Piano Ambience chord progression 82bpm' (CVLTIV8R, CC0) — piano ambiente sem voz e sem bateria; entra aos 2,9 s (depois do susto), uma emenda em cruz no compasso (63,3 s), termina com o final original da faixa no banho tranquilo. Sai em 1,5 s junto com o escurecimento final. Preparada por preparar_musica.py",
+  "nota_v7_inteligibilidade": "v7 (rev. inteligibilidade): db −6→−8 e abaixamento na banda da voz 6→14 dB; a 1ª montagem tinha 18 de 22 palavras mascaradas pela música (Manual A5, camada 4); automação de volume local em 3 palavras (som/automacao_musica.py/.json)"
+ },
+ "recusadas": {
+  "440993": "chuveiro elétrico brasileiro real, mas com tom contínuo 30 dB acima do espectro (855 Hz)",
+  "881277": "etiquetas 'synthesized', 'sci-fi', 'game' — som sintético (proibido, Manual A5)",
+  "776446": "'designed with synth' — sintético",
+  "729252": "'DSGNSynth' — sintético",
+  "470625": "toalha: nível −53 dBFS e zumbido de rede (58,6 Hz, 33 dB)",
+  "870603": "lençol: zumbido 57,5 dB a 70 Hz",
+  "369869": "registro: nível muito baixo (−25 dBFS máx., eventos a −45 dB)",
+  "876593": "relé: evento só 26 dB acima do fundo (mínimo 45)",
+  "740252": "relé: 0,033 % de amostras saturadas (máximo 0 %)",
+  "872341": "etiqueta 'game'",
+  "679738": "música com batida lo-fi e etiqueta 'game' (competiria com a narração)",
+  "338106": "pé descalço em azulejo molhado (o mais parecido), mas o evento fica só 43,8 dB acima do fundo (mínimo 45)",
+  "210878": "arco de alta tensão: 0,004 % de amostras saturadas e fundo a 15 dB do evento",
+  "868255": "'Riser' de isopor (fricção) — não é faísca; riser é proibido",
+  "871766": "etiqueta 'game'; cama de arco contínuo (zumbido)",
+  "554864": "aparador elétrico ('glitch', 'lo-fi') — não é faísca",
+  "341617": "ambiência elétrica ('design', 'glitches')",
+  "435294": "tecido: evento só 31,9 dB acima do fundo",
+  "481081": "jeans: 28,3 dB acima do fundo e tom em 41 Hz",
+  "369642": "passos em madeira (piso diferente) com tom de 76 Hz",
+  "237393": "'Shower Running 02': milhares de transientes tipo clique na gravação (2ª diferença até 1,0 num sinal de −36 dBFS) — o validador acusou 22 cliques na variante A",
+  "802544": "757 cliques/min na gravação",
+  "881463": "cliques (2ª diferença 1,77)",
+  "456838": "76 cliques/min",
+  "237392": "132 cliques/min"
+ },
+ "passos_descalco": {
+  "arquivo": "197404.mp3",
+  "trechos": [
+   2.785,
+   24.76
+  ],
+  "antes": 0.04,
+  "dur_s": 0.3,
+  "fonte": "197404 '01-14 Footsteps, Tile, Male Barefoot, Scuffs' (SpliceSound, CC0) — pé descalço em piso cerâmico; 48 dB acima do fundo; os 2 passos mais limpos, alternados"
+ },
+ "choque": {
+  "arquivo": "643861.mp3",
+  "trechos": [
+   0.0
+  ],
+  "fonte": "643861 'spark2.ogg' (Kneeling, CC0) — faíscas reais de um fio danificado; 0,42 s; 54 dB acima do fundo"
+ },
+ "toalha": {
+  "arquivo": "435296.mp3",
+  "trechos": [
+   32.3,
+   35.62,
+   37.36
+  ],
+  "fonte": "435296 'Cloth Rustle 8' (zazz.sound.design, CC0) — tecido em movimento; 47 dB acima do fundo"
+ }
+}

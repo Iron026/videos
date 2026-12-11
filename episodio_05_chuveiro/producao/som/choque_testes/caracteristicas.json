@@ -1,0 +1,29 @@
+{
+ "A": {
+  "subida_ms": 12.1,
+  "duracao_util_s": 0.449,
+  "irregularidade_db": 1.3,
+  "centroide_hz": 6457,
+  "crista_db": 12.5,
+  "energia_ate_350Hz_db": -6.0,
+  "energia_2a8kHz_db": -6.5
+ },
+ "B": {
+  "subida_ms": 18.2,
+  "duracao_util_s": 0.169,
+  "irregularidade_db": 7.1,
+  "centroide_hz": 10810,
+  "crista_db": 27.8,
+  "energia_ate_350Hz_db": -25.6,
+  "energia_2a8kHz_db": -6.0
+ },
+ "C": {
+  "subida_ms": 11.8,
+  "duracao_util_s": 0.557,
+  "irregularidade_db": 3.5,
+  "centroide_hz": 6166,
+  "crista_db": 15.7,
+  "energia_ate_350Hz_db": -9.9,
+  "energia_2a8kHz_db": -4.0
+ }
+}

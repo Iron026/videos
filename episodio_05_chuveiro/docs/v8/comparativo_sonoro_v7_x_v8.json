@@ -1,0 +1,832 @@
+{
+ "v7": {
+  "planos": [
+   {
+    "plano": "P01",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "choque",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -15.1,
+    "musica_menos_voz_lu": -50.9
+   },
+   {
+    "plano": "P02",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.1,
+    "musica_menos_voz_lu": -28.1
+   },
+   {
+    "plano": "P03",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -21.3,
+    "musica_menos_voz_lu": -26.5
+   },
+   {
+    "plano": "P04",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.6,
+    "musica_menos_voz_lu": -27.1
+   },
+   {
+    "plano": "P05",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -24.0,
+    "musica_menos_voz_lu": -28.1
+   },
+   {
+    "plano": "P06",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "registro"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.6,
+    "musica_menos_voz_lu": -28.1
+   },
+   {
+    "plano": "P07",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -30.2,
+    "musica_menos_voz_lu": -22.2
+   },
+   {
+    "plano": "P07b",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.1,
+    "musica_menos_voz_lu": -16.3
+   },
+   {
+    "plano": "P08",
+    "cena": "corte",
+    "efeitos": [
+     "agua",
+     "contatos"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -21.7,
+    "musica_menos_voz_lu": -23.7
+   },
+   {
+    "plano": "P08b",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.7,
+    "musica_menos_voz_lu": -28.9
+   },
+   {
+    "plano": "P09",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -27.1,
+    "musica_menos_voz_lu": -21.4
+   },
+   {
+    "plano": "P10",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.5,
+    "musica_menos_voz_lu": -29.8
+   },
+   {
+    "plano": "P11",
+    "cena": "joule",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -36.4,
+    "musica_menos_voz_lu": -29.7
+   },
+   {
+    "plano": "P11b",
+    "cena": "joule",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -30.0
+   },
+   {
+    "plano": "P12",
+    "cena": "joule",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -24.6
+   },
+   {
+    "plano": "P12b",
+    "cena": "joule",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -43.4,
+    "musica_menos_voz_lu": -29.0
+   },
+   {
+    "plano": "P13",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.9,
+    "musica_menos_voz_lu": -24.6
+   },
+   {
+    "plano": "P13b",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -25.8,
+    "musica_menos_voz_lu": -25.8
+   },
+   {
+    "plano": "P14",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -25.8,
+    "musica_menos_voz_lu": -25.0
+   },
+   {
+    "plano": "P14b",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -25.6,
+    "musica_menos_voz_lu": -28.1
+   },
+   {
+    "plano": "P15",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.4,
+    "musica_menos_voz_lu": -22.7
+   },
+   {
+    "plano": "P16",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "passos_banhista",
+     "registro"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -23.5,
+    "musica_menos_voz_lu": -17.2
+   },
+   {
+    "plano": "P17",
+    "cena": "comparacao",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.3,
+    "musica_menos_voz_lu": -25.1
+   },
+   {
+    "plano": "P18",
+    "cena": "comparacao",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.1,
+    "musica_menos_voz_lu": -24.5
+   },
+   {
+    "plano": "P19",
+    "cena": "comparacao",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.2,
+    "musica_menos_voz_lu": -29.8
+   },
+   {
+    "plano": "P20",
+    "cena": "comparacao",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.7,
+    "musica_menos_voz_lu": -26.7
+   },
+   {
+    "plano": "P21",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -25.0,
+    "musica_menos_voz_lu": -24.7
+   },
+   {
+    "plano": "P22",
+    "cena": "corte",
+    "efeitos": [
+     "agua",
+     "seletor_inverno",
+     "seletor_verão"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.8,
+    "musica_menos_voz_lu": -26.6
+   },
+   {
+    "plano": "P23",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "gotas",
+     "registro"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -20.6,
+    "musica_menos_voz_lu": -24.6
+   },
+   {
+    "plano": "P24",
+    "cena": "corte",
+    "efeitos": [
+     "agua",
+     "contatos",
+     "gotas"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -12.3,
+    "musica_menos_voz_lu": -27.6
+   },
+   {
+    "plano": "P24b",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -34.8,
+    "musica_menos_voz_lu": -22.9
+   },
+   {
+    "plano": "P25",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "choque",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -4.9,
+    "musica_menos_voz_lu": -15.3
+   },
+   {
+    "plano": "P26",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "toalha"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -23.5,
+    "musica_menos_voz_lu": -23.2
+   },
+   {
+    "plano": "P27",
+    "cena": "quadro",
+    "efeitos": [
+     "passos_eletricista"
+    ],
+    "agua": false,
+    "efeitos_menos_voz_lu": -20.2,
+    "musica_menos_voz_lu": -26.1
+   },
+   {
+    "plano": "P28",
+    "cena": "quadro",
+    "efeitos": [
+     "agua",
+     "passos_eletricista",
+     "toalha"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -19.5,
+    "musica_menos_voz_lu": -30.2
+   },
+   {
+    "plano": "P29",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.5,
+    "musica_menos_voz_lu": -22.1
+   },
+   {
+    "plano": "P30",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -29.4,
+    "musica_menos_voz_lu": -31.1
+   },
+   {
+    "plano": "P31",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.1,
+    "musica_menos_voz_lu": -28.2
+   },
+   {
+    "plano": "P32",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -20.5,
+    "musica_menos_voz_lu": -39.3
+   }
+  ],
+  "voz_ativa_lufs": -13.4,
+  "segundos_com_agua": 140.8,
+  "fontes_distintas": [
+   "agua",
+   "choque",
+   "contatos",
+   "gotas",
+   "passos_banhista",
+   "passos_eletricista",
+   "registro",
+   "seletor",
+   "toalha"
+  ],
+  "n_eventos": 42,
+  "musica": "som/musica_810857_v7_auto.flac",
+  "musica_db": -8.0,
+  "abaixamento_db": 14.0
+ },
+ "v8": {
+  "planos": [
+   {
+    "plano": "P01",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "choque",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -18.5,
+    "musica_menos_voz_lu": -13.4
+   },
+   {
+    "plano": "P02",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.1,
+    "musica_menos_voz_lu": -15.4
+   },
+   {
+    "plano": "P03",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -24.1,
+    "musica_menos_voz_lu": -10.4
+   },
+   {
+    "plano": "P04",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.6,
+    "musica_menos_voz_lu": -12.2
+   },
+   {
+    "plano": "P05",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "tampa"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -23.6,
+    "musica_menos_voz_lu": -13.4
+   },
+   {
+    "plano": "P06",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "registro"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -24.1,
+    "musica_menos_voz_lu": -15.6
+   },
+   {
+    "plano": "P07",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -36.7,
+    "musica_menos_voz_lu": -11.3
+   },
+   {
+    "plano": "P07b",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -10.4
+   },
+   {
+    "plano": "P08",
+    "cena": "corte",
+    "efeitos": [
+     "contatos"
+    ],
+    "agua": false,
+    "efeitos_menos_voz_lu": -21.1,
+    "musica_menos_voz_lu": -10.4
+   },
+   {
+    "plano": "P08b",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -16.0
+   },
+   {
+    "plano": "P09",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -24.2
+   },
+   {
+    "plano": "P10",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -15.7
+   },
+   {
+    "plano": "P11",
+    "cena": "joule",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -11.9
+   },
+   {
+    "plano": "P11b",
+    "cena": "joule",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -12.5
+   },
+   {
+    "plano": "P12",
+    "cena": "joule",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -13.4
+   },
+   {
+    "plano": "P12b",
+    "cena": "joule",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -14.2
+   },
+   {
+    "plano": "P13",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -9.4
+   },
+   {
+    "plano": "P13b",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -12.4
+   },
+   {
+    "plano": "P14",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -10.5
+   },
+   {
+    "plano": "P14b",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -16.8
+   },
+   {
+    "plano": "P15",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -44.8,
+    "musica_menos_voz_lu": -23.1
+   },
+   {
+    "plano": "P16",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "passos_banhista",
+     "registro"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -25.0,
+    "musica_menos_voz_lu": -12.7
+   },
+   {
+    "plano": "P17",
+    "cena": "comparacao",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -34.6,
+    "musica_menos_voz_lu": -10.9
+   },
+   {
+    "plano": "P18",
+    "cena": "comparacao",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -15.5
+   },
+   {
+    "plano": "P19",
+    "cena": "comparacao",
+    "efeitos": [
+     "enchimento"
+    ],
+    "agua": false,
+    "efeitos_menos_voz_lu": -26.6,
+    "musica_menos_voz_lu": -11.4
+   },
+   {
+    "plano": "P20",
+    "cena": "comparacao",
+    "efeitos": [
+     "enchimento"
+    ],
+    "agua": false,
+    "efeitos_menos_voz_lu": -26.2,
+    "musica_menos_voz_lu": -13.1
+   },
+   {
+    "plano": "P21",
+    "cena": "corte",
+    "efeitos": [],
+    "agua": false,
+    "efeitos_menos_voz_lu": -Infinity,
+    "musica_menos_voz_lu": -11.1
+   },
+   {
+    "plano": "P22",
+    "cena": "corte",
+    "efeitos": [
+     "agua",
+     "seletor_inverno",
+     "seletor_verão"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -20.3,
+    "musica_menos_voz_lu": -12.4
+   },
+   {
+    "plano": "P23",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "gotas",
+     "registro"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -20.6,
+    "musica_menos_voz_lu": -13.0
+   },
+   {
+    "plano": "P24",
+    "cena": "corte",
+    "efeitos": [
+     "contatos",
+     "gotas"
+    ],
+    "agua": false,
+    "efeitos_menos_voz_lu": -22.2,
+    "musica_menos_voz_lu": -11.4
+   },
+   {
+    "plano": "P24b",
+    "cena": "corte",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -41.6,
+    "musica_menos_voz_lu": -19.0
+   },
+   {
+    "plano": "P25",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "choque",
+     "passos_banhista"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -20.7,
+    "musica_menos_voz_lu": -11.0
+   },
+   {
+    "plano": "P26",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "toalha"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -23.3,
+    "musica_menos_voz_lu": -16.5
+   },
+   {
+    "plano": "P27",
+    "cena": "quadro",
+    "efeitos": [
+     "passos_eletricista"
+    ],
+    "agua": false,
+    "efeitos_menos_voz_lu": -20.2,
+    "musica_menos_voz_lu": -23.9
+   },
+   {
+    "plano": "P28",
+    "cena": "quadro",
+    "efeitos": [
+     "agua",
+     "passos_eletricista",
+     "toalha"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -19.5,
+    "musica_menos_voz_lu": -12.5
+   },
+   {
+    "plano": "P29",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -22.5,
+    "musica_menos_voz_lu": -13.6
+   },
+   {
+    "plano": "P30",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua",
+     "tampa"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -26.9,
+    "musica_menos_voz_lu": -12.7
+   },
+   {
+    "plano": "P31",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -25.1,
+    "musica_menos_voz_lu": -12.2
+   },
+   {
+    "plano": "P32",
+    "cena": "banheiro",
+    "efeitos": [
+     "agua"
+    ],
+    "agua": true,
+    "efeitos_menos_voz_lu": -23.5,
+    "musica_menos_voz_lu": -13.0
+   }
+  ],
+  "voz_ativa_lufs": -13.8,
+  "segundos_com_agua": 60.5,
+  "fontes_distintas": [
+   "agua",
+   "choque",
+   "contatos",
+   "enchimento",
+   "gotas",
+   "passos_banhista",
+   "passos_eletricista",
+   "registro",
+   "seletor",
+   "tampa",
+   "toalha"
+  ],
+  "n_eventos": 32,
+  "musica": "som/musica_643540_v8_auto.flac",
+  "musica_db": -15.0,
+  "abaixamento_db": 20.0
+ }
+}

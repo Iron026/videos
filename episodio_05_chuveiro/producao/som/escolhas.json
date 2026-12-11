@@ -1,5 +1,5 @@
 {
- "_nota": "Gravações escolhidas para a v7 (Freesound, CC0 1.0, licença conferida na página de cada som pelo buscar_freesound.py; registro em registro_sfx.json). Conferência técnica em conferencia_gravacoes.json e fundo_evento.py (saturação 0 %, evento ≥ 45 dB acima do fundo, sem tom contínuo nas camadas contínuas). Trechos = início no arquivo (s), escolhidos pelos picos medidos (analisar_ataques.py).",
+ "_nota": "EP05 v8 — gravações escolhidas (Freesound CC0, conferidas por conferir_gravacoes.py) e a trilha escolhida pelo proprietário. v7 em historico/escolhas_v7.json.",
  "agua": {
   "arquivo": "744446.mp3",
   "trechos": [
@@ -63,21 +63,21 @@
   "fonte": "515361 'gotejamento - dripping water on shower drain' (hchiurciu, CC0) — gotas depois que o registro fecha; 46 dB acima do fundo"
  },
  "musica": {
-  "arquivo": "som/musica_810857_v7_auto.flac",
+  "arquivo": "som/musica_643540_v8_auto.flac",
   "inicio_s": 0.0,
-  "db": -8.0,
-  "abaixa_banda_voz_db": 14.0,
+  "db": -15.0,
+  "abaixa_banda_voz_db": 20.0,
   "fade_in_ms": 0,
-  "fade_out_ms": 1500,
+  "fade_out_ms": 0,
   "segura_pausa_s": 0.6,
-  "funcao": "810857 'Piano Ambience chord progression 82bpm' (CVLTIV8R, CC0) — piano ambiente sem voz e sem bateria; entra aos 2,9 s (depois do susto), uma emenda em cruz no compasso (63,3 s), termina com o final original da faixa no banho tranquilo. Sai em 1,5 s junto com o escurecimento final. Preparada por preparar_musica.py",
-  "nota_v7_inteligibilidade": "v7 (rev. inteligibilidade): db −6→−8 e abaixamento na banda da voz 6→14 dB; a 1ª montagem tinha 18 de 22 palavras mascaradas pela música (Manual A5, camada 4); automação de volume local em 3 palavras (som/automacao_musica.py/.json)"
+  "funcao": "'Curiosity Play' (Sonican, Pixabay 643540; escolha do proprietário; Pixabay Content License). Editada por preparar_musica_v8.py: 3 saltos em frases equivalentes, sem mudar a velocidade; começa do início original aos 0,95 s (logo depois do choque) e termina com o final original (último toque aos 145,9 s).",
+  "nota_v8_inteligibilidade": "1ª montagem v8 (−3 dB, abaixa 10): 114 palavras < 10 dB (a faixa nova é ≈ 12 dB mais alta na origem que a da v7: −13,2 × −25,6 LUFS). Ajuste: −12 dB e 20 dB de abaixamento só na banda da voz; automação local −6 dB sob «que,» (70,86 s) (automacao_musica_v8.json); nível final −15 dB: em −12 dB a música ficava −9,5 LU da voz durante a fala (presença alta demais para uma narração científica, sem escuta humana para confirmar); −15 dB ≈ −12,5 LU, ainda ≈ 10 LU mais presente que a v7 (−23,3 LU)"
  },
  "recusadas": {
   "440993": "chuveiro elétrico brasileiro real, mas com tom contínuo 30 dB acima do espectro (855 Hz)",
-  "881277": "etiquetas 'synthesized', 'sci-fi', 'game' — som sintético (proibido, Manual A5)",
-  "776446": "'designed with synth' — sintético",
-  "729252": "'DSGNSynth' — sintético",
+  "881277": "v8 choque: etiquetas futuristic/game",
+  "776446": "v8 choque: alternativa A dos testes: zumbido contínuo de arco (irregularidade 1,3 dB; 6 dB abaixo de 350 Hz)",
+  "729252": "v8 choque: DSGNSynth (sintético)",
   "470625": "toalha: nível −53 dBFS e zumbido de rede (58,6 Hz, 33 dB)",
   "870603": "lençol: zumbido 57,5 dB a 70 Hz",
   "369869": "registro: nível muito baixo (−25 dBFS máx., eventos a −45 dB)",
@@ -98,7 +98,15 @@
   "802544": "757 cliques/min na gravação",
   "881463": "cliques (2ª diferença 1,77)",
   "456838": "76 cliques/min",
-  "237392": "132 cliques/min"
+  "237392": "132 cliques/min",
+  "643861": "v8: choque reprovado pelo proprietário (pouco convincente)",
+  "536793": "v8 choque: Cartoon/Cinematic (designed)",
+  "413405": "v8 choque: digital/glitch (sintético)",
+  "884358": "v8 choque: etiqueta Synthetic",
+  "867585": "v8 choque: generative/procedural (sintético)",
+  "189630": "v8 choque: alternativa B dos testes (com 870307): curta demais (0,17 s úteis), estalo seco",
+  "814061": "v8 choque: zumbido de 41 Hz a 37 dB do fundo",
+  "875011": "v8 choque: ruído de conector de fone (eletrônico, não falha de instalação)"
  },
  "passos_descalco": {
   "arquivo": "197404.mp3",
@@ -111,11 +119,17 @@
   "fonte": "197404 '01-14 Footsteps, Tile, Male Barefoot, Scuffs' (SpliceSound, CC0) — pé descalço em piso cerâmico; 48 dB acima do fundo; os 2 passos mais limpos, alternados"
  },
  "choque": {
-  "arquivo": "643861.mp3",
+  "arquivo": "choque_testes/alt_C.flac",
   "trechos": [
    0.0
   ],
-  "fonte": "643861 'spark2.ogg' (Kneeling, CC0) — faíscas reais de um fio danificado; 0,42 s; 54 dB acima do fundo"
+  "dur_s": 0.6,
+  "alternativas": "choque_testes/medidas.json",
+  "funcao": "alternativa C (escolhida entre 3 testes): curto real de aparelho doméstico (171378, passa-alta 150 Hz) + faíscas reais (396240) −6 dB; 0,6 s; ataque 12 ms; crepitação irregular",
+  "fontes": [
+   171378,
+   396240
+  ]
  },
  "toalha": {
   "arquivo": "435296.mp3",
@@ -125,5 +139,20 @@
    37.36
   ],
   "fonte": "435296 'Cloth Rustle 8' (zazz.sound.design, CC0) — tecido em movimento; 47 dB acima do fundo"
+ },
+ "enchimento": {
+  "arquivo": "384181.mp3",
+  "trechos": [
+   5.0
+  ],
+  "funcao": "água enchendo um balde no banheiro (384181, CC0): jatos caindo nos recipientes do P19–P20"
+ },
+ "tampa": {
+  "arquivo": "634160.mp3",
+  "trechos": [
+   0.0
+  ],
+  "dur_s": 1.4,
+  "funcao": "plástico deslizando (634160, CC0): a metade da frente da carcaça desliza no corte de revelação (P05, P30)"
  }
 }

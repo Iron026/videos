@@ -40,6 +40,10 @@
 
 Independentemente da licença, **o MP3 original do Ep. 05 e toda mídia com narração ficam fora do git** (decisão do proprietário; regras no `.gitignore` da raiz).
 
+**Ep. 05 — música e efeitos (v8, 11/12/2026):**
+- Trilha "Curiosity Play – Sneaky Whimsical Music", Sonican, Pixabay 643540, escolhida pelo proprietário. Pixabay Content License: uso comercial permitido, sem atribuição obrigatória, modificação permitida; proibido distribuir o arquivo isolado. A faixa tem **Content ID registrado**: o YouTube pode abrir reivindicação (não é strike); contestar com o **certificado de licença da Pixabay** baixado na conta do proprietário. **Pendência:** guardar esse certificado antes de publicar. Arquivo e derivado fora do git (SHA-256 em `episodio_05_chuveiro/producao/som/musica_643540_v8.json`).
+- Efeitos: só Freesound CC0 1.0, licença conferida na página de cada som (`episodio_05_chuveiro/docs/v8/fontes_e_licencas.md`).
+
 ## 2. Auditoria das regras de exclusão (`.gitignore`)
 
 | Categoria | Antes da F2 | Depois da F2 (só acréscimos na raiz) |

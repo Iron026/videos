@@ -1,0 +1,994 @@
+{
+ "v7": {
+  "composicao_maior_intervalo_s": 7.08,
+  "composicao_trechos_acima_de_4s": [
+   [
+    7.08,
+    92.26,
+    99.34
+   ],
+   [
+    6.42,
+    85.84,
+    92.26
+   ],
+   [
+    6.36,
+    9.3,
+    15.66
+   ],
+   [
+    5.91,
+    102.97,
+    108.88
+   ],
+   [
+    5.8,
+    75.09,
+    80.89
+   ],
+   [
+    5.69,
+    141.24,
+    146.93
+   ],
+   [
+    5.67,
+    69.42,
+    75.09
+   ],
+   [
+    4.96,
+    136.28,
+    141.24
+   ],
+   [
+    4.95,
+    80.89,
+    85.84
+   ],
+   [
+    4.21,
+    117.18,
+    121.39
+   ],
+   [
+    4.08,
+    39.52,
+    43.6
+   ]
+  ],
+  "composicao_trechos_acima_de_5s": 7,
+  "planos": [
+   {
+    "plano": "P01",
+    "cena": "banheiro",
+    "dur_s": 3.27,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 1.43,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda"
+    ]
+   },
+   {
+    "plano": "P02",
+    "cena": "banheiro",
+    "dur_s": 3.92,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 1.91,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P03",
+    "cena": "banheiro",
+    "dur_s": 2.12,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte"
+    ]
+   },
+   {
+    "plano": "P04",
+    "cena": "banheiro",
+    "dur_s": 6.37,
+    "mudancas": 10,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte",
+     "estado",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P05",
+    "cena": "banheiro",
+    "dur_s": 2.67,
+    "mudancas": 9,
+    "maior_intervalo_sem_mudanca_s": 0.68,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda",
+     "estado"
+    ]
+   },
+   {
+    "plano": "P06",
+    "cena": "banheiro",
+    "dur_s": 2.66,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.54,
+    "tipos": [
+     "atuação",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P07",
+    "cena": "corte",
+    "dur_s": 6.58,
+    "mudancas": 12,
+    "maior_intervalo_sem_mudanca_s": 1.41,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P08",
+    "cena": "corte",
+    "dur_s": 6.91,
+    "mudancas": 8,
+    "maior_intervalo_sem_mudanca_s": 2.83,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P09",
+    "cena": "corte",
+    "dur_s": 2.73,
+    "mudancas": 9,
+    "maior_intervalo_sem_mudanca_s": 0.53,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado"
+    ]
+   },
+   {
+    "plano": "P10",
+    "cena": "corte",
+    "dur_s": 2.32,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.62,
+    "tipos": [
+     "enquadramento muda",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P11",
+    "cena": "joule",
+    "dur_s": 7.71,
+    "mudancas": 10,
+    "maior_intervalo_sem_mudanca_s": 1.52,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "fusão",
+     "rótulo",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P12",
+    "cena": "joule",
+    "dur_s": 6.45,
+    "mudancas": 8,
+    "maior_intervalo_sem_mudanca_s": 1.72,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P13",
+    "cena": "corte",
+    "dur_s": 7.45,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 2.2,
+    "tipos": [
+     "enquadramento muda",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P14",
+    "cena": "corte",
+    "dur_s": 5.56,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 3.16,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P15",
+    "cena": "corte",
+    "dur_s": 2.72,
+    "mudancas": 13,
+    "maior_intervalo_sem_mudanca_s": 0.46,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P16",
+    "cena": "banheiro",
+    "dur_s": 5.68,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P17",
+    "cena": "comparacao",
+    "dur_s": 5.81,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 2.67,
+    "tipos": [
+     "corte",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P18",
+    "cena": "comparacao",
+    "dur_s": 4.94,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 2.86,
+    "tipos": [
+     "corte",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P19",
+    "cena": "comparacao",
+    "dur_s": 6.43,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 2.7,
+    "tipos": [
+     "corte",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P20",
+    "cena": "comparacao",
+    "dur_s": 7.07,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 2.69,
+    "tipos": [
+     "corte",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P21",
+    "cena": "corte",
+    "dur_s": 3.63,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.64,
+    "tipos": [
+     "enquadramento muda",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P22",
+    "cena": "corte",
+    "dur_s": 5.9,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 3.12,
+    "tipos": [
+     "corte",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P23",
+    "cena": "banheiro",
+    "dur_s": 2.02,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.04,
+    "tipos": [
+     "atuação",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P24",
+    "cena": "corte",
+    "dur_s": 6.27,
+    "mudancas": 15,
+    "maior_intervalo_sem_mudanca_s": 1.29,
+    "tipos": [
+     "enquadramento muda",
+     "estado",
+     "fusão",
+     "rótulo",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P25",
+    "cena": "banheiro",
+    "dur_s": 4.22,
+    "mudancas": 8,
+    "maior_intervalo_sem_mudanca_s": 1.65,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P26",
+    "cena": "banheiro",
+    "dur_s": 2.37,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.52,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P27",
+    "cena": "quadro",
+    "dur_s": 2.51,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 1.16,
+    "tipos": [
+     "atuação",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P28",
+    "cena": "quadro",
+    "dur_s": 2.49,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P29",
+    "cena": "banheiro",
+    "dur_s": 3.01,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P30",
+    "cena": "banheiro",
+    "dur_s": 4.49,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 1.46,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda",
+     "estado"
+    ]
+   },
+   {
+    "plano": "P31",
+    "cena": "banheiro",
+    "dur_s": 4.95,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P32",
+    "cena": "banheiro",
+    "dur_s": 5.69,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte"
+    ]
+   }
+  ],
+  "n_planos": 32,
+  "cortes_e_fusoes": 32,
+  "duracao_media_plano_s": 4.59,
+  "maior_intervalo_sem_mudanca_s": 3.16,
+  "trechos_acima_de_4s": [],
+  "eventos": 195
+ },
+ "v8": {
+  "composicao_maior_intervalo_s": 6.36,
+  "composicao_trechos_acima_de_4s": [
+   [
+    6.36,
+    9.3,
+    15.66
+   ],
+   [
+    5.69,
+    141.24,
+    146.93
+   ],
+   [
+    5.67,
+    69.42,
+    75.09
+   ],
+   [
+    4.96,
+    136.28,
+    141.24
+   ],
+   [
+    4.81,
+    92.26,
+    97.07
+   ],
+   [
+    4.21,
+    117.18,
+    121.39
+   ]
+  ],
+  "composicao_trechos_acima_de_5s": 3,
+  "planos": [
+   {
+    "plano": "P01",
+    "cena": "banheiro",
+    "dur_s": 3.27,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 1.43,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda"
+    ]
+   },
+   {
+    "plano": "P02",
+    "cena": "banheiro",
+    "dur_s": 3.92,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 1.91,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P03",
+    "cena": "banheiro",
+    "dur_s": 2.12,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte"
+    ]
+   },
+   {
+    "plano": "P04",
+    "cena": "banheiro",
+    "dur_s": 6.37,
+    "mudancas": 10,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte",
+     "estado",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P05",
+    "cena": "banheiro",
+    "dur_s": 2.67,
+    "mudancas": 9,
+    "maior_intervalo_sem_mudanca_s": 0.68,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda",
+     "estado"
+    ]
+   },
+   {
+    "plano": "P06",
+    "cena": "banheiro",
+    "dur_s": 2.66,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.54,
+    "tipos": [
+     "atuação",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P07",
+    "cena": "corte",
+    "dur_s": 2.61,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 1.14,
+    "tipos": [
+     "enquadramento muda",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P07b",
+    "cena": "corte",
+    "dur_s": 3.96,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 2.56,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P08",
+    "cena": "corte",
+    "dur_s": 4.21,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.84,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P08b",
+    "cena": "corte",
+    "dur_s": 2.69,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 1.79,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P09",
+    "cena": "corte",
+    "dur_s": 2.73,
+    "mudancas": 9,
+    "maior_intervalo_sem_mudanca_s": 0.53,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado"
+    ]
+   },
+   {
+    "plano": "P10",
+    "cena": "corte",
+    "dur_s": 2.32,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.62,
+    "tipos": [
+     "enquadramento muda",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P11",
+    "cena": "joule",
+    "dur_s": 4.41,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.52,
+    "tipos": [
+     "enquadramento muda",
+     "estado",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P11b",
+    "cena": "joule",
+    "dur_s": 3.29,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.96,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P12",
+    "cena": "joule",
+    "dur_s": 3.18,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 1.45,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P12b",
+    "cena": "joule",
+    "dur_s": 3.27,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.17,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P13",
+    "cena": "corte",
+    "dur_s": 2.69,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.95,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P13b",
+    "cena": "corte",
+    "dur_s": 4.78,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 2.12,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P14",
+    "cena": "corte",
+    "dur_s": 2.56,
+    "mudancas": 1,
+    "maior_intervalo_sem_mudanca_s": 2.56,
+    "tipos": [
+     "corte"
+    ]
+   },
+   {
+    "plano": "P14b",
+    "cena": "corte",
+    "dur_s": 3.0,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 1.86,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P15",
+    "cena": "corte",
+    "dur_s": 2.72,
+    "mudancas": 13,
+    "maior_intervalo_sem_mudanca_s": 0.46,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P16",
+    "cena": "banheiro",
+    "dur_s": 5.68,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P17",
+    "cena": "comparacao",
+    "dur_s": 5.81,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 2.67,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P18",
+    "cena": "comparacao",
+    "dur_s": 4.94,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.91,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P19",
+    "cena": "comparacao",
+    "dur_s": 6.43,
+    "mudancas": 14,
+    "maior_intervalo_sem_mudanca_s": 1.86,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "recipientes enchendo",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P20",
+    "cena": "comparacao",
+    "dur_s": 7.07,
+    "mudancas": 8,
+    "maior_intervalo_sem_mudanca_s": 1.49,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "recipientes enchendo",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P21",
+    "cena": "corte",
+    "dur_s": 3.63,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 1.64,
+    "tipos": [
+     "enquadramento muda",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P22",
+    "cena": "corte",
+    "dur_s": 5.9,
+    "mudancas": 13,
+    "maior_intervalo_sem_mudanca_s": 1.33,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P23",
+    "cena": "banheiro",
+    "dur_s": 2.02,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.04,
+    "tipos": [
+     "atuação",
+     "estado",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P24",
+    "cena": "corte",
+    "dur_s": 3.6,
+    "mudancas": 9,
+    "maior_intervalo_sem_mudanca_s": 1.29,
+    "tipos": [
+     "enquadramento muda",
+     "estado",
+     "fusão",
+     "rótulo"
+    ]
+   },
+   {
+    "plano": "P24b",
+    "cena": "corte",
+    "dur_s": 2.67,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 1.17,
+    "tipos": [
+     "corte",
+     "enquadramento muda",
+     "estado",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P25",
+    "cena": "banheiro",
+    "dur_s": 4.22,
+    "mudancas": 8,
+    "maior_intervalo_sem_mudanca_s": 1.65,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P26",
+    "cena": "banheiro",
+    "dur_s": 2.37,
+    "mudancas": 6,
+    "maior_intervalo_sem_mudanca_s": 1.52,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P27",
+    "cena": "quadro",
+    "dur_s": 2.51,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 1.16,
+    "tipos": [
+     "atuação",
+     "fusão",
+     "texto"
+    ]
+   },
+   {
+    "plano": "P28",
+    "cena": "quadro",
+    "dur_s": 2.49,
+    "mudancas": 5,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P29",
+    "cena": "banheiro",
+    "dur_s": 3.01,
+    "mudancas": 3,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P30",
+    "cena": "banheiro",
+    "dur_s": 4.49,
+    "mudancas": 7,
+    "maior_intervalo_sem_mudanca_s": 1.46,
+    "tipos": [
+     "atuação",
+     "corte",
+     "enquadramento muda",
+     "estado"
+    ]
+   },
+   {
+    "plano": "P31",
+    "cena": "banheiro",
+    "dur_s": 4.95,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "fusão"
+    ]
+   },
+   {
+    "plano": "P32",
+    "cena": "banheiro",
+    "dur_s": 5.69,
+    "mudancas": 4,
+    "maior_intervalo_sem_mudanca_s": 2.0,
+    "tipos": [
+     "atuação",
+     "corte"
+    ]
+   }
+  ],
+  "n_planos": 39,
+  "cortes_e_fusoes": 39,
+  "duracao_media_plano_s": 3.77,
+  "maior_intervalo_sem_mudanca_s": 2.67,
+  "trechos_acima_de_4s": [],
+  "eventos": 215
+ }
+}

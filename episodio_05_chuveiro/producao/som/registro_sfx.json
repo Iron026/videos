@@ -1552,6 +1552,7 @@
   "atribuicao_exigida": false,
   "sha256": "960093c7562cac484e003a7c05ae8bc9ed00141d31fd27f9b0c38320d8774e0b",
   "papeis": [
+   "choque",
    "choque_real"
   ],
   "consulta": "electrical spark recording",
@@ -1580,6 +1581,7 @@
   "atribuicao_exigida": false,
   "sha256": "74a617d66f2e54a7af5fab107ca4fff2a55a81c34d986091616538fc2cf7ebd7",
   "papeis": [
+   "choque",
    "choque_real"
   ],
   "consulta": "electrical spark recording",
@@ -1976,6 +1978,800 @@
    "rustle",
    "sfx",
    "sound"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "536793",
+  "titulo": "Spark Electric SFX 200927_0054.wav",
+  "autor": "szegvari",
+  "url_pagina": "https://freesound.org/people/szegvari/sounds/536793/",
+  "url_arquivo": "https://cdn.freesound.org/previews/536/536793_2282212-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "103c7ddd3e8cef1e55cdf9d9e682fa578a706dd9867a95f45dbb1fb34de09cef",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electric spark",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "Ambiance",
+   "Ambience",
+   "Ambient",
+   "Atmosphere",
+   "Audio",
+   "Cartoon",
+   "Cinematic",
+   "Electric",
+   "Film",
+   "Foley",
+   "Horror",
+   "Movie",
+   "SFX",
+   "Scary",
+   "Sound",
+   "Sound-Design",
+   "Spark",
+   "Suspense"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "522690",
+  "titulo": "Electricity, Arcs, Sparks, long",
+  "autor": "julianmateo_",
+  "url_pagina": "https://freesound.org/people/julianmateo_/sounds/522690/",
+  "url_arquivo": "https://cdn.freesound.org/previews/522/522690_11584853-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "1e17e8c2036f21f07cb68ded7b112630fac3ab58902038a2c1bbb52667cd4675",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electric spark",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "buzz",
+   "electric",
+   "electricity",
+   "spark",
+   "sparks"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "189630",
+  "titulo": "Spark",
+  "autor": "elliott.klein",
+  "url_pagina": "https://freesound.org/people/elliott.klein/sounds/189630/",
+  "url_arquivo": "https://cdn.freesound.org/previews/189/189630_2816253-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "73081928ac0a508c07d1dfd984ebc9e6418e516b8401f377bdc93174a77c1ac7",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electric spark",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "electric",
+   "mosquito-zapper",
+   "spark",
+   "static",
+   "zap"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "171378",
+  "titulo": "Microwave Powers Up and Short-Circuits",
+  "autor": "JakIsDead",
+  "url_pagina": "https://freesound.org/people/JakIsDead/sounds/171378/",
+  "url_arquivo": "https://cdn.freesound.org/previews/171/171378_2108635-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "e66eb8ccd8878432dd55849690a03c8ce89ff7d77206f39ae1a14c6cd398bc8d",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "short circuit",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "circuit",
+   "electronic",
+   "failure",
+   "microwave",
+   "old",
+   "power",
+   "short",
+   "short-circuit",
+   "shortcircuit",
+   "technology"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "413405",
+  "titulo": "Short Circuit",
+  "autor": "flood-mix",
+  "url_pagina": "https://freesound.org/people/flood-mix/sounds/413405/",
+  "url_arquivo": "https://cdn.freesound.org/previews/413/413405_7723777-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "ab8916494ceb73238d4035ef0fe2e3f7bbc4f92a87d10ac2ea75b5a6f907eecf",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "short circuit",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "circuit",
+   "communication",
+   "computer",
+   "digital",
+   "electronic",
+   "glitchy",
+   "loop",
+   "lost",
+   "pad",
+   "short",
+   "sound-design",
+   "synth"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "455680",
+  "titulo": "clothing rip tear fabric various long short or electric short circuit crackle zap or masking tape.flac",
+  "autor": "kyles",
+  "url_pagina": "https://freesound.org/people/kyles/sounds/455680/",
+  "url_arquivo": "https://cdn.freesound.org/previews/455/455680_612689-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "534e4f961d04e8c45882f264bc4896ae6ec267e28e832de36695198a4d954900",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "short circuit",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "circuit",
+   "clothing",
+   "crackle",
+   "electric",
+   "fabric",
+   "long",
+   "masking",
+   "or",
+   "rip",
+   "short",
+   "tape",
+   "tear",
+   "zap"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "884358",
+  "titulo": "Circuit short",
+  "autor": "CAT-FOX_ALEX",
+  "url_pagina": "https://freesound.org/people/CAT-FOX_ALEX/sounds/884358/",
+  "url_arquivo": "https://cdn.freesound.org/previews/884/884358_17675683-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "28a9336c94331b6c7b0cd82feccf1808ccb4107c16480c2eabd127b45ba3b6d4",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "short circuit",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "Applience",
+   "Circuit",
+   "Click",
+   "Electricity",
+   "Shock",
+   "Synthetic",
+   "TV",
+   "short"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "867585",
+  "titulo": "Electric Arcs, Relays and Transformer Hum — by GLORB",
+  "autor": "bassimat",
+  "url_pagina": "https://freesound.org/people/bassimat/sounds/867585/",
+  "url_arquivo": "https://cdn.freesound.org/previews/867/867585_15636277-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "f6e80114981c5c35dfa592b267ddd6e7d1e314fecf9363e7be6d170db28fc771",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electric arc",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "arc",
+   "charge",
+   "electric",
+   "electricity",
+   "generative",
+   "glorb",
+   "hum",
+   "procedural",
+   "python",
+   "relay",
+   "sound-design",
+   "spark",
+   "synthesizer",
+   "transformer",
+   "voltage"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "396240",
+  "titulo": "Welding_Electric Sparks.wav",
+  "autor": "weaveofkev",
+  "url_pagina": "https://freesound.org/people/weaveofkev/sounds/396240/",
+  "url_arquivo": "https://cdn.freesound.org/previews/396/396240_453602-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "ffd8e3cc4eebf2ea6676ac694755f697899f6386eb3ef74dcef2bd4dc947dd3e",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electric arc",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "arc",
+   "binaural",
+   "electric",
+   "electrode",
+   "heat",
+   "high",
+   "metal",
+   "shock",
+   "sparks",
+   "tools",
+   "voltage",
+   "welding"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "393823",
+  "titulo": "Electric Zap Light",
+  "autor": "Wakerone",
+  "url_pagina": "https://freesound.org/people/Wakerone/sounds/393823/",
+  "url_arquivo": "https://cdn.freesound.org/previews/393/393823_7399650-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "820228ff0defad7fac41a85acb0b21f88a0c36f26facf07d2f796750d2507781",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electric arc",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "Arc",
+   "Buzz",
+   "Buzzing",
+   "Electric",
+   "Magnetic",
+   "Power"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "152706",
+  "titulo": "Electricity crackling close to an electrical post in the desert of Atacama (Chile)",
+  "autor": "felix.blume",
+  "url_pagina": "https://freesound.org/people/felix.blume/sounds/152706/",
+  "url_arquivo": "https://cdn.freesound.org/previews/152/152706_1661766-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "daf33bca63981a0e76da005bf13f8d662be04f389b27111ce8729572ba16810b",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electrical crackle",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "CAM120126T016",
+   "atacama",
+   "blume",
+   "chile",
+   "crackle",
+   "crackling",
+   "desert",
+   "electrical",
+   "electricity",
+   "felix",
+   "post",
+   "sound",
+   "thalamus-lab"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "814061",
+  "titulo": "ELECMisc-INT_NOISES-Electrical Hums And Crackles Of A Light Fixture With A Loose Light Bulb_YMLT_NONE_08982261",
+  "autor": "YouMightLikeThis",
+  "url_pagina": "https://freesound.org/people/YouMightLikeThis/sounds/814061/",
+  "url_arquivo": "https://cdn.freesound.org/previews/814/814061_16787921-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "e5f7dfb298cfa36b4fce0572db3ccbef7233c7c761f88f36981027d95dcfb89f",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electrical crackle",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "buzz",
+   "crackle",
+   "electric",
+   "electrical",
+   "electricity",
+   "fluorescent",
+   "hum",
+   "light",
+   "pop"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "875011",
+  "titulo": "Electrical Static - crackles and pops",
+  "autor": "cb9382",
+  "url_pagina": "https://freesound.org/people/cb9382/sounds/875011/",
+  "url_arquivo": "https://cdn.freesound.org/previews/875/875011_19181807-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "c103fa9f0ea4be5613915b2f58e91c78102a7460e6ea70d125c38d7fc1122a2c",
+  "papeis": [
+   "choque"
+  ],
+  "consulta": "electrical crackle",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "crackle",
+   "crackles",
+   "dust",
+   "electric",
+   "electric-noise",
+   "electrical",
+   "error",
+   "headphone-jack",
+   "noise",
+   "pop",
+   "pops",
+   "record",
+   "scratched",
+   "static",
+   "surface-noise",
+   "turntable",
+   "vinyl"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "657175",
+  "titulo": "ENCHENDO BALDE - GOTAS DE AGUA-Filling Bucket - Drops of Water.wav",
+  "autor": "levi_cunha",
+  "url_pagina": "https://freesound.org/people/levi_cunha/sounds/657175/",
+  "url_arquivo": "https://cdn.freesound.org/previews/657/657175_14124622-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "9c156913088c87c1b4de2415c262364dfe3ef7e0a62e12ee0de37ee5807fa8a8",
+  "papeis": [
+   "recipiente"
+  ],
+  "consulta": "water filling bucket",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "Bucket",
+   "Drink",
+   "Drops",
+   "Enchendo",
+   "Filling",
+   "Human",
+   "Liquid",
+   "Water",
+   "balde",
+   "de"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "384181",
+  "titulo": "Filling bucket with water",
+  "autor": "XiiiSamples",
+  "url_pagina": "https://freesound.org/people/XiiiSamples/sounds/384181/",
+  "url_arquivo": "https://cdn.freesound.org/previews/384/384181_7109435-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "63937593d09cc8328899e1bcd5b6e101f010211911d1d4c1f7d12909dda16499",
+  "papeis": [
+   "recipiente"
+  ],
+  "consulta": "water filling bucket",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "bathroom",
+   "bucket",
+   "can",
+   "canister",
+   "field-recording",
+   "fill",
+   "filling",
+   "pot",
+   "shower",
+   "water"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "378314",
+  "titulo": "water filling",
+  "autor": "13F_Panska_Koprivikova_Klara",
+  "url_pagina": "https://freesound.org/people/13F_Panska_Koprivikova_Klara/sounds/378314/",
+  "url_arquivo": "https://cdn.freesound.org/previews/378/378314_7020096-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "80b64b610076e9f138030f65501c4f3eeeef26f6b250f4b61ffc8482133d459b",
+  "papeis": [
+   "recipiente"
+  ],
+  "consulta": "water filling bucket",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "bucket",
+   "filling",
+   "liquid",
+   "steam",
+   "water"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "816925",
+  "titulo": "pouring water in metal container",
+  "autor": "MeanRaccoon",
+  "url_pagina": "https://freesound.org/people/MeanRaccoon/sounds/816925/",
+  "url_arquivo": "https://cdn.freesound.org/previews/816/816925_10956972-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "044c0e8425dabd255780d201e38f18f4d9e258ca67e63046a30b40f11860d99d",
+  "papeis": [
+   "recipiente"
+  ],
+  "consulta": "pouring water container",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "container",
+   "few",
+   "liquid",
+   "metal",
+   "pouring",
+   "water"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "816924",
+  "titulo": "pouring water from plastic bottle in metal container",
+  "autor": "MeanRaccoon",
+  "url_pagina": "https://freesound.org/people/MeanRaccoon/sounds/816924/",
+  "url_arquivo": "https://cdn.freesound.org/previews/816/816924_10956972-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "9ce1cd12c8e6ffdab1363f02776d37b064d0b74cf96de860a72dac09cba1882a",
+  "papeis": [
+   "recipiente"
+  ],
+  "consulta": "pouring water container",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "container",
+   "liquid",
+   "metal",
+   "pouring",
+   "water"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "816926",
+  "titulo": "pouring water in plastic container",
+  "autor": "MeanRaccoon",
+  "url_pagina": "https://freesound.org/people/MeanRaccoon/sounds/816926/",
+  "url_arquivo": "https://cdn.freesound.org/previews/816/816926_10956972-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "6378c4aeae11e955dcb683f38a1c37cc11d7ddf6d3a84f4e17451226d1fddf1a",
+  "papeis": [
+   "recipiente"
+  ],
+  "consulta": "pouring water container",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "container",
+   "liquid",
+   "plastic",
+   "pouring",
+   "water"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "235615",
+  "titulo": "Metal Cabinet Closed",
+  "autor": "vmgraw",
+  "url_pagina": "https://freesound.org/people/vmgraw/sounds/235615/",
+  "url_arquivo": "https://cdn.freesound.org/previews/235/235615_4028838-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "07c28758986ddee61b41a4f3ecc64b78dff12a13c4654fc0039d4fb6aa267e00",
+  "papeis": [
+   "quadro"
+  ],
+  "consulta": "metal cabinet door close",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "cabinet",
+   "close",
+   "closed",
+   "door",
+   "household",
+   "metal",
+   "metal-cabinet-closed",
+   "thin",
+   "thin-metal"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "713574",
+  "titulo": "squeaky-metal-cabinet-door",
+  "autor": "Exarchik",
+  "url_pagina": "https://freesound.org/people/Exarchik/sounds/713574/",
+  "url_arquivo": "https://cdn.freesound.org/previews/713/713574_487336-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "840d0cfcd7bf3ed71532a57bc164ddccfee3de8e3d32e5781b18903d036ef26e",
+  "papeis": [
+   "quadro"
+  ],
+  "consulta": "metal cabinet door close",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "cabinet",
+   "close",
+   "closing",
+   "door",
+   "metal",
+   "metallic",
+   "open",
+   "opening",
+   "squeaky"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "403539",
+  "titulo": "Cabinet_Door_Metal_Plastic_Open_Close.wav",
+  "autor": "LamaMakesMusic",
+  "url_pagina": "https://freesound.org/people/LamaMakesMusic/sounds/403539/",
+  "url_arquivo": "https://cdn.freesound.org/previews/403/403539_3012788-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "739da4a22caf9d9782c160cdc505cf9ffda0664682b67cda0fd0c688b32f118b",
+  "papeis": [
+   "quadro"
+  ],
+  "consulta": "metal cabinet door close",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "cabinet",
+   "close",
+   "closing",
+   "door",
+   "metal",
+   "open",
+   "opening",
+   "plastic"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "658069",
+  "titulo": "Metal door on Electrical Panel opening and closing.",
+  "autor": "Tom_Kaszuba",
+  "url_pagina": "https://freesound.org/people/Tom_Kaszuba/sounds/658069/",
+  "url_arquivo": "https://cdn.freesound.org/previews/658/658069_11673893-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "fcc8472e05fbd3e4d3e6b109db9e0f72b2260ecb1f4af0db45025eec4e2e05ac",
+  "papeis": [
+   "quadro"
+  ],
+  "consulta": "electrical panel door",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "impact",
+   "metal",
+   "metal-door",
+   "metallic",
+   "sound-effects"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "380697",
+  "titulo": "Plastic Straw sliding through cup lid.wav",
+  "autor": "vckhaze",
+  "url_pagina": "https://freesound.org/people/vckhaze/sounds/380697/",
+  "url_arquivo": "https://cdn.freesound.org/previews/380/380697_167075-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "31513676bfccb1e42628951997fc27349f49a133aef0d570e905d1f8ecf04add",
+  "papeis": [
+   "tampa"
+  ],
+  "consulta": "plastic lid slide",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "coke",
+   "cup",
+   "foley",
+   "plastic",
+   "squeak",
+   "straw"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "609250",
+  "titulo": "Journey To The Interweb",
+  "autor": "Aemyn",
+  "url_pagina": "https://freesound.org/people/Aemyn/sounds/609250/",
+  "url_arquivo": "https://cdn.freesound.org/previews/609/609250_1445263-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "57f4d4664e8dd6c80410cc1bc1541eabdf02f0512e15c7d81122c1dbef22e86e",
+  "papeis": [
+   "tampa"
+  ],
+  "consulta": "plastic lid slide",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "ambience",
+   "ambient",
+   "atmosphere",
+   "electronic",
+   "experimental",
+   "extreme",
+   "noise",
+   "processed",
+   "soundscape",
+   "weird"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "634160",
+  "titulo": "Remove Knife with Plastic Cover from Drawer",
+  "autor": "Erbsland-Music",
+  "url_pagina": "https://freesound.org/people/Erbsland-Music/sounds/634160/",
+  "url_arquivo": "https://cdn.freesound.org/previews/634/634160_522747-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "f5b509d4522d2045098f2b44783150637877c7b95d2a38b93ac99c3168691bd6",
+  "papeis": [
+   "tampa"
+  ],
+  "consulta": "plastic cover remove",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "cover",
+   "drawer",
+   "erbsland",
+   "erbsland-music",
+   "field-recording",
+   "glide",
+   "high-quality",
+   "kitchen",
+   "knife",
+   "metal",
+   "noise",
+   "plastic",
+   "remove",
+   "slide",
+   "stereo"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "522200",
+  "titulo": "HeavyPlasticCrinkle.wav",
+  "autor": "fthrll",
+  "url_pagina": "https://freesound.org/people/fthrll/sounds/522200/",
+  "url_arquivo": "https://cdn.freesound.org/previews/522/522200_3717585-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "30b8a8fd0770d2b3a51864b8da7998f33fbf311a65279fe927271695bebdd744",
+  "papeis": [
+   "tampa"
+  ],
+  "consulta": "plastic cover remove",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "cover",
+   "crinkle",
+   "crumple",
+   "plastic",
+   "plastic-sheeting",
+   "polythene",
+   "remove",
+   "sheet"
+  ],
+  "licenca_conferida_em": "2026-12-11",
+  "obs": "prévia pública MP3 128 kb/s (o original exige login)"
+ },
+ {
+  "id": "506534",
+  "titulo": "Calculator_Slide_Frontcover_Fast.wav",
+  "autor": "nodzSound",
+  "url_pagina": "https://freesound.org/people/nodzSound/sounds/506534/",
+  "url_arquivo": "https://cdn.freesound.org/previews/506/506534_5493542-hq.mp3",
+  "licenca": "CC0 1.0",
+  "atribuicao_exigida": false,
+  "sha256": "5db62e0b6b3d9eeb9adcc7a9428c11da1988490914e8dfe8b1515dd6e1c77d65",
+  "papeis": [
+   "tampa"
+  ],
+  "consulta": "plastic cover remove",
+  "descricao": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?",
+  "etiquetas": [
+   "calculator",
+   "click",
+   "cover",
+   "fast",
+   "foley",
+   "plastic",
+   "slide",
+   "ui-sound"
   ],
   "licenca_conferida_em": "2026-12-11",
   "obs": "prévia pública MP3 128 kb/s (o original exige login)"
