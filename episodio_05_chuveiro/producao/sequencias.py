@@ -222,7 +222,7 @@ def abertura():
     P.expr(T('como', 9.79), 0.5, 'curioso'); P.cabeca(10.2, 0.6, roll=0.14)
     # mão no queixo com a ESQUERDA (lado oposto à câmera do P04, que fica acima e à direita dele): o braço direito subindo passava
     # perto da lente (cotovelo a 6 %/quadro na tela). A direita vai à cintura depois (escalonado).
-    P.mao(1, 10.2, 1.6, corpo([0.03, 1.44, 0.19], [-0.25, 0.95, -0.15], [-0.3, 0.2, -1]), 'suave', arco=0.0)   # no queixo, trajeto reto
+    P.mao(1, 10.2, 1.6, corpo([0.02, 1.41, 0.13], [-0.15, 0.95, 0.1], [-0.2, 0.1, -1], polo=[0.15, -1, 0.2]), 'suave', arco=0.0)   # no queixo, trajeto reto; cotovelo embaixo, junto ao corpo (sem polo ia para fora na altura do ombro)
     P.dedos(1, 10.6, 0.45, 'punho')
     P.mao(0, 11.5, 1.2, corpo([-0.215, 0.99, 0.0], [-0.25, -0.7, 0.65], [1, 0, 0]), 'suave')     # mão na cintura (pose de quem pensa)
     P.d['contatoCorpo'] += [[11.4, 15.7, 1], [12.3, 15.7, 0]]
