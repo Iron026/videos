@@ -56,3 +56,6 @@ Formato: problema → causa → solução → prevenção. Só o que vale para o
 29. **Vistas de teste não podem mudar a ação.** "Olhar para a câmera" usava a câmera do teste. O alvo tem de ser da produção (ponto fixo).
 30. **Retomada de um evento:** reapresentar o trecho em tempo de origem com tratamento visual, e não repetir o evento no presente.
 31. **Comentário `//` no meio da linha** voltou a comentar o resto dela (controles_negativos.mjs). Prevenção: em edições automáticas, usar `/* */`.
+32. **A verificação de salto do render é um bom detector de animação ruim em close.** As três paradas do P01 eram defeitos reais (clarão oscilando, reação toda no mesmo quadro, pelve aos trancos), não falsos positivos. Medir a trilha na tela (NDC por quadro) antes de mexer.
+33. **Passo realista tem restrições físicas que a IK não impõe sozinha:** nunca os dois pés no ar; transferência de peso em volta da pisada; a pelve baixa quando a base alarga. Sem isso, a perna estica além do alcance e arrasta o pé plantado.
+34. **Escalonar a reação** (contração → rosto → mãos) é sobreposição de ação e também tira o "salto de imagem" de um quadro.

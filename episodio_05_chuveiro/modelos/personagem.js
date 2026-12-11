@@ -10,7 +10,7 @@
 // Convenções: metros, y para cima; com yaw = 0 o personagem olha para +z. Lado DIREITO = −x local. Índice 0 = direito.
 // API: criarPersonagem(THREE, variante) → { grupo, posar(estado), ancoras, D, s, V, materiais, esqueleto, diag }
 //   estado = { pose: {...} (ver atuacao.js: posePadrao), rosto: {...}, olhar: [x,y,z]|null, choque: 0..1, t }
-import { criarEsqueleto, criarSolver } from './rig.js';
+import { criarEsqueleto, criarSolver, LIMITES } from './rig.js';
 
 export const ROSTO_NEUTRO = {
   palpebra: 0.08, sorriso: 0.45, boca: 0, bocaForma: 'O', sobrancelha: [0, 0], sobrancelhaAng: [0, 0], pupila: 1, arrepio: 0,
@@ -199,6 +199,15 @@ export function criarPersonagem(THREE, variante = 'banhista', extra = {}) {
     E.raiz.position.set(rz.x, 0, rz.z); E.raiz.rotation.set(0, rz.yaw, 0);
     const pv = p.pelve || {};
     E.pelve.position.set(pv.dx ?? 0, D.yQuadril + (pv.dy ?? 0), pv.dz ?? 0); eul(E.pelve, pv.pitch ?? 0, pv.yaw ?? 0, pv.roll ?? 0);
+    // alcance das pernas: com a base larga (meio de um passo lateral) a pelve na altura de pé não alcança os dois pés e o IK
+    // arrastaria o pé plantado. A pelve baixa o necessário (joelhos flexionam), função contínua das posições → sem salto.
+    if (p.pes) {
+      E.raiz.updateMatrixWorld(true); let baixa = 0; const Lm = (D.coxa + D.canela) * LIMITES.alcance * 0.995;
+      for (let i = 0; i < 2; i++) { const pe = p.pes[i]; if (!pe) continue;
+        const q = SV.pMundo(E.coxa[i]), dh = Math.hypot(q.x - pe.x, q.z - pe.z), dv = q.y - ((pe.y ?? 0) + D.tornozelo);
+        if (dh < Lm) baixa = Math.max(baixa, dv - Math.sqrt(Lm * Lm - dh * dh)); }
+      if (baixa > 0) E.pelve.position.y -= baixa;
+    }
     const cl = p.coluna || {}, fl = cl.flexao ?? 0, la = cl.lateral ?? 0, to = cl.torcao ?? 0, resp = p.respira ?? 0;
     eul(E.lombar, fl * 0.55, to * 0.4, la * 0.5); eul(E.peito, fl * 0.45 - resp * 0.02, to * 0.6, la * 0.5);
     torax.scale.set(1 + resp * 0.012, 1, 1 + resp * 0.02);   // respiração só na malha do tórax (escalar o osso escalaria braços e cabeça)
@@ -292,7 +301,7 @@ export function criarPersonagem(THREE, variante = 'banhista', extra = {}) {
     }
     ancorar();
     // clarão do choque: emissivo frio fraco no contorno (pele) — só no defeito
-    const flash = Math.max(0, ch) * (0.55 + 0.45 * Math.sin(t * 40));
+    const flash = 0.3 * Math.max(0, ch);   // v6: brilho leve e contínuo no envelope (a oscilação a 40 rad/s piscava e, em close, a pele inteira mudava de tom num quadro)
     Mt.pele.emissive.setRGB(0.1 * flash, 0.11 * flash, 0.16 * flash);
   }
   // âncoras (mundo) — também chamadas pelos testes depois de uma mutação proposital (controles negativos)

@@ -47,11 +47,21 @@ export function avaliar(THREE, dados, t, objetos = {}) {
   // ---------- pés e passos ----------
   const pes = (dados.pes?.ini || [[-0.12, 0, 0], [0.12, 0, 0]]).map(p => ({ x: p[0], z: p[1], yaw: p[2], y: 0, pitch: 0 }));
   let pesoPasso = 0;                                                    // −1 apoio no pé esquerdo … +1 apoio no direito
-  for (const [t0, t1, i, alvo, alt] of dados.pes?.passos || []) {
-    // transferência de peso: envelope contínuo que começa 0,12 s antes do pé sair e se desfaz depois que ele pousa
-    // (soma de todos os passos: sem degrau quando um passo começa antes do anterior terminar)
-    const envP = cl((t - (t0 - 0.12)) / 0.12) * (1 - cl((t - t1) / 0.18));
-    pesoPasso += (i === 0 ? -1 : 1) * envP * envP * (3 - 2 * envP);
+  // pés "vistos pela pelve": cada pé conta para o centro do corpo numa janela estendida (da saída do pé até o assentamento,
+  // 0,18 s depois do pouso), não só no voo do pé. Assim passos seguidos somam um deslocamento ÚNICO e contínuo do quadril
+  // (antes: a pelve seguia o ponto médio dos pés e andava aos trancos, 33 mm/quadro, parava e dava outro tranco)
+  const pesC = pes.map(f => ({ ...f }));
+  for (const [t0, t1, i, alvo, alt, pre = 0.12] of dados.pes?.passos || []) {
+    const a0 = t0, a1 = t1 + 0.18; if (t <= a0) continue;   // começa quando o pé sai (antes disso a perna de apoio esticaria além do alcance)
+    const kC = CURVAS.suave(cl((t - a0) / (a1 - a0))), fc = pesC[i], dc = { ...fc };
+    fc.x = lerp(dc.x, alvo[0], kC); fc.z = lerp(dc.z, alvo[1], kC);
+  }
+  for (const [t0, t1, i, alvo, alt, pre = 0.12] of dados.pes?.passos || []) {
+    // transferência de peso: envelope contínuo que começa `pre` s antes do pé sair (0,12 s por padrão; 0,25 s no 1º passo
+    // de um deslocamento) e se desfaz depois que ele pousa (soma de todos os passos: sem degrau quando um passo começa antes
+    // do anterior terminar)
+    const sE = x => x * x * (3 - 2 * x), envP = sE(cl((t - (t0 - pre)) / pre)) * (1 - sE(cl((t - t1) / 0.2)));   // subida e soltura suaves
+    pesoPasso += (i === 0 ? -1 : 1) * 0.6 * envP;   // em passo (transferência dinâmica) o centro de massa não chega todo sobre o pé
     if (t <= t0) continue;
     const u = cl((t - t0) / (t1 - t0)), k = CURVAS.suave(u), f = pes[i];
     const de = { ...f };
@@ -64,15 +74,15 @@ export function avaliar(THREE, dados, t, objetos = {}) {
     (a, b, k) => { const o = { ...a }; for (const c in b) o[c] = mix(a[c] ?? (Array.isArray(b[c]) ? b[c].map(() => 0) : 0), b[c], k); return o; });
   const yaw = corpo.yaw;
   const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), lt = V(Math.cos(yaw), 0, -Math.sin(yaw));
-  const meio = V((pes[0].x + pes[1].x) / 2, 0, (pes[0].z + pes[1].z) / 2);
+  const meio = V((pesC[0].x + pesC[1].x) / 2, 0, (pesC[0].z + pesC[1].z) / 2);
   // balanço sutil (ação secundária) e peso: a pelve vai sobre o pé de apoio
   const balanco = (dados.balanco ?? 1) * 0.006 * Math.sin(2 * Math.PI * t / 7.3 + sem);
   const peso = Math.max(-1, Math.min(1, corpo.peso + pesoPasso));
   // peso < 0 → sobre o pé esquerdo (1); peso > 0 → sobre o direito (0). Contínuo: a pelve vai ao longo da linha entre os pés
-  const desloc = V(pes[0].x - pes[1].x, 0, pes[0].z - pes[1].z).multiplyScalar(0.19 * peso);
+  const desloc = V(pesC[0].x - pesC[1].x, 0, pesC[0].z - pesC[1].z).multiplyScalar(0.19 * peso);
   // ---------- choque (contração breve) ----------
   let env = 0;
-  for (const [t0, d] of dados.choque || []) { const e = cl((t - t0) / 0.05) * (1 - cl((t - t0 - d) / 0.3)); env = Math.max(env, e); }
+  for (const [t0, d] of dados.choque || []) { const e0 = cl((t - t0) / 0.16), e = e0 * e0 * (3 - 2 * e0) * (1 - cl((t - t0 - d) / 0.3)); /* subida em 0,16 s (≈5 quadros; pico do sobressalto ~150 ms), suave: reflexo rápido sem salto de imagem */ env = Math.max(env, e); }
   const vib = env * Math.sin(2 * Math.PI * 7 * t);                     // 7 Hz, pequena (a 30 qps não serrilha)
   // ---------- respiração ----------
   const resp = dobrar(dados.respira, t, { amp: 1, periodo: 3.8 });
@@ -185,7 +195,7 @@ export function avaliar(THREE, dados, t, objetos = {}) {
   rosto.arrepio = Math.max(rosto.arrepio ?? 0, dobrar(dados.arrepio, t, 0));
   return {
     pose: { raiz, pelve, coluna, clav, olharCabeca: alvoCab.toArray(), pesoCabeca: pesoCab, cabeca, bracos, pes, maos, respira: resp.amp * fase },
-    rosto, olhar: olhos.toArray(), choque: env * (0.6 + 0.4 * Math.abs(Math.sin(2 * Math.PI * 7 * t))), t, toalha: !!dados.toalha,
+    rosto, olhar: olhos.toArray(), choque: env, t, /* intensidade contínua: o clarão não alterna quadro a quadro */ toalha: !!dados.toalha,
     _info: { env, pis, pesoPasso, peso },
   };
 }

@@ -1,6 +1,6 @@
 # EP05 — decupagem completa (gerada do storyboard resolvido)
 
-Narração: 146,991 s · vídeo: 4408 quadros a 30 qps (146.93 s) · 32 planos · hash do storyboard `190922cbf421b95d`.
+Narração: 146,991 s · vídeo: 4408 quadros a 30 qps (146.93 s) · 32 planos · hash do storyboard `c6c2fc1201ff2d57`.
 Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calculados das chaves de câmera. Estados físicos do modelo (ciencia/modelo.json).
 
 ## P01 · 0.00–3.27 s (q0–q97, 98 quadros) · cena `banheiro`
@@ -13,8 +13,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | Gancho: ele toma banho, tranquilo; a mão esquerda vai ao registro e ele leva um choque breve (defeito): contração, a mão recua num reflexo, ele sai da água e olha a mão, preocupado. |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano médio (≈ 0.66 m visíveis) |
-| Movimento de câmera | afasta (0.69 → 0.95 m); gira 7° — máx. 0.12°/q, 0.38 %/q |
+| Enquadramento | plano médio (≈ 1.09 m visíveis) |
+| Movimento de câmera | afasta (0.80 → 1.01 m); gira 7° — máx. 0.11°/q, 0.34 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | corte |
@@ -31,8 +31,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | A contradição: mostrar a ÁGUA (jato) e a ELETRICIDADE (fios entrando no mesmo aparelho). |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano médio (≈ 1.15 m visíveis) |
-| Movimento de câmera | afasta (1.29 → 1.56 m) — máx. 0.01°/q, 0.33 %/q |
+| Enquadramento | plano conjunto (≈ 1.40 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.11 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); rótulo «água» → chuveiro_saida; rótulo «eletricidade» → chuveiro_fios |
 | Transição de entrada | fusao_0.6 |
@@ -67,7 +67,7 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | A pergunta: entra fria, sai quente. O personagem põe a mão no jato e sorri com a água quente. |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano médio (≈ 0.68 m visíveis) |
+| Enquadramento | plano médio (≈ 0.72 m visíveis) |
 | Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.02 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); painel «fria»; painel «quente» |
@@ -283,8 +283,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | No banho, ele se vira e fecha um pouco o registro (mesma ação de contato) em "diminui"; o jato afina; ele sente a água e entende em "quente?". |
 | Estado físico | registro 1→0.45, vazão 1→0.45; afirmação: `menos_vazao_mais_quente` |
-| Enquadramento | plano médio (≈ 0.61 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.07 %/q |
+| Enquadramento | plano médio (≈ 0.89 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.05 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | fusao_1 |
@@ -445,7 +445,7 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | RETOMADA (lembrança) do incidente do início, com tratamento visual de lembrança (sem cor, tom quente, moldura): o choque NÃO acontece de novo no presente. |
 | Estado físico | registro 1, vazão 1; afirmação: `choque_nao_e_normal` |
-| Enquadramento | plano médio (≈ 0.71 m visíveis) |
+| Enquadramento | plano médio (≈ 1.13 m visíveis) |
 | Movimento de câmera | fixa |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); painel «Atenção!»; painel «Não é normal» |
@@ -481,8 +481,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | quadro de distribuição, disjuntores, testador + personagem |
 | Ação | Um profissional qualificado examina a instalação (quadro de distribuição) com um testador. Nada de passo a passo de reparo. |
 | Estado físico | —; afirmação: `procurar_profissional` |
-| Enquadramento | plano conjunto (≈ 1.77 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.31 %/q |
+| Enquadramento | plano conjunto (≈ 1.83 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.00°/q, 0.20 %/q |
 | Iluminação | interior: luz difusa + pontual quente |
 | Legendas e indicadores | legenda em blocos (narração); painel «Profissional qualificado» |
 | Transição de entrada | fusao_0.6 |
@@ -499,8 +499,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | quadro de distribuição, disjuntores, testador + personagem |
 | Ação | O profissional vira-se para o morador e faz sinal de positivo em "Pronto!"; o morador sente alívio (ombros caem, sorriso). |
 | Estado físico | —; afirmação: `problema_resolvido` |
-| Enquadramento | plano conjunto (≈ 1.87 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.09 %/q |
+| Enquadramento | plano conjunto (≈ 1.60 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.10 %/q |
 | Iluminação | interior: luz difusa + pontual quente |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | corte |

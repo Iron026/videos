@@ -40,16 +40,20 @@ class Partitura:
     def sem_piscar(s, a, b): s.d['semPiscar'].append([_r(a, 3), _r(b, 3)]); return s
     def piscar(s, t): s.d['piscarExtra'].append(_r(t, 3)); return s
 
-    def passo(s, t0, t1, i, alvo, alt=0.06):
-        s.d['pes']['passos'].append([_r(t0, 3), _r(t1, 3), i, _r(alvo, 4), alt]); return s
+    def passo(s, t0, t1, i, alvo, alt=0.06, pre=0.12):
+        """pre: quanto tempo antes de o pé sair o peso começa a ir para o outro pé (s)."""
+        s.d['pes']['passos'].append([_r(t0, 3), _r(t1, 3), i, _r(alvo, 4), alt, _r(pre, 3)]); return s
 
     def mover(s, t0, dur, centro, yaw, primeiro=0, largura=None, curva_corpo='suave'):
         """Dois passos com transferência de peso (o pé `primeiro` sai antes); o corpo gira junto."""
         largura = largura or s.largura
         alvo = postura(centro, yaw, largura)
         outro = 1 - primeiro
-        s.passo(t0, t0 + dur * 0.55, primeiro, alvo[primeiro])
-        s.passo(t0 + dur * 0.42, t0 + dur, outro, alvo[outro])
+        # 1º passo: o peso vai ao pé de apoio antes (~0,25 s). 2º passo: o peso passa ao pé que acabou de pousar EM VOLTA da
+        # pisada (de 0,35 a 0,6 da duração) e só então o outro pé sai — nunca os dois pés no ar (antes: sobreposição de 0,1 s e
+        # transferência de peso em 3 quadros, o quadril dava um tranco)
+        s.passo(t0, t0 + dur * 0.45, primeiro, alvo[primeiro], pre=0.25)
+        s.passo(t0 + dur * 0.6, t0 + dur, outro, alvo[outro], pre=dur * 0.25)
         s.corpo(t0, dur, curva_corpo, yaw=yaw)
         s.centro, s.yaw = list(centro), yaw
         return s

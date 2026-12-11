@@ -86,6 +86,11 @@ O diagnóstico está em `01_diagnostico.md`. Todo o código é novo e do EP05: n
   - Os passos são explícitos (dois passos por deslocamento), com arco do pé.
   - A transferência de peso é **contínua**: a pelve vai sobre o pé de apoio. Antes, ao começar o segundo passo, o peso trocava de pé em degrau e a pelve saltava 15 cm.
   - O braço solto pende do corpo e acompanha a pelve.
+  - **[revisão da prévia]** O centro do corpo é **contínuo**: cada pé conta para a pelve da saída até 0,18 s depois do pouso. Antes, a pelve seguia o ponto médio dos pés e andava aos trancos (33 mm/quadro, parava, outro tranco).
+  - Nunca os dois pés no ar: o 2º pé sai depois de o 1º pousar; o peso passa ao pé que pousa em volta da pisada (35–60 % da duração). O 1º passo começa a levar o peso 0,25 s antes.
+  - Em passo, a oscilação de peso é 60 % da de apoio (transferência dinâmica).
+  - **Alcance das pernas:** a pelve baixa o necessário para os dois pés plantados ficarem ao alcance (base larga no meio do passo lateral). Sem isso, a IK arrastava o pé (5,2 mm/quadro).
+- **Choque [revisão da prévia].** O envelope sobe em 0,16 s (smoothstep); a reação é escalonada: contração → rosto (+0,02 s) → mãos (+0,05 e +0,1 s), com curva `sai`. O clarão da pele é leve e contínuo, sem oscilar quadro a quadro. O render da prévia parava em P01 (corr 0,842): em close, a pele inteira mudava de tom e tudo começava no mesmo quadro.
 - **Olhar.** Os olhos lideram e a cabeça segue com atraso.
   - Em mudanças grandes (> 45°), os olhos acompanham a cabeça, como numa pessoa (lideram só parte do caminho).
   - Há micro-sacadas pequenas.
