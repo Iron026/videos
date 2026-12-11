@@ -18,7 +18,7 @@
    "equilibrio_max_cm": 0,
    "salto_max_cm": 2.64,
    "expr_max": 0.07,
-   "olhar_fora_max_s": 0.3,
+   "olhar_fora_max_s": 0,
    "sem_piscar_max_s": 1.57,
    "mao_fora_area": 0,
    "rosto_fora": 0,
@@ -27,7 +27,6 @@
    "_rostoQ": 126,
    "salto_onde": "cotovelo0 t=2.47",
    "expr_reflexo_max": 0.12,
-   "olhar_onde": "t=2.33 63°",
    "impureza": 0
   },
   "camera_p26/personagem": {

@@ -18,7 +18,7 @@
    "equilibrio_max_cm": 0,
    "salto_max_cm": 3.52,
    "expr_max": 0.09,
-   "olhar_fora_max_s": 0.23,
+   "olhar_fora_max_s": 0,
    "sem_piscar_max_s": 1.7,
    "mao_fora_area": 0,
    "rosto_fora": 0,
@@ -26,7 +26,6 @@
    "punho_onde": "mão 1 t=0.00",
    "salto_onde": "cotovelo0 t=2.47",
    "expr_reflexo_max": 0.15,
-   "olhar_onde": "t=2.33 60°",
    "impureza": 0
   },
   "lateral/personagem": {
@@ -47,7 +46,7 @@
    "equilibrio_max_cm": 0,
    "salto_max_cm": 3.52,
    "expr_max": 0.09,
-   "olhar_fora_max_s": 0.23,
+   "olhar_fora_max_s": 0,
    "sem_piscar_max_s": 1.7,
    "mao_fora_area": 0,
    "rosto_fora": 0,
@@ -55,7 +54,6 @@
    "punho_onde": "mão 1 t=0.00",
    "salto_onde": "cotovelo0 t=2.47",
    "expr_reflexo_max": 0.15,
-   "olhar_onde": "t=2.33 60°",
    "impureza": 0
   },
   "tres_quartos/personagem": {
@@ -76,7 +74,7 @@
    "equilibrio_max_cm": 0,
    "salto_max_cm": 3.52,
    "expr_max": 0.09,
-   "olhar_fora_max_s": 0.23,
+   "olhar_fora_max_s": 0,
    "sem_piscar_max_s": 1.7,
    "mao_fora_area": 0,
    "rosto_fora": 0,
@@ -84,7 +82,6 @@
    "punho_onde": "mão 1 t=0.00",
    "salto_onde": "cotovelo0 t=2.47",
    "expr_reflexo_max": 0.15,
-   "olhar_onde": "t=2.33 60°",
    "impureza": 0
   },
   "camera_p01/personagem": {
@@ -105,7 +102,7 @@
    "equilibrio_max_cm": 0,
    "salto_max_cm": 3.52,
    "expr_max": 0.09,
-   "olhar_fora_max_s": 0.23,
+   "olhar_fora_max_s": 0,
    "sem_piscar_max_s": 1.7,
    "mao_fora_area": 0,
    "rosto_fora": 0,
@@ -114,7 +111,6 @@
    "_rostoQ": 99,
    "salto_onde": "cotovelo0 t=2.47",
    "expr_reflexo_max": 0.15,
-   "olhar_onde": "t=2.33 60°",
    "impureza": 0
   }
  },

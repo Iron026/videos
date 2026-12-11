@@ -184,7 +184,8 @@ def abertura():
     P.expr(1.7, 0.6, 'preocupado')
     # olha o chuveiro (à esquerda), desconfiado
     Y1 = 1.6
-    P.olhar(2.0, [0.0, 1.84, -0.26], dur=0.45, durCabeca=0.62, atrasoCabeca=0.03, peso=0.85)   # a saída do jato (virada menor: na retomada, a 0,75, o alvo ficava fora do alcance dos olhos)   # mudança grande: os olhos acompanham a cabeça
+    P.olhar(1.85, dict(ref='corpo', p=[0.3, 1.55, 0.4]), durCabeca=0.5, peso=0.8)          # virada grande em DUAS etapas (como uma pessoa):
+    P.olhar(2.2, [0.0, 1.84, -0.26], durCabeca=0.6, atrasoCabeca=0.03, peso=0.85)           # o alvo nunca sai do alcance dos olhos e o giro é suave
     P.mao(0, 1.95, 0.75, corpo([0.13, 1.2, 0.22], [0.9, -0.2, 0.3], [0, 0.3, -1]), 'suave')   # segura o antebraço esquerdo
     P.mao(1, 2.05, 0.75, corpo([0.2, 1.15, 0.2], [0.1, 0.3, 1], [-0.6, 0.3, 0.6]), 'suave')
     # "não começou muito bem!": balança a cabeça devagar, olhando o chuveiro (desaprovação)
