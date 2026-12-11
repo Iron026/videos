@@ -137,8 +137,8 @@ t = plano('P04', A('Mas', 9.4), 'banheiro', 'fusao_0.4', antes_s=0.1,
                     mao0=[[9.3, [0.18, 1.05, 0.3]], [12.3, [0.18, 1.05, 0.3]], [12.9, [0.03, 1.58, -0.22]]],
                     expressoes=[[9.3, 'curioso'], [12.5, 'concentrado'], [13.7, 'feliz']]),
     estado=dict(registro=[[0, 1]], vazao=[[0, 1]], vapor=[[9.3, 0.2], [15.6, 0.6]]),
-    paineis=[painel('fria', 0.3, 0.2, T('fria', 12.39), cor='fria', ancora='chuveiro_braco'),
-             painel('quente', 0.2, 0.62, T('quente', 13.51), cor='quente', ancora='chuveiro_saida')],
+    paineis=[painel('fria', 0.8, 0.12, T('fria', 12.39), cor='fria', ancora='chuveiro_braco'),   # v6: fora da cabeça no novo enquadramento do P04
+             painel('quente', 0.8, 0.3, T('quente', 13.51), cor='quente', ancora='chuveiro_saida')],   # v6: a linha-guia não cruza o rosto
     som='água; mão entrando no jato (gravação real)', aceitacao='"fria" no cano de entrada e "quente" na saída; sem número')
 
 # P05 15,66 — "A resposta está escondida lá dentro."

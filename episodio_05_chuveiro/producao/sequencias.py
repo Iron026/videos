@@ -35,7 +35,7 @@ CAMERAS = {
     'P01': _c(62, (0.95, (0.76, 1.42, -0.3), (0.0, 1.22, -0.17)), (1.65, (0.77, 1.44, -0.1), (-0.22, 1.24, -0.04))),   # v6: a panorâmica acompanha o recuo (0,95–1,65 s, janela escolhida medindo a trilha da cabeça na tela e o salto no render); parada antes e depois. Mesmas posições inicial e final   # frente-esquerda dele: o rosto vira para o registro e depois para o chuveiro DO LADO DA CÂMERA
     'P02': _c(46, (3.28, (0.75, 1.62, 1.25), (-0.1, 1.72, -0.12)), (7.18, (0.8, 1.62, 1.35), (-0.1, 1.72, -0.12))),   # o personagem E o chuveiro no quadro (antes o braço que aponta entrava solto pela borda)
     'P03': _c(40, (7.18, (0.62, 1.58, 0.3), (-0.25, 1.52, 0.0)), (9.3, (0.58, 1.58, 0.26), (-0.25, 1.53, 0.0))),
-    'P04': _c(50, (9.3, (0.44, 1.86, -0.38), (-0.13, 1.5, 0.02)), (15.66, (0.43, 1.85, -0.37), (-0.11, 1.51, 0.02))),   # ponto de vista do chuveiro (fixa): o rosto olhando para cima
+    'P04': _c(58, (9.3, (0.52, 2.02, -0.52), (-0.06, 1.38, 0.04)), (15.66, (0.51, 2.01, -0.5), (-0.05, 1.39, 0.04))),   # v6 rev.: mais aberta (cabeça, tronco e jato); antes, close que cortava a cabeça e punha as etiquetas sobre ela   # ponto de vista do chuveiro (fixa): o rosto olhando para cima
     'P06': _c(40, (18.34, (0.8, 1.4, 0.06), (0.3, 1.12, -0.56)), (21.09, (0.78, 1.39, 0.02), (0.3, 1.12, -0.56))),
     'P16': _c(50, (69.42, (0.74, 1.52, 0.4), (0.12, 1.28, -0.3)), (75.19, (0.73, 1.52, 0.36), (0.1, 1.3, -0.28))),   # junto ao vidro: perfil + registro na ação; rosto 3/4 quando ele se volta
     'P23': _c(40, (108.88, (0.8, 1.4, 0.06), (0.3, 1.12, -0.56)), (110.9, (0.78, 1.39, 0.02), (0.3, 1.12, -0.56))),
@@ -215,11 +215,11 @@ def abertura():
     P.olhar(T('Mas', 9.4), CHUV, durCabeca=0.55, peso=0.9, piscar=True)
     P.mover(9.4, 1.5, C2, Y2, primeiro=1)
     P.expr(T('como', 9.79), 0.5, 'curioso'); P.cabeca(10.2, 0.6, roll=0.14)
-    P.mao(0, 10.45, 0.95, corpo([-0.04, 1.39, 0.16], [0.25, 0.95, -0.15], [0.3, 0.2, -1]), 'suave'); P.dedos(0, 10.6, 0.45, 'punho')
+    P.mao(0, 10.45, 0.95, corpo([-0.03, 1.44, 0.19], [0.25, 0.95, -0.15], [0.3, 0.2, -1]), 'suave')   # no queixo (antes 1,39 m: lia-se como mão no ombro); P.dedos(0, 10.6, 0.45, 'punho')
     P.mao(1, 10.6, 0.7, corpo([0.215, 0.99, 0.0], [0.25, -0.7, 0.65], [-1, 0, 0]), 'suave')     # mão na cintura (pose de quem pensa)
     P.d['contatoCorpo'] += [[10.9, 15.7, 0], [11.0, 15.7, 1]]
     # "água fria em água quente": acompanha a água descendo e volta ao chuveiro
-    P.olhar(T('fria', 12.39) - 0.2, [0.0, 1.3, -0.26], durCabeca=0.6, peso=0.6)
+    P.olhar(T('fria', 12.39) - 0.3, [0.0, 1.5, -0.26], durCabeca=0.9, peso=0.5)   # os olhos descem mais que a cabeça: vista do chuveiro, o rosto continua legível (antes: 1,3 m e 0,6 s trocavam o rosto pelo topo da cabeça e o render parava em P04 q374)
     P.olhar(T('quente', 13.51) - 0.1, CHUV, durCabeca=0.6, peso=0.9)
     P.expr(T('quente', 13.51), 0.5, 'atento'); P.cabeca(13.4, 0.5, roll=-0.06)
     # "em apenas alguns segundos?": olha o espectador, intrigado
