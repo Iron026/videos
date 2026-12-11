@@ -1,18 +1,16 @@
 {
  "_nota": "Gravações escolhidas para a v7 (Freesound, CC0 1.0, licença conferida na página de cada som pelo buscar_freesound.py; registro em registro_sfx.json). Conferência técnica em conferencia_gravacoes.json e fundo_evento.py (saturação 0 %, evento ≥ 45 dB acima do fundo, sem tom contínuo nas camadas contínuas). Trechos = início no arquivo (s), escolhidos pelos picos medidos (analisar_ataques.py).",
  "agua": {
-  "arquivo": "237393.mp3",
+  "arquivo": "744446.mp3",
   "trechos": [
-   6.0,
-   20.0,
-   34.0,
-   50.0,
-   64.0,
-   78.0,
-   92.0,
-   106.0
+   12.0,
+   21.0,
+   30.0,
+   39.0,
+   48.0,
+   57.0
   ],
-  "fonte": "237393 'Shower Running 02.wav' (squareal, CC0) — chuveiro ligado, estável (±2 dB), sem tom (1,6 dB)"
+  "fonte": "744446 'Showering' (callmethefoo, CC0; gravação sem processamento) — chuveiro ligado, estável entre 12 e 66 s (±2 dB), sem cliques, tom 11,6 dB"
  },
  "registro": {
   "arquivo": "870874.mp3",
@@ -70,9 +68,9 @@
   "db": -6.0,
   "abaixa_banda_voz_db": 6.0,
   "fade_in_ms": 0,
-  "fade_out_ms": 0,
+  "fade_out_ms": 1500,
   "segura_pausa_s": 0.6,
-  "funcao": "810857 'Piano Ambience chord progression 82bpm' (CVLTIV8R, CC0) — piano ambiente sem voz e sem bateria; entra aos 2,9 s (depois do susto), uma emenda em cruz no compasso (63,3 s), termina com o final original da faixa no banho tranquilo. Preparada por preparar_musica.py"
+  "funcao": "810857 'Piano Ambience chord progression 82bpm' (CVLTIV8R, CC0) — piano ambiente sem voz e sem bateria; entra aos 2,9 s (depois do susto), uma emenda em cruz no compasso (63,3 s), termina com o final original da faixa no banho tranquilo. Sai em 1,5 s junto com o escurecimento final. Preparada por preparar_musica.py"
  },
  "recusadas": {
   "440993": "chuveiro elétrico brasileiro real, mas com tom contínuo 30 dB acima do espectro (855 Hz)",
@@ -94,7 +92,12 @@
   "341617": "ambiência elétrica ('design', 'glitches')",
   "435294": "tecido: evento só 31,9 dB acima do fundo",
   "481081": "jeans: 28,3 dB acima do fundo e tom em 41 Hz",
-  "369642": "passos em madeira (piso diferente) com tom de 76 Hz"
+  "369642": "passos em madeira (piso diferente) com tom de 76 Hz",
+  "237393": "'Shower Running 02': milhares de transientes tipo clique na gravação (2ª diferença até 1,0 num sinal de −36 dBFS) — o validador acusou 22 cliques na variante A",
+  "802544": "757 cliques/min na gravação",
+  "881463": "cliques (2ª diferença 1,77)",
+  "456838": "76 cliques/min",
+  "237392": "132 cliques/min"
  },
  "passos_descalco": {
   "arquivo": "197404.mp3",

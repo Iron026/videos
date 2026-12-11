@@ -16,7 +16,8 @@ import json, os, subprocess, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 EV = json.load(open(os.path.join(AQUI, 'eventos.json'), encoding='utf-8'))
-B = 'som/biblioteca/'          # relativo a producao/ (o projeto da infra_v2)
+B = 'som/biblioteca/'
+FIM_EP = json.load(open(os.path.join(os.path.dirname(AQUI), 'storyboard_resolvido.json'), encoding='utf-8'))['duracao_s']          # relativo a producao/ (o projeto da infra_v2)
 
 # ------------------------------------------------------------------------------------------------ gravações escolhidas
 # (arquivo, trechos [início no arquivo, s], descrição). Escolha conferida por conferir_gravacoes.py e pela análise de ataques.
@@ -39,6 +40,8 @@ def gerar(variante):
         # cruza com a camada vizinha na troca de plano (Manual v2.2): entra 0,3 s antes (800 ms) e sai 0,6 s depois (1,2 s)
         abre = any(v < 0.01 for t, v in vz[:2]); fecha = vz[-1][1] < 0.01
         ini_c = ini if abre else max(0.0, ini - 0.3); fim_c = fim if fecha else fim + 0.6   # o vídeo começa em 0
+        ultimo = a['t1'] >= FIM_EP - 0.05
+        if ultimo: fim_c = FIM_EP - 0.12                                 # termina junto com o escurecimento final (silêncio no fim)
         dur = fim_c - ini_c
         d = a['dist_m'] * (1.6 if a['retomada'] else 1.0)                 # lembrança: mais distante (mais baixa)
         vmax = max(v for t, v in vz)
@@ -57,7 +60,7 @@ def gerar(variante):
                         sincronia='estado.vazao (0,45) a partir do giro do registro', justificativa='menos água, som mais baixo (−3,5 dB)'))
             continue
         E.append(ef(id=f"agua_{a['plano']}", arquivo=arq, ini_s=o, dur_s=round(dur, 3), instante_s=round(ini_c, 3),
-                    fade_in_ms=int(1000 * (min(0.76, ini - a['t0'] + 0.76) if abre else 0.8)), fade_out_ms=(int(1000 * min(1.2, max(0.4, fim - ini_c - 1))) if fecha else 1200),
+                    fade_in_ms=int(1000 * (min(0.76, ini - a['t0'] + 0.76) if abre else 0.8)), fade_out_ms=(int(1000 * min(1.2, max(0.4, fim - ini_c - 1))) if fecha else (1500 if ultimo else 1200)),
                     distancia_m=d, teto_abaixo_da_voz_lu=teto, plano=a['plano'], fonte_fisica='água do chuveiro' + (' (jatos do modelo em corte)' if a['cena'] != 'banheiro' else ''),
                     acao='chuveiro ligado' + (' (abre com o registro)' if abre else '') + (' (fecha com o registro)' if fecha else ''),
                     sincronia='estado.vazao/jatos do plano > 0 (início/fim seguem a abertura e o fechamento do registro)',

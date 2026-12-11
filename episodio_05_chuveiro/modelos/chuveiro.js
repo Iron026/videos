@@ -136,13 +136,13 @@ export function criarChuveiro(opts = {}) {
   const pfFace = []; for (let k = 0; k <= 24; k++) { const r = 0.0885 * k / 24; pfFace.push(new THREE.Vector2(Math.max(0.0001, r), prof(r))); }
   pfFace.reverse();   // normais para baixo
   const faceT = torno(pfFace, M.espalhador, Math.PI / 2, 'espalhador_furos');
-  const faceF = torno(pfFace, M.espalhador, -Math.PI / 2, 'espalhador_furos', gF);
+  const faceF = torno(pfFace, M.espalhador, -Math.PI / 2, 'espalhador_furos');   // a face do espalhador fica no lugar no corte (como na v6): bicos escuros em movimento estroboscopavam no P30
   const face = faceT;
   const ANEIS = [[0.0, 1], [0.0125, 8], [0.0225, 14], [0.0325, 20], [0.0425, 26], [0.0525, 32], [0.0625, 38], [0.0725, 44], [0.081, 50]];
   const bicos = []; ANEIS.forEach(([r, n], j) => { for (let k = 0; k < n; k++) { const a = (k + (j % 2) * 0.5) / n * Math.PI * 2; bicos.push([r * Math.cos(a), prof(r), r * Math.sin(a)]); } });
   const gBico = new THREE.CylinderGeometry(0.0014, 0.0018, 0.0011, 12); gBico.translate(0, -0.00035, 0);   // 0,9 mm para fora da face
   const gFuro = new THREE.CircleGeometry(0.00062, 10); gFuro.rotateX(Math.PI / 2);
-  for (const [lado, pai] of [[-1, g], [1, gF]]) {
+  for (const [lado, pai] of [[-1, g], [1, g]]) {
     const ps = bicos.filter(([, , z]) => lado < 0 ? z <= 0 : z > 0);
     const imB = new THREE.InstancedMesh(gBico, M.bico, ps.length), imF = new THREE.InstancedMesh(gFuro, M.furo, ps.length);
     imB.name = 'espalhador_bico'; imF.name = 'espalhador_bico_furo'; imB.castShadow = imB.receiveShadow = true;
@@ -157,7 +157,7 @@ export function criarChuveiro(opts = {}) {
   const serr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0016, 0.0105, 0.0012), M.pvc, 24); serr.name = 'porca'; { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
     for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; q.setFromAxisAngle(V(0, 0, 1), a); m4.compose(V(0.0172 * Math.cos(a), 0.104 + 0.0172 * Math.sin(a), -0.0615), q.multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), Math.PI / 2)), V(1, 1, 1)); serr.setMatrixAt(k, m4); } }
   g.add(serr);
-  const canopla = add(new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.006, 40), M.pvc), 'canopla'); canopla.rotation.x = Math.PI / 2; canopla.position.set(0, 0.104, -0.357);
+  const canopla = add(new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.006, 40), M.pvc), 'canopla'); canopla.rotation.x = Math.PI / 2; canopla.position.set(0, 0.104, -0.3545);   // 2,5 mm à frente da parede/da ponta do braço (nada coplanar)
   // fios da instalação (2 fases + terra), unidos por duas abraçadeiras ao braço, entram pelo passa-fio no alto da carcaça
   const tubo = (pts, r, mat, nome, pai = g) => add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p))), 64, r, 10), mat), nome, pai);
   tubo([[0.006, 0.122, -0.356], [0.006, 0.1185, -0.2], [0.006, 0.1185, -0.1], [0.005, 0.117, -0.06], [0.004, 0.1125, -0.032], [0.014, 0.1, -0.022], [0.03, 0.093, -0.027], [0.04, 0.078, -0.023], [0.032, 0.06, -0.016], [0.024, 0.05, -0.012], [0.021, 0.0445, -0.0082]], 0.0021, M.fioPreto, 'fio');

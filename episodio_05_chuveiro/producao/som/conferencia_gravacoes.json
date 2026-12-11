@@ -262,5 +262,13 @@
   "pico_rms_dbfs": -14.9,
   "tom_db": 31.3,
   "tom_hz": 76.2
+ },
+ "744446": {
+  "duracao_s": 78.85,
+  "saturacao_pct": 0.0,
+  "dinamica_db": 17.2,
+  "pico_rms_dbfs": -27.7,
+  "tom_db": 11.6,
+  "tom_hz": 117.2
  }
 }
