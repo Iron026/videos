@@ -196,34 +196,56 @@ export function criarAgua({ origem = [0, 2.0, -0.34], raio = 0.085, n = 1400, co
 
 // ---------------- água em FIOS contínuos (cenas de estúdio, fundo escuro) ----------------
 // Filmado a 30 qps, um jato de chuveiro aparece como fios contínuos (o obturador borra as gotas). Gotas nítidas a ~5 m/s sobre fundo
-// escuro "pulavam" de quadro para quadro (validar.py, camada 3: velocidade em tela). Aqui cada furo vira um fio que segue a MESMA
-// trajetória balística das gotas (v0, g, espalhamento), parado na tela; um brilho suave (baixa frequência, sem translação) dá vida.
-// vazao (0..1): quantos fios aparecem (drawRange, ordem fixa) e a espessura (∝ √vazão).
-export function criarFios({ origem = [0, 0, 0], raio = 0.6, n = 150, alcance = 1.6, espalha = 0.3, raioFio = 0.0035, cor = 0xe8f6fa, opacidade = 0.42 } = {}) {
+// escuro "pulavam" de quadro para quadro (validar.py, camada 3: velocidade em tela). Cada furo vira um fio que segue a MESMA
+// trajetória balística (v0, g, espalhamento), parado na tela.
+// v7: o fio tem VOLUME (tubo de 8 lados que afina e ondula levemente), sai de cada BICO do espalhador (opção `pontos`), e se
+// rompe em gotas alongadas no fim (alturas diferentes por fio: variação controlada); um brilho suave DESCE pelo fio (textura
+// deslizando devagar: mostra o sentido do escoamento sem translação de bordas). Material com reflexo discreto.
+// vazao (0..1): quantos fios aparecem (ordem fixa) e a espessura (∝ √vazão) — mesma regra da v6.
+function texBrilho(px = 128) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = px; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, px); gr.addColorStop(0, '#c8c8c8'); gr.addColorStop(0.35, '#ffffff'); gr.addColorStop(0.55, '#d8d8d8'); gr.addColorStop(1, '#c8c8c8');
+  g.fillStyle = gr; g.fillRect(0, 0, 4, px); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+export function criarFios({ origem = [0, 0, 0], raio = 0.6, n = 150, alcance = 1.6, espalha = 0.3, raioFio = 0.0035, cor = 0xe8f6fa, opacidade = 0.42, pontos = null } = {}) {
   const r = rngSem(197), g = 9.81, v0 = 1.6, T = (-v0 + Math.sqrt(v0 * v0 + 2 * g * alcance)) / g;
-  const pos = [], idx = [], ordem = [], cor4 = [];   // cor4: alfa por vértice (o fio some para baixo)
-  const S = 10, L = 6;          // segmentos ao longo do fio e lados do tubo
-  for (let i = 0; i < n; i++) {
-    const a = r() * Math.PI * 2, rr = raio * Math.sqrt(r()) * 0.92, dx = Math.cos(a) * rr / raio, dz = Math.sin(a) * rr / raio, x0 = Math.cos(a) * rr, z0 = Math.sin(a) * rr;
-    ordem.push(r()); const base = pos.length / 3, comp = 0.55 + 0.45 * r();   // cada fio se rompe numa altura (55–100 % do alcance)
-    for (let s = 0; s <= S; s++) {
-      const tau = T * comp * s / S, y = -v0 * tau - 0.5 * g * tau * tau, x = x0 + dx * espalha * tau, z = z0 + dz * espalha * tau;
-      for (let k = 0; k < L; k++) { const an = k / L * Math.PI * 2, rf = raioFio * (1 - 0.45 * s / S); pos.push(x + Math.cos(an) * rf, y, z + Math.sin(an) * rf); cor4.push(1, 1, 1, 1 - 0.85 * (s / S) ** 1.5); }
+  const pos = [], idx = [], ordem = [], cor4 = [], uv = [], porFioIdx = [];
+  const S = 16, L = 8;          // segmentos ao longo do fio e lados do tubo
+  const bases = pontos ? pontos.map(([x, y, z]) => [x, z, y]) : null;   // cada fio nasce na ponta do seu bico
+  const nF = bases ? bases.length : n;
+  const anel = (x, y, z, rf, a4, v) => { for (let k = 0; k < L; k++) { const an = k / L * Math.PI * 2; pos.push(x + Math.cos(an) * rf, y, z + Math.sin(an) * rf); cor4.push(1, 1, 1, a4); uv.push(k / L, v); } };
+  const liga = (b0, nAneis) => { for (let s = 0; s < nAneis - 1; s++) for (let k = 0; k < L; k++) { const a0 = b0 + s * L + k, a1 = b0 + s * L + (k + 1) % L, c0 = a0 + L, c1 = a1 + L; idx.push(a0, c0, a1, a1, c0, c1); } };
+  for (let i = 0; i < nF; i++) {
+    let x0, z0, y0 = 0; if (bases) { x0 = bases[i][0]; z0 = bases[i][1]; y0 = bases[i][2]; } else { const a = r() * Math.PI * 2, rr = raio * Math.sqrt(r()) * 0.92; x0 = Math.cos(a) * rr; z0 = Math.sin(a) * rr; }
+    const rr = Math.hypot(x0, z0), dx = rr > 1e-6 ? x0 / raio : 0, dz = rr > 1e-6 ? z0 / raio : 0;
+    ordem.push(r()); const i0 = idx.length, comp = 0.55 + 0.45 * r(), grossura = 0.65 + 0.7 * r(), fase = r() * 6.28, ond = 0.15 + 0.2 * r();
+    const ponto = (u) => { const tau = T * comp * u; return [x0 + dx * espalha * tau, y0 - v0 * tau - 0.5 * g * tau * tau, z0 + dz * espalha * tau]; };
+    // parte contínua (0 → 72 % do comprimento): afina e ondula de leve (estático)
+    const b0 = pos.length / 3, NC = S;
+    for (let s = 0; s <= NC; s++) { const u = 0.72 * s / NC, [x, y, z] = ponto(u); const rf = raioFio * grossura * (1 - 0.35 * u) * (1 + ond * 0.25 * Math.sin(u * 22 + fase)); anel(x, y, z, rf, 1 - 0.45 * u, u * 6); }
+    liga(b0, NC + 1);
+    // rompimento: 4 gotas alongadas, espaçadas (alturas diferentes por fio), que somem para baixo
+    for (let k = 0; k < 4; k++) {
+      const u0 = 0.76 + k * 0.06 + 0.012 * r(), u1 = u0 + 0.035 - 0.004 * k, b = pos.length / 3;
+      for (let s = 0; s <= 3; s++) { const u = u0 + (u1 - u0) * s / 3, [x, y, z] = ponto(u); const rf = raioFio * grossura * 0.62 * Math.sin(Math.PI * (0.15 + 0.7 * s / 3)); anel(x, y, z, rf, (0.55 - 0.12 * k), u * 6); }
+      liga(b, 4);
     }
-    for (let s = 0; s < S; s++) for (let k = 0; k < L; k++) { const a0 = base + s * L + k, a1 = base + s * L + (k + 1) % L, b0 = a0 + L, b1 = a1 + L; idx.push(a0, b0, a1, a1, b0, b1); }
+    porFioIdx.push([i0, idx.length]);
   }
   // reordena os fios pela "ordem" (mesma ideia de lim nas gotas): drawRange liga os primeiros k fios
-  const porFio = S * L * 6, ord = [...Array(n).keys()].sort((p, q) => ordem[p] - ordem[q]), idx2 = [];
-  for (const f of ord) for (let j = 0; j < porFio; j++) idx2.push(idx[f * porFio + j]);
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cor4, 4)); geo.setIndex(idx2); geo.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({ color: cor, vertexColors: true, roughness: 0.05, metalness: 0, transparent: true, opacity: opacidade, envMapIntensity: 1.6, depthWrite: false });
+  const ord = [...Array(nF).keys()].sort((p, q) => ordem[p] - ordem[q]), idx2 = [], fimFio = [];
+  for (const f of ord) { const [a, b] = porFioIdx[f]; for (let j = a; j < b; j++) idx2.push(idx[j]); fimFio.push(idx2.length); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cor4, 4));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx2); geo.computeVertexNormals();
+  const mat = new THREE.MeshPhysicalMaterial({ color: cor, vertexColors: true, roughness: 0.04, metalness: 0, transparent: true, opacity: opacidade, envMapIntensity: 1.8, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.03, map: texBrilho() });
   const m = new THREE.Mesh(geo, mat); m.name = 'agua'; m.renderOrder = 1; m.position.set(...origem); m.frustumCulled = false;
   function definir(t, { vazao = 1, corGota = null } = {}) {
     if (corGota !== null) mat.color.set(corGota);
     const k = Math.max(0, Math.min(1, vazao)); m.visible = k > 0.01;
-    geo.setDrawRange(0, Math.round(n * k) * porFio);
+    const nV = Math.round(nF * k); geo.setDrawRange(0, nV > 0 ? fimFio[nV - 1] : 0);
     m.scale.set(0.6 + 0.4 * Math.sqrt(k), 1, 0.6 + 0.4 * Math.sqrt(k));
-    mat.opacity = opacidade * (0.9 + 0.1 * Math.sin(t * 2.1));
+    mat.map.offset.y = t * 0.35;            // brilho descendo devagar (≤ 1 % da altura do fio por quadro)
+    mat.opacity = opacidade * (0.94 + 0.06 * Math.sin(t * 2.1));
   }
   return { malha: m, definir, material: mat };
 }

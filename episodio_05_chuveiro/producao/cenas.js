@@ -176,7 +176,7 @@ export function corte(p, U) {
   const ESC = p.escala_modelo ?? 7;
   const Ch = criarChuveiro(); Ch.grupo.scale.setScalar(ESC); Ch.grupo.position.set(0, 0, 0); s.add(Ch.grupo);
   // jatos de saída (didáticos) abaixo do espalhador, na escala do modelo
-  const agua = criarFios({ origem: [0, -0.003 * ESC, 0], raio: 0.088 * ESC, n: 170, alcance: 1.6, espalha: 0.05 * ESC, raioFio: 0.0024, opacidade: 0.5 }); s.add(agua.malha);   // v3: fios contínuos (gotas nítidas "pulavam" no detector)
+  const agua = criarFios({ origem: [0, 0, 0], raio: 0.088 * ESC, alcance: 1.6, espalha: 0.05 * ESC, raioFio: 0.0042, opacidade: 0.4, pontos: Ch.bicos.map(([x, y, z]) => [x * ESC, y * ESC, z * ESC]) }); s.add(agua.malha);   // v3: fios contínuos; v7: um fio por bico, nascendo na ponta
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ color: 0x0a0f24, opacity: 0.25 })); sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.62; sombra.receiveShadow = true; sombra.name = 'parede_sombra'; s.add(sombra);
   const { cam, atualizar } = cameraDe(p, U);
   const E = p.estado || {};
@@ -235,7 +235,7 @@ export function comparacao(p, U) {
   const ESC = 3.2, X = 0.62, E = p.estado || {};
   const lados = [-1, 1].map((sd, i) => {
     const Ch = criarChuveiro(); Ch.grupo.scale.setScalar(ESC); Ch.grupo.position.set(sd * X, 0.55, 0); s.add(Ch.grupo);   // v2: abaixo dos painéis
-    const ag = criarFios({ origem: [sd * X, 0.55 - 0.003 * ESC, 0], raio: 0.088 * ESC, n: 170, alcance: 1.7, espalha: 0.03 * ESC, raioFio: 0.0024, opacidade: 0.5 }); s.add(ag.malha);
+    const ag = criarFios({ origem: [sd * X, 0.55, 0], raio: 0.088 * ESC, alcance: 1.7, espalha: 0.03 * ESC, raioFio: 0.0036, opacidade: 0.42, pontos: Ch.bicos.map(([x, y, z]) => [x * ESC, y * ESC, z * ESC]) }); s.add(ag.malha);   // v7: um fio por bico
     return { Ch, ag, sd };
   });
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ color: 0x0a0f24, opacity: 0.22 })); sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.15; sombra.receiveShadow = true; sombra.name = 'parede_sombra'; s.add(sombra);
