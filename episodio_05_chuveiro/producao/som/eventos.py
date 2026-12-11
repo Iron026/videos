@@ -34,6 +34,9 @@ def cam(p, t):
     e = K([[ti, 0.0] for ti, _ in ch], tt)  # só para manter a assinatura
     # interpolação igual à de cenas.js (smoothstep por trecho; 'linear' se declarado)
     lin = c.get('curva') == 'linear'
+    if c.get('curva') == 'continua':   # v9: mesma Hermite/Catmull-Rom de cenas.js (KC)
+        import gerar_storyboard_kc as _g
+        return _g.kc(ch, tt)['pos']
     if tt <= ch[0][0]: return ch[0][1]['pos']
     for (t0, a), (t1, b) in zip(ch, ch[1:]):
         if tt <= t1:

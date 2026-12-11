@@ -3,7 +3,7 @@
  "fps": 30,
  "quadros": 4408,
  "duracao_s": 146.93333333333334,
- "hash_storyboard": "4586f619af7a4137",
+ "hash_storyboard": "4a48a7eef6f0538e",
  "arredondamento": "floor(t*fps+0.5+1e-6)",
  "planos": [
   {
@@ -6099,6 +6099,7 @@
    "fenomeno": "Pressão da água deforma o diafragma.",
    "camera": {
     "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
       20.99,
@@ -6131,16 +6132,91 @@
       }
      ],
      [
-      23.605,
+      24.6,
       {
        "pos": [
-        0.34,
-        0.7,
-        2.25
+        0.12,
+        0.67,
+        1.75
        ],
        "alvo": [
         0,
+        0.5,
+        0
+       ]
+      }
+     ],
+     [
+      26.9,
+      {
+       "pos": [
+        -0.24,
+        0.6,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.49,
+        0
+       ]
+      }
+     ],
+     [
+      29.98,
+      {
+       "pos": [
+        0.04,
         0.46,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.35,
+        0
+       ]
+      }
+     ],
+     [
+      31.9,
+      {
+       "pos": [
+        0.24,
+        0.4,
+        1.12
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      33.7,
+      {
+       "pos": [
+        0.5,
+        0.3,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      37.21,
+      {
+       "pos": [
+        0.7,
+        0.55,
+        3.7
+       ],
+       "alvo": [
+        0,
+        0.32,
         0
        ]
       }
@@ -6231,9 +6307,9 @@
    "som": "água entrando (borbulhar contido)",
    "aceitacao": "membrana cede só depois da água; contatos ainda abertos (folga visível)",
    "_camera_max": {
-    "giro_grau_q": 0.022,
-    "desloc_pct_q": 1.506,
-    "t": 23.06
+    "giro_grau_q": 0.216,
+    "desloc_pct_q": 1.633,
+    "t": 34.32
    },
    "palavra_idx": 49,
    "t0": 20.99,
@@ -6255,15 +6331,46 @@
    "objetivo": "Detalhe: a membrana (diafragma) cedendo à pressão da água, de perto e de lado.",
    "fenomeno": "Pressão da água deforma o diafragma.",
    "camera": {
-    "fov": 30,
+    "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
-      23.605,
+      20.99,
       {
        "pos": [
-        -0.36,
-        0.64,
-        1.22
+        0.5,
+        0.75,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0.42,
+        0
+       ]
+      }
+     ],
+     [
+      22.24,
+      {
+       "pos": [
+        0.5,
+        0.75,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0.42,
+        0
+       ]
+      }
+     ],
+     [
+      24.6,
+      {
+       "pos": [
+        0.12,
+        0.67,
+        1.75
        ],
        "alvo": [
         0,
@@ -6273,16 +6380,76 @@
       }
      ],
      [
-      27.56,
+      26.9,
       {
        "pos": [
-        -0.29,
+        -0.24,
         0.6,
-        1.02
+        1.1
        ],
        "alvo": [
         0,
         0.49,
+        0
+       ]
+      }
+     ],
+     [
+      29.98,
+      {
+       "pos": [
+        0.04,
+        0.46,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.35,
+        0
+       ]
+      }
+     ],
+     [
+      31.9,
+      {
+       "pos": [
+        0.24,
+        0.4,
+        1.12
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      33.7,
+      {
+       "pos": [
+        0.5,
+        0.3,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      37.21,
+      {
+       "pos": [
+        0.7,
+        0.55,
+        3.7
+       ],
+       "alvo": [
+        0,
+        0.32,
         0
        ]
       }
@@ -6380,9 +6547,9 @@
     }
    ],
    "_camera_max": {
-    "giro_grau_q": 0.009,
-    "desloc_pct_q": 0.233,
-    "t": 25.74
+    "giro_grau_q": 0.216,
+    "desloc_pct_q": 1.633,
+    "t": 34.32
    },
    "palavra_idx": 57,
    "t0": 23.605,
@@ -6405,14 +6572,15 @@
    "fenomeno": "Contatos fecham ⇒ corrente na resistência.",
    "camera": {
     "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
-      27.56,
+      20.99,
       {
        "pos": [
-        0.26,
-        0.56,
-        1.36
+        0.5,
+        0.75,
+        3.4
        ],
        "alvo": [
         0,
@@ -6422,31 +6590,106 @@
       }
      ],
      [
-      29.98,
+      22.24,
       {
        "pos": [
-        0.22,
-        0.45,
-        1.2
+        0.5,
+        0.75,
+        3.4
        ],
        "alvo": [
         0,
-        0.34,
+        0.42,
         0
        ]
       }
      ],
      [
-      31.78,
+      24.6,
       {
        "pos": [
-        0.2,
-        0.43,
+        0.12,
+        0.67,
+        1.75
+       ],
+       "alvo": [
+        0,
+        0.5,
+        0
+       ]
+      }
+     ],
+     [
+      26.9,
+      {
+       "pos": [
+        -0.24,
+        0.6,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.49,
+        0
+       ]
+      }
+     ],
+     [
+      29.98,
+      {
+       "pos": [
+        0.04,
+        0.46,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.35,
+        0
+       ]
+      }
+     ],
+     [
+      31.9,
+      {
+       "pos": [
+        0.24,
+        0.4,
         1.12
        ],
        "alvo": [
         0,
-        0.34,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      33.7,
+      {
+       "pos": [
+        0.5,
+        0.3,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      37.21,
+      {
+       "pos": [
+        0.7,
+        0.55,
+        3.7
+       ],
+       "alvo": [
+        0,
+        0.32,
         0
        ]
       }
@@ -6529,6 +6772,12 @@
    },
    "rotulos": [
     {
+     "texto": "diafragma",
+     "ancora": "diafragma",
+     "de_s": -0.4,
+     "ate_s": 1.04
+    },
+    {
      "texto": "contatos",
      "ancora": "contatos",
      "de_s": 2.94
@@ -6548,9 +6797,9 @@
    "som": "\"clique\" real dos contatos (gravação), discreto",
    "aceitacao": "a ponte só encosta em \"fecha\"; energia só depois do contato",
    "_camera_max": {
-    "giro_grau_q": 0.016,
-    "desloc_pct_q": 0.313,
-    "t": 28.86
+    "giro_grau_q": 0.216,
+    "desloc_pct_q": 1.633,
+    "t": 34.32
    },
    "palavra_idx": 64,
    "t0": 27.56,
@@ -6572,34 +6821,125 @@
    "objetivo": "Detalhe: com o circuito fechado, a corrente chega à resistência (ela passa a aquecer).",
    "fenomeno": "Contatos fecham ⇒ corrente na resistência.",
    "camera": {
-    "fov": 34,
+    "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
-      31.78,
+      20.99,
       {
        "pos": [
-        0.56,
-        0.33,
-        1.26
+        0.5,
+        0.75,
+        3.4
        ],
        "alvo": [
         0,
-        0.17,
+        0.42,
         0
        ]
       }
      ],
      [
-      34.47,
+      22.24,
       {
        "pos": [
-        0.46,
-        0.29,
-        1.06
+        0.5,
+        0.75,
+        3.4
        ],
        "alvo": [
         0,
-        0.17,
+        0.42,
+        0
+       ]
+      }
+     ],
+     [
+      24.6,
+      {
+       "pos": [
+        0.12,
+        0.67,
+        1.75
+       ],
+       "alvo": [
+        0,
+        0.5,
+        0
+       ]
+      }
+     ],
+     [
+      26.9,
+      {
+       "pos": [
+        -0.24,
+        0.6,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.49,
+        0
+       ]
+      }
+     ],
+     [
+      29.98,
+      {
+       "pos": [
+        0.04,
+        0.46,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.35,
+        0
+       ]
+      }
+     ],
+     [
+      31.9,
+      {
+       "pos": [
+        0.24,
+        0.4,
+        1.12
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      33.7,
+      {
+       "pos": [
+        0.5,
+        0.3,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      37.21,
+      {
+       "pos": [
+        0.7,
+        0.55,
+        3.7
+       ],
+       "alvo": [
+        0,
+        0.32,
         0
        ]
       }
@@ -6695,15 +7035,21 @@
    "aceitacao": "a resistência é o assunto do quadro em «resistência»",
    "rotulos": [
     {
+     "texto": "contatos",
+     "ancora": "contatos",
+     "de_s": -0.4,
+     "ate_s": 0.62
+    },
+    {
      "texto": "resistência",
      "ancora": "resistencia",
      "de_s": 1.86
     }
    ],
    "_camera_max": {
-    "giro_grau_q": 0.016,
-    "desloc_pct_q": 0.332,
-    "t": 33.25
+    "giro_grau_q": 0.216,
+    "desloc_pct_q": 1.633,
+    "t": 34.32
    },
    "palavra_idx": 74,
    "t0": 31.78,
@@ -6726,24 +7072,115 @@
    "fenomeno": "Funcionamento automático.",
    "camera": {
     "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
-      34.47,
+      20.99,
       {
        "pos": [
-        0.34,
-        0.36,
-        1.5
+        0.5,
+        0.75,
+        3.4
        ],
        "alvo": [
         0,
-        0.24,
+        0.42,
         0
        ]
       }
      ],
      [
-      37.29,
+      22.24,
+      {
+       "pos": [
+        0.5,
+        0.75,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0.42,
+        0
+       ]
+      }
+     ],
+     [
+      24.6,
+      {
+       "pos": [
+        0.12,
+        0.67,
+        1.75
+       ],
+       "alvo": [
+        0,
+        0.5,
+        0
+       ]
+      }
+     ],
+     [
+      26.9,
+      {
+       "pos": [
+        -0.24,
+        0.6,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.49,
+        0
+       ]
+      }
+     ],
+     [
+      29.98,
+      {
+       "pos": [
+        0.04,
+        0.46,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.35,
+        0
+       ]
+      }
+     ],
+     [
+      31.9,
+      {
+       "pos": [
+        0.24,
+        0.4,
+        1.12
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      33.7,
+      {
+       "pos": [
+        0.5,
+        0.3,
+        1.18
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      37.21,
       {
        "pos": [
         0.7,
@@ -6825,10 +7262,18 @@
    },
    "som": "água pelo espalhador",
    "aceitacao": "movimento contínuo; jatos saindo",
+   "rotulos": [
+    {
+     "texto": "resistência",
+     "ancora": "resistencia",
+     "de_s": -0.4,
+     "ate_s": 0.83
+    }
+   ],
    "_camera_max": {
-    "giro_grau_q": 0.046,
-    "desloc_pct_q": 1.677,
-    "t": 35.44
+    "giro_grau_q": 0.216,
+    "desloc_pct_q": 1.633,
+    "t": 34.32
    },
    "palavra_idx": 81,
    "t0": 34.47,
@@ -6987,6 +7432,7 @@
    "fenomeno": "Interação elétron–rede → agitação térmica.",
    "camera": {
     "fov": 36,
+    "curva": "continua",
     "chaves": [
      [
       39.52,
@@ -7022,13 +7468,58 @@
       43.94,
       {
        "pos": [
-        0.5,
-        0.25,
-        3.25
+        -0.3,
+        0.36,
+        2.9
        ],
        "alvo": [
         0,
         0,
+        0
+       ]
+      }
+     ],
+     [
+      47.22,
+      {
+       "pos": [
+        -1.0,
+        0.45,
+        2.15
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      50.4,
+      {
+       "pos": [
+        -0.72,
+        -0.18,
+        2.45
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      53.78,
+      {
+       "pos": [
+        -0.42,
+        0.38,
+        3.0
+       ],
+       "alvo": [
+        0,
+        0.05,
         0
        ]
       }
@@ -7069,12 +7560,14 @@
     {
      "texto": "elétrons",
      "ancora": "eletron",
-     "de_s": 1.42
+     "de_s": 1.42,
+     "ate_s": 4.07
     },
     {
      "texto": "íons do metal",
      "ancora": "ion",
-     "de_s": 2.94
+     "de_s": 2.94,
+     "ate_s": 4.07
     }
    ],
    "fisica": {
@@ -7087,9 +7580,9 @@
    "som": "—",
    "aceitacao": "rótulos presos; agitação cresce junto da narração",
    "_camera_max": {
-    "giro_grau_q": 0.072,
-    "desloc_pct_q": 0.139,
-    "t": 42.42
+    "giro_grau_q": 0.254,
+    "desloc_pct_q": 0.453,
+    "t": 48.85
    },
    "palavra_idx": 91,
    "t0": 39.519999999999996,
@@ -7112,14 +7605,45 @@
    "fenomeno": "Interação elétron–rede → agitação térmica.",
    "camera": {
     "fov": 36,
+    "curva": "continua",
     "chaves": [
+     [
+      39.52,
+      {
+       "pos": [
+        0.25,
+        0.3,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      40.77,
+      {
+       "pos": [
+        0.25,
+        0.3,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
      [
       43.94,
       {
        "pos": [
-        -1.15,
-        0.5,
-        2.25
+        -0.3,
+        0.36,
+        2.9
        ],
        "alvo": [
         0,
@@ -7132,13 +7656,43 @@
       47.22,
       {
        "pos": [
-        -0.95,
-        0.42,
-        1.98
+        -1.0,
+        0.45,
+        2.15
        ],
        "alvo": [
         0,
         0,
+        0
+       ]
+      }
+     ],
+     [
+      50.4,
+      {
+       "pos": [
+        -0.72,
+        -0.18,
+        2.45
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      53.78,
+      {
+       "pos": [
+        -0.42,
+        0.38,
+        3.0
+       ],
+       "alvo": [
+        0,
+        0.05,
         0
        ]
       }
@@ -7193,9 +7747,9 @@
     }
    ],
    "_camera_max": {
-    "giro_grau_q": 0.022,
-    "desloc_pct_q": 0.219,
-    "t": 45.67
+    "giro_grau_q": 0.254,
+    "desloc_pct_q": 0.453,
+    "t": 48.85
    },
    "palavra_idx": 102,
    "t0": 43.94,
@@ -7218,14 +7772,60 @@
    "fenomeno": "Efeito Joule.",
    "camera": {
     "fov": 36,
+    "curva": "continua",
     "chaves": [
+     [
+      39.52,
+      {
+       "pos": [
+        0.25,
+        0.3,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      40.77,
+      {
+       "pos": [
+        0.25,
+        0.3,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      43.94,
+      {
+       "pos": [
+        -0.3,
+        0.36,
+        2.9
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
      [
       47.22,
       {
        "pos": [
-        0.8,
-        0.2,
-        3.1
+        -1.0,
+        0.45,
+        2.15
        ],
        "alvo": [
         0,
@@ -7238,13 +7838,28 @@
       50.4,
       {
        "pos": [
-        0.25,
-        0.28,
-        3.05
+        -0.72,
+        -0.18,
+        2.45
        ],
        "alvo": [
         0,
-        0.02,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      53.78,
+      {
+       "pos": [
+        -0.42,
+        0.38,
+        3.0
+       ],
+       "alvo": [
+        0,
+        0.05,
         0
        ]
       }
@@ -7267,6 +7882,14 @@
    },
    "paineis": [
     {
+     "texto": "agitação térmica",
+     "x": 0.5,
+     "y": 0.16,
+     "de": 45.9,
+     "cor": "quente",
+     "ate": 48.4
+    },
+    {
      "texto": "Efeito Joule",
      "x": 0.5,
      "y": 0.15,
@@ -7284,9 +7907,9 @@
    "som": "—",
    "aceitacao": "nome e conversão legíveis",
    "_camera_max": {
-    "giro_grau_q": 0.155,
-    "desloc_pct_q": 0.28,
-    "t": 48.89
+    "giro_grau_q": 0.254,
+    "desloc_pct_q": 0.453,
+    "t": 48.85
    },
    "palavra_idx": 109,
    "t0": 47.22,
@@ -7309,14 +7932,75 @@
    "fenomeno": "Efeito Joule.",
    "camera": {
     "fov": 36,
+    "curva": "continua",
     "chaves": [
+     [
+      39.52,
+      {
+       "pos": [
+        0.25,
+        0.3,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      40.77,
+      {
+       "pos": [
+        0.25,
+        0.3,
+        3.4
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      43.94,
+      {
+       "pos": [
+        -0.3,
+        0.36,
+        2.9
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      47.22,
+      {
+       "pos": [
+        -1.0,
+        0.45,
+        2.15
+       ],
+       "alvo": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
      [
       50.4,
       {
        "pos": [
-        -0.62,
-        -0.32,
-        2.62
+        -0.72,
+        -0.18,
+        2.45
        ],
        "alvo": [
         0,
@@ -7366,6 +8050,15 @@
    "aceitacao": "texto da conversão legível; movimento suave",
    "paineis": [
     {
+     "texto": "Efeito Joule",
+     "x": 0.5,
+     "y": 0.15,
+     "de": 48.94,
+     "cor": "destaque",
+     "px": 58,
+     "ate": 52.6
+    },
+    {
      "texto": "energia elétrica → energia térmica",
      "x": 0.5,
      "y": 0.25,
@@ -7374,9 +8067,9 @@
     }
    ],
    "_camera_max": {
-    "giro_grau_q": 0.209,
-    "desloc_pct_q": 0.426,
-    "t": 52.03
+    "giro_grau_q": 0.254,
+    "desloc_pct_q": 0.453,
+    "t": 48.85
    },
    "palavra_idx": 117,
    "t0": 50.4,
@@ -7398,7 +8091,8 @@
    "objetivo": "Potência = energia por segundo, no chuveiro funcionando.",
    "fenomeno": "5.500 W = 5.500 J/s (modelo).",
    "camera": {
-    "fov": 32,
+    "fov": 34,
+    "curva": "continua",
     "chaves": [
      [
       53.68,
@@ -7431,16 +8125,76 @@
       }
      ],
      [
-      56.35,
+      57.6,
       {
        "pos": [
-        -0.05,
-        0.58,
-        3.45
+        0.05,
+        0.4,
+        2.5
        ],
        "alvo": [
         0,
+        0.22,
+        0
+       ]
+      }
+     ],
+     [
+      60.4,
+      {
+       "pos": [
+        0.78,
+        0.06,
+        1.45
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ],
+     [
+      63.7,
+      {
+       "pos": [
+        0.58,
         0.3,
+        1.38
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      66.3,
+      {
+       "pos": [
+        0.4,
+        0.24,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.2,
+        0
+       ]
+      }
+     ],
+     [
+      69.42,
+      {
+       "pos": [
+        0.64,
+        0.22,
+        3.1
+       ],
+       "alvo": [
+        0,
+        0.15,
         0
        ]
       }
@@ -7519,9 +8273,9 @@
    "som": "—",
    "aceitacao": "números = modelo; legíveis no celular",
    "_camera_max": {
-    "giro_grau_q": 0.304,
-    "desloc_pct_q": 0.565,
-    "t": 55.68
+    "giro_grau_q": 0.152,
+    "desloc_pct_q": 1.636,
+    "t": 67.11
    },
    "palavra_idx": 124,
    "t0": 53.68,
@@ -7543,34 +8297,110 @@
    "objetivo": "A resistência inteira vista de baixo (contra-plongée), com a água saindo: é ela que converte a energia a cada segundo.",
    "fenomeno": "5.500 W = 5.500 J/s (modelo).",
    "camera": {
-    "fov": 38,
+    "fov": 34,
+    "curva": "continua",
     "chaves": [
      [
-      56.35,
+      53.68,
       {
        "pos": [
-        0.95,
-        -0.02,
-        1.6
+        -0.6,
+        0.6,
+        3.6
        ],
        "alvo": [
         0,
-        0.16,
+        0.3,
         0
        ]
       }
      ],
      [
-      61.14,
+      54.93,
+      {
+       "pos": [
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      57.6,
+      {
+       "pos": [
+        0.05,
+        0.4,
+        2.5
+       ],
+       "alvo": [
+        0,
+        0.22,
+        0
+       ]
+      }
+     ],
+     [
+      60.4,
       {
        "pos": [
         0.78,
-        0.04,
-        1.36
+        0.06,
+        1.45
        ],
        "alvo": [
         0,
         0.17,
+        0
+       ]
+      }
+     ],
+     [
+      63.7,
+      {
+       "pos": [
+        0.58,
+        0.3,
+        1.38
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      66.3,
+      {
+       "pos": [
+        0.4,
+        0.24,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.2,
+        0
+       ]
+      }
+     ],
+     [
+      69.42,
+      {
+       "pos": [
+        0.64,
+        0.22,
+        3.1
+       ],
+       "alvo": [
+        0,
+        0.15,
         0
        ]
       }
@@ -7637,17 +8467,27 @@
    "aceitacao": "números = modelo; resistência no centro",
    "paineis": [
     {
+     "texto": "5.500 W",
+     "x": 0.5,
+     "y": 0.14,
+     "de": 55.875,
+     "cor": "destaque",
+     "px": 60,
+     "ate": 57.6
+    },
+    {
      "texto": "5.500 J a cada segundo",
      "x": 0.5,
      "y": 0.23,
      "de": 58.475,
-     "px": 40
+     "px": 40,
+     "ate": 60.79
     }
    ],
    "_camera_max": {
-    "giro_grau_q": 0.012,
-    "desloc_pct_q": 0.183,
-    "t": 58.92
+    "giro_grau_q": 0.152,
+    "desloc_pct_q": 1.636,
+    "t": 67.11
    },
    "palavra_idx": 132,
    "t0": 56.35,
@@ -7670,14 +8510,75 @@
    "fenomeno": "Transferência de calor para a água.",
    "camera": {
     "fov": 34,
+    "curva": "continua",
     "chaves": [
      [
-      61.14,
+      53.68,
       {
        "pos": [
-        0.62,
-        0.36,
-        1.55
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      54.93,
+      {
+       "pos": [
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      57.6,
+      {
+       "pos": [
+        0.05,
+        0.4,
+        2.5
+       ],
+       "alvo": [
+        0,
+        0.22,
+        0
+       ]
+      }
+     ],
+     [
+      60.4,
+      {
+       "pos": [
+        0.78,
+        0.06,
+        1.45
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ],
+     [
+      63.7,
+      {
+       "pos": [
+        0.58,
+        0.3,
+        1.38
        ],
        "alvo": [
         0,
@@ -7687,16 +8588,31 @@
       }
      ],
      [
-      63.7,
+      66.3,
       {
        "pos": [
-        0.52,
-        0.34,
-        1.44
+        0.4,
+        0.24,
+        1.1
        ],
        "alvo": [
         0,
-        0.18,
+        0.2,
+        0
+       ]
+      }
+     ],
+     [
+      69.42,
+      {
+       "pos": [
+        0.64,
+        0.22,
+        3.1
+       ],
+       "alvo": [
+        0,
+        0.15,
         0
        ]
       }
@@ -7762,9 +8678,9 @@
    "som": "—",
    "aceitacao": "a cor da água muda junto da resistência",
    "_camera_max": {
-    "giro_grau_q": 0.038,
-    "desloc_pct_q": 0.182,
-    "t": 62.47
+    "giro_grau_q": 0.152,
+    "desloc_pct_q": 1.636,
+    "t": 67.11
    },
    "palavra_idx": 143,
    "t0": 61.14,
@@ -7786,15 +8702,91 @@
    "objetivo": "A água passando sobre a resistência, de perto e do outro lado: a cor da água esquenta.",
    "fenomeno": "Transferência de calor para a água.",
    "camera": {
-    "fov": 32,
+    "fov": 34,
+    "curva": "continua",
     "chaves": [
+     [
+      53.68,
+      {
+       "pos": [
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      54.93,
+      {
+       "pos": [
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      57.6,
+      {
+       "pos": [
+        0.05,
+        0.4,
+        2.5
+       ],
+       "alvo": [
+        0,
+        0.22,
+        0
+       ]
+      }
+     ],
+     [
+      60.4,
+      {
+       "pos": [
+        0.78,
+        0.06,
+        1.45
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ],
      [
       63.7,
       {
        "pos": [
-        -0.52,
-        0.23,
-        1.2
+        0.58,
+        0.3,
+        1.38
+       ],
+       "alvo": [
+        0,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      66.3,
+      {
+       "pos": [
+        0.4,
+        0.24,
+        1.1
        ],
        "alvo": [
         0,
@@ -7804,16 +8796,16 @@
       }
      ],
      [
-      66.71,
+      69.42,
       {
        "pos": [
-        -0.42,
-        0.25,
-        1.06
+        0.64,
+        0.22,
+        3.1
        ],
        "alvo": [
         0,
-        0.2,
+        0.15,
         0
        ]
       }
@@ -7886,9 +8878,9 @@
     }
    ],
    "_camera_max": {
-    "giro_grau_q": 0.036,
-    "desloc_pct_q": 0.235,
-    "t": 65.3
+    "giro_grau_q": 0.152,
+    "desloc_pct_q": 1.636,
+    "t": 67.11
    },
    "palavra_idx": 149,
    "t0": 63.7,
@@ -7911,14 +8903,75 @@
    "fenomeno": "ΔT entre entrada e saída.",
    "camera": {
     "fov": 34,
+    "curva": "continua",
     "chaves": [
      [
-      66.71,
+      53.68,
       {
        "pos": [
-        0.4,
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
         0.3,
-        1.3
+        0
+       ]
+      }
+     ],
+     [
+      54.93,
+      {
+       "pos": [
+        -0.6,
+        0.6,
+        3.6
+       ],
+       "alvo": [
+        0,
+        0.3,
+        0
+       ]
+      }
+     ],
+     [
+      57.6,
+      {
+       "pos": [
+        0.05,
+        0.4,
+        2.5
+       ],
+       "alvo": [
+        0,
+        0.22,
+        0
+       ]
+      }
+     ],
+     [
+      60.4,
+      {
+       "pos": [
+        0.78,
+        0.06,
+        1.45
+       ],
+       "alvo": [
+        0,
+        0.17,
+        0
+       ]
+      }
+     ],
+     [
+      63.7,
+      {
+       "pos": [
+        0.58,
+        0.3,
+        1.38
        ],
        "alvo": [
         0,
@@ -7928,12 +8981,27 @@
       }
      ],
      [
-      69.52,
+      66.3,
       {
        "pos": [
-        0.72,
-        0.21,
-        3.65
+        0.4,
+        0.24,
+        1.1
+       ],
+       "alvo": [
+        0,
+        0.2,
+        0
+       ]
+      }
+     ],
+     [
+      69.42,
+      {
+       "pos": [
+        0.64,
+        0.22,
+        3.1
        ],
        "alvo": [
         0,
@@ -8020,10 +9088,18 @@
    },
    "som": "água saindo",
    "aceitacao": "\"fria\" na entrada, \"quente\" na saída",
+   "rotulos": [
+    {
+     "texto": "calor → água",
+     "ancora": "camara",
+     "de_s": -0.4,
+     "ate_s": 0.69
+    }
+   ],
    "_camera_max": {
-    "giro_grau_q": 0.151,
-    "desloc_pct_q": 1.922,
-    "t": 67.64
+    "giro_grau_q": 0.152,
+    "desloc_pct_q": 1.636,
+    "t": 67.11
    },
    "palavra_idx": 158,
    "t0": 66.71,
@@ -8612,7 +9688,8 @@
    "objetivo": "Experimento controlado: dois chuveiros iguais, mesma potência, entrada a 24 °C.",
    "fenomeno": "Variável isolada: só a vazão muda.",
    "camera": {
-    "fov": 36,
+    "fov": 38,
+    "curva": "continua",
     "chaves": [
      [
       75.09,
@@ -8645,16 +9722,31 @@
       }
      ],
      [
-      80.89,
+      80.9,
       {
        "pos": [
         0,
         0.4,
-        4.3
+        4.75
        ],
        "alvo": [
         0,
-        0.22,
+        0.18,
+        0
+       ]
+      }
+     ],
+     [
+      85.84,
+      {
+       "pos": [
+        0,
+        0.18,
+        4.35
+       ],
+       "alvo": [
+        0,
+        -0.08,
         0
        ]
       }
@@ -8730,9 +9822,9 @@
    "som": "dois jatos (mesma gravação, perspectiva)",
    "aceitacao": "dois chuveiros IGUAIS; textos simétricos",
    "_camera_max": {
-    "giro_grau_q": 0.0,
-    "desloc_pct_q": 0.253,
-    "t": 78.82
+    "giro_grau_q": 0.002,
+    "desloc_pct_q": 0.13,
+    "t": 79.29
    },
    "palavra_idx": 181,
    "t0": 75.09,
@@ -8754,19 +9846,50 @@
    "objetivo": "As vazões: 4 L/min (esquerda) e 8 L/min (direita). v8: câmera baixa: o jato da direita fica visivelmente mais cheio.",
    "fenomeno": "Vazão diferente.",
    "camera": {
-    "fov": 44,
+    "fov": 38,
+    "curva": "continua",
     "chaves": [
      [
-      80.89,
+      75.09,
       {
        "pos": [
         0,
-        0.25,
-        4.9
+        0.55,
+        5.4
        ],
        "alvo": [
         0,
-        0.0,
+        0.32,
+        0
+       ]
+      }
+     ],
+     [
+      76.34,
+      {
+       "pos": [
+        0,
+        0.55,
+        5.4
+       ],
+       "alvo": [
+        0,
+        0.32,
+        0
+       ]
+      }
+     ],
+     [
+      80.9,
+      {
+       "pos": [
+        0,
+        0.4,
+        4.75
+       ],
+       "alvo": [
+        0,
+        0.18,
         0
        ]
       }
@@ -8776,12 +9899,12 @@
       {
        "pos": [
         0,
-        -0.1,
-        4.1
+        0.18,
+        4.35
        ],
        "alvo": [
         0,
-        -0.38,
+        -0.08,
         0
        ]
       }
@@ -8830,6 +9953,14 @@
    },
    "paineis": [
     {
+     "texto": "água a 24 °C",
+     "x": 0.5,
+     "y": 0.22,
+     "de": 79.62,
+     "cor": "fria",
+     "ate": 81.9
+    },
+    {
      "texto": "5.500 W",
      "x": 0.27,
      "y": 0.13,
@@ -8873,9 +10004,9 @@
    "som": "jatos (o da direita mais cheio)",
    "aceitacao": "jato da direita visivelmente maior",
    "_camera_max": {
-    "giro_grau_q": 0.01,
-    "desloc_pct_q": 0.196,
-    "t": 83.56
+    "giro_grau_q": 0.002,
+    "desloc_pct_q": 0.13,
+    "t": 79.29
    },
    "palavra_idx": 197,
    "t0": 80.89,
@@ -8897,19 +10028,20 @@
    "objetivo": "Mesma energia por segundo, dividida por menos água na esquerda. v8: no corte, um recipiente transparente igual sob cada chuveiro; enchem no mesmo tempo: o da esquerda recebe metade da água do da direita.",
    "fenomeno": "Mesma potência, massa por segundo diferente.",
    "camera": {
-    "fov": 50,
+    "fov": 46,
+    "curva": "continua",
     "chaves": [
      [
       85.84,
       {
        "pos": [
-        0.0,
-        -0.22,
-        4.6
+        0,
+        -0.5,
+        3.15
        ],
        "alvo": [
         0,
-        -0.56,
+        -0.78,
         0
        ]
       }
@@ -8918,13 +10050,28 @@
       92.26,
       {
        "pos": [
-        0.0,
-        -0.42,
-        3.55
+        0,
+        -0.32,
+        3.95
        ],
        "alvo": [
         0,
-        -0.72,
+        -0.58,
+        0
+       ]
+      }
+     ],
+     [
+      99.34,
+      {
+       "pos": [
+        0,
+        0.2,
+        4.6
+       ],
+       "alvo": [
+        0,
+        0.12,
         0
        ]
       }
@@ -8978,19 +10125,22 @@
      "y": 0.13,
      "de": 86.3,
      "cor": "destaque",
-     "px": 40
+     "px": 40,
+     "ate": 91.91
     },
     {
      "texto": "67 mL/s",
      "x": 0.27,
      "y": 0.4,
-     "de": 89.56
+     "de": 89.56,
+     "ate": 91.91
     },
     {
      "texto": "133 mL/s",
      "x": 0.73,
      "y": 0.4,
-     "de": 89.56
+     "de": 89.56,
+     "ate": 91.91
     },
     {
      "texto": "mesmo tempo",
@@ -8998,7 +10148,8 @@
      "y": 0.22,
      "de": 88.76,
      "px": 34,
-     "cor": "papel"
+     "cor": "papel",
+     "ate": 91.91
     }
    ],
    "fisica": {
@@ -9033,9 +10184,9 @@
     "nota": "nível = vazão × tempo / seção; a seção é igual nos dois"
    },
    "_camera_max": {
-    "giro_grau_q": 0.005,
-    "desloc_pct_q": 0.205,
-    "t": 89.37
+    "giro_grau_q": 0.008,
+    "desloc_pct_q": 0.159,
+    "t": 89.57
    },
    "palavra_idx": 210,
    "t0": 85.84,
@@ -9058,24 +10209,40 @@
    "fenomeno": "ΔT = η·P/(ṁ·c).",
    "camera": {
     "fov": 46,
+    "curva": "continua",
     "chaves": [
      [
-      92.26,
+      85.84,
       {
        "pos": [
         0,
-        -0.35,
-        4.2
+        -0.5,
+        3.15
        ],
        "alvo": [
         0,
-        -0.62,
+        -0.78,
         0
        ]
       }
      ],
      [
-      99.44,
+      92.26,
+      {
+       "pos": [
+        0,
+        -0.32,
+        3.95
+       ],
+       "alvo": [
+        0,
+        -0.58,
+        0
+       ]
+      }
+     ],
+     [
+      99.34,
       {
        "pos": [
         0,
@@ -9185,9 +10352,9 @@
     "nota": "nível = vazão × tempo / seção; a seção é igual nos dois"
    },
    "_camera_max": {
-    "giro_grau_q": 0.019,
-    "desloc_pct_q": 0.108,
-    "t": 95.76
+    "giro_grau_q": 0.008,
+    "desloc_pct_q": 0.159,
+    "t": 89.57
    },
    "palavra_idx": 229,
    "t0": 92.26,
@@ -9274,13 +10441,13 @@
     "jatos": [
      [
       0,
-      1
+      0
      ]
     ],
     "calor": [
      [
       0,
-      1
+      0
      ]
     ],
     "energia": [
@@ -9327,7 +10494,7 @@
    },
    "cena": "corte",
    "transicao_entrada": "corte",
-   "objetivo": "Seletor: verão (menos potência) × inverno (mais potência).",
+   "objetivo": "Seletor: verão (menos potência) × inverno (mais potência). v9: com o chuveiro desligado (sem jatos): o seletor não deve ser mudado com o registro aberto.",
    "fenomeno": "P verão < P inverno.",
    "camera": {
     "fov": 32,
@@ -9392,7 +10559,7 @@
     "jatos": [
      [
       0,
-      1
+      0
      ]
     ],
     "energia": [
@@ -9403,20 +10570,8 @@
     ],
     "calor": [
      [
-      103.565,
-      1
-     ],
-     [
-      105.065,
-      0.5818181818181818
-     ],
-     [
-      107.085,
-      0.5818181818181818
-     ],
-     [
-      108.585,
-      1
+      0,
+      0
      ]
     ]
    },
@@ -9437,6 +10592,14 @@
      "de": 107.285,
      "cor": "destaque",
      "px": 46
+    },
+    {
+     "texto": "mude o seletor com o chuveiro desligado",
+     "x": 0.5,
+     "y": 0.235,
+     "de": 103.315,
+     "px": 30,
+     "cor": "papel"
     }
    ],
    "fisica": {
@@ -9844,6 +11007,7 @@
    "fenomeno": "Desligamento automático (contatos abertos ⇒ 0 W).",
    "camera": {
     "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
       110.78,
@@ -9879,9 +11043,9 @@
       113.86,
       {
        "pos": [
-        0.22,
-        0.44,
-        1.38
+        0.2,
+        0.46,
+        1.32
        ],
        "alvo": [
         0,
@@ -9891,16 +11055,31 @@
       }
      ],
      [
-      114.5,
+      115.4,
       {
        "pos": [
-        0.22,
-        0.42,
-        1.3
+        0.4,
+        0.31,
+        1.2
        ],
        "alvo": [
         0,
-        0.33,
+        0.19,
+        0
+       ]
+      }
+     ],
+     [
+      117.28,
+      {
+       "pos": [
+        0.62,
+        0.42,
+        1.75
+       ],
+       "alvo": [
+        0,
+        0.22,
         0
        ]
       }
@@ -9930,11 +11109,11 @@
       1
      ],
      [
-      114.86,
+      114.46,
       1
      ],
      [
-      114.96,
+      115.66,
       0
      ]
     ],
@@ -10024,9 +11203,9 @@
    "som": "clique de abertura dos contatos (gravação real, distinta da do fechamento)",
    "aceitacao": "energia some exatamente quando a ponte se afasta",
    "_camera_max": {
-    "giro_grau_q": 0.05,
-    "desloc_pct_q": 0.657,
-    "t": 113.05
+    "giro_grau_q": 0.023,
+    "desloc_pct_q": 0.977,
+    "t": 116.11
    },
    "palavra_idx": 277,
    "t0": 110.89999999999999,
@@ -10048,19 +11227,65 @@
    "objetivo": "Detalhe: sem corrente, a resistência deixa de aquecer (a cor térmica some aos poucos).",
    "fenomeno": "Desligamento automático (contatos abertos ⇒ 0 W).",
    "camera": {
-    "fov": 34,
+    "fov": 32,
+    "curva": "continua",
     "chaves": [
      [
-      114.5,
+      110.78,
       {
        "pos": [
-        0.58,
-        0.32,
-        1.3
+        0.3,
+        0.62,
+        1.7
        ],
        "alvo": [
         0,
-        0.17,
+        0.45,
+        0
+       ]
+      }
+     ],
+     [
+      112.03,
+      {
+       "pos": [
+        0.3,
+        0.62,
+        1.7
+       ],
+       "alvo": [
+        0,
+        0.45,
+        0
+       ]
+      }
+     ],
+     [
+      113.86,
+      {
+       "pos": [
+        0.2,
+        0.46,
+        1.32
+       ],
+       "alvo": [
+        0,
+        0.34,
+        0
+       ]
+      }
+     ],
+     [
+      115.4,
+      {
+       "pos": [
+        0.4,
+        0.31,
+        1.2
+       ],
+       "alvo": [
+        0,
+        0.19,
         0
        ]
       }
@@ -10069,13 +11294,13 @@
       117.28,
       {
        "pos": [
-        0.66,
-        0.38,
-        1.6
+        0.62,
+        0.42,
+        1.75
        ],
        "alvo": [
         0,
-        0.18,
+        0.22,
         0
        ]
       }
@@ -10105,11 +11330,11 @@
       1
      ],
      [
-      114.86,
+      114.46,
       1
      ],
      [
-      114.96,
+      115.66,
       0
      ]
     ],
@@ -10194,10 +11419,18 @@
      "px": 56
     }
    ],
+   "rotulos": [
+    {
+     "texto": "contatos abertos",
+     "ancora": "contatos",
+     "de_s": -0.4,
+     "ate_s": 0.5
+    }
+   ],
    "_camera_max": {
-    "giro_grau_q": 0.031,
-    "desloc_pct_q": 0.361,
-    "t": 115.8
+    "giro_grau_q": 0.023,
+    "desloc_pct_q": 0.977,
+    "t": 116.11
    },
    "palavra_idx": 286,
    "t0": 114.5,
@@ -15339,19 +16572,19 @@
     ],
     "raioX": [
      [
-      133.235,
+      133.0,
       0
      ],
      [
-      134.63500000000002,
-      1
+      134.5,
+      0.62
      ],
      [
-      134.635,
-      1
+      134.95,
+      0.62
      ],
      [
-      136.135,
+      136.15,
       0
      ]
     ],

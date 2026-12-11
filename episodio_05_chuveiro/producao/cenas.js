@@ -41,10 +41,31 @@ function KL(ch, t) {
   }
   return ch[ch.length - 1][1];
 }
+// v9: interpolação CONTÍNUA (curva 'continua') para trajetórias que atravessam vários planos da mesma cena: Hermite cúbica por
+// trecho com tangentes de Catmull-Rom não uniformes (velocidade contínua nas chaves internas; tangente nula nas pontas e em
+// chaves repetidas → aceleração e desaceleração naturais). A mesma fórmula está em gerar_storyboard.py (verificador de câmera)
+// e em auditoria_ritmo.py. Os planos de uma cadeia compartilham a MESMA lista de chaves: o corte entre eles fica invisível.
+function KC(ch, t) {
+  const n = ch.length; if (t <= ch[0][0]) return ch[0][1]; if (t >= ch[n - 1][0]) return ch[n - 1][1];
+  const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const tang = (k, c, j) => {
+    if (k === 0 || k === n - 1 || igual(ch[k][1], ch[k - 1][1]) || igual(ch[k][1], ch[k + 1][1])) return 0;
+    const a = ch[k - 1][1][c], b = ch[k + 1][1][c], x = j == null ? b - a : b[j] - a[j]; return x / (ch[k + 1][0] - ch[k - 1][0]);
+  };
+  let i = 0; while (i + 1 < n && t > ch[i + 1][0]) i++;
+  const [t0, a] = ch[i], [t1, b] = ch[i + 1], h = Math.max(1e-6, t1 - t0), s = (t - t0) / h;
+  const h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
+  const o = {};
+  for (const c in a) {
+    if (Array.isArray(a[c])) o[c] = a[c].map((x, j) => h00 * x + h10 * h * tang(i, c, j) + h01 * b[c][j] + h11 * h * tang(i + 1, c, j));
+    else o[c] = h00 * a[c] + h10 * h * tang(i, c) + h01 * b[c] + h11 * h * tang(i + 1, c);
+  }
+  return o;
+}
 function cameraDe(p, U) {
   const cam = U.A.camera(p.camera?.fov ?? 40, U.W / U.H);
   return { cam, atualizar(t) {
-    const ch = p.camera.chaves; const e = (p.camera.curva === 'linear' ? KL : K)(ch.map(([ti, c]) => [ti, { pos: c.pos, alvo: c.alvo, fov: c.fov ?? p.camera.fov ?? 40 }]), t);
+    const ch = p.camera.chaves; const e = (p.camera.curva === 'linear' ? KL : p.camera.curva === 'continua' ? KC : K)(ch.map(([ti, c]) => [ti, { pos: c.pos, alvo: c.alvo, fov: c.fov ?? p.camera.fov ?? 40 }]), t);
     cam.fov = e.fov; cam.updateProjectionMatrix(); U.A.posicionar(cam, e.pos, e.alvo);
   } };
 }
@@ -183,7 +204,11 @@ export function corte(p, U) {
   return { scene: s, camera: cam, ancoras: Ch.ancoras, update(lt, t) {
     atualizar(t);
     const calor = K(E.calor, t, 0);
-    Ch.definir({ corte: K(E.corte, t, 1), t, vazao: K(E.vazao, t, 0), def: K(E.def, t, 0), contato: K(E.def, t, 0), energia: K(E.energia, t, 0), calor, seletor: K(E.seletor, t, 1), cheia: K(E.cheia, t, 0) > 0.5 });
+    // v9: o REALCE visual dos condutores acompanha a energia em 0,25 s a partir do instante do contato (média causal): o estado
+    // físico continua um degrau no instante exato (validado), mas o brilho não "pisca" num quadro. A água da câmara usa o nível
+    // numérico (enche e escoa aos poucos) em vez de aparecer/sumir num quadro.
+    let eVis = 0; for (let j = 0; j < 6; j++) eVis += K(E.energia, t - j * 0.05, 0) / 6;
+    Ch.definir({ corte: K(E.corte, t, 1), t, vazao: K(E.vazao, t, 0), def: K(E.def, t, 0), contato: K(E.def, t, 0), energia: eVis, calor, seletor: K(E.seletor, t, 1), cheia: K(E.cheia, t, 0) > 0.5, cheiaN: K(E.cheia, t, 0) });
     // jatos: só com o registro aberto; cor da água na saída segue a temperatura (didática, discreta)
     agua.definir(t, { vazao: K(E.jatos, t, 0), corGota: new THREE.Color(0xdff2f7).lerp(corTemperatura(calor), 0.55 * calor) });
     return { exposicao: p.exposicao ?? 0.82 };
@@ -239,12 +264,13 @@ export function comparacao(p, U) {
     return { Ch, ag, sd };
   });
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ color: 0x0a0f24, opacity: 0.22 })); sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.15; sombra.receiveShadow = true; sombra.name = 'parede_sombra'; s.add(sombra);
+  if (p.recipientes) sombra.material.depthWrite = false;   // v9: o piso de sombra não grava profundidade sob os recipientes transparentes
   // v8: RECIPIENTES transparentes iguais sob cada chuveiro, enchendo no MESMO intervalo (volume = vazão × tempo; seção igual ⇒
   // altura ∝ vazão). Enchimento LINEAR no tempo (vazão constante), nunca suavizado. Os jatos param na superfície da água
   // (descartados abaixo dela no shader do próprio material: nada muda no motor nem em banheiro.js).
   const R = p.recipientes, PISO = -1.15, recs = [];
   if (R) lados.forEach(({ sd, ag }, i) => {
-    const gR = new THREE.Group(); gR.position.set(sd * X, PISO, 0); s.add(gR);
+    const gR = new THREE.Group(); gR.position.set(sd * X, PISO + 0.005, 0); s.add(gR);   // v9: 5 mm acima do piso (sem coplanaridade com a sombra)
     const vidro = new THREE.MeshPhysicalMaterial({ color: 0xeaf6fb, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, depthWrite: false });
     // parede em duas passadas (faces de trás primeiro, depois as da frente): com DoubleSide numa malha só, a ordem das faces
     // transparentes criava uma emenda vertical no vidro
@@ -261,7 +287,7 @@ export function comparacao(p, U) {
       mk.rotation.set(Math.PI / 2, 0, Math.PI * 0.25); mk.position.y = R.altura * R.nivel_max * m / 4; mk.name = 'recipiente_marca'; mk.renderOrder = 3; gR.add(mk);
     }
     const mAg = new THREE.MeshPhysicalMaterial({ color: 0xbfe6f2, roughness: 0.05, transparent: true, opacity: 0.62, clearcoat: 1, clearcoatRoughness: 0.08, depthWrite: false });
-    const agua = new THREE.Mesh(new THREE.CylinderGeometry(R.raio * 0.955, R.raio * 0.93, 1, 64, 1, false), mAg); agua.name = 'recipiente_agua'; agua.renderOrder = 2; gR.add(agua);
+    const agua = new THREE.Mesh(new THREE.CylinderGeometry(R.raio * 0.955, R.raio * 0.93, 1, 64, 1, false), mAg); agua.name = 'recipiente_agua'; agua.renderOrder = 2; agua.frustumCulled = false; gR.add(agua);
     // jatos: descarta o que estiver abaixo da superfície (uniforme por lado)
     const yC = { value: PISO - 1 };
     ag.material.onBeforeCompile = (sh) => {
@@ -287,7 +313,7 @@ export function comparacao(p, U) {
       const h = nivel(i, t) * R.altura, k = K(E['calor' + i], t, 0);
       agua.visible = h > 0.002; agua.scale.y = Math.max(0.002, h); agua.position.y = h / 2;
       mAg.color.set(0xbfe6f2).lerp(corTemperatura(k), 0.45 * k);
-      yC.value = PISO + Math.max(0.004, h);
+      yC.value = PISO + 0.005 + Math.max(0.004, h);
     });
     return { exposicao: p.exposicao ?? 0.82 };
   }, overlay(g, lt, t, ctx) { desenharPaineis(g, p, U, t, ctx, ancoras); } };

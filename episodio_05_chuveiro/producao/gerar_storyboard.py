@@ -509,7 +509,7 @@ def _dividir(pid, novo, palavra, perto, cam_pai, cam_novo, objetivo, aceitacao, 
     p = _P[pid]; (anc, ts) = A(palavra, perto)
     q = _copy.deepcopy(p)
     for k in ('rotulos', 'paineis', 'personagem', 'rosto_em_quadro', 'rosto_janelas', '_camera_max'): q.pop(k, None)
-    q.update(id=novo, inicio=dict(anc, antes_s=0.0), transicao_entrada='corte', camera=cam_novo, objetivo=objetivo, aceitacao=aceitacao, som=som)
+    q.update(id=novo, inicio=dict(anc, antes_s=0.0), transicao_entrada='corte', camera=cam_novo, objetivo=objetivo, aceitacao=aceitacao, som=som, _t0=round(ts, 3))
     q['fisica'] = fisica or dict(grandezas=list(p.get('fisica', {}).get('grandezas', [])), afirmacao='sem_afirmacao')
     if 'estado_coerente' in p.get('fisica', {}) and not fisica: q['fisica']['estado_coerente'] = _copy.deepcopy(p['fisica']['estado_coerente'])
     p['camera'] = cam_pai
@@ -584,6 +584,80 @@ _P['P19'].setdefault('paineis', []).append(painel('mesmo tempo', 0.5, 0.22, T('d
 _P['P18']['objetivo'] += ' v8: câmera baixa: o jato da direita fica visivelmente mais cheio.'
 _P['P19']['objetivo'] += ' v8: no corte, um recipiente transparente igual sob cada chuveiro; enchem no mesmo tempo: o da esquerda recebe metade da água do da direita.'
 _P['P20']['objetivo'] += ' v8: a câmera sobe dos recipientes (½ e cheio) aos chuveiros, junto das temperaturas.'
+# ---------------------------------------------------------------- v9: continuidade (auditoria final)
+# Cortes entre planos técnicos da MESMA cena trocavam de lado e de escala de uma vez (00:24, 00:28, 00:32, 00:44, 00:47, 00:50,
+# 01:21, 01:32, 01:54). Cada sequência vira UMA trajetória contínua (curva 'continua' = Hermite/Catmull-Rom, velocidade contínua,
+# aceleração e desaceleração naturais nas pontas) compartilhada pelos planos dela: os planos (e seus textos, tempos e estados)
+# continuam, mas o corte entre eles fica invisível. A parada durante a fusão de entrada é declarada nas próprias chaves.
+# Cortes mantidos de propósito: troca de cena (banheiro ↔ interior), olhar do personagem (P04→P05), entrada dos recipientes
+# (P18→P19: montagem nova do experimento) e lembrança → presente (P25→P26).
+def _cadeia(ids, chaves, fov):
+    c = dict(fov=fov, curva='continua', chaves=[[t, dict(pos=p, alvo=a)] for t, p, a in chaves])
+    for pid in ids: _P[pid]['camera'] = _copy.deepcopy(c)
+_cadeia(('P07', 'P07b', 'P08', 'P08b', 'P09'), [
+    (20.99, [0.5, 0.75, 3.4], [0, 0.42, 0]), (22.24, [0.5, 0.75, 3.4], [0, 0.42, 0]),           # fusão de entrada (parada)
+    (24.6, [0.12, 0.67, 1.75], [0, 0.5, 0]),                                                     # a água entra; aproxima
+    (26.9, [-0.24, 0.6, 1.1], [0, 0.49, 0]),                                                     # «diafragma» de perto
+    (29.98, [0.04, 0.46, 1.18], [0, 0.35, 0]),                                                   # «fecha»: desce aos contatos
+    (31.9, [0.24, 0.4, 1.12], [0, 0.3, 0]),
+    (33.7, [0.5, 0.3, 1.18], [0, 0.18, 0]),                                                      # «resistência»
+    (37.21, [0.7, 0.55, 3.7], [0, 0.32, 0])], 32)                                                # «automaticamente»: plano geral
+_cadeia(('P11', 'P11b', 'P12', 'P12b'), [
+    (39.52, [0.25, 0.3, 3.4], [0, 0, 0]), (40.77, [0.25, 0.3, 3.4], [0, 0, 0]),
+    (43.94, [-0.3, 0.36, 2.9], [0, 0, 0]), (47.22, [-1.0, 0.45, 2.15], [0, 0, 0]),
+    (50.4, [-0.72, -0.18, 2.45], [0, 0, 0]), (53.78, [-0.42, 0.38, 3.0], [0, 0.05, 0])], 36)
+_cadeia(('P13', 'P13b', 'P14', 'P14b', 'P15'), [
+    (53.68, [-0.6, 0.6, 3.6], [0, 0.3, 0]), (54.93, [-0.6, 0.6, 3.6], [0, 0.3, 0]),
+    (57.6, [0.05, 0.4, 2.5], [0, 0.22, 0]), (60.4, [0.78, 0.06, 1.45], [0, 0.17, 0]),            # a resistência inteira, de baixo
+    (63.7, [0.58, 0.3, 1.38], [0, 0.18, 0]), (66.3, [0.4, 0.24, 1.1], [0, 0.2, 0]),             # a água sobre a resistência
+    (69.42, [0.64, 0.22, 3.1], [0, 0.15, 0])], 34)                                               # «fria… quente»: recua
+_cadeia(('P17', 'P18'), [
+    (75.09, [0, 0.55, 5.4], [0, 0.32, 0]), (76.34, [0, 0.55, 5.4], [0, 0.32, 0]),
+    (80.9, [0, 0.4, 4.75], [0, 0.18, 0]), (85.84, [0, 0.18, 4.35], [0, -0.08, 0])], 38)
+_cadeia(('P19', 'P20'), [
+    (85.84, [0, -0.5, 3.15], [0, -0.78, 0]), (92.26, [0, -0.32, 3.95], [0, -0.58, 0]),
+    (99.34, [0, 0.2, 4.6], [0, 0.12, 0])], 46)
+_cadeia(('P24', 'P24b'), [
+    (110.78, [0.3, 0.62, 1.7], [0, 0.45, 0]), (112.03, [0.3, 0.62, 1.7], [0, 0.45, 0]),         # «retorna»: o diafragma
+    (113.86, [0.2, 0.46, 1.32], [0, 0.34, 0]),                                                   # «abrem»: os contatos
+    (115.4, [0.4, 0.31, 1.2], [0, 0.19, 0]),                                                     # «interrompido»: a resistência
+    (117.28, [0.62, 0.42, 1.75], [0, 0.22, 0])], 32)
+# P24: a água da câmara escoa em 1,2 s depois que os contatos abrem (antes sumia em 0,1 s: "objeto desaparecendo")
+_P['P24']['estado']['cheia'] = [[0, 1], [round(T_ABR + 0.6, 3), 1], [round(T_ABR + 1.8, 3), 0]]
+_P['P24b']['estado']['cheia'] = _copy.deepcopy(_P['P24']['estado']['cheia'])
+# P30: a tampa ia a 1,0 e voltava sem pausa; em ≥ 0,98 o modelo a esconde → sumia por 7 quadros (a "piscada" de 02:14).
+# Agora abre até 0,62 (interior todo visível, tampa sempre em quadro), segura 0,45 s e fecha, sem tocar no limite.
+_P['P30']['estado']['raioX'] = [[133.0, 0], [134.5, 0.62], [134.95, 0.62], [136.15, 0]]
+# P21–P22: o seletor só muda com o chuveiro DESLIGADO (registro fechado, sem jatos), como pedem os fabricantes; aviso discreto
+for pid in ('P21', 'P22'):
+    _P[pid]['estado']['jatos'] = [[0, 0]]; _P[pid]['estado']['calor'] = [[0, 0]]
+_P['P22'].setdefault('paineis', []).append(painel('mude o seletor com o chuveiro desligado', 0.5, 0.235, round(T_VER - 0.25, 3), px=30, cor='papel'))
+_P['P22']['objetivo'] += ' v9: com o chuveiro desligado (sem jatos): o seletor não deve ser mudado com o registro aberto.'
+
+# textos que entram perto do fim do plano continuam no plano seguinte da cadeia (mesmo lugar, já visíveis) e saem depois:
+# senão ficariam < 1 s na tela (ex.: «contatos abertos» 0,02 s, «5.500 W» 0,1 s)
+def _leva(pa, pb, texto, ate):
+    for q in _P[pa].get('paineis', []):
+        if q['texto'] == texto: _P[pb].setdefault('paineis', []).insert(0, dict(q, ate=ate)); return
+    for r in _P[pa].get('rotulos', []):
+        if r['texto'] == texto:
+            r2 = {k: v for k, v in r.items() if k not in ('de_s', 'ate_s')}; r2.update(de_s=-0.4, ate_s=round(ate - _P[pb]['_t0'], 3))
+            _P[pb].setdefault('rotulos', []).insert(0, r2); return
+    raise KeyError(texto)
+_leva('P07b', 'P08', 'diafragma', 28.6); _leva('P08', 'P08b', 'contatos', 32.4); _leva('P08b', 'P09', 'resistência', 35.3)
+_leva('P11b', 'P12', 'agitação térmica', 48.4); _leva('P12', 'P12b', 'Efeito Joule', 52.6); _leva('P13', 'P13b', '5.500 W', 57.6)
+_leva('P14b', 'P15', 'calor → água', 67.4); _leva('P17', 'P18', 'água a 24 °C', 81.9); _leva('P24', 'P24b', 'contatos abertos', 115.0)
+# textos nas cadeias: o corte agora é invisível, então o texto de um plano não pode sumir de uma vez no limite. Sai em fade
+# (0,3 s) terminando 0,05 s antes do limite — salvo quando o plano seguinte mostra o MESMO texto no mesmo lugar (continua).
+for _cad in (('P07', 'P07b', 'P08', 'P08b', 'P09'), ('P11', 'P11b', 'P12', 'P12b'), ('P13', 'P13b', 'P14', 'P14b', 'P15'), ('P17', 'P18'), ('P19', 'P20'), ('P24', 'P24b')):
+    for a, b in zip(_cad, _cad[1:]):
+        pa, pb = _P[a], _P[b]; fim = pb['_t0']
+        for q in pa.get('paineis', []):
+            segue = any(r['texto'] == q['texto'] and r['x'] == q['x'] and r['y'] == q['y'] and r['de'] <= fim + 0.01 for r in pb.get('paineis', []))
+            if not segue and ('ate' not in q or q['ate'] > fim - 0.35): q['ate'] = round(fim - 0.35, 3)
+        for r in pa.get('rotulos', []):
+            segue = any(x['texto'] == r['texto'] and x['de_s'] <= 0.01 for x in pb.get('rotulos', []))
+            if not segue and ('ate_s' not in r or pa['_t0'] + r['ate_s'] > fim - 0.35): r['ate_s'] = round(fim - 0.35 - pa['_t0'], 3)
 for _p in planos: _p.pop('_t0', None)
 
 # ---------------------------------------------------------------- regras de transição (Manual A4 v2.2)
@@ -600,7 +674,7 @@ for i, p in enumerate(planos):
         if i and ((planos[i - 1]['cena'] in CLARO) != (p['cena'] in CLARO) or {planos[i - 1]['cena'], p['cena']} == {'corte', 'joule'}): f = 1.0
         p['transicao_entrada'] = f'fusao_{f:g}'
         ch = p['camera']['chaves']; t_ini = ch[0][0]
-        if len(ch) > 1 and ch[1][0] > t_ini + f + 0.05:
+        if len(ch) > 1 and ch[1][0] > t_ini + f + 0.05 and p['camera'].get('curva') != 'continua':
             ch.insert(1, [round(t_ini + f + 0.25, 3), dict(ch[0][1])])
 sb = dict(
     projeto='episodio_05_chuveiro/producao',
@@ -644,6 +718,19 @@ sb = dict(
 # visão (°) e o deslocamento relativo da posição (Δpos / distância ao alvo). Limites do EP05 (conservadores, abaixo do 3 %/quadro
 # do validador de velocidade em tela): giro ≤ 0,6°/quadro e Δpos/dist ≤ 2 %/quadro (aproximação sem giro muda só a escala).
 def _sm(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+def _kc(ch, t):
+    """Hermite cúbica com tangentes de Catmull-Rom não uniformes (= cenas.js KC)."""
+    n = len(ch)
+    if t <= ch[0][0]: return ch[0][1]
+    if t >= ch[-1][0]: return ch[-1][1]
+    def tang(k, c, j):
+        if k == 0 or k == n - 1 or ch[k][1] == ch[k - 1][1] or ch[k][1] == ch[k + 1][1]: return 0.0
+        return (ch[k + 1][1][c][j] - ch[k - 1][1][c][j]) / (ch[k + 1][0] - ch[k - 1][0])
+    i = 0
+    while i + 1 < n and t > ch[i + 1][0]: i += 1
+    (t0, a), (t1, b) = ch[i], ch[i + 1]; h = max(1e-6, t1 - t0); s = (t - t0) / h
+    h00, h10, h01, h11 = 2 * s ** 3 - 3 * s ** 2 + 1, s ** 3 - 2 * s ** 2 + s, -2 * s ** 3 + 3 * s ** 2, s ** 3 - s ** 2
+    return {c: [h00 * a[c][j] + h10 * h * tang(i, c, j) + h01 * b[c][j] + h11 * h * tang(i + 1, c, j) for j in range(3)] for c in ('pos', 'alvo')}
 def _k(ch, t, lin=False):
     if t <= ch[0][0]: return ch[0][1]
     for i in range(len(ch) - 1):
@@ -656,7 +743,8 @@ for p in planos:
     ch = p['camera']['chaves']; t0 = ch[0][0]; t1 = ch[-1][0]; pior = (0, 0, 0)
     n = int((t1 - t0) * 30)
     for q in range(1, n + 1):
-        lin = p['camera'].get('curva') == 'linear'; a, b = _k(ch, t0 + (q - 1) / 30, lin), _k(ch, t0 + q / 30, lin)
+        cv = p['camera'].get('curva'); lin = cv == 'linear'
+        a, b = ((_kc(ch, t0 + (q - 1) / 30), _kc(ch, t0 + q / 30)) if cv == 'continua' else (_k(ch, t0 + (q - 1) / 30, lin), _k(ch, t0 + q / 30, lin)))
         va = [y - x for x, y in zip(a['pos'], a['alvo'])]; vb = [y - x for x, y in zip(b['pos'], b['alvo'])]
         na, nb = math.sqrt(sum(x * x for x in va)), math.sqrt(sum(x * x for x in vb))
         ang = math.degrees(math.acos(max(-1, min(1, sum(x * y for x, y in zip(va, vb)) / (na * nb)))))

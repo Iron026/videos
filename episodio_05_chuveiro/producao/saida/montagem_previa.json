@@ -3,7 +3,7 @@
  "perfil": "previa",
  "quadros": 4408,
  "duracao_s": 146.93333333333334,
- "quando": "2026-12-11T16:10:40",
+ "quando": "2026-12-11T17:43:45",
  "nulo_soma_stems_dbfs": -221.6,
  "loudness": [
   {
@@ -177,23 +177,23 @@
   },
   {
    "id": "tampa_P30_1",
-   "instante_s": 133.235,
+   "instante_s": 133.0,
    "fala_ativa_lufs": -21.7,
    "efeito_lufs_final": -45.7,
-   "folga_min_mascaramento_antes_db": 16.5,
+   "folga_min_mascaramento_antes_db": 18.2,
    "corte_mascaramento_db": 0.0,
    "alvo_regra_perspectiva": -38.12,
    "teto": -45.7
   },
   {
    "id": "tampa_P30_2",
-   "instante_s": 134.635,
-   "fala_ativa_lufs": -22.2,
-   "efeito_lufs_final": -46.2,
-   "folga_min_mascaramento_antes_db": 13.1,
+   "instante_s": 134.95,
+   "fala_ativa_lufs": -21.9,
+   "efeito_lufs_final": -45.9,
+   "folga_min_mascaramento_antes_db": 15.3,
    "corte_mascaramento_db": 0.0,
-   "alvo_regra_perspectiva": -38.62,
-   "teto": -46.2
+   "alvo_regra_perspectiva": -38.32,
+   "teto": -45.9
   },
   {
    "id": "registro_P06",
@@ -1047,8 +1047,8 @@
   }
  ],
  "arquivos": {
-  "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4": "78b9062051ab04ca5026c69d0eaa41d773f0143b6de0b7066dae3f55a7f7c000",
-  "episodio_05_chuveiro_producao_previa_com_legendas.mp4": "a8fe39a516db63671ea6fb14bea2fca83638b8902e6058b7adb810288423bd03",
+  "episodio_05_chuveiro_producao_previa_master_sem_legendas.mp4": "e74eb8bc823066bf02d4183f19ce25195757d8d2086b068ffe6f8822ee4d62c3",
+  "episodio_05_chuveiro_producao_previa_com_legendas.mp4": "8153e636494f0591873ef3204d46aa21d6de1624019fff371e7779cec1452c59",
   "legendas_previa.ass": "33407bda79f52bfdaab9c3ca99e26c1c1beb1ef9c881f30afeca8dc830892a0d"
  },
  "mix": {
@@ -1398,7 +1398,7 @@
     "arquivo": "som/biblioteca/634160.mp3",
     "ini_s": 0.0,
     "dur_s": 1.4,
-    "instante_s": 133.235,
+    "instante_s": 133.0,
     "fade_in_ms": 40,
     "fade_out_ms": 400,
     "plano": "P30",
@@ -1417,8 +1417,8 @@
     "id": "tampa_P30_2",
     "arquivo": "som/biblioteca/634160.mp3",
     "ini_s": 0.0,
-    "dur_s": 1.4,
-    "instante_s": 134.635,
+    "dur_s": 1.2,
+    "instante_s": 134.95,
     "fade_in_ms": 40,
     "fade_out_ms": 400,
     "plano": "P30",

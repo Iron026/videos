@@ -332,8 +332,10 @@ export function criarChuveiro(opts = {}) {
     const pinta = (ps, cs) => { for (let i = 0; i < ps.length; i += 3) { const y = (ps[i + 1] - 0.0075) / 0.026, r = Math.hypot(ps[i], ps[i + 2]) / 0.09;
       corAgua.copy(corTemperatura(k * (0.55 + 0.45 * (1 - y)) * (0.8 + 0.2 * r))); cs[i] = corAgua.r; cs[i + 1] = corAgua.g; cs[i + 2] = corAgua.b; } };
     pinta(pa, cA); pinta(pfA, cAf); gA.attributes.color.needsUpdate = true; gAf.attributes.color.needsUpdate = true;
-    agua.visible = aguaF.visible = vazao > 0.01 || e.cheia;
-    M.agua.opacity = 0.42 * Math.min(1, (vazao > 0.01 || e.cheia) ? 1 : 0);
+    // v9: com e.cheiaN (0..1, opcional) a água da câmara enche e escoa aos poucos; sem ele, o comportamento é o da v8 (igual)
+    const nivelA = e.cheiaN != null ? Math.max(vazao > 0.01 ? 1 : 0, Math.min(1, Math.max(0, e.cheiaN))) : ((vazao > 0.01 || e.cheia) ? 1 : 0);
+    agua.visible = aguaF.visible = nivelA > 0.01;
+    M.agua.opacity = 0.42 * nivelA;
     // escoamento: quantas faixas aparecem acompanha a vazão; a textura desliza no sentido do fluxo (lento: detector de velocidade)
     caminhos.forEach((cm, i) => {
       const vis = vazao > 0.01 && i < Math.round(NF * Math.min(1, vazao + 0.05)); cm.m.visible = vis; if (!vis) return;

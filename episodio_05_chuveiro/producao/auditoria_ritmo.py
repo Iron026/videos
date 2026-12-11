@@ -12,7 +12,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); EP = os.path.dirname(AQUI)
 sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(1, max(0, x)))
 
 
+import sys as _s; _s.path.insert(0, os.path.join(AQUI, 'som'))
+from gerar_storyboard_kc import kc as _kc
+
+
 def cam_em(ch, t, lin):
+    if lin == 'continua': return _kc(ch, t)
     if t <= ch[0][0]: return ch[0][1]
     for (t0, a), (t1, b) in zip(ch, ch[1:]):
         if t <= t1:
@@ -38,7 +43,7 @@ def eventos(sb):
             R = p['recipientes']
             for tt in [R['t_ini'] + 2 * i for i in range(int((R['t_fim'] - R['t_ini']) / 2) + 1)]:
                 if t0 <= tt < t1: ev.append((tt, 'recipientes enchendo', p['id']))
-        ch = [[c[0], c[1]] for c in p['camera']['chaves']]; lin = p['camera'].get('curva') == 'linear'
+        ch = [[c[0], c[1]] for c in p['camera']['chaves']]; lin = 'continua' if p['camera'].get('curva') == 'continua' else p['camera'].get('curva') == 'linear'
         # câmera: mudança de ENQUADRAMENTO = giro acumulado ≥ 4° ou deslocamento acumulado ≥ 12 % da distância ao alvo
         # desde a última mudança (deriva lenta não conta: é a "sensação de repetição" que o pedido quer evitar)
         ref = cam_em(ch, t0, lin)
