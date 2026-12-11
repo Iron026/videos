@@ -74,7 +74,7 @@ def abrir_registro():
     # o plano começa com a ação em andamento (abre em fusão): a mão direita já está a caminho do registro, visível no quadro
     P.d.setdefault('maos0', [dict(SOLTO), dict(SOLTO)])[0] = corpo([-0.17, 1.02, 0.24], [0.15, 0.25, 1], [0.85, 0.0, 0.2], polo=[-0.3, -1, -0.3])
     e = manipular_registro(P, 0, t_alcance=18.45, t_contato=19.4, t_gira0=t_abre + 0.02, t_gira1=t_abre + 0.78, t_solta=t_abre + 0.9,
-                           r0=0, r1=1, volta=SOLTO, dur_volta=0.65)
+                           r0=0, r1=1, volta=SOLTO, dur_volta=1.3)   # retorno sem pressa (acontece durante a fusão para o P07; com 0,65 s o render parava em P07 q636)
     # a água começa: ele endireita o corpo e olha para o chuveiro, satisfeito
     P.corpo(t_abre + 0.9, 0.7, 'suave', flexao=-0.03, dz=0.0, peso=0.0)          # endireita o tronco
     P.olhar(t_abre + 0.7, [0.03, 1.72, -0.3], durCabeca=0.5, piscar=True, peso=0.85)   # confere a água que começa a cair
@@ -273,7 +273,7 @@ def fechar_registro():
     P.expr(108.95, 0.4, 'concentrado')
     P.corpo(108.9, 0.5, 'suave', flexao=0.07, dz=0.02, peso=0.3)
     P.d.setdefault('maos0', [dict(SOLTO), dict(SOLTO)])[0] = corpo([-0.17, 1.02, 0.24], [0.15, 0.25, 1], [0.85, 0.0, 0.2], polo=[-0.3, -1, -0.3])   # começa com a mão a caminho (como no P06)
-    e = manipular_registro(P, 0, t_alcance=108.9, t_contato=tf - 0.25, t_gira0=tf + 0.02, t_gira1=tf + 0.76, t_solta=tf + 0.88, r0=1, r1=0, volta=SOLTO, dur_volta=0.65)
+    e = manipular_registro(P, 0, t_alcance=108.9, t_contato=tf - 0.25, t_gira0=tf + 0.02, t_gira1=tf + 0.76, t_solta=tf + 0.88, r0=1, r1=0, volta=SOLTO, dur_volta=1.3)   # retorno sem pressa (durante a fusão para o P24), como no P06
     P.corpo(tf + 0.9, 0.6, 'suave', flexao=0.0, dz=0.0, peso=0.0)
     reg = [[108.0, 1]] + e['registro']
     return P.fim(), dict(registro=reg, vazao=reg, vapor=[[0, 0.35], [tf + 0.8, 0.1]])
