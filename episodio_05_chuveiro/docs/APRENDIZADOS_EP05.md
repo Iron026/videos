@@ -64,4 +64,9 @@ Formato: problema → causa → solução → prevenção. Só o que vale para o
 37. **Descontinuidade de velocidade entre chaves** (uma curva que termina parada seguida de outra que começa rápida) é tranco real. Trechos encadeados de uma mesma ação: `suave` → `suave`.
 38. **Viradas grandes do olhar em duas etapas** conciliam giro suave e coerência dos olhos.
 39. **Comentário no fim de linha em Python** também engoliu código (`; P.dedos(...)` depois de `#`). Prevenção: comentário só depois do último comando da linha.
+40. **Conferir a gravação com o MESMO detector de cliques do validador antes de escolher.** A água 237393 passou na conferência de saturação e tom, mas tinha milhares de transientes tipo clique; o validador só acusou na montagem.
+41. **Busca no Freesound: poucas consultas, poucas por consulta.** Com limite de requisições, ~10 min por papel; 1–2 consultas × 3 sons resolvem.
+42. **Etiquetas dizem a origem:** 'synth', 'DSGN', 'designed', 'game', 'sci-fi' = sintético ou de jogo — recusar já na lista.
+43. **Detalhe novo muda a validação da imagem:** bicos escuros em movimento e filetes com verniz passaram a estroboscopar; movimento interno lento demais caiu no padrão de quadro repetido. Rodar o detector nos planos afetados antes do episódio inteiro.
+44. **Nome de peça é contrato com os testes:** a validação mede `ponte_contato`, `contato_fixo` e `diafragma` pela geometria exportada; o acabamento entra em peças com outros nomes, e as cotas medidas não mudam.
 
