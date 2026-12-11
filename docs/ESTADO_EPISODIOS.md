@@ -10,7 +10,7 @@ Cada linha separa **o que foi confirmado** do que é **só evidência do git**. 
 | 02 | Como a geladeira esfria sem produzir frio? | Concluído e aprovado: **v1.0.0 (R13.1)**, 26/11/2026, congelado | Último registro (26/11/2026): **não publicado**, com pendências de licença. Sem confirmação posterior | Seção 02 |
 | 03 | Cartão sem bateria | **Não produzido** (confirmação do proprietário, 10/12/2026) | — | Nenhum arquivo em nenhum ramo. **O número 03 fica reservado; a numeração dos episódios é preservada.** |
 | 04 | Como um elevador consegue levantar toneladas? | **Finalizado** (confirmação do proprietário, 10/12/2026) | **Publicado** (confirmação do proprietário, 10/12/2026) | Seção 04 |
-| 05 | Como o chuveiro elétrico aquece a água em segundos? | **Piloto da infra_v2.** Pré-produção: F1/F2 concluídas; F3 não iniciada | Não publicado | `docs/BRIEFING_EP05.md` |
+| 05 | Como o chuveiro elétrico aquece a água em segundos? | **Piloto da infra_v2.** Prévia 540 v6 (animação reconstruída) com 37/37 verificações; aguarda revisão humana. Render 1080 não iniciado | Não publicado | `episodio_05_chuveiro/docs/ENTREGA_2.md` |
 
 ## 01: Navio
 

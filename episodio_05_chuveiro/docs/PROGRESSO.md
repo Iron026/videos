@@ -16,7 +16,8 @@ PARAR antes do render definitivo 1080. Sem push, merge ou publicação.
 | Decupagem / storyboard | 32 planos ancorados em palavras; 4.408 quadros | `producao/gerar_storyboard.py`, `producao/storyboard.json`, `decupagem/` |
 | Modelos (personagem, banheiro, chuveiro) | testados visualmente (t01, t03, t06, t08, t09); bermuda, vapor, espelho e coplanares corrigidos | `modelos/*.js`, `testes/` |
 | Testes de cena críticos | **feitos**: t04 mecanismo (medido), t05 aquecimento, t07 expressões, t08 bermuda, t09 véu do vapor; amostras 1080 | `testes/` |
-| Animatic integral | **prévia 540 v5 completa: 35/35 verificações automáticas**; aguarda revisão humana | `producao/saida/` (MP4 fora do git); relatório `docs/ENTREGA_1.md` |
+| Animatic integral | v5 (35/35) **reprovada artisticamente** pelo proprietário; arquivada (tag local `ep05-previa-v5`, `producao/saida/historico_v5/`) | `docs/ENTREGA_1.md` |
+| Animação v6 (rig, atuação, testes) | **prévia 540 v6 completa: 37/37 verificações automáticas** (animação 0 falhas, 19/19 controles negativos, estroboscopia 0); aguarda revisão humana | `docs/ENTREGA_2.md`, `docs/v6/`, `testes/v6/` |
 
 ## Decisões (resumo; detalhes em `docs/decisoes/`)
 - D01 Narração: o arquivo com o nome informado ("ElevenLabs_2026-12-10T11_19_12_Will…mp3") não está entre os uploads; o

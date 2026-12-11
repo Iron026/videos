@@ -28,7 +28,25 @@
 
 ## 2. Resultado das verificações (prévia v6)
 
-PREENCHER_VALIDACAO
+**37/37 verificações automáticas** (`validar.py`, camadas 1–5; dumps temporários apagados).
+
+| Verificação | v5 (reprovada) | v6 |
+|---|---|---|
+| Testes métricos de animação (18 pares plano × papel, 6 cortes na mesma cena) | não existiam; diagnóstico: cotovelo a 5–10°, antebraço dentro do tronco em até 147 quadros/plano, pé deslizando 29 mm/quadro, salto de 2,57 m no corte P02→P03, nenhuma piscada | **0 falhas**; cortes com 0,00 cm |
+| Controles negativos dos testes de animação | — | **19/19 reprovaram** (cada métrica pega o defeito que deve pegar) |
+| Velocidade em tela sem estroboscopia (≤ 3 % da largura por quadro) | 0 quadros | **0 quadros** (a 1ª integração da v6 tinha 102; corrigido no movimento, limite intacto) |
+| Sincronia voz × stem | 0,00 ms | 0,00 ms |
+| Ciência: 42 testes + 8 controles; números na tela = modelo (17) | ok | ok (inalterado) |
+| Contato elétrico medido na geometria do motor | ok | ok (inalterado) |
+| Checklist de revisão humana (camada 5) | pendente | **pendente: é sua** (14 itens, 5 novos sobre a animação) |
+
+Hashes SHA-256 (MP4 fora do git):
+
+| Arquivo | SHA-256 |
+|---|---|
+| Animatic v6 (com legendas) | `5e476396…d1534ed` |
+| Master v6 | `93a739a7…764239` |
+| Narração original (inalterada) | `3e5b3542…cd27` |
 
 ## 3. O que mudou (resumo)
 
@@ -43,7 +61,14 @@ PREENCHER_VALIDACAO
 
 ## 4. O que NÃO mudou (medido)
 
-PREENCHER_NAO_MUDOU
+| O quê | Como foi medido | Resultado |
+|---|---|---|
+| Narração | SHA-256 do MP3 original | igual (`3e5b3542…cd27`); nenhuma voz gerada, velocidade inalterada |
+| Áudio do vídeo (voz + efeitos + música) | SHA-256 do PCM decodificado do master v5 × v6 | **idêntico** (`2d8c1cd3…`) |
+| Legendas | SHA-256 de `legendas_previa.srt` v5 × v6 | **idênticas** |
+| Ciência, voz, roteiro, `infra_v2` | `git diff ep05-previa-v5` | **nenhuma alteração** |
+| Planos sem personagem (mecanismo, Joule, comparação, seletor) | SHA-256 quadro a quadro v5 × v6 | **idênticos bit a bit**; exceto os 30 primeiros quadros de P07, P17 e P24 (a fusão de 1 s vem de um plano com personagem) |
+| Episódios 01, 02, 04 | `git diff ep05-previa-v5 -- episodio_01_* episodio_02_* episodio_04_*` (inclui a árvore de trabalho) | **nenhuma alteração** durante a v6 |
 
 ## 5. Problemas remanescentes e o que as métricas não verificam
 
