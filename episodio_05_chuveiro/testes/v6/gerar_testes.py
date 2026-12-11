@@ -28,7 +28,8 @@ def escrever(nome, cena, t0, t1, partitura, estado, vistas_, papel='personagem',
     open(os.path.join(pasta, 'cenas.js'), 'w').write("export * from '/episodio_05_chuveiro/producao/cenas.js';\n")
     planos = []
     for vid, c in vistas_:
-        p = dict(id=vid, cena=cena, dur_s=round(t1 - t0, 3), camera=c, inicio_acao=t0, estado=estado, exposicao=0.9)
+        p = dict(id=vid, cena=cena, dur_s=round(t1 - t0, 3), camera={k: v for k, v in c.items() if k != 'camera_tempo_acao'}, inicio_acao=t0, estado=estado, exposicao=0.9)
+        if c.get('camera_tempo_acao'): p['camera_tempo_acao'] = True
         p[papel] = partitura
         if extra_plano: p.update(extra_plano)
         # enquadramento (rosto/gesto na área segura) só é cobrado nas câmeras de produção; as vistas de teste são livres
@@ -57,8 +58,8 @@ def T02_registro():
 
 
 def cam_t(c, t0):
-    """câmera de produção (chaves em tempo global) → chaves locais do teste"""
-    return dict(c, chaves=[[round(max(0, k[0] - t0), 3), k[1]] for k in c['chaves']])
+    """câmera de PRODUÇÃO: chaves em tempo global da narração, avaliadas no tempo da AÇÃO do teste (camera_tempo_acao)"""
+    return dict(c, camera_tempo_acao=True)
 
 @teste
 def T03_choque():
@@ -70,7 +71,7 @@ def T03_choque():
 @teste
 def T04_curiosidade():
     part, est = S.abertura()
-    v = vistas([0.3, -0.08], -0.9, alt=1.45, dist=1.9)
+    v = [x for x in vistas([0.0, -0.02], 0.2, alt=1.45, dist=1.9) if x[0] != 'lateral']
     v += [('camera_p02', cam_t(S.CAMERAS['P02'], 3.28)), ('camera_p03', cam_t(S.CAMERAS['P03'], 3.28)), ('camera_p04', cam_t(S.CAMERAS['P04'], 3.28))]
     escrever('T04_curiosidade', 'banheiro', 3.28, 15.66, part, est, v, extra_plano=dict(rosto_em_quadro=True),
              janelas=dict(camera_p02=[3.28, 7.18], camera_p03=[7.18, 9.3], camera_p04=[9.3, 15.66]), sem_rosto=('camera_p02',))
@@ -86,7 +87,7 @@ def T05_vazao():
     part, est = S.ajuste_vazao()
     v = vistas([0.0, -0.16], 1.6, alt=1.35, dist=1.8)
     v.append(('camera_p16', cam_t(S.CAMERAS['P16'], 69.42)))
-    escrever('T05_vazao', 'banheiro', 69.42, 75.1, part, est, v, extra_plano=dict(rosto_em_quadro=True))
+    escrever('T05_vazao', 'banheiro', 69.42, 75.1, part, est, v, extra_plano=dict(rosto_em_quadro=True, rosto_janelas=[[69.42, 70.5], [73.0, 75.2]]))
 
 @teste
 def T02b_fechar():
@@ -99,13 +100,13 @@ def T02b_fechar():
 def T06_eletricista():
     e = S.eletricista()
     v = vistas([0.18, 0.12], 2.6, alt=1.45, dist=2.0)
-    escrever('T06_eletricista', 'quadro', 123.76, 128.77, e, {}, v, papel='eletricista')
+    escrever('T06_eletricista', 'quadro', 123.76, 128.77, e, {}, v, papel='eletricista', extra_plano=dict(testador_mao=0))
 
 @teste
 def T07_interacao():
     e, m = S.eletricista(), S.morador()
-    v = [('tres_quartos', cam([1.6, 1.6, 2.4], [-0.25, 1.3, 0.3], 42)), ('camera_p27', cam_t(S.CAMERAS['P27'], 123.76)), ('camera_p28', cam_t(S.CAMERAS['P28'], 123.76))]
-    escrever('T07_interacao', 'quadro', 123.76, 128.77, e, {}, v, papel='eletricista', extra_plano=dict(banhista=m),
+    v = [('tres_quartos', cam([-1.4, 1.6, 2.2], [-0.1, 1.3, 0.2], 42)), ('camera_p27', cam_t(S.CAMERAS['P27'], 123.76)), ('camera_p28', cam_t(S.CAMERAS['P28'], 123.76))]
+    escrever('T07_interacao', 'quadro', 123.76, 128.77, e, {}, v, papel='eletricista', extra_plano=dict(banhista=m, testador_mao=0, rosto_em_quadro=True, rosto_janelas=[[125.4, 128.77]]),
              janelas=dict(camera_p27=[123.76, 126.28], camera_p28=[126.28, 128.77]))
 
 @teste
@@ -133,7 +134,7 @@ def T03b_aviso():
     import json, os
     cfg = json.load(open(os.path.join(AQUI, pasta, 'teste.json'))); cfg['planos'][0]['dur_s'] = 4.2
     for vid, c in [('camera_p26', cam_t(S.CAMERAS['P26'], 121.39))] + vistas([0.3, 0.85], -1.4, alt=1.45, dist=2.0):
-        p = dict(id=vid, cena='banheiro', dur_s=2.38, camera=c, inicio_acao=121.39, estado=ein, exposicao=0.9, personagem=pin, verificar_enquadramento=vid.startswith('camera'))
+        p = dict(id=vid, cena='banheiro', dur_s=2.38, camera={k: v for k, v in c.items() if k != 'camera_tempo_acao'}, inicio_acao=121.39, estado=ein, exposicao=0.9, personagem=pin, verificar_enquadramento=vid.startswith('camera'), camera_tempo_acao=bool(c.get('camera_tempo_acao')))
         if vid.startswith('camera'): p['rosto_em_quadro'] = True
         cfg['planos'].append(p)
     json.dump(cfg, open(os.path.join(AQUI, pasta, 'teste.json'), 'w'), ensure_ascii=False, indent=1); print('teste', pasta, len(cfg['planos']), 'vistas')

@@ -76,7 +76,7 @@ export function medir(sb, opcoes = {}) {
       for (let q = p.q0; q < p.q1; q++) {
         const tg = q / fps, t = tempoAcao(p, tg);
         // câmera do plano (para enquadramento)
-        if (p.camera) { const ch = p.camera.chaves; const c = K(ch.map(([ti, c]) => [ti, { pos: c.pos, alvo: c.alvo }]), p.retomada ? t : tg, null, p.camera.curva === 'linear');
+        if (p.camera) { const ch = p.camera.chaves; const c = K(ch.map(([ti, c]) => [ti, { pos: c.pos, alvo: c.alvo }]), p.retomada || p.camera_tempo_acao ? t : tg, null, p.camera.curva === 'linear');
           cam.fov = p.camera.fov ?? 40; cam.updateProjectionMatrix(); cam.position.set(...c.pos); cam.lookAt(...c.alvo); cam.updateMatrixWorld(true); }
         const est = avaliar(THREE, part, t, objetos); if (opcoes.mutarEstado) opcoes.mutarEstado(est, p, t);
         pv.posar(est); if (opcoes.aposPosar) { opcoes.aposPosar(pv, p, t); pv.recalcular(); } const A = pv.ancoras; R.quadros++;
@@ -146,7 +146,7 @@ export function medir(sb, opcoes = {}) {
         const jan = p.janela_enquadramento; const naJanela = !jan || (t >= jan[0] && t < jan[1]);
         if (p.camera && p.verificar_enquadramento !== false && naJanela) {
           const sc = v => { const w = v.clone().project(cam); return [(w.x + 1) / 2, (1 - w.y) / 2, w.z]; };
-          if (p.rosto_em_quadro) { const [x, y, z] = sc(A.cabeca); if (x < 0 || x > 1 || y < 0 || y > 1 || z > 1) { R.rosto_fora++; R.rosto_onde = (R.rosto_onde || `de t=${t.toFixed(2)}`).split(' até')[0] + ` até t=${t.toFixed(2)} (x=${x.toFixed(2)} y=${y.toFixed(2)})`; } }
+          if (p.rosto_em_quadro && (!p.rosto_janelas || p.rosto_janelas.some(([a, b]) => t >= a && t <= b))) { R._rostoQ = (R._rostoQ || 0) + 1; const cv = cam.position.clone().sub(A.cabeca).normalize(); if (cv.dot(A.frenteCabeca) < Math.cos(100 * Math.PI / 180)) { R.rosto_costas = (R.rosto_costas || 0) + 1; R.costas_onde = R.costas_onde || `t=${t.toFixed(2)}`; } const [x, y, z] = sc(A.cabeca); if (x < 0 || x > 1 || y < 0 || y > 1 || z > 1) { R.rosto_fora++; R.rosto_onde = (R.rosto_onde || `de t=${t.toFixed(2)}`).split(' até')[0] + ` até t=${t.toFixed(2)} (x=${x.toFixed(2)} y=${y.toFixed(2)})`; } }
           for (let i = 0; i < 2; i++) if (mostrar(part, i, t)) {
             const [x, y] = sc(A['mao' + i]); if (x < 0.06 || x > 0.94 || y < 0.06 || y > 0.86) R.mao_fora_area++;
             const [tx, ty] = sc(A.peito), [lx, ly] = sc(A.lombar); if (Math.abs(x - (tx + lx) / 2) < 0.06 && y > Math.min(ty, ly) && y < Math.max(ty, ly)) R.silhueta_aviso++;
@@ -198,6 +198,7 @@ export function medir(sb, opcoes = {}) {
       if (R.olhar_fora_max_s > TOL.olhar_seg) F(`olhar incoerente: alvo fora do alcance dos olhos por ${R.olhar_fora_max_s.toFixed(2)} s (${R.olhar_onde})`);
       if (R.sem_piscar_max_s > TOL.piscar_max_s) F(`${R.sem_piscar_max_s.toFixed(1)} s sem piscar (expressão congelada)`);
       if (R.mao_fora_area) F(`gesto fora da área segura em ${R.mao_fora_area} quadro(s)`);
+      if (R.rosto_costas > 0.25 * (R._rostoQ || R.quadros)) F(`rosto de costas para a câmera em ${R.rosto_costas} de ${R._rostoQ || R.quadros} quadros (a partir de ${R.costas_onde})`);
       if (R.rosto_fora) F(`rosto fora do quadro em ${R.rosto_fora} quadro(s) ${R.rosto_onde}`);
       if (R.silhueta_aviso) res.avisos.push(`${p.id}/${papel}: gesto sobre o tronco na silhueta em ${R.silhueta_aviso} quadro(s)`);
       for (const k in R) if (typeof R[k] === 'number') R[k] = +R[k].toFixed(2);

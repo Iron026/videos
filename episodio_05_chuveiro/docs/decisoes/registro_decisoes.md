@@ -52,3 +52,7 @@
 | D43 | Prevenção de interpenetração com tronco ELÍPTICO (0,19 × 0,12 m) no rig e nas métricas | O cilindro de 15 cm acusava e empurrava errado |
 | D44 | P16 reencenado: vira-se para a parede e usa a ação de registro validada (mão direita) | Fechar de lado com a mão esquerda punha o cotovelo na parede e no tronco (T05) |
 | D45 | P27–P28: o profissional vira-se para o morador em "qualificado" (positivo em "Pronto!"); câmera do P28 mostra os dois | O giro anterior era para o lado oposto ao do morador (erro de ângulo achado pelo olhar incoerente) |
+| D46 | Abertura: depois do choque ele RECUA (dois passos curtos para trás); o chuveiro fica à esquerda e a câmera à direita, sem girar o corpo. Câmera do P01 à frente-esquerda dele, dentro do box | Na encenação anterior via-se a nuca no toque e no fim do P01 (o rosto ficava do lado oposto à câmera) |
+| D47 | P03 sem giro (câmera à frente dele); P04 com dois passos curtos e câmera fixa no ponto de vista do chuveiro (o rosto olhando para cima) | Nuca na câmera de P03/P04; a panorâmica do P04 ficava rápida com a espera da fusão |
+| D48 | P16: câmera ao lado do box (perfil no registro, rosto de frente na água). P26: começa de frente para o espectador | Rosto de costas em 38 % e 49 % dos quadros (métrica nova) |
+| D49 | Nos testes isolados a câmera de produção é avaliada no tempo da ação (`camera_tempo_acao`, só em teste) | Defeito do harness: a câmera ficava parada na última chave nas vistas que não eram a primeira |

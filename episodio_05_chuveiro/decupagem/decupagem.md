@@ -1,6 +1,6 @@
 # EP05 — decupagem completa (gerada do storyboard resolvido)
 
-Narração: 146,991 s · vídeo: 4408 quadros a 30 qps (146.93 s) · 32 planos · hash do storyboard `b42bc4e924f26418`.
+Narração: 146,991 s · vídeo: 4408 quadros a 30 qps (146.93 s) · 32 planos · hash do storyboard `190922cbf421b95d`.
 Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calculados das chaves de câmera. Estados físicos do modelo (ciencia/modelo.json).
 
 ## P01 · 0.00–3.27 s (q0–q97, 98 quadros) · cena `banheiro`
@@ -8,18 +8,18 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Opa! Esse banho não começou muito bem!» |
-| Objetivo narrativo | Gancho: o personagem toma banho, encosta no registro e leva um choque breve e cômico; pula para trás, cabelo em pé, preocupado. |
+| Objetivo narrativo | Gancho: ele toma banho, tranquilo; a mão esquerda vai ao registro e ele leva um choque breve (defeito): contração, a mão recua num reflexo, ele sai da água e olha a mão, preocupado. |
 | Fenômeno científico | Choque = DEFEITO (falha na instalação), não funcionamento normal. Nada de faísca no circuito. |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | Gancho: o personagem toma banho, encosta no registro e leva um choque breve e cômico; pula para trás, cabelo em pé, preocupado. |
+| Ação | Gancho: ele toma banho, tranquilo; a mão esquerda vai ao registro e ele leva um choque breve (defeito): contração, a mão recua num reflexo, ele sai da água e olha a mão, preocupado. |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano conjunto (≈ 1.53 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.02°/q, 0.20 %/q |
+| Enquadramento | plano médio (≈ 0.66 m visíveis) |
+| Movimento de câmera | afasta (0.69 → 0.95 m); gira 7° — máx. 0.12°/q, 0.38 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | corte |
 | Efeitos sonoros (proposta; animatic sem efeitos) | choque: estalo curto de gravação real (a escolher; nada sintético) + reação; água do chuveiro (ambiente) |
-| Critérios de aceitação | reação legível em ≤ 1 s; choque só enquanto a mão toca o registro; cabelo arrepiado; sem faísca no chuveiro |
+| Critérios de aceitação | banho natural antes do incidente; contração breve (não "dança"); afastamento da água; preocupação legível |
 
 ## P02 · 3.28–7.20 s (q98–q215, 118 quadros) · cena `banheiro`
 
@@ -31,7 +31,7 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | A contradição: mostrar a ÁGUA (jato) e a ELETRICIDADE (fios entrando no mesmo aparelho). |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano médio (≈ 1.17 m visíveis) |
+| Enquadramento | plano médio (≈ 1.15 m visíveis) |
 | Movimento de câmera | afasta (1.29 → 1.56 m) — máx. 0.01°/q, 0.33 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); rótulo «água» → chuveiro_saida; rótulo «eletricidade» → chuveiro_fios |
@@ -49,8 +49,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | O personagem, fora do jato, olha desconfiado para o chuveiro. |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano médio (≈ 0.71 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.23 %/q |
+| Enquadramento | plano médio (≈ 0.65 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.04°/q, 0.15 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | corte |
@@ -67,8 +67,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | A pergunta: entra fria, sai quente. O personagem põe a mão no jato e sorri com a água quente. |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano conjunto (≈ 1.35 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.10 %/q |
+| Enquadramento | plano médio (≈ 0.68 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.02 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); painel «fria»; painel «quente» |
 | Transição de entrada | fusao_0.6 |
@@ -98,18 +98,18 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Tudo começa quando você abre o registro.» |
-| Objetivo narrativo | Close do registro: a mão abre e a água começa a sair. |
+| Objetivo narrativo | Close do registro: a mão aproxima, pega a manopla, gira 1/4 de volta em "abre" (a mão acompanha o giro), solta e volta; a água começa. |
 | Fenômeno científico | Registro aberto → vazão. |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | Close do registro: a mão abre e a água começa a sair. |
+| Ação | Close do registro: a mão aproxima, pega a manopla, gira 1/4 de volta em "abre" (a mão acompanha o giro), solta e volta; a água começa. |
 | Estado físico | registro 0→1, vazão 0→1; afirmação: `registro_abre_vazao` |
-| Enquadramento | close (≈ 0.46 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.02°/q, 0.19 %/q |
+| Enquadramento | plano médio (≈ 0.60 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.02°/q, 0.15 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | fusao_0.6 |
 | Efeitos sonoros (proposta; animatic sem efeitos) | registro girando (metal) + água começando |
-| Critérios de aceitação | a manopla gira em "abre"; a água só sai depois |
+| Critérios de aceitação | aproximação → contato → dedos fecham → giro preso à manopla → soltura → retorno |
 
 ## P07 · 20.99–27.57 s (q630–q826, 197 quadros) · cena `corte`
 
@@ -278,13 +278,13 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Mas você já percebeu que, quando diminui a vazão do chuveiro, a água pode ficar mais quente?» |
-| Objetivo narrativo | No banheiro, o personagem fecha um pouco o registro: menos água, mais vapor; ele percebe. |
+| Objetivo narrativo | No banho, ele se vira e fecha um pouco o registro (mesma ação de contato) em "diminui"; o jato afina; ele sente a água e entende em "quente?". |
 | Fenômeno científico | Vazão menor → água mais quente (mesma potência). |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | No banheiro, o personagem fecha um pouco o registro: menos água, mais vapor; ele percebe. |
+| Ação | No banho, ele se vira e fecha um pouco o registro (mesma ação de contato) em "diminui"; o jato afina; ele sente a água e entende em "quente?". |
 | Estado físico | registro 1→0.45, vazão 1→0.45; afirmação: `menos_vazao_mais_quente` |
-| Enquadramento | plano conjunto (≈ 1.49 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.14 %/q |
+| Enquadramento | plano médio (≈ 0.61 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.07 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | fusao_1 |
@@ -301,8 +301,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | dois chuveiros iguais lado a lado, jatos |
 | Ação | Experimento controlado: dois chuveiros iguais, mesma potência, entrada a 24 °C. |
 | Estado físico | corrente 1, vazão 4 L/min 0.55, vazão 8 L/min 0.55; afirmação: `mesma_potencia` |
-| Enquadramento | plano do chuveiro inteiro (≈ 103 cm visíveis em escala real) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.00°/q, 0.09 %/q |
+| Enquadramento | plano do chuveiro inteiro (≈ 101 cm visíveis em escala real) |
+| Movimento de câmera | aproxima (5.20 → 4.20 m) — máx. 0.00°/q, 0.04 %/q |
 | Iluminação | estúdio: fundo da identidade, luz-chave e contraluz |
 | Legendas e indicadores | legenda em blocos (narração); painel «5.500 W»; painel «5.500 W»; painel «água a 24 °C» |
 | Transição de entrada | fusao_1 |
@@ -319,8 +319,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | dois chuveiros iguais lado a lado, jatos |
 | Ação | As vazões: 4 L/min (esquerda) e 8 L/min (direita). |
 | Estado físico | corrente 1, vazão 4 L/min 0.55→0.4, vazão 8 L/min 0.55→1; afirmação: `vazoes_4_8` |
-| Enquadramento | plano do chuveiro inteiro (≈ 95 cm visíveis em escala real) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.00°/q, 0.04 %/q |
+| Enquadramento | plano do chuveiro inteiro (≈ 99 cm visíveis em escala real) |
+| Movimento de câmera | aproxima (5.20 → 4.20 m) — máx. 0.00°/q, 0.04 %/q |
 | Iluminação | estúdio: fundo da identidade, luz-chave e contraluz |
 | Legendas e indicadores | legenda em blocos (narração); painel «5.500 W»; painel «5.500 W»; painel «4 L/min»; painel «8 L/min» |
 | Transição de entrada | corte |
@@ -337,8 +337,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | dois chuveiros iguais lado a lado, jatos |
 | Ação | Mesma energia por segundo, dividida por menos água na esquerda. |
 | Estado físico | corrente 1, vazão 4 L/min 0.4, vazão 8 L/min 1; afirmação: `energia_dividida` |
-| Enquadramento | plano do chuveiro inteiro (≈ 89 cm visíveis em escala real) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.00°/q, 0.04 %/q |
+| Enquadramento | plano do chuveiro inteiro (≈ 99 cm visíveis em escala real) |
+| Movimento de câmera | aproxima (5.20 → 4.20 m) — máx. 0.00°/q, 0.04 %/q |
 | Iluminação | estúdio: fundo da identidade, luz-chave e contraluz |
 | Legendas e indicadores | legenda em blocos (narração); painel «5.500 J a cada segundo»; painel «67 mL/s»; painel «133 mL/s» |
 | Transição de entrada | corte |
@@ -355,8 +355,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | dois chuveiros iguais lado a lado, jatos |
 | Ação | Resultado calculado: ≈ 43 °C (4 L/min) e ≈ 34 °C (8 L/min). |
 | Estado físico | corrente 1, vazão 4 L/min 0.4, vazão 8 L/min 1; afirmação: `resultado_experimento` |
-| Enquadramento | plano do chuveiro inteiro (≈ 89 cm visíveis em escala real) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.00°/q, 0.04 %/q |
+| Enquadramento | plano do chuveiro inteiro (≈ 99 cm visíveis em escala real) |
+| Movimento de câmera | aproxima (5.20 → 4.20 m) — máx. 0.00°/q, 0.04 %/q |
 | Iluminação | estúdio: fundo da identidade, luz-chave e contraluz |
 | Legendas e indicadores | legenda em blocos (narração); painel «≈ 43 °C»; painel «≈ 34 °C»; painel «valores calculados (modelo)» |
 | Transição de entrada | corte |
@@ -404,13 +404,13 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «E quando você fecha o registro,» |
-| Objetivo narrativo | A mão fecha o registro; a água para. |
+| Objetivo narrativo | Close do registro: a mesma ação de contato, fechando 1/4 de volta em "fecha"; a água para. |
 | Fenômeno científico | Registro fechado → vazão zero. |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | A mão fecha o registro; a água para. |
+| Ação | Close do registro: a mesma ação de contato, fechando 1/4 de volta em "fecha"; a água para. |
 | Estado físico | registro 1→0, vazão 1→0; afirmação: `registro_fecha_vazao` |
-| Enquadramento | close (≈ 0.46 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.05°/q, 0.47 %/q |
+| Enquadramento | plano médio (≈ 0.60 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.05°/q, 0.36 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | fusao_1 |
@@ -440,36 +440,36 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Mas atenção! Levar choque durante o banho não é normal. Se» |
-| Objetivo narrativo | Aviso: lembrar o choque do início — e deixar claro que NÃO é normal. |
+| Objetivo narrativo | RETOMADA (lembrança) do incidente do início, com tratamento visual de lembrança (sem cor, tom quente, moldura): o choque NÃO acontece de novo no presente. |
 | Fenômeno científico | Choque = defeito. |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | Aviso: lembrar o choque do início — e deixar claro que NÃO é normal. |
+| Ação | RETOMADA (lembrança) do incidente do início, com tratamento visual de lembrança (sem cor, tom quente, moldura): o choque NÃO acontece de novo no presente. |
 | Estado físico | registro 1, vazão 1; afirmação: `choque_nao_e_normal` |
-| Enquadramento | plano conjunto (≈ 1.69 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.02°/q, 0.13 %/q |
+| Enquadramento | plano médio (≈ 0.71 m visíveis) |
+| Movimento de câmera | fixa |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); painel «Atenção!»; painel «Não é normal» |
 | Transição de entrada | fusao_1 |
 | Efeitos sonoros (proposta; animatic sem efeitos) | mesmo estalo do P01, mais baixo |
-| Critérios de aceitação | mensagem de segurança clara; nada ensina reparo |
+| Critérios de aceitação | claramente uma lembrança do começo; nada sugere que ele voltou a usar o chuveiro defeituoso |
 
 ## P26 · 121.39–123.77 s (q3642–q3712, 71 quadros) · cena `banheiro`
 
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Se isso acontecer, interrompa o uso e» |
-| Objetivo narrativo | Ele fecha o registro e sai do box. |
+| Objetivo narrativo | Presente: ele já saiu do box (toalha nos ombros, chuveiro desligado) — interrompeu o uso; não toca de novo no registro; em "interrompa" faz o gesto de "pare". |
 | Fenômeno científico | Interromper o uso. |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | Ele fecha o registro e sai do box. |
-| Estado físico | registro 1→0, vazão 1→0; afirmação: `interromper_uso` |
-| Enquadramento | plano conjunto (≈ 1.65 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.07°/q, 0.32 %/q |
+| Ação | Presente: ele já saiu do box (toalha nos ombros, chuveiro desligado) — interrompeu o uso; não toca de novo no registro; em "interrompa" faz o gesto de "pare". |
+| Estado físico | registro 0, vazão 0; afirmação: `interromper_uso` |
+| Enquadramento | plano médio (≈ 1.25 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.11 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); painel «Interrompa o uso» |
 | Transição de entrada | corte |
-| Efeitos sonoros (proposta; animatic sem efeitos) | registro fechando; água parando |
-| Critérios de aceitação | fecha o registro antes de sair |
+| Efeitos sonoros (proposta; animatic sem efeitos) | — |
+| Critérios de aceitação | interrompeu o uso; não volta ao chuveiro defeituoso |
 
 ## P27 · 123.76–126.27 s (q3713–q3787, 75 quadros) · cena `quadro`
 
@@ -481,8 +481,8 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Objetos em cena | quadro de distribuição, disjuntores, testador + personagem |
 | Ação | Um profissional qualificado examina a instalação (quadro de distribuição) com um testador. Nada de passo a passo de reparo. |
 | Estado físico | —; afirmação: `procurar_profissional` |
-| Enquadramento | plano conjunto (≈ 1.87 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.10°/q, 0.43 %/q |
+| Enquadramento | plano conjunto (≈ 1.77 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.31 %/q |
 | Iluminação | interior: luz difusa + pontual quente |
 | Legendas e indicadores | legenda em blocos (narração); painel «Profissional qualificado» |
 | Transição de entrada | fusao_0.6 |
@@ -494,13 +494,13 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Pronto! Com o problema resolvido,» |
-| Objetivo narrativo | O profissional fecha o quadro e faz sinal de positivo; o personagem fica aliviado. |
+| Objetivo narrativo | O profissional vira-se para o morador e faz sinal de positivo em "Pronto!"; o morador sente alívio (ombros caem, sorriso). |
 | Fenômeno científico | Problema resolvido. |
 | Objetos em cena | quadro de distribuição, disjuntores, testador + personagem |
-| Ação | O profissional fecha o quadro e faz sinal de positivo; o personagem fica aliviado. |
+| Ação | O profissional vira-se para o morador e faz sinal de positivo em "Pronto!"; o morador sente alívio (ombros caem, sorriso). |
 | Estado físico | —; afirmação: `problema_resolvido` |
-| Enquadramento | plano conjunto (≈ 2.11 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.13 %/q |
+| Enquadramento | plano conjunto (≈ 1.87 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.09 %/q |
 | Iluminação | interior: luz difusa + pontual quente |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | corte |
@@ -512,18 +512,18 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «finalmente podemos aproveitar um banho tranquilo.» |
-| Objetivo narrativo | De volta ao banheiro: o mesmo personagem toma banho feliz e relaxado. |
+| Objetivo narrativo | Banho tranquilo (problema resolvido): rosto na água, olhos semicerrados, sorriso, ombros relaxados, respiração lenta; ensaboa o peito. |
 | Fenômeno científico | Funcionamento normal. |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | De volta ao banheiro: o mesmo personagem toma banho feliz e relaxado. |
+| Ação | Banho tranquilo (problema resolvido): rosto na água, olhos semicerrados, sorriso, ombros relaxados, respiração lenta; ensaboa o peito. |
 | Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
-| Enquadramento | plano médio (≈ 1.20 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.32 %/q |
+| Enquadramento | plano médio (≈ 1.17 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.21 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | fusao_0.6 |
 | Efeitos sonoros (proposta; animatic sem efeitos) | só a água do chuveiro (sem voz extra) |
-| Critérios de aceitação | mesma pessoa; expressão relaxada |
+| Critérios de aceitação | alívio e conforto; nada de braços erguidos |
 
 ## P30 · 131.78–136.27 s (q3953–q4087, 135 quadros) · cena `banheiro`
 
@@ -552,9 +552,9 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Fenômeno científico | Curiosidade (pergunta aberta). |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
 | Ação | O personagem, curioso, olha para outros objetos do banheiro (luminária, torneira, espelho). |
-| Estado físico | registro 0, vazão 0; afirmação: `sem_afirmacao` |
-| Enquadramento | plano conjunto (≈ 1.58 m visíveis) |
-| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.03°/q, 0.08 %/q |
+| Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
+| Enquadramento | plano conjunto (≈ 1.37 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.00°/q, 0.07 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | fusao_0.6 |
@@ -566,16 +566,16 @@ Tempos REAIS da narração (voz/palavras.json). Enquadramento e movimento calcul
 | Campo | Conteúdo |
 |---|---|
 | Trecho narrado | «Curta este vídeo e siga o De Olho no Invisível para descobrir a ciência escondida ao seu redor!» |
-| Objetivo narrativo | Chamada integrada à cena: polegar para cima em "Curta"; em "siga" ele desenha um olho no vidro embaçado ("De Olho"); sorri para a câmera. Sem vinheta. |
+| Objetivo narrativo | Chamada dentro do banho: positivo breve em "Curta" e aceno em "siga"; volta a se banhar, tranquilo, até o último quadro. Sem desenho no vidro, sem símbolo, sem vinheta. |
 | Fenômeno científico | — |
 | Objetos em cena | banheiro (azulejo, box de vidro, prateleira, registro, chuveiro elétrico inteiro, pia/espelho) + personagem |
-| Ação | Chamada integrada à cena: polegar para cima em "Curta"; em "siga" ele desenha um olho no vidro embaçado ("De Olho"); sorri para a câmera. Sem vinheta. |
-| Estado físico | registro 0, vazão 0; afirmação: `sem_afirmacao` |
-| Enquadramento | plano conjunto (≈ 1.55 m visíveis) |
-| Movimento de câmera | gira 26° — máx. 0.48°/q, 0.47 %/q |
+| Ação | Chamada dentro do banho: positivo breve em "Curta" e aceno em "siga"; volta a se banhar, tranquilo, até o último quadro. Sem desenho no vidro, sem símbolo, sem vinheta. |
+| Estado físico | registro 1, vazão 1; afirmação: `sem_afirmacao` |
+| Enquadramento | plano médio (≈ 1.27 m visíveis) |
+| Movimento de câmera | deriva lenta (velocidade constante) — máx. 0.01°/q, 0.10 %/q |
 | Iluminação | luz do dia pela janela + luz quente do teto; sombras suaves |
 | Legendas e indicadores | legenda em blocos (narração); sem textos extras |
 | Transição de entrada | corte |
-| Efeitos sonoros (proposta; animatic sem efeitos) | dedo no vidro (gravação real, discreta) |
-| Critérios de aceitação | polegar em "Curta"; olho completo antes do fim; sem tela final desconectada |
+| Efeitos sonoros (proposta; animatic sem efeitos) | — |
+| Critérios de aceitação | último quadro: banho feliz; nenhum símbolo do canal |
 

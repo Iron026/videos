@@ -28,6 +28,7 @@ Os testes **não** medem naturalidade nem qualidade artística: isso é da revis
 | Tempo sem piscar | ≤ 6 s | Piscar a cada 2–6 s; acima disso o rosto "congela" |
 | Rosto em quadro (planos marcados) | 0 quadros fora | Expressão pedida pela narração tem de ser vista |
 | Gesto "mostrado" (positivo, apontar, "pare") dentro da área segura | 0 quadros fora | Área segura x 6–94 %, y 6–86 % (acima das legendas) |
+| Rosto de costas para a câmera (planos marcados): ângulo câmera × frente da cabeça > 100° | ≤ 25 % dos quadros do plano | Acrescentado na inspeção visual: "rosto em quadro" não garante rosto VISÍVEL (P01, P03, P04, P16 e P26 mostravam a nuca no momento da expressão) |
 | Silhueta: gesto sobre o tronco | aviso | Leitura do gesto; não reprova |
 | Pureza: 3 quadros por plano reavaliados após um quadro distante | diferença 0 | O motor renderiza fora de ordem e em paralelo |
 
@@ -96,3 +97,9 @@ Para cada teste há um MP4 por vista (`clipes/`) e uma folha temporal (`folha_*.
 - **Pureza:** pose dependente do quadro anterior (rotação do pescoço herdada).
 - **Encenação:** o eletricista girava para o lado oposto ao do morador.
 - **Postura:** braço "solto" com as mãos na cintura (visto no T01: alvo alto e cotovelo para fora).
+- **Câmera nos testes:** nas vistas de teste a câmera de produção ficava parada na última chave, porque o motor a avaliava no tempo do storyboard de teste. Corrigido: ela passa a ser avaliada no tempo da AÇÃO, no motor e no medidor. A produção não era afetada.
+- **Inspeção visual das folhas (o que as métricas não viam):**
+  - nuca para a câmera no toque do registro (P01), no giro (P03), na aproximação (P04), no ajuste (P16) e no início do P26;
+  - mão de ensaboar à altura do queixo;
+  - o "pare" lido como "mãos ao alto".
+  Todos foram reencenados ou reenquadrados, e a métrica de rosto de costas foi criada.

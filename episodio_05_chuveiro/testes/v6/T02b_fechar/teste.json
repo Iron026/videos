@@ -877,7 +877,7 @@
     "fov": 40,
     "chaves": [
      [
-      0,
+      108.88,
       {
        "pos": [
         0.8,
@@ -892,7 +892,7 @@
       }
      ],
      [
-      2.02,
+      110.9,
       {
        "pos": [
         0.78,
@@ -950,6 +950,7 @@
     ]
    },
    "exposicao": 0.9,
+   "camera_tempo_acao": true,
    "personagem": {
     "nome": "fechar_registro",
     "inicio": 108.6,

@@ -475,7 +475,7 @@ _v6('P01', tracos_choque='mao1', objetivo='Gancho: ele toma banho, tranquilo; a 
     aceitacao='banho natural antes do incidente; contração breve (não "dança"); afastamento da água; preocupação legível')
 _v6('P06', partitura=_reg, camera=SEQ.CAMERAS['P06'], estado=_reg_est, objetivo='Close do registro: a mão aproxima, pega a manopla, gira 1/4 de volta em "abre" (a mão acompanha o giro), solta e volta; a água começa.',
     aceitacao='aproximação → contato → dedos fecham → giro preso à manopla → soltura → retorno')
-_v6('P16', partitura=_vz, camera=SEQ.CAMERAS['P16'], estado=_vz_est, rosto_em_quadro=True,
+_v6('P16', partitura=_vz, camera=SEQ.CAMERAS['P16'], estado=_vz_est, rosto_em_quadro=True, rosto_janelas=[[69.42, 70.5], [73.0, 75.2]],   # na manipulação do registro o que importa é a mão e o objeto
     objetivo='No banho, ele se vira e fecha um pouco o registro (mesma ação de contato) em "diminui"; o jato afina; ele sente a água e entende em "quente?".')
 _v6('P23', partitura=_fe, camera=SEQ.CAMERAS['P23'], estado=_fe_est, objetivo='Close do registro: a mesma ação de contato, fechando 1/4 de volta em "fecha"; a água para.')
 _v6('P25', partitura=_ab, camera=SEQ.CAMERAS['P25'], estado=dict(registro=[[0, 1]], vazao=[[0, 1]], vapor=[[0, 0]]), retomada=dict(de=0.0, ritmo=0.75),
@@ -486,8 +486,10 @@ _v6('P26', partitura=_in, camera=SEQ.CAMERAS['P26'], estado=_in_est, rosto_em_qu
     objetivo='Presente: ele já saiu do box (toalha nos ombros, chuveiro desligado) — interrompeu o uso; não toca de novo no registro; em "interrompa" faz o gesto de "pare".',
     som='—', aceitacao='interrompeu o uso; não volta ao chuveiro defeituoso')
 for pid in ('P27', 'P28'):
-    _v6(pid, papel='eletricista', partitura=_el, camera=SEQ.CAMERAS[pid])
+    _v6(pid, papel='eletricista', partitura=_el, camera=SEQ.CAMERAS[pid], testador_mao=0)
     _v6(pid, papel='banhista', partitura=_mo)
+_v6('P27', rosto_em_quadro=True, rosto_janelas=[[125.4, 126.27]])   # antes disso o profissional trabalha de frente para o quadro
+_v6('P28', rosto_em_quadro=True)
 _v6('P28', objetivo='O profissional vira-se para o morador e faz sinal de positivo em "Pronto!"; o morador sente alívio (ombros caem, sorriso).')
 for pid in ('P29', 'P30', 'P31', 'P32'):
     _v6(pid, partitura=_bf, camera=SEQ.CAMERAS[pid], estado=_bf_est, rosto_em_quadro=pid in ('P29', 'P31', 'P32'))

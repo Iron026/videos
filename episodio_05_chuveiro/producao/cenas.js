@@ -126,7 +126,7 @@ export function banheiro(p, U) {
   let ultimo = null;
   return { scene: s, camera: cam, ancoras, update(lt, t0g) {
     const t = tempoAcao(p, t0g);
-    atualizar(p.retomada ? t : t0g);
+    atualizar(p.retomada || p.camera_tempo_acao ? t : t0g);   // camera_tempo_acao: só nos testes (câmera de produção no tempo da ação)
     const objetos = { registro: tt => frameRegistro(THREE, K(E.registro, tt, 0)), camera: tt => ({ pos: p.camera_olhar ? K(p.camera_olhar, tt, [0, 1.5, 2]) : cam.position.toArray(), quat: new THREE.Quaternion() }) };   // camera_olhar: só nos testes (olhar para a câmera de PRODUÇÃO)
     ultimo = dirigir(pv, p.personagem, t, objetos); if (pv2) dirigir(pv2, p.eletricista, t, objetos);
     B.definir({ registro: K(E.registro, t, 0), embaçado: K(E.embacado, t, 0), desenho: K(E.desenho, t, 0) });
@@ -280,8 +280,9 @@ export function quadro(p, U) {
     const ob = { camera: () => ({ pos: cam.position.toArray(), quat: new THREE.Quaternion() }) };
     dirigir(pv, p.eletricista, ta, ob); if (pv2) dirigir(pv2, p.banhista, ta, ob);
     tst.visible = p.testador !== false;
-    // testador preso à mão ESQUERDA do profissional: costas do aparelho na palma, tela para fora, topo para os dedos
-    const qm = pv.ancoras.maoQ1, rB = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0)));
-    tst.quaternion.copy(qm).multiply(rB); tst.position.copy(pv.ancoras.mao1).add(new THREE.Vector3(-0.028, -0.01, 0).applyQuaternion(qm));
+    // testador preso à mão do profissional (p.testador_mao; v6: direita): costas do aparelho na palma, tela para fora, topo para os dedos
+    const im = p.testador_mao ?? 1, sd = im ? 1 : -1, qm = pv.ancoras['maoQ' + im];
+    const rB = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -sd), new THREE.Vector3(0, -1, 0), new THREE.Vector3(-sd, 0, 0)));
+    tst.quaternion.copy(qm).multiply(rB); tst.position.copy(pv.ancoras['mao' + im]).add(new THREE.Vector3(-sd * 0.028, -0.01, 0).applyQuaternion(qm));
   }, overlay(g, lt, t, ctx) { desenharPaineis(g, p, U, t, ctx, ancoras); } };
 }

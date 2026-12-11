@@ -32,22 +32,22 @@ CAMERA = dict(ref='obj', obj='camera')
 def _c(fov, *ch, curva=None):
     d = dict(fov=fov, chaves=[[t, dict(pos=list(p), alvo=list(a))] for t, p, a in ch]); return d
 CAMERAS = {
-    'P01': _c(44, (0.0, (0.72, 1.45, -0.32), (0.05, 1.35, -0.18)), (3.27, (0.74, 1.47, -0.12), (-0.2, 1.38, -0.04))),   # frente-esquerda dele: o rosto vira para o registro e depois para o chuveiro DO LADO DA CÂMERA
-    'P02': _c(46, (3.28, (0.62, 1.68, 0.82), (0.0, 1.86, -0.3)), (4.13, (0.62, 1.68, 0.82), (0.0, 1.86, -0.3)), (7.18, (0.78, 1.66, 1.05), (0.02, 1.86, -0.3))),
-    'P03': _c(38, (7.18, (0.55, 1.6, 1.15), (-0.3, 1.5, 0.05)), (9.3, (0.5, 1.6, 1.05), (-0.3, 1.52, 0.05))),
-    'P04': _c(42, (9.3, (-0.74, 1.72, 1.4), (-0.03, 1.55, -0.01)), (15.66, (-0.7, 1.72, 1.28), (0.02, 1.58, -0.04))),
+    'P01': _c(62, (0.0, (0.76, 1.42, -0.3), (0.0, 1.22, -0.17)), (3.27, (0.77, 1.44, -0.1), (-0.22, 1.24, -0.04))),   # frente-esquerda dele: o rosto vira para o registro e depois para o chuveiro DO LADO DA CÂMERA
+    'P02': _c(46, (3.28, (0.75, 1.62, 1.25), (-0.1, 1.72, -0.12)), (7.18, (0.8, 1.62, 1.35), (-0.1, 1.72, -0.12))),   # o personagem E o chuveiro no quadro (antes o braço que aponta entrava solto pela borda)
+    'P03': _c(40, (7.18, (0.62, 1.58, 0.3), (-0.25, 1.52, 0.0)), (9.3, (0.58, 1.58, 0.26), (-0.25, 1.53, 0.0))),
+    'P04': _c(50, (9.3, (0.44, 1.86, -0.38), (-0.13, 1.5, 0.02)), (15.66, (0.43, 1.85, -0.37), (-0.11, 1.51, 0.02))),   # ponto de vista do chuveiro (fixa): o rosto olhando para cima
     'P06': _c(40, (18.34, (0.8, 1.4, 0.06), (0.3, 1.12, -0.56)), (21.09, (0.78, 1.39, 0.02), (0.3, 1.12, -0.56))),
-    'P16': _c(42, (69.42, (0.78, 1.5, 0.72), (0.04, 1.36, -0.2)), (75.19, (0.72, 1.5, 0.62), (0.03, 1.38, -0.2))),
+    'P16': _c(50, (69.42, (0.74, 1.52, 0.4), (0.12, 1.28, -0.3)), (75.19, (0.73, 1.52, 0.36), (0.1, 1.3, -0.28))),   # junto ao vidro: perfil + registro na ação; rosto 3/4 quando ele se volta
     'P23': _c(40, (108.88, (0.8, 1.4, 0.06), (0.3, 1.12, -0.56)), (110.9, (0.78, 1.39, 0.02), (0.3, 1.12, -0.56))),
     'P26': _c(40, (121.39, (0.55, 1.52, 2.45), (0.28, 1.38, 0.7)), (124.06, (0.58, 1.52, 2.35), (0.28, 1.4, 0.72))),
-    'P27': _c(40, (123.76, (1.2, 1.5, 2.3), (0.0, 1.35, 0.1)), (126.28, (1.05, 1.5, 2.1), (0.0, 1.38, 0.1))),
-    'P28': _c(44, (126.28, (0.25, 1.55, 2.6), (-0.3, 1.4, 0.3)), (128.86, (0.2, 1.55, 2.5), (-0.3, 1.42, 0.3))),
+    'P27': _c(44, (123.76, (0.12, 1.55, 2.55), (-0.1, 1.4, 0.25)), (126.28, (0.1, 1.55, 2.4), (-0.11, 1.41, 0.25))),   # perpendicular à linha entre os dois: os dois rostos
+    'P28': _c(44, (126.28, (0.02, 1.56, 2.3), (-0.12, 1.42, 0.28)), (128.86, (0.0, 1.56, 2.2), (-0.12, 1.43, 0.28))),
     'P29': _c(40, (128.76, (0.82, 1.6, 1.25), (0.02, 1.5, -0.2)), (131.78, (0.75, 1.6, 1.12), (0.02, 1.52, -0.2))),
     'P30': _c(30, (131.78, (0.62, 2.12, 0.62), (0.0, 2.03, -0.26)), (136.38, (0.5, 2.1, 0.55), (0.0, 2.03, -0.26))),
     'P31': _c(42, (136.28, (0.85, 1.55, 1.5), (0.1, 1.48, -0.15)), (141.24, (0.8, 1.55, 1.42), (0.08, 1.48, -0.16))),
     'P32': _c(42, (141.24, (0.8, 1.55, 1.42), (0.08, 1.48, -0.16)), (146.93, (0.72, 1.56, 1.25), (0.05, 1.5, -0.18))),
 }
-CAMERAS['P25'] = _c(46, (0.0, (0.74, 1.46, -0.22), (-0.08, 1.36, -0.1)))   # retomada: câmera FIXA e aberta sobre o incidente (tempo de origem 0–3,2 s)
+CAMERAS['P25'] = _c(64, (0.0, (0.77, 1.43, -0.2), (-0.1, 1.22, -0.1)))   # retomada: câmera FIXA e aberta sobre o incidente (tempo de origem 0–3,2 s)
 
 
 def cam_pos(pid, t):
@@ -201,8 +201,8 @@ def abertura():
     mostrar(P, 1, ta - 0.15, ta + 0.4)
     P.mao(1, ta + 0.4, 1.05, SOLTO, 'suave'); P.dedos(1, ta + 0.45, 0.4, 'relaxada')
     # P03 "Parece uma combinação perigosa, não é?": vira-se para o espectador (giro no lugar), preocupado; dá de ombros
-    P.mover(7.1, 0.95, C1, 0.8, primeiro=0)
-    P.olhar(T('Parece', 7.18) + 0.05, cam_pos('P03', 7.4), durCabeca=0.7, piscar=True)
+    # (P03: a câmera fica à frente dele — não precisa girar)
+    P.olhar(T('Parece', 7.18) - 0.2, cam_pos('P03', 7.4), durCabeca=0.6, piscar=True)
     P.expr(T('perigosa', 8.09), 0.4, 'preocupado'); P.cabeca(T('perigosa', 8.09), 0.3, roll=0.08)
     tn = T('não', 8.82)
     P.corpo(tn - 0.15, 0.28, 'suave', elev=[0.16, 0.16]); P.corpo(tn + 0.35, 0.45, 'suave', elev=[0.0, 0.0])
@@ -211,7 +211,7 @@ def abertura():
     P.mao(0, tn + 0.45, 0.55, SOLTO, 'suave'); P.mao(1, tn + 0.5, 0.55, SOLTO, 'suave')
     P.dedos(0, tn + 0.5, 0.3, 'relaxada'); P.dedos(1, tn + 0.55, 0.3, 'relaxada')
     # P04 "Mas como o chuveiro elétrico consegue...": aproxima-se (sem entrar na água) e observa, curioso; mão no queixo
-    C2, Y2 = [0.18, -0.02], -1.85
+    C2, Y2 = [0.0, 0.03], 3.1            # dois passos curtos em direção ao chuveiro (fora da água: 29 cm do jato)
     P.olhar(T('Mas', 9.4), CHUV, durCabeca=0.55, peso=0.9, piscar=True)
     P.mover(9.4, 1.5, C2, Y2, primeiro=1)
     P.expr(T('como', 9.79), 0.5, 'curioso'); P.cabeca(10.2, 0.6, roll=0.14)
@@ -219,7 +219,7 @@ def abertura():
     P.mao(1, 10.6, 0.7, corpo([0.215, 0.99, 0.0], [0.25, -0.7, 0.65], [-1, 0, 0]), 'suave')     # mão na cintura (pose de quem pensa)
     P.d['contatoCorpo'] += [[10.9, 15.7, 0], [11.0, 15.7, 1]]
     # "água fria em água quente": acompanha a água descendo e volta ao chuveiro
-    P.olhar(T('fria', 12.39) - 0.2, [0.0, 1.0, -0.26], durCabeca=0.6, peso=0.7)
+    P.olhar(T('fria', 12.39) - 0.2, [0.0, 1.3, -0.26], durCabeca=0.6, peso=0.6)
     P.olhar(T('quente', 13.51) - 0.1, CHUV, durCabeca=0.6, peso=0.9)
     P.expr(T('quente', 13.51), 0.5, 'atento'); P.cabeca(13.4, 0.5, roll=-0.06)
     # "em apenas alguns segundos?": olha o espectador, intrigado
@@ -237,9 +237,9 @@ def ajuste_vazao():
     C, Y = [0.0, -0.16], 1.6
     CR, YR = [0.15, -0.2], 2.85                                                                     # diante do registro (como no P06)
     P = Partitura('ajuste_vazao', 69.3, 75.3, centro=C, yaw=Y, semente=8, expr0='sereno',
-                  maos0=[corpo([-0.11, 1.31, 0.165], [0.35, 0.9, 0.1], [0, 0, -1]), None])
+                  maos0=[corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), None])
     P.respira(69.3, 0.1, 1.1, 4.4)
-    esfregar(P, 0, 69.3, 70.3, [-0.11, 1.31, 0.165], [-0.07, 1.22, 0.16], periodo=0.7, dedos=[0.35, 0.9, 0.1], palma=[0, 0, -1])
+    esfregar(P, 0, 69.3, 70.3, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=0.7, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
     P.d['contatoCorpo'].append([69.3, 70.4, 0])
     td = T('diminui', 71.44)
     P.olhar(70.2, dict(ref='obj', obj='registro'), durCabeca=0.45, piscar=True)
@@ -281,17 +281,15 @@ def interrompe():
     """P26 "Se isso acontecer, interrompa o uso e": ele JÁ saiu do box (toalha nos ombros, chuveiro desligado — não volta a
     tocar no registro que deu choque); olha o chuveiro com cautela e, em "interrompa", vira-se para o espectador e levanta a
     palma ("pare"), balançando de leve a cabeça."""
-    C, Y = [0.3, 0.85], -2.6
+    C, Y = [0.3, 0.85], 0.1
     P = Partitura('interrompe', 121.2, 124.2, centro=C, yaw=Y, semente=11, expr0='preocupado',
                   maos0=[corpo([-0.07, 1.2, 0.17], [0.1, 1, 0.1], [0, 0, -1]), corpo([0.07, 1.2, 0.17], [-0.1, 1, 0.1], [0, 0, -1])])
     P.d['toalha'] = True
     P.dedos(0, 121.2, 0.1, 'punho'); P.dedos(1, 121.2, 0.1, 'punho')                              # segura as pontas da toalha
     P.d['contatoCorpo'] = [[121.2, 122.7, 0], [121.2, 124.2, 1]]
     P.respira(121.2, 0.1, 1.0, 3.4)
-    P.olhar(121.3, CHUV, durCabeca=0.5, peso=0.85)
     ti = T('interrompa', 122.92)
-    P.mover(121.7, 1.25, C, -0.25, primeiro=1)                                                     # vira-se para o espectador (135°, sem pressa)
-    P.olhar(122.2, cam_pos('P26', ti), durCabeca=0.6, piscar=True)
+    P.olhar(121.3, cam_pos('P26', ti), durCabeca=0.5, piscar=True)                                # fala com o espectador
     P.expr(ti - 0.2, 0.4, 'concentrado')
     P.mao(0, ti - 0.3, 0.5, corpo([-0.05, 1.24, 0.31], [0.05, 1, 0.2], [0.25, 0.05, 1], [-0.3, -1, 0.0]), 'suave'); P.dedos(0, ti - 0.25, 0.3, 'aberta')   # palma: "pare" (cotovelo para baixo)
     mostrar(P, 0, ti + 0.1, ti + 0.85)
@@ -301,31 +299,31 @@ def interrompe():
 
 
 # ------------------------------------------------------------------------------------------- P27–P28 (123,76 – 128,77)
-CAB_ELETR = [0.15, 1.62, 0.02]; CAB_BANH = [-0.75, 1.58, 0.55]
+CAB_ELETR = [0.25, 1.62, 0.12]; CAB_BANH = [-0.35, 1.58, 0.45]
 def eletricista():
-    """P27 "procure um profissional qualificado.": no quadro de distribuição, o profissional confere com o testador (sem tocar
-    em fios nem ensinar procedimento); em "qualificado" olha para o morador e acena com a cabeça, confiante.
-    P28 "Pronto! Com o problema resolvido,": vira-se para o morador e faz sinal de positivo; abaixa o testador."""
-    C, Y = [0.2, 0.08], 3.05
+    """P27 "procure um profissional qualificado.": no quadro de distribuição, o profissional confere com o testador (mão
+    direita; sem tocar em fios nem ensinar procedimento); em "qualificado" vira-se para o morador (corpo aberto para a câmera:
+    os dois rostos visíveis) e acena, confiante. P28 "Pronto!": abaixa o testador e faz sinal de positivo com a mão do lado da
+    câmera (esquerda)."""
+    C, Y = [0.32, 0.05], 3.1
     P = Partitura('eletricista', 123.6, 129.0, centro=C, yaw=Y, semente=21, expr0='atento',
-                  maos0=[SOLTO, corpo([0.1, 1.3, 0.3], [-0.2, 0.75, 0.6], [-0.9, 0, 0.3])])
-    P.dedos0 = None; P.d['dedos0'] = ['relaxada', 'segura']
+                  maos0=[corpo([-0.1, 1.3, 0.3], [0.2, 0.75, 0.6], [0.9, 0, 0.3]), SOLTO])
+    P.d['dedos0'] = ['segura', 'relaxada']
     P.respira(123.6, 0.1, 0.8, 3.8)
     P.olhar(123.6, [0.33, 1.47, -0.4], durCabeca=0.45, peso=0.8)                                  # o quadro
-    P.mao(1, 124.0, 0.8, corpo([0.06, 1.36, 0.34], [-0.2, 0.75, 0.6], [-0.9, 0, 0.3]), 'suave')  # aproxima o testador do quadro
-    P.olhar(124.5, dict(ref='corpo', p=[0.06, 1.42, 0.36]), durCabeca=0.4, piscar=True)        # lê o testador
+    P.mao(0, 124.0, 0.8, corpo([-0.06, 1.36, 0.34], [0.2, 0.75, 0.6], [0.9, 0, 0.3]), 'suave')  # aproxima o testador do quadro
+    P.olhar(124.5, dict(ref='corpo', p=[-0.06, 1.42, 0.36]), durCabeca=0.4, piscar=True)       # lê o testador
     P.expr(124.4, 0.4, 'concentrado')
     tq = T('qualificado', 125.14)
-    YB = 5.11                                                                                      # direção do morador (vira pela esquerda)
-    P.mover(tq - 0.35, 1.0, [0.1, 0.2], YB, primeiro=1)                                            # vira-se para o morador
-    P.olhar(tq - 0.25, CAB_BANH, durCabeca=0.6, piscar=True, peso=0.85)
-    P.mao(1, tq - 0.2, 0.8, corpo([0.2, 1.05, 0.12], [0, -0.6, 0.8], [-1, 0, 0]), 'suave')      # abaixa o testador
+    P.mover(tq - 0.45, 1.3, [0.25, 0.1], 5.6, primeiro=1)                                          # vira-se para o morador pela esquerda (131°), aberto à câmera
+    P.olhar(tq - 0.2, CAB_BANH, durCabeca=0.55, piscar=True, peso=0.85)
+    P.mao(0, tq - 0.1, 0.8, corpo([-0.2, 1.05, 0.12], [0, -0.6, 0.8], [1, 0, 0]), 'suave')      # abaixa o testador
     P.expr(tq + 0.3, 0.4, 'confiante'); P.cabeca(tq + 0.6, 0.25, pitch=0.12); P.cabeca(tq + 0.85, 0.3, pitch=0.0)   # aceno
     tp = T('Pronto', 126.28)
-    P.mao(0, tp - 0.55, 0.7, corpo([-0.2, 1.33, 0.27], [0, 0.35, 1], [0.9, 0.2, 0]), 'suave'); P.dedos(0, tp - 0.45, 0.35, 'polegar')   # positivo
-    mostrar(P, 0, tp + 0.2, tp + 1.2)
+    P.mao(1, tp - 0.55, 0.7, corpo([0.2, 1.33, 0.27], [0, 0.35, 1], [-0.9, 0.2, 0]), 'suave'); P.dedos(1, tp - 0.45, 0.35, 'polegar')   # positivo
+    mostrar(P, 1, tp + 0.2, tp + 1.2)
     P.expr(tp, 0.35, 'feliz')
-    P.mao(0, tp + 1.35, 0.6, SOLTO, 'suave'); P.dedos(0, tp + 1.4, 0.35, 'relaxada')
+    P.mao(1, tp + 1.35, 0.6, SOLTO, 'suave'); P.dedos(1, tp + 1.4, 0.35, 'relaxada')
     P.expr(tp + 1.4, 0.5, 'confiante')
     return P.fim()
 
@@ -333,7 +331,7 @@ def eletricista():
 def morador():
     """P27–P28: o morador (toalha nos ombros), preocupado, acompanha o profissional; quando ele o olha, acena esperançoso;
     em "Pronto!" sente alívio: ombros caem, solta o ar, sorri e solta a toalha."""
-    C, Y = [-0.75, 0.55], 1.25
+    C, Y = [-0.35, 0.45], 1.35
     P = Partitura('morador', 123.6, 129.0, centro=C, yaw=Y, semente=22, expr0='preocupado',
                   maos0=[corpo([-0.07, 1.22, 0.17], [0.1, 1, 0.1], [0, 0, -1]), corpo([0.07, 1.22, 0.17], [-0.1, 1, 0.1], [0, 0, -1])])
     P.d['toalha'] = True; P.d['dedos0'] = ['punho', 'punho']
@@ -345,7 +343,6 @@ def morador():
     tq = T('qualificado', 125.14)
     P.expr(tq + 0.2, 0.4, 'atento'); P.cabeca(tq + 0.35, 0.25, pitch=0.1); P.cabeca(tq + 0.6, 0.3, pitch=0.0)
     tp = T('Pronto', 126.28)
-    P.olhar(tp - 0.2, [0.12, 1.62, 0.18], durCabeca=0.45, piscar=True)
     P.expr(tp + 0.25, 0.5, 'alivio'); P.respira(tp + 0.15, 0.6, 1.8, 3.0); P.respira(tp + 1.2, 0.8, 0.9, 4.0)
     P.corpo(tp + 0.2, 0.6, 'suave', elev=[-0.06, -0.06], flexao=0.04)                            # ombros caem (alívio)
     P.mao(0, tp + 0.6, 0.6, SOLTO, 'suave'); P.mao(1, tp + 0.7, 0.6, SOLTO, 'suave')
@@ -364,13 +361,13 @@ def banho_feliz():
     tranquilo, até o último quadro. Nada de braços erguidos, desenho no vidro ou símbolo."""
     C, Y = [0.02, -0.2], 0.9
     P = Partitura('banho_feliz', 128.6, 147.2, centro=C, yaw=Y, semente=31, expr0='sereno',
-                  maos0=[corpo([-0.11, 1.31, 0.165], [0.35, 0.9, 0.1], [0, 0, -1]), SOLTO])
+                  maos0=[corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), SOLTO])
     P.respira(128.6, 0.1, 1.4, 4.8)
     P.corpo(128.6, 0.1, 'suave', elev=[-0.05, -0.05])                                              # ombros relaxados
     P.cabeca(128.6, 0.1, pitch=-0.18, roll=0.04)                                                   # rosto na água
     P.olhar(128.6, [0.41, 2.08, 0.11], durCabeca=0.5, peso=0.5)
     P.expr(129.2, 0.6, dict(palpebra=0.78, sorriso=0.85, boca=0.06, bocaForma='D', sobrancelha=[0.2, 0.2], sobrancelhaAng=[0.15, 0.15], pupila=1.0, arrepio=0))
-    esfregar(P, 0, 128.6, 136.3, [-0.11, 1.31, 0.165], [-0.06, 1.21, 0.16], periodo=1.3, dedos=[0.35, 0.9, 0.1], palma=[0, 0, -1])
+    esfregar(P, 0, 128.6, 136.3, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=1.3, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
     P.d['contatoCorpo'].append([128.6, 136.4, 0])
     # a mão esquerda ensaboa a barriga, do mesmo lado, num ritmo defasado (nada cruza o corpo, nada acima dos ombros)
     P.mao(1, 129.4, 0.8, corpo([0.1, 1.12, 0.15], [-0.35, 0.9, 0.1], [0, 0, -1]), 'suave'); P.dedos(1, 129.5, 0.4, 'esfrega')
@@ -392,14 +389,14 @@ def banho_feliz():
     mostrar(P, 0, tc + 0.1, tc + 0.9)
     P.olhar(tc - 0.3, cam_pos('P32', tc), durCabeca=0.4)
     P.expr(tc - 0.1, 0.35, 'feliz')
-    P.mao(0, tc + 1.0, 0.65, corpo([-0.11, 1.31, 0.165], [0.35, 0.9, 0.1], [0, 0, -1]), 'suave'); P.dedos(0, tc + 1.05, 0.35, 'relaxada')
+    P.mao(0, tc + 1.0, 0.65, corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), 'suave'); P.dedos(0, tc + 1.05, 0.35, 'relaxada')
     tsg = T('siga', 142.45)
     P.cabeca(tsg, 0.25, pitch=0.12); P.cabeca(tsg + 0.25, 0.3, pitch=0.0)
     # volta ao banho tranquilo até o fim: rosto na água, olhos semicerrados, ensaboando o peito
     P.olhar(143.3, [0.41, 2.08, 0.11], durCabeca=0.7, peso=0.5)
     P.cabeca(143.3, 0.8, pitch=-0.18, roll=0.04)
     P.expr(143.4, 0.7, dict(palpebra=0.78, sorriso=0.85, boca=0.06, bocaForma='D', sobrancelha=[0.2, 0.2], sobrancelhaAng=[0.15, 0.15], pupila=1.0, arrepio=0))
-    esfregar(P, 0, 142.0, 147.2, [-0.11, 1.31, 0.165], [-0.06, 1.21, 0.16], periodo=1.3, dedos=[0.35, 0.9, 0.1], palma=[0, 0, -1])
+    esfregar(P, 0, 142.0, 147.2, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=1.3, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
     P.d['contatoCorpo'].append([141.9, 147.2, 0])
     return P.fim(), dict(registro=[[0, 1]], vazao=[[0, 1]], vapor=[[0, 0.35]], embacado=[[0, 0]])
 
