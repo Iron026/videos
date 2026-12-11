@@ -3,7 +3,7 @@
   "frontal/personagem": {
    "quadros": 170,
    "comprimento_max_mm": 0,
-   "flexao_cot_max": 142.95,
+   "flexao_cot_max": 142.94,
    "flexao_joelho_max": 58.32,
    "desvio_punho_max": 57.87,
    "alcance_exc_max_cm": 0.72,
@@ -30,7 +30,7 @@
   "lateral/personagem": {
    "quadros": 171,
    "comprimento_max_mm": 0,
-   "flexao_cot_max": 142.95,
+   "flexao_cot_max": 142.94,
    "flexao_joelho_max": 58.32,
    "desvio_punho_max": 57.87,
    "alcance_exc_max_cm": 0.72,
@@ -57,7 +57,7 @@
   "tres_quartos/personagem": {
    "quadros": 170,
    "comprimento_max_mm": 0,
-   "flexao_cot_max": 142.95,
+   "flexao_cot_max": 142.94,
    "flexao_joelho_max": 58.32,
    "desvio_punho_max": 57.87,
    "alcance_exc_max_cm": 0.72,
@@ -84,7 +84,7 @@
   "camera_p16/personagem": {
    "quadros": 171,
    "comprimento_max_mm": 0,
-   "flexao_cot_max": 142.95,
+   "flexao_cot_max": 142.94,
    "flexao_joelho_max": 58.32,
    "desvio_punho_max": 57.87,
    "alcance_exc_max_cm": 0.72,

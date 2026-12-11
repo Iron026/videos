@@ -47,7 +47,7 @@ CAMERAS = {
     'P31': _c(42, (136.28, (0.85, 1.55, 1.5), (0.1, 1.48, -0.15)), (141.24, (0.8, 1.55, 1.42), (0.08, 1.48, -0.16))),
     'P32': _c(42, (141.24, (0.8, 1.55, 1.42), (0.08, 1.48, -0.16)), (146.93, (0.72, 1.56, 1.25), (0.05, 1.5, -0.18))),
 }
-CAMERAS['P25'] = _c(64, (0.0, (0.77, 1.43, -0.2), (-0.1, 1.22, -0.1)))   # retomada: câmera FIXA e aberta sobre o incidente (tempo de origem 0–3,2 s)
+CAMERAS['P25'] = dict(CAMERAS['P01'])   # retomada: a MESMA câmera do P01 no tempo de origem (a lembrança repete o enquadramento; antes fixa e mais fechada, o recuo atravessava o quadro)
 
 
 def cam_pos(pid, t):
@@ -158,7 +158,7 @@ def abertura():
     P.d['maos0'][1] = pre                                          # o vídeo começa com a mão já a caminho do registro
     P.olhar(0.0, dict(ref='obj', obj='registro'), durCabeca=0.35)
     P.dedos(1, 0.0, 0.2, 'aberta')
-    P.mao(1, 0.1, 0.29, toque, 'sai', arco=0.0)
+    P.mao(1, 0.08, 0.32, toque, 'suave', arco=0.0)   # parte e chega sem tranco
     P.dedos(1, 0.32, 0.1, 'relaxada')
     # CHOQUE (defeito) em 0,42 s: contração breve; a mão recua num reflexo; a outra vai ao peito
     tc = 0.42
@@ -184,7 +184,7 @@ def abertura():
     P.expr(1.7, 0.6, 'preocupado')
     # olha o chuveiro (à esquerda), desconfiado
     Y1 = 1.6
-    P.olhar(2.0, CHUV, dur=0.52, durCabeca=0.75, atrasoCabeca=0.03, peso=0.85)   # mudança grande: os olhos acompanham a cabeça
+    P.olhar(2.0, [0.0, 1.84, -0.26], dur=0.45, durCabeca=0.62, atrasoCabeca=0.03, peso=0.85)   # a saída do jato (virada menor: na retomada, a 0,75, o alvo ficava fora do alcance dos olhos)   # mudança grande: os olhos acompanham a cabeça
     P.mao(0, 1.95, 0.75, corpo([0.13, 1.2, 0.22], [0.9, -0.2, 0.3], [0, 0.3, -1]), 'suave')   # segura o antebraço esquerdo
     P.mao(1, 2.05, 0.75, corpo([0.2, 1.15, 0.2], [0.1, 0.3, 1], [-0.6, 0.3, 0.6]), 'suave')
     # "não começou muito bem!": balança a cabeça devagar, olhando o chuveiro (desaprovação)

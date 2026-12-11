@@ -106,13 +106,13 @@ def manipular_registro(P, i, t_alcance, t_contato, t_gira0, t_gira1, t_solta, r0
     pg = pega or pega_registro(i)
     pre = dict(pg, p=[pg['p'][0], pg['p'][1], round(pg['p'][2] + 0.07, 4)])                          # 7 cm à frente (eixo da manopla)
     sai = dict(pg, p=[pg['p'][0], pg['p'][1], round(pg['p'][2] + 0.06, 4)])
-    P.mao(i, t_alcance, max(0.25, t_contato - 0.2 - t_alcance), pre, 'suave')                       # aproximação (arco)
+    P.mao(i, t_alcance, max(0.25, t_contato - 0.3 - t_alcance), pre, 'suave')                       # aproximação (arco)
     P.dedos(i, t_alcance + 0.1, 0.3, 'aberta')
-    P.mao(i, t_contato - 0.2, 0.2, pg, 'sai', arco=0.0)                                                     # contato: desacelera
+    P.mao(i, t_contato - 0.3, 0.3, pg, 'suave', arco=0.0)                                                   # contato: parte e chega com velocidade zero (com 'sai' havia tranco: a aproximação termina parada)
     P.dedos(i, t_contato - 0.04, 0.16, 'segura')                                                           # dedos fecham
     # giro: entre t_gira0 e t_gira1 a manopla gira e a mão vai junto (o alvo é o referencial da manopla)
     P.dedos(i, t_solta, 0.14, 'aberta')                                                                    # solta
-    P.mao(i, t_solta + 0.05, 0.16, sai, 'sai', arco=0.0)                                                    # sai reto, sem arrastar
-    P.mao(i, t_solta + 0.21, dur_volta, volta, 'suave')                                                    # retorno natural
+    P.mao(i, t_solta + 0.05, 0.25, sai, 'suave', arco=0.0)                                                  # sai reto, sem arrastar (sem tranco)
+    P.mao(i, t_solta + 0.3, dur_volta, volta, 'suave')                                                    # retorno natural
     P.dedos(i, t_solta + 0.3, 0.35, 'relaxada')
     return dict(registro=[[_r(t_gira0, 3), r0], [_r(t_gira1, 3), r1]])
