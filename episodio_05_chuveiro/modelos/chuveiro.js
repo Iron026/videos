@@ -36,7 +36,7 @@ function texCorte(px = 256) {
 function texFaixas(px = 256) {
   const c = document.createElement('canvas'); c.width = 8; c.height = px; const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, px);
-  for (let k = 0; k <= 4; k++) { gr.addColorStop(k / 4, '#5c5c5c'); if (k < 4) gr.addColorStop((k + 0.5) / 4, '#ffffff'); }
+  for (let k = 0; k <= 4; k++) { gr.addColorStop(k / 4, '#1e1e1e'); if (k < 4) gr.addColorStop((k + 0.5) / 4, '#ffffff'); }
   g.fillStyle = gr; g.fillRect(0, 0, 8, px);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
@@ -265,7 +265,7 @@ export function criarChuveiro(opts = {}) {
     const p = { dz: -(0.004 + 0.02 * rp()), dx: rp() - 0.5, da: 0.1 + (i + rp() * 0.6) / NF * Math.PI * 0.8, rr: 0.3 + 0.7 * rp() };
     // dois trechos visíveis: dentro do copo do diafragma (entrada → espalha) e na câmara de aquecimento (espiral sobre a
     // resistência → bicos). A descida entre eles fica atrás das peças (na v7 inicial parecia "raios de guarda-chuva")
-    const rf = 0.0008 + 0.0004 * rp(), seg = (u0, u1) => { const pts = [], aqs = []; for (let k = 0; k <= 60; k++) { const [pp, aq] = caminho(u0 + (u1 - u0) * k / 60, p); pts.push(pp); aqs.push(aq); } return [pts, aqs]; };
+    const rf = 0.0011 + 0.0005 * rp(), seg = (u0, u1) => { const pts = [], aqs = []; for (let k = 0; k <= 60; k++) { const [pp, aq] = caminho(u0 + (u1 - u0) * k / 60, p); pts.push(pp); aqs.push(aq); } return [pts, aqs]; };
     const [pa, aa] = seg(0.02, 0.28), [pb, ab] = seg(0.47, 1.0);
     const ga = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pa), 40, rf, 6), gb = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pb), 90, rf, 6);
     const tg = juntar(ga, gb); const aqs = [...aa.map((v, k) => [k / 60 * 0.3, v]), ...ab.map((v, k) => [0.3 + k / 60 * 0.7, v])];
@@ -340,7 +340,7 @@ export function criarChuveiro(opts = {}) {
       for (let v = 0; v < cm.aqV.length; v++) { c.copy(corTemperatura(k * cm.aqV[v])).lerp(new THREE.Color(0xffffff), 0.25); cm.cor[3 * v] = c.r; cm.cor[3 * v + 1] = c.g; cm.cor[3 * v + 2] = c.b; }
       cm.m.geometry.attributes.color.needsUpdate = true;
       cm.m.material.alphaMap.offset.y = -(t * 0.55 * (0.6 + 0.4 * vazao) + cm.fase);
-      cm.m.material.opacity = 0.55 * Math.min(1, vazao * 1.5);
+      cm.m.material.opacity = 0.7 * Math.min(1, vazao * 1.5);
     });
     // seletor: −46° (verão) … +46° (inverno), em torno do eixo normal à casca
     alavG.rotation.x = (seletor - 0.5) * 1.6;

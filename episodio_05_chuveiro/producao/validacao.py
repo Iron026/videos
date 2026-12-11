@@ -147,6 +147,16 @@ def fenomeno(ctx):
     m4 = copy.deepcopy(sb); [p for p in m4['planos'] if p['id'] == 'P08'][0]['estado']['def'] = [[0, 1]]
     neg.append(('contatos fechados antes de «fecha»', bool(sincronia(m4, mod, fps, pal)[0])))
     item(2, f'controles negativos da verificação científica ({len(neg)} mutações devem reprovar)', all(r for _, r in neg), f"{sum(r for _, r in neg)}/{len(neg)} reprovaram", '', '; '.join(f"{n}: {'reprovou' if r else 'NÃO reprovou'}" for n, r in neg))
+    # ---- v7: efeitos sonoros sincronizados com a ANIMAÇÃO (passos no pouso do pé, registro no giro, choque, contatos no
+    #      limiar, seletor no encaixe, água pela vazão): som/sincronia.py --conferir reprova se a animação mudar e o mix não ----
+    import subprocess as _sp, sys as _sys
+    r = _sp.run([_sys.executable, os.path.join(proj, 'som', 'sincronia.py'), '--conferir'], capture_output=True, text=True, cwd=proj)
+    try:
+        sc = json.loads(r.stdout.strip().splitlines()[-1])
+        item(2, f"sons sincronizados com a animação (sincronia.py: {sc['efeitos']} efeitos, {sc['passos']} passos)", sc['ok'] and r.returncode == 0,
+             'mix.json = eventos atuais da animação' if sc['ok'] else f"faltam {sc['faltam']}; sobram {sc['sobram']}"[:300])
+    except Exception as e:
+        item(2, 'sons sincronizados com a animação (sincronia.py)', False, f'não executou: {e}; {r.stderr[-300:]}')
     # ---- v6: testes métricos da ANIMAÇÃO dos personagens (mesmo código das cenas, em Node) + controles negativos ----
     met = os.path.join(ep, 'testes', 'v6', 'metricas')
     if os.path.exists(os.path.join(met, 'medir.mjs')):

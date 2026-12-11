@@ -168,10 +168,11 @@ function pintarVidro(cv, emb, des) {
 // v0 e gravidade; cada gota tem fase própria (semente fixa) → posição = função pura de t. Gotas abaixo do piso não aparecem.
 export function criarAgua({ origem = [0, 2.0, -0.34], raio = 0.085, n = 1400, cor = 0xe8f6fa, opacidade = 0.32, tamanho = 1, alcance = 2.1, espalha = 0.07 } = {}) {
   const geo = new THREE.SphereGeometry(0.0024 * tamanho, 6, 5);   // v2: fios finos e translúcidos (v1 parecia gelo)
-  const mat = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.04, metalness: 0.0, transparent: true, opacity: opacidade, envMapIntensity: 1.6, depthWrite: false });
+  // v7: material com reflexo discreto (clearcoat) e variação controlada de espessura por gota (0,7–1,35×)
+  const mat = new THREE.MeshPhysicalMaterial({ color: cor, roughness: 0.04, metalness: 0.0, transparent: true, opacity: opacidade, envMapIntensity: 1.8, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.04 });
   const im = new THREE.InstancedMesh(geo, mat, n); im.name = 'agua'; im.frustumCulled = false; im.renderOrder = 1;
   const r = rngSem(97); const gotas = [];
-  for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, rr = raio * Math.sqrt(r()) * 0.92; gotas.push({ x: Math.cos(a) * rr, z: Math.sin(a) * rr, fase: r(), dx: Math.cos(a) * rr / raio, dz: Math.sin(a) * rr / raio, v: 0.85 + 0.3 * r(), lim: r() }); }
+  for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, rr = raio * Math.sqrt(r()) * 0.92; gotas.push({ x: Math.cos(a) * rr, z: Math.sin(a) * rr, fase: r(), dx: Math.cos(a) * rr / raio, dz: Math.sin(a) * rr / raio, v: 0.85 + 0.3 * r(), lim: r(), gr: 0.7 + 0.65 * r() }); }
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), esc = new THREE.Vector3(), eixoY = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
   const g = 9.81, v0 = 1.6;
   const T = (-v0 + Math.sqrt(v0 * v0 + 2 * g * alcance)) / g;     // tempo de queda até o piso
@@ -186,7 +187,7 @@ export function criarAgua({ origem = [0, 2.0, -0.34], raio = 0.085, n = 1400, co
       const y = o[1] - v0 * tau - 0.5 * g * tau * tau;
       if (y < cortarY) continue;
       pos.set(x, y, z); dir.set(d.dx * espalha, -vy, d.dz * espalha).normalize(); q.setFromUnitVectors(eixoY, dir);
-      const alonga = 1 + Math.min(9, vy * 2.6); esc.set(1, alonga, 1);
+      const alonga = 1 + Math.min(9, vy * 2.6); esc.set(d.gr, alonga, d.gr);
       m4.compose(pos, q, esc); im.setMatrixAt(k++, m4);
     }
     im.count = k; im.instanceMatrix.needsUpdate = true;
