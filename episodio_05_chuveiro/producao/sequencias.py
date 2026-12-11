@@ -206,7 +206,7 @@ def abertura():
     P.mao(1, ta + 0.4, 1.4, SOLTO, 'suave'); P.dedos(1, ta + 0.45, 0.4, 'relaxada')
     # P03 "Parece uma combinação perigosa, não é?": vira-se para o espectador (giro no lugar), preocupado; dá de ombros
     # (P03: a câmera fica à frente dele — não precisa girar)
-    P.olhar(T('Parece', 7.18) - 0.2, cam_pos('P03', 7.4), durCabeca=0.6, piscar=True)
+    P.olhar(T('Parece', 7.18) - 0.25, cam_pos('P03', 7.4), durCabeca=0.7, piscar=True)
     P.expr(T('perigosa', 8.09), 0.4, 'preocupado'); P.cabeca(T('perigosa', 8.09), 0.3, roll=0.08)
     tn = T('não', 8.82)
     P.corpo(tn - 0.15, 0.28, 'suave', elev=[0.16, 0.16]); P.corpo(tn + 0.35, 0.45, 'suave', elev=[0.0, 0.0])
@@ -397,15 +397,15 @@ def banho_feliz():
     mostrar(P, 0, tc + 0.1, tc + 0.9)
     P.olhar(tc - 0.3, cam_pos('P32', tc), durCabeca=0.4)
     P.expr(tc - 0.1, 0.35, 'feliz')
-    P.mao(0, tc + 1.0, 0.65, corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), 'suave'); P.dedos(0, tc + 1.05, 0.35, 'relaxada')
+    P.mao(0, tc + 1.0, 0.95, corpo([-0.11, 1.2, 0.165], [0.7, 0.65, 0.1], [0, 0, -1]), 'suave'); P.dedos(0, tc + 1.05, 0.35, 'relaxada')   # volta ao peito sem pressa
     tsg = T('siga', 142.45)
     P.cabeca(tsg, 0.25, pitch=0.12); P.cabeca(tsg + 0.25, 0.3, pitch=0.0)
     # volta ao banho tranquilo até o fim: rosto na água, olhos semicerrados, ensaboando o peito
     P.olhar(143.3, [0.41, 2.08, 0.11], durCabeca=0.7, peso=0.5)
     P.cabeca(143.3, 0.8, pitch=-0.18, roll=0.04)
     P.expr(143.4, 0.7, dict(palpebra=0.78, sorriso=0.85, boca=0.06, bocaForma='D', sobrancelha=[0.2, 0.2], sobrancelhaAng=[0.15, 0.15], pupila=1.0, arrepio=0))
-    esfregar(P, 0, 142.0, 147.2, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=1.3, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
-    P.d['contatoCorpo'].append([141.9, 147.2, 0])
+    esfregar(P, 0, 143.2, 147.2, [-0.11, 1.2, 0.165], [-0.07, 1.12, 0.155], periodo=1.3, dedos=[0.7, 0.65, 0.1], palma=[0, 0, -1])
+    P.d['contatoCorpo'].append([143.1, 147.2, 0])
     return P.fim(), dict(registro=[[0, 1]], vazao=[[0, 1]], vapor=[[0, 0.35]], embacado=[[0, 0]])
 
 
