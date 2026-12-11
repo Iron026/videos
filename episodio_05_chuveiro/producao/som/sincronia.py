@@ -24,9 +24,15 @@ FIM_EP = json.load(open(os.path.join(os.path.dirname(AQUI), 'storyboard_resolvid
 G = json.load(open(os.path.join(AQUI, 'escolhas.json'), encoding='utf-8'))
 RECUSADAS = G.get('recusadas', {})
 
+# margem de mascaramento própria (Manual A5, camada 4: nenhuma palavra < 10 dB acima do resto): só os efeitos que a
+# medição por palavra apontou como causa de palavras mascaradas na v7 (inteligibilidade.py); os demais ficam em 12 dB
+MARGEM = {'agua_P16_cheia': 18.0, 'agua_P22': 20.0, 'agua_P23': 21.0, 'agua_P30': 20.0, 'registro_P06': 18.0, 'passos_banhista': 25.0}
+
 def ef(**k):
     base = dict(fade_ms=200, distancia_m=2.4, teto_abaixo_da_voz_lu=20, margem_mascara_db=12.0)
-    base.update(k); return base
+    base.update(k)
+    if base.get('id') in MARGEM: base['margem_mascara_db'] = MARGEM[base['id']]
+    return base
 
 def gerar(variante):
     sobe = {'A': 0, 'B': 0, 'C': 4}[variante]          # C: efeitos mais presentes (tetos 4 LU mais altos)

@@ -1,0 +1,10 @@
+{
+ "_nota": "Pontos medidos na variante C da 1ª remontagem v7 (música −8 dB, abaixamento 14 dB): palavra × música sozinha, banda 350 Hz–7 kHz (mesma métrica da camada 4). Ganho = −(16 − medido) dB. Só palavras < 16 dB.",
+ "entrada": "musica_810857_v7.flac",
+ "saida": "musica_810857_v7_auto.flac",
+ "pontos": [
+  {"palavra": "e", "ini_s": 68.185, "fim_s": 68.285, "medido_db": 5.9, "ganho_db": -10.1, "motivo": "ataque de acorde do piano logo após uma pausa, sob palavra fraca"},
+  {"palavra": "que", "ini_s": 132.375, "fim_s": 132.52, "medido_db": 12.2, "ganho_db": -3.8, "motivo": "nota do piano sob palavra curta (também há água do P30)"},
+  {"palavra": "é", "ini_s": 114.98, "fim_s": 115.28, "medido_db": 15.3, "ganho_db": -0.7, "motivo": "margem"}
+ ]
+}

@@ -63,14 +63,15 @@
   "fonte": "515361 'gotejamento - dripping water on shower drain' (hchiurciu, CC0) — gotas depois que o registro fecha; 46 dB acima do fundo"
  },
  "musica": {
-  "arquivo": "som/musica_810857_v7.flac",
+  "arquivo": "som/musica_810857_v7_auto.flac",
   "inicio_s": 0.0,
-  "db": -6.0,
-  "abaixa_banda_voz_db": 6.0,
+  "db": -8.0,
+  "abaixa_banda_voz_db": 14.0,
   "fade_in_ms": 0,
   "fade_out_ms": 1500,
   "segura_pausa_s": 0.6,
-  "funcao": "810857 'Piano Ambience chord progression 82bpm' (CVLTIV8R, CC0) — piano ambiente sem voz e sem bateria; entra aos 2,9 s (depois do susto), uma emenda em cruz no compasso (63,3 s), termina com o final original da faixa no banho tranquilo. Sai em 1,5 s junto com o escurecimento final. Preparada por preparar_musica.py"
+  "funcao": "810857 'Piano Ambience chord progression 82bpm' (CVLTIV8R, CC0) — piano ambiente sem voz e sem bateria; entra aos 2,9 s (depois do susto), uma emenda em cruz no compasso (63,3 s), termina com o final original da faixa no banho tranquilo. Sai em 1,5 s junto com o escurecimento final. Preparada por preparar_musica.py",
+  "nota_v7_inteligibilidade": "v7 (rev. inteligibilidade): db −6→−8 e abaixamento na banda da voz 6→14 dB; a 1ª montagem tinha 18 de 22 palavras mascaradas pela música (Manual A5, camada 4); automação de volume local em 3 palavras (som/automacao_musica.py/.json)"
  },
  "recusadas": {
   "440993": "chuveiro elétrico brasileiro real, mas com tom contínuo 30 dB acima do espectro (855 Hz)",

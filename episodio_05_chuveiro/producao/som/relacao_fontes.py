@@ -12,7 +12,7 @@ L = ['# EP05 v7 — fontes sonoras e licenças', '',
      '## Usadas', '', '| Papel | Id | Título | Autor | Licença | URL | SHA-256 (MP3) |', '|---|---|---|---|---|---|---|']
 for papel, g in G.items():
     if papel in ('_nota', 'recusadas'): continue
-    sid = (g['arquivo'].split('/')[-1].split('.')[0]).replace('musica_810857_v7', '810857')
+    sid = (g['arquivo'].split('/')[-1].split('.')[0]).replace('musica_810857_v7_auto', '810857').replace('musica_810857_v7', '810857')
     r = reg.get(sid, {})
     L.append(f"| {papel} | {sid} | {r.get('titulo','')} | {r.get('autor','')} | {r.get('licenca','')} | {r.get('url_pagina','')} | `{r.get('sha256','')[:16]}…` |")
 L += ['', '## Recusadas (com o motivo)', '', '| Id | Título | Motivo |', '|---|---|---|']

@@ -36,8 +36,9 @@ Script `producao/som/preparar_musica.py`, com registro em `musica_810857_v7.json
 
 | Parâmetro | Valor |
 |---|---|
-| Nível da trilha | −6 dB sobre o arquivo preparado |
-| Abaixamento durante a fala | 6 dB, **só na banda da voz** (250 Hz–4 kHz) |
+| Nível da trilha | −8 dB sobre o arquivo preparado (−6 na 1ª montagem; ver D72) |
+| Abaixamento durante a fala | 14 dB, **só na banda da voz** (250 Hz–4 kHz); 6 dB na 1ª montagem mascarava 18 palavras (D72) |
+| Automação local | 3 palavras (`som/automacao_musica.json`): ataque de acorde sob «e» (68,19 s) −10,1 dB; «que» (132,38 s) −3,8 dB; «é» (114,98 s) −0,7 dB; arquivo usado: `musica_810857_v7_auto.flac` (fora do git) |
 | Tempo do abaixamento | ataque de 80 ms, retorno de 0,5 s; segura pausas de até 0,6 s entre frases |
 | Calibração | depois do abaixamento, com o loudness final medido no AAC (Manual A5) |
 
