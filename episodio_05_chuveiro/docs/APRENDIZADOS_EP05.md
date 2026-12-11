@@ -59,3 +59,9 @@ Formato: problema → causa → solução → prevenção. Só o que vale para o
 32. **A verificação de salto do render é um bom detector de animação ruim em close.** As três paradas do P01 eram defeitos reais (clarão oscilando, reação toda no mesmo quadro, pelve aos trancos), não falsos positivos. Medir a trilha na tela (NDC por quadro) antes de mexer.
 33. **Passo realista tem restrições físicas que a IK não impõe sozinha:** nunca os dois pés no ar; transferência de peso em volta da pisada; a pelve baixa quando a base alarga. Sem isso, a perna estica além do alcance e arrasta o pé plantado.
 34. **Escalonar a reação** (contração → rosto → mãos) é sobreposição de ação e também tira o "salto de imagem" de um quadro.
+35. **Formato vertical + 30 qps + plano próximo = gesto humano normal estrobosca.** No P01, 3 % da largura são ~2 cm por quadro. Planejar a encenação para o enquadramento: plano mais aberto, gestos escalonados, deslocamentos em dois tempos.
+36. **Medir antes de mexer na câmera.** Ajustes finos de panorâmica só trocavam quais bordas passavam do limite; a solução veio da ação (recuo em dois tempos, lado da mão, ordem braço→giro).
+37. **Descontinuidade de velocidade entre chaves** (uma curva que termina parada seguida de outra que começa rápida) é tranco real. Trechos encadeados de uma mesma ação: `suave` → `suave`.
+38. **Viradas grandes do olhar em duas etapas** conciliam giro suave e coerência dos olhos.
+39. **Comentário no fim de linha em Python** também engoliu código (`; P.dedos(...)` depois de `#`). Prevenção: comentário só depois do último comando da linha.
+
